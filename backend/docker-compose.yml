@@ -1,0 +1,24 @@
+# MySQL local para desenvolvimento: `npm run db:up` (ou `docker compose up -d`).
+# Os dados ficam no volume "mapas-mysql" e sobrevivem a reinícios; `docker compose down -v` apaga tudo.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: grimorio-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: grimorio
+      MYSQL_USER: grimorio
+      MYSQL_PASSWORD: grimorio
+    ports:
+      - "3306:3306"
+    volumes:
+      - grimorio-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  grimorio-mysql:
