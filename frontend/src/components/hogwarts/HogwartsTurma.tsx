@@ -1,0 +1,85 @@
+"use client";
+
+import { motion } from "framer-motion";
+import type { Person } from "@/types";
+import { HOUSES, HOUSE_ORDER, houseText, patronusEmoji, type HogwartsResult } from "@/lib/hogwarts";
+import HouseCrest from "./HouseCrest";
+
+interface Props {
+  people: Person[];
+  results: Record<number, HogwartsResult>;
+  onSelect: (id: number) => void;
+}
+
+/** Toda a turma lado a lado: quantos em cada casa e o cartão de cada pessoa. */
+export default function HogwartsTurma({ people, results, onSelect }: Props) {
+  const sorted = people.filter((p) => results[p.id]);
+  const missing = people.filter((p) => !results[p.id]);
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {HOUSE_ORDER.map((h) => {
+          const members = sorted.filter((p) => results[p.id].house === h);
+          return (
+            <div
+              key={h}
+              className="relative flex flex-col items-center overflow-hidden rounded-3xl px-4 pb-5 pt-6 text-center text-white ring-1 ring-white/15 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.8)]"
+              style={{ background: `linear-gradient(160deg, ${HOUSES[h].color} 0%, ${HOUSES[h].color}cc 45%, #0b0a14 100%)` }}
+            >
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(255_255_255/0.18),transparent_60%)]" />
+              <HouseCrest house={h} className="relative h-20 w-16 drop-shadow-[0_8px_16px_rgb(0_0_0/0.45)]" />
+              <p className="relative mt-3 font-serif text-2xl font-semibold">{HOUSES[h].name}</p>
+              <p className="relative text-xs uppercase tracking-[0.18em] text-white/70">
+                {HOUSES[h].animal} · {HOUSES[h].element}
+              </p>
+              <p className="relative mt-3 min-h-[2.5em] text-sm text-white/90">
+                {members.length ? members.map((m) => m.name).join(", ") : <span className="text-white/55">ninguém ainda</span>}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {sorted.map((p, i) => {
+          const r = results[p.id];
+          const house = HOUSES[r.house];
+          return (
+            <motion.button
+              key={p.id}
+              type="button"
+              onClick={() => onSelect(p.id)}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: i * 0.05 }}
+              className="parchment group flex items-center gap-4 rounded-2xl p-4 text-left ring-1 ring-glass-line transition-all hover:-translate-y-0.5 cursor-pointer"
+              style={{ borderLeft: `4px solid ${house.color}` }}
+            >
+              <HouseCrest house={r.house} className="h-14 w-12 flex-none" />
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-ink">{p.name}</p>
+                <p className="house-text font-hogwarts text-lg leading-tight" style={houseText(r.house)}>
+                  {house.name}
+                </p>
+                <p className="truncate text-xs text-mute">{[r.wand?.wood, r.wand?.core].filter(Boolean).join(" · ") || "varinha a descobrir"}</p>
+              </div>
+              {r.patronus && (
+                <span className="patronus-glow text-3xl" title={`Patrono: ${r.patronus}`}>
+                  {patronusEmoji(r.patronus)}
+                </span>
+              )}
+            </motion.button>
+          );
+        })}
+      </div>
+
+      {missing.length > 0 && (
+        <p className="mt-5 text-center text-sm text-mute">
+          Ainda sem casa: {missing.map((p) => p.name).join(", ")}.
+        </p>
+      )}
+    </div>
+  );
+}
