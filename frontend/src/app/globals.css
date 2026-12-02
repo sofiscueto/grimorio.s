@@ -1,0 +1,401 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta: céu violeta com coral de destaque; cada elemento com sua cor (como no site original).
+   Os valores trocam no tema escuro (classe .dark no <html>), e o Tailwind lê pelas variáveis. */
+:root {
+  --bg: #f6f1fb;
+  --surface: #ffffff;
+  --surface-2: #efe6f8;
+  --line: #e2d6ef;
+  --ink: #22152f;
+  --mute: #6b5b7b;
+  --violet: #5a3bc2;
+  --violet-soft: #8b6ff0;
+  --coral: #d4452a;
+  --coral-soft: #f0785a;
+  --fogo: #d4452a;
+  --terra: #2f8a45;
+  --ar: #a07d00;
+  --agua: #2373b8;
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-line: rgb(255 255 255 / 0.9);
+}
+
+.dark {
+  --bg: #0b0614;
+  --surface: #160d25;
+  --surface-2: #211536;
+  --line: #33244a;
+  --ink: #f2ebfa;
+  --mute: #a99bba;
+  --violet: #a68cff;
+  --violet-soft: #c4b3ff;
+  --coral: #ff8a6b;
+  --coral-soft: #ffb199;
+  --fogo: #ff8a6b;
+  --terra: #7bd08a;
+  --ar: #f0cd55;
+  --agua: #72b8ff;
+  --glass: rgb(26 16 44 / 0.6);
+  --glass-line: rgb(255 255 255 / 0.07);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-fogo: var(--fogo);
+  --color-terra: var(--terra);
+  --color-ar: var(--ar);
+  --color-agua: var(--agua);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-symbols: var(--font-symbols-2), var(--font-symbols-1), "Segoe UI Symbol", sans-serif;
+  --font-hogwarts: var(--font-cormorant), Georgia, serif;
+  --font-greek: var(--font-cinzel), Georgia, serif;
+
+  /* Cores extras dos mundos (cada mundo define os valores no seu wrapper) */
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-sea: var(--sea);
+  --color-bronze: var(--bronze);
+  --color-camp: var(--camp);
+}
+
+@theme {
+  --animate-float-slow: float 16s ease-in-out infinite;
+  --animate-spin-slower: spin 140s linear infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(50px, 30px) scale(1.08);
+    }
+    66% {
+      transform: translate(-30px, 60px) scale(0.95);
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Fundo contínuo da página: nebulosas suaves em violeta e coral */
+.sky {
+  background:
+    radial-gradient(ellipse 70% 45% at 10% 0%, rgb(90 59 194 / 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 30%, rgb(212 69 42 / 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 75%, rgb(90 59 194 / 0.1), transparent 70%),
+    var(--bg);
+}
+
+.dark .sky {
+  background:
+    radial-gradient(ellipse 70% 45% at 10% 0%, rgb(120 80 255 / 0.22), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 30%, rgb(255 120 90 / 0.1), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 75%, rgb(120 80 255 / 0.14), transparent 70%),
+    var(--bg);
+}
+
+/* Símbolos astrológicos sempre na fonte de símbolos */
+.sym {
+  font-family: var(--font-symbols);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--violet) 10%, var(--coral) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--violet) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--violet) 30%, transparent);
+  border-radius: 4px;
+}
+
+/* Ramo do símbolo do Grimório balançando (GrimoireMark animated) */
+@keyframes grimoire-vine {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+.grimoire-vine {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grimoire-vine 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .grimoire-vine {
+    animation: none;
+  }
+}
+
+/* ───────────── Mundos ───────────── */
+
+@theme {
+  --animate-flicker: flicker 2.4s ease-in-out infinite;
+  --animate-bob: bob 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+  --animate-wave: wave 16s linear infinite;
+  --animate-wave-slow: wave 28s linear infinite;
+
+  --animate-ember: ember 4s ease-out infinite;
+
+  @keyframes ember {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translate(12px, -170px); opacity: 0; }
+  }
+
+  @keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-1440px); }
+  }
+
+  @keyframes flicker {
+    0%, 100% { transform: scaleY(1) translateY(0); opacity: 1; }
+    25% { transform: scaleY(1.12) translateY(-1px); opacity: 0.85; }
+    50% { transform: scaleY(0.92) translateY(1px); opacity: 1; }
+    75% { transform: scaleY(1.06) translateY(-0.5px); opacity: 0.9; }
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+}
+
+:root {
+  --gold: #a67c1a;
+  --gold-soft: #d9b45a;
+  --sea: #0e8ea3;
+  --bronze: #a8741a;
+  --camp: #d9661a;
+}
+
+/* Hogwarts: entardecer lilás sobre o castelo (claro) e noite estrelada (escuro) */
+.world-hogwarts {
+  --bg: #f3e8d2;
+  --surface: #fbf5e7;
+  --surface-2: #ede0c3;
+  --line: #d9c6a0;
+  --ink: #2b1d0e;
+  --mute: #6e5a3e;
+  --glass: rgb(251 245 231 / 0.82);
+  --glass-line: rgb(166 124 26 / 0.25);
+  --gold: #9a7215;
+  --gold-soft: #c99a2e;
+  /* cenário */
+  --sky-1: #5d4c93;
+  --sky-2: #c98aa6;
+  --sky-3: #f6c99a;
+  --star: rgb(255 255 255 / 0.35);
+  --moon: #fff3d6;
+  --moon-shadow: 0;
+  --mount-far: #8a74a8;
+  --mount-near: #4f416f;
+  --castle: #2c2346;
+  --window: #ffd27a;
+  --lake-1: #9d86b5;
+  --lake-2: #6b5a8e;
+}
+
+.dark .world-hogwarts,
+.world-hogwarts .dark {
+  --bg: #080a1a;
+  --surface: #11142a;
+  --surface-2: #191d38;
+  --line: #2a2f52;
+  --ink: #f1ead8;
+  --mute: #aaa7c4;
+  --glass: rgb(17 20 42 / 0.75);
+  --glass-line: rgb(217 178 74 / 0.16);
+  --gold: #d9b24a;
+  --gold-soft: #f0d38a;
+  --sky-1: #03051a;
+  --sky-2: #0d1240;
+  --sky-3: #2a1f5e;
+  --star: #ffffff;
+  --moon: #f4f0de;
+  --moon-shadow: 1;
+  --mount-far: #131843;
+  --mount-near: #0a0d2a;
+  --castle: #05071a;
+  --window: #ffc65c;
+  --lake-1: #0e1540;
+  --lake-2: #080a1a;
+}
+
+.hogwarts-sky {
+  background: var(--bg);
+}
+
+/* Papel envelhecido nos cartões de Hogwarts */
+.parchment {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgb(140 100 40 / 0.12), transparent 60%),
+    var(--surface);
+}
+
+.dark .parchment {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(217 178 74 / 0.08), transparent 60%),
+    var(--surface);
+}
+
+/* Meio-Sangue: dia de verão no mar (claro) e noite com constelações (escuro) */
+.world-meio {
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --surface-2: #ebe5d8;
+  --line: #dcd2bf;
+  --ink: #13263a;
+  --mute: #5b6b7c;
+  --glass: rgb(255 253 248 / 0.82);
+  --glass-line: rgb(168 116 26 / 0.22);
+  --bronze: #a8741a;
+  --sea: #0e8ea3;
+  --camp: #d9661a;
+  /* cenário */
+  --sky-1: #4aa9da;
+  --sky-2: #9fd8ee;
+  --sky-3: #ffe3b8;
+  --sun: #fff4c8;
+  --night: 0;
+  --day: 1;
+  --gull: #3d5a73;
+  --sea-1: #3cb3c6;
+  --sea-2: #1f93ab;
+  --sea-3: #146f88;
+  --hill: #d9c59b;
+  --hill-2: #8fb8c8;
+  --temple: #fbf7ee;
+  --temple-shade: #d6cab2;
+  --temple-glow: 0;
+  --pine: #3d6f4c;
+}
+
+.dark .world-meio,
+.world-meio .dark {
+  --bg: #04101d;
+  --surface: #0b1d30;
+  --surface-2: #11283e;
+  --line: #1d3a55;
+  --ink: #eaf3fb;
+  --mute: #93aec6;
+  --glass: rgb(11 29 48 / 0.75);
+  --glass-line: rgb(217 164 65 / 0.16);
+  --bronze: #e0ab4a;
+  --sea: #2ccbe0;
+  --camp: #f28c2b;
+  --sky-1: #01060f;
+  --sky-2: #06203a;
+  --sky-3: #0f4660;
+  --sun: #e6f0ff;
+  --night: 1;
+  --day: 0;
+  --sea-1: #0d3c5a;
+  --sea-2: #0a2f49;
+  --sea-3: #061f33;
+  --hill: #0a1b2c;
+  --hill-2: #0d2a40;
+  --temple: #1c3a55;
+  --temple-shade: #12293f;
+  --temple-glow: 0.8;
+  --pine: #06131e;
+}
+
+.meio-sky {
+  background: var(--bg);
+}
+
+/* Faixa grega (meandro) em bronze */
+.meander {
+  height: 14px;
+  background-color: var(--bronze);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13h14V1h12v9h-8V5h-2v7h12' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13h14V1h12v9h-8V5h-2v7h12' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+  opacity: 0.55;
+}
+
+/* Brilho prateado do patrono (vale também para emoji) */
+.patronus-glow {
+  filter: grayscale(1) brightness(1.7) drop-shadow(0 0 10px rgb(150 210 255 / 0.9)) drop-shadow(0 0 22px rgb(120 190 255 / 0.6));
+}
+
+.font-hogwarts { font-family: var(--font-hogwarts); }
+.font-greek { font-family: var(--font-greek); letter-spacing: 0.04em; }
+
+/* Nome da casa: cor escura no pergaminho, versão clara no salão escuro */
+.house-text { color: var(--hc); }
+.dark .house-text { color: var(--hc-dark); }
