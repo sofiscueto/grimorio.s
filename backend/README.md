@@ -8,10 +8,9 @@ Consumida pelo front-end em [`../frontend`](../frontend).
 
 ```bash
 npm install
-cp .env.example .env   # já vem com os dados do MySQL do Docker; falta só a ANTHROPIC_API_KEY
+cp .env.example .env   # já vem com o MySQL do Docker; preencha o JWT_SECRET (e, se quiser, a ANTHROPIC_API_KEY)
 npm run db:up          # sobe o MySQL no Docker (docker-compose.yml)
 npm run migrate
-npm run seed           # os 5 mapas e as 5 leituras do site original
 npm run dev            # http://localhost:3334
 ```
 
@@ -47,7 +46,7 @@ logada (pessoas, leituras e resultados de outra conta respondem 404).
 - `src/controllers/` — validação de entrada (Zod) e respostas HTTP
 - `src/services/` — regras e acesso ao banco (Knex); `claude.service.ts` fala com a Claude API
 - `src/middlewares/` — upload em memória dos prints, rate limit das rotas do Claude, tratamento de erros
-- `migrations/` / `seeds/` — schema e dados iniciais
+- `migrations/` — schema do banco
 
 ## Claude
 

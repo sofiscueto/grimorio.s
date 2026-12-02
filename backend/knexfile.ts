@@ -17,10 +17,6 @@ const config: Knex.Config = {
     extension: "ts",
     tableName: "knex_migrations",
   },
-  seeds: {
-    directory: "./seeds",
-    extension: "ts",
-  },
 };
 
 export default config;

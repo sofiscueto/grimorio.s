@@ -59,7 +59,6 @@ Depois crie as tabelas e ligue a API:
 
 ```bash
 npm run migrate   # cria as tabelas
-npm run seed      # opcional: pessoas e leituras de exemplo (ver "Dados de exemplo" abaixo)
 npm run dev       # http://localhost:3334  (teste em http://localhost:3334/health)
 ```
 
@@ -76,13 +75,7 @@ npm run dev            # http://localhost:3000
 
 Abra **http://localhost:3000**, clique em **Criar conta** e pronto: o seu caderno começa vazio.
 
-### 4. Dados de exemplo (opcional)
-
-O `npm run seed` cria pessoas e leituras **sem dono**. Para que elas apareçam na sua conta, coloque o seu e-mail em
-`OWNER_EMAIL` no `backend/.env` **antes** de criar a conta: quem se cadastrar com esse e-mail herda tudo o que estava
-sem dono. As outras contas começam do zero.
-
-### 5. Perguntar ao Claude (opcional)
+### 4. Perguntar ao Claude (opcional)
 
 O site funciona inteiro sem isso. Para ligar o "Perguntar ao Claude" (aba Astros) e o "Preencher a partir do print"
 (lê prints do Astrolink), crie uma chave em [console.anthropic.com](https://console.anthropic.com) e coloque em
@@ -102,7 +95,7 @@ Os arquivos `.env` **não vão para o repositório** (estão no `.gitignore`). U
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Conexão com o MySQL |
 | `JWT_SECRET` | **Obrigatório.** Segredo que assina as sessões (32+ caracteres aleatórios) |
 | `JWT_EXPIRES_IN` | Duração da sessão (padrão `30d`) |
-| `OWNER_EMAIL` | Opcional: quem criar a conta com esse e-mail herda os dados sem dono |
+| `OWNER_EMAIL` | Opcional: quem criar a conta com esse e-mail herda dados antigos sem dono (num banco novo, deixe vazio) |
 | `ANTHROPIC_API_KEY` | Opcional: liga as funções do Claude |
 | `ANTHROPIC_MODEL` | Modelo do Claude (padrão `claude-opus-5-5`) |
 
@@ -117,7 +110,6 @@ Os arquivos `.env` **não vão para o repositório** (estão no `.gitignore`). U
 ```
 backend/
   migrations/        tabelas: usuários, pessoas, posições, leituras, resultados dos testes
-  seeds/             dados de exemplo
   src/routes|controllers|services|schemas|middlewares
 frontend/
   public/images/     fundos, brasões, coruja, mascotes (ilustrações usadas no site)
