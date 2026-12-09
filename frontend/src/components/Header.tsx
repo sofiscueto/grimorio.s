@@ -1,35 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Castle, Landmark, LogIn, Menu, Shapes, Sparkles, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Compass, LogIn, Menu, X } from "lucide-react";
 import type { User } from "@/types";
 import { loginHref } from "@/lib/constants";
+import { GUIA_NAV, MUNDOS_NAV, mundoAtual } from "@/lib/navegacao";
 import ThemeToggle from "./ThemeToggle";
 import UserMenu from "./UserMenu";
 import Wordmark from "./Wordmark";
 import GrimoireMark from "./GrimoireMark";
 
-/** Os três mundos principais e a aba Testes (onde ficam todos os outros universos), cada um com ícone e cor própria. */
-const WORLDS: { label: string; href: string; icon: LucideIcon; accent: string; font: string }[] = [
-  { label: "Astros", href: "/astros", icon: Sparkles, accent: "#a68cff", font: "font-serif" },
-  { label: "Hogwarts", href: "/hogwarts", icon: Castle, accent: "#d9b24a", font: "font-serif" },
-  { label: "Meio-Sangue", href: "/meio-sangue", icon: Landmark, accent: "#e0ab4a", font: "font-serif" },
-  { label: "Testes", href: "/testes", icon: Shapes, accent: "#e879b9", font: "font-serif" },
-];
-
-/** Cor do cabeçalho na página inicial (nenhum mundo selecionado). */
+/** Cor do cabeçalho fora de um mundo (página inicial, guia…). */
 const HOME_ACCENT = "#b79bff";
 
-/** `user` é null para visitantes: aparece o botão "Entrar" no lugar do menu da conta. */
+type Painel = "mundos" | "guia" | null;
+
+/**
+ * Cabeçalho: "Mundos" abre todos os mundos e testes do Grimório; "Guia" abre as explicações (signos, casas, deuses,
+ * resultados…). `user` é null para visitantes: aparece o botão "Entrar" no lugar do menu da conta.
+ */
 export default function Header({ user }: { user: User | null }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const active = WORLDS.find((w) => pathname.startsWith(w.href));
-  const accent = active?.accent ?? HOME_ACCENT;
+  const [painel, setPainel] = useState<Painel>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const fechar = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const active = mundoAtual(pathname);
+  const accent = active?.cor ?? HOME_ACCENT;
+  const noGuia = pathname === "/guia";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,19 +41,49 @@ export default function Header({ user }: { user: User | null }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  // Fecha tudo ao mudar de página (ajuste durante a renderização, sem efeito)
+  const [rota, setRota] = useState(pathname);
+  if (rota !== pathname) {
+    setRota(pathname);
+    setPainel(null);
+    setOpen(false);
+  }
 
-  const solid = scrolled || open;
+  useEffect(() => {
+    if (!open && !painel) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setPainel(null);
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (painel && navRef.current && !navRef.current.contains(e.target as Node)) setPainel(null);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onClick);
+    };
+  }, [open, painel]);
+
+  // No computador, abre ao passar o mouse e fecha com um pequeno atraso (para dar tempo de chegar ao painel)
+  const entrar = (p: Painel) => {
+    if (fechar.current) clearTimeout(fechar.current);
+    setPainel(p);
+  };
+  const sair = () => {
+    if (fechar.current) clearTimeout(fechar.current);
+    fechar.current = setTimeout(() => setPainel(null), 180);
+  };
+
+  const solid = scrolled || open || !!painel;
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        solid ? "bg-[#070815]/80 backdrop-blur-xl border-b border-white/10" : "border-b border-white/[0.06]"
+        solid ? "bg-[#070815]/85 backdrop-blur-xl border-b border-white/10" : "border-b border-white/[0.06]"
       }`}
       style={{ "--accent": accent } as React.CSSProperties}
     >
@@ -62,28 +95,50 @@ export default function Header({ user }: { user: User | null }) {
           <Wordmark />
         </Link>
 
-        <nav aria-label="Mundos" className="hidden md:flex items-center gap-1">
-          {WORLDS.map((w) => {
-            const isActive = w === active;
-            return (
-              <Link
-                key={w.href}
-                href={w.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`relative rounded-full px-5 py-2 text-[15px] transition-colors ${w.font} ${isActive ? "text-white" : "text-white/60 hover:text-white"}`}
+        <div ref={navRef} className="hidden md:block" onMouseLeave={sair}>
+          <nav aria-label="Principal" className="flex items-center gap-1">
+            <Gatilho
+              aberto={painel === "mundos"}
+              ativo={!!active}
+              onClick={() => setPainel((p) => (p === "mundos" ? null : "mundos"))}
+              onMouseEnter={() => entrar("mundos")}
+              icone={<Compass className="h-4 w-4" />}
+            >
+              {active ? (
+                <>
+                  Mundos <span className="text-white/40">·</span> <span style={{ color: accent }}>{active.titulo}</span>
+                </>
+              ) : (
+                "Mundos"
+              )}
+            </Gatilho>
+            <Gatilho
+              aberto={painel === "guia"}
+              ativo={noGuia}
+              onClick={() => setPainel((p) => (p === "guia" ? null : "guia"))}
+              onMouseEnter={() => entrar("guia")}
+              icone={<BookOpen className="h-4 w-4" />}
+            >
+              Guia
+            </Gatilho>
+          </nav>
+
+          <AnimatePresence>
+            {painel && (
+              <motion.div
+                key={painel}
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                onMouseEnter={() => entrar(painel)}
+                className="absolute left-1/2 top-[calc(100%+1px)] w-[min(94vw,880px)] -translate-x-1/2 rounded-b-3xl border border-t-0 border-white/10 bg-[#0a0b1c]/95 p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="world-pill"
-                    className="absolute inset-0 rounded-full ring-1 ring-[var(--accent)]/70 bg-[var(--accent)]/10"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <span className="relative">{w.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
+                {painel === "mundos" ? <PainelMundos atual={active?.href} /> : <PainelGuia />}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         <div className="flex items-center gap-1">
           <ThemeToggle className="text-white ring-1 ring-white/15 hover:bg-white/10" />
@@ -113,30 +168,160 @@ export default function Header({ user }: { user: User | null }) {
       <AnimatePresence>
         {open && (
           <motion.nav
-            aria-label="Mundos"
+            aria-label="Principal"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden border-t border-white/10"
+            className="md:hidden max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-white/10"
           >
-            <ul className="flex flex-col px-5 py-2">
-              {WORLDS.map((w) => (
-                <li key={w.href}>
-                  <Link
-                    href={w.href}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center gap-3 py-3.5 border-b border-white/10 text-base ${w.font} ${w === active ? "text-white" : "text-white/65"}`}
-                  >
-                    <w.icon className="h-4 w-4" style={{ color: w.accent }} />
-                    {w.label}
-                  </Link>
-                </li>
+            <div className="px-5 py-4">
+              {MUNDOS_NAV.map((g) => (
+                <div key={g.titulo} className="mb-4">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/40">{g.titulo}</p>
+                  <ul className="grid grid-cols-2 gap-2">
+                    {g.itens.map((m) => (
+                      <li key={m.href}>
+                        <Link
+                          href={m.href}
+                          className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm ${m.href === active?.href ? "bg-white/10 text-white" : "text-white/75"}`}
+                        >
+                          <Miniatura src={m.imagem} cor={m.cor} px={28} />
+                          {m.titulo}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+              <p className="mb-2 mt-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/40">Guia</p>
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-1 pb-2">
+                {GUIA_NAV.flatMap((s) => s.links.map((l) => ({ ...l, cor: s.cor }))).map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="flex items-center gap-2 py-1.5 text-sm text-white/75">
+                      <span className="h-1.5 w-1.5 flex-none rounded-full" style={{ background: l.cor }} />
+                      {l.texto}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/guia" className="mt-2 flex items-center justify-center gap-2 rounded-full bg-white/10 py-2.5 text-sm font-semibold text-white">
+                Abrir o guia completo
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+function Gatilho({
+  aberto,
+  ativo,
+  onClick,
+  onMouseEnter,
+  icone,
+  children,
+}: {
+  aberto: boolean;
+  ativo: boolean;
+  onClick: () => void;
+  onMouseEnter: () => void;
+  icone: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      aria-expanded={aberto}
+      className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-serif text-[15px] transition-colors cursor-pointer ${
+        aberto || ativo ? "text-white" : "text-white/65 hover:text-white"
+      }`}
+    >
+      {(aberto || ativo) && <span aria-hidden className="absolute inset-0 rounded-full bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]/60" />}
+      <span className="relative opacity-70">{icone}</span>
+      <span className="relative">{children}</span>
+      <ChevronDown className={`relative h-3.5 w-3.5 opacity-60 transition-transform ${aberto ? "rotate-180" : ""}`} />
+    </button>
+  );
+}
+
+function Miniatura({ src, cor, px }: { src: string; cor: string; px: number }) {
+  return (
+    <span className="relative block flex-none overflow-hidden rounded-lg" style={{ width: px, height: px, boxShadow: `0 0 0 1px ${cor}66` }}>
+      <Image src={src} alt="" fill sizes={`${px * 2}px`} className="object-cover" />
+    </span>
+  );
+}
+
+function PainelMundos({ atual }: { atual?: string }) {
+  return (
+    <div>
+      <div className="grid gap-6 sm:grid-cols-[1.6fr_1fr]">
+        {MUNDOS_NAV.map((g) => (
+          <div key={g.titulo}>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/40">{g.titulo}</p>
+            <ul className={`grid gap-1 ${g.itens.length > 4 ? "sm:grid-cols-2" : ""}`}>
+              {g.itens.map((m) => (
+                <li key={m.href}>
+                  <Link href={m.href} className={`group flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-white/[0.06] ${m.href === atual ? "bg-white/[0.08]" : ""}`}>
+                    <Miniatura src={m.imagem} cor={m.cor} px={44} />
+                    <span className="min-w-0">
+                      <span className="block font-serif text-[15px] font-semibold text-white" style={m.href === atual ? { color: m.cor } : undefined}>
+                        {m.titulo}
+                      </span>
+                      <span className="block truncate text-xs text-white/50">{m.sub}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm">
+        <p className="text-white/50">Cada mundo tem o seu teste e um guia explicando cada resultado.</p>
+        <Link href="/testes" className="inline-flex items-center gap-1.5 font-semibold text-white/80 hover:text-white">
+          Ver todos lado a lado
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function PainelGuia() {
+  return (
+    <div>
+      <div className="grid gap-6 sm:grid-cols-4">
+        {GUIA_NAV.map((s) => (
+          <div key={s.titulo}>
+            <p className="mb-2 flex items-center gap-2 font-serif text-base font-semibold" style={{ color: s.cor }}>
+              {s.titulo}
+            </p>
+            <ul className="grid gap-0.5">
+              {s.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="block rounded-lg px-2 py-1.5 -mx-2 text-sm text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white">
+                    {l.texto}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm">
+        <p className="text-white/50">O que é cada signo, casa, deus, patrono e resultado de teste, para quem entrou ou não.</p>
+        <Link href="/guia" className="inline-flex items-center gap-1.5 font-semibold text-white/80 hover:text-white">
+          Abrir o guia completo
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </div>
   );
 }
