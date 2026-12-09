@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import type { Person } from "@/types";
-import { WAND_QUESTIONS, computeWand, coreHint, woodHint, type Wand } from "@/lib/hogwarts";
+import { WAND_QUESTIONS, computeWand, coreHint, coreImage, wandImage, woodHint, type Wand } from "@/lib/hogwarts";
 import CeremonyRunner from "./CeremonyRunner";
 import SaveStatus, { useAutoSave } from "./SaveStatus";
 import WandArt from "./WandArt";
@@ -60,14 +61,26 @@ function Reveal({ wand, onClose, save }: { wand: Wand; onClose: () => void; save
       <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-hogwarts italic text-xl text-[#cdb995]">
         Sentiu esse calor nos dedos? Esta aqui escolheu você.
       </motion.p>
-      <motion.div
-        initial={{ opacity: 0, rotate: -25, scale: 0.7 }}
-        animate={{ opacity: 1, rotate: -6, scale: 1 }}
-        transition={{ duration: 1.1, ease: EASE }}
-        className="mx-auto mt-6 max-w-md"
-      >
-        <WandArt length={wand.length} />
-      </motion.div>
+      {wandImage(wand.wood) ? (
+        // a ilustração vem na diagonal; aqui ela gira até ficar quase deitada, como se pousasse na mão
+        <motion.div
+          initial={{ opacity: 0, rotate: 10, scale: 0.7 }}
+          animate={{ opacity: 1, rotate: 36, scale: 1 }}
+          transition={{ duration: 1.1, ease: EASE }}
+          className="relative mx-auto mt-2 h-56 w-56"
+        >
+          <Image src={wandImage(wand.wood)!} alt={`Varinha de ${wand.wood}`} fill sizes="224px" className="object-contain drop-shadow-[0_12px_16px_rgb(0_0_0/0.5)]" />
+        </motion.div>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, rotate: -25, scale: 0.7 }}
+          animate={{ opacity: 1, rotate: -6, scale: 1 }}
+          transition={{ duration: 1.1, ease: EASE }}
+          className="mx-auto mt-6 max-w-md"
+        >
+          <WandArt length={wand.length} />
+        </motion.div>
+      )}
       <motion.dl
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -77,7 +90,14 @@ function Reveal({ wand, onClose, save }: { wand: Wand; onClose: () => void; save
         {rows.map(([label, value, hint]) => (
           <div key={label}>
             <dt className="text-xs uppercase tracking-[0.15em] text-[#cdb995]/80">{label}</dt>
-            <dd className="font-hogwarts text-2xl">{value}</dd>
+            <dd className="flex items-center gap-2 font-hogwarts text-2xl">
+              {label === "Núcleo" && coreImage(value) && (
+                <span className="relative block h-10 w-10 flex-none overflow-hidden rounded-full">
+                  <Image src={coreImage(value)!} alt="" fill sizes="40px" className="object-cover" />
+                </span>
+              )}
+              {value}
+            </dd>
             {hint && <dd className="text-xs text-[#cdb995]">{hint}</dd>}
           </div>
         ))}

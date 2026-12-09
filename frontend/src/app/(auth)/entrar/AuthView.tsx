@@ -2,7 +2,8 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
 import HeroBackground from "@/components/HeroBackground";
 import Wordmark from "@/components/Wordmark";
 import { SITE_TAGLINE } from "@/lib/brand";
@@ -10,8 +11,11 @@ import { loginAction, registerAction, type AuthState } from "../actions";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Fundo da tela de entrar: os portais (neutro, sem fandom). */
-const LOGIN_BG = { desktop: "/images/login-grimorio.png", mobile: "/images/login-portais-mobile.png" };
+/**
+ * Fundo da tela de entrar: o grimório ainda fechado, prestes a abrir (na página inicial ele aparece aberto).
+ * No computador o livro fica à esquerda e o lado direito é vazio para o formulário; no celular, o livro fica em cima.
+ */
+const LOGIN_BG = { desktop: "/images/login-bg.png", mobile: "/images/login-bg-mobile.png" };
 
 type Mode = "entrar" | "criar";
 
@@ -53,22 +57,29 @@ function useAuthForm(action: (state: AuthState, formData: FormData) => Promise<A
   return { state, formRef, onSubmit, isPending };
 }
 
-export default function AuthView({ initialMode }: { initialMode: Mode }) {
+/** `voltar`: página para onde a pessoa volta depois de entrar (ex.: o teste que ela quis fazer). */
+export default function AuthView({ initialMode, voltar }: { initialMode: Mode; voltar?: string }) {
   const [mode, setMode] = useState<Mode>(initialMode);
 
   return (
     <main className="dark relative min-h-svh overflow-hidden bg-[#08070f] text-white">
       {/* Fundo preso à tela (fixed): não muda de tamanho quando o formulário cresce, então nada "pula" */}
       <div aria-hidden className="fixed inset-0">
-        {/* no computador os portais ocupam a esquerda e somem suavemente antes do formulário */}
-        <div className="absolute inset-0 lg:right-[36%] lg:[mask-image:linear-gradient(to_right,black_72%,transparent)]">
-          <HeroBackground desktop={LOGIN_BG.desktop} mobile={LOGIN_BG.mobile} desktopPosition="object-center" mobilePosition="object-[center_30%]" />
+        {/* a imagem já deixa o lado do formulário vazio: ocupa a tela toda, presa à esquerda (o livro nunca é cortado) */}
+        <div className="absolute inset-0">
+          <HeroBackground desktop={LOGIN_BG.desktop} mobile={LOGIN_BG.mobile} desktopPosition="object-left" mobilePosition="object-top" />
         </div>
+        {/* no computador, um leve escurecimento atrás do formulário */}
+        <div className="absolute inset-0 hidden bg-linear-to-l from-[#07040f]/70 via-transparent via-45% to-transparent lg:block" />
         {/* no celular/tablet escurece embaixo, onde fica o formulário */}
         <div className="absolute inset-0 bg-linear-to-t from-[#07040f] via-[#07040f]/70 via-35% to-transparent lg:hidden" />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col px-5 py-6 md:px-10">
+        <Link href={voltar ?? "/"} className="inline-flex w-fit items-center gap-1.5 rounded-full bg-black/30 px-4 py-2 text-sm font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur hover:bg-black/45 hover:text-white">
+          <ArrowLeft className="h-4 w-4" />
+          Voltar ao site
+        </Link>
         <div className="flex flex-1 items-end justify-end py-10 lg:items-start lg:pt-[14vh]">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -110,7 +121,7 @@ export default function AuthView({ initialMode }: { initialMode: Mode }) {
                   exit={{ opacity: 0, x: mode === "criar" ? -24 : 24 }}
                   transition={{ duration: 0.3, ease: EASE }}
                 >
-                  {mode === "entrar" ? <LoginForm onSwitch={() => setMode("criar")} /> : <RegisterForm onSwitch={() => setMode("entrar")} />}
+                  {mode === "entrar" ? <LoginForm voltar={voltar} onSwitch={() => setMode("criar")} /> : <RegisterForm voltar={voltar} onSwitch={() => setMode("entrar")} />}
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -121,10 +132,11 @@ export default function AuthView({ initialMode }: { initialMode: Mode }) {
   );
 }
 
-function LoginForm({ onSwitch }: { onSwitch: () => void }) {
+function LoginForm({ onSwitch, voltar }: { onSwitch: () => void; voltar?: string }) {
   const { state, formRef, onSubmit, isPending } = useAuthForm(loginAction);
   return (
     <form ref={formRef} onSubmit={onSubmit} className="grid gap-4" noValidate>
+      {voltar && <input type="hidden" name="voltar" value={voltar} />}
       <Field label="E-mail" icon={<Mail className="h-4 w-4" />} name="email" type="email" autoComplete="username" required error={state.errors?.email} />
       <PasswordField label="Senha" name="password" autoComplete="current-password" required error={state.errors?.password} />
       <FormAlert message={state.error} />
@@ -139,13 +151,14 @@ function LoginForm({ onSwitch }: { onSwitch: () => void }) {
   );
 }
 
-function RegisterForm({ onSwitch }: { onSwitch: () => void }) {
+function RegisterForm({ onSwitch, voltar }: { onSwitch: () => void; voltar?: string }) {
   const { state, formRef, onSubmit, isPending } = useAuthForm(registerAction);
   const [password, setPassword] = useState("");
   const strong = PASSWORD_RULES.every((r) => r.test(password));
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="grid gap-4" noValidate>
+      {voltar && <input type="hidden" name="voltar" value={voltar} />}
       <Field label="Nome" icon={<User className="h-4 w-4" />} name="name" autoComplete="name" required maxLength={80} error={state.errors?.name} />
       <Field label="E-mail" icon={<Mail className="h-4 w-4" />} name="email" type="email" autoComplete="email" required error={state.errors?.email} />
       <PasswordField

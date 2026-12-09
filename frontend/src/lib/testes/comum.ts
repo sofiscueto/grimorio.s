@@ -1,0 +1,144 @@
+/**
+ * Base dos testes da aba "Testes": tipos e contas que todos os testes usam.
+ * Cada teste fica num arquivo próprio (narnia.ts, avatar.ts…) e é registrado em index.ts.
+ *
+ * Formatos de pontuação:
+ * - "categorias": cada opção soma peso para uma ou mais categorias (como a Seleção de Hogwarts).
+ * - "pares": duas opções de categorias diferentes, frente a frente (Linguagem do amor).
+ * - "escala": frase em primeira pessoa com uma escala de 5 pontos (como o Meio-Sangue).
+ */
+
+import type { Gender } from "@/lib/semideuses";
+
+/** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente"] as const;
+export type TesteId = (typeof TESTE_IDS)[number];
+
+export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);
+
+export type Formato = "categorias" | "pares" | "escala";
+
+/** Onde o teste aparece no catálogo: universos de fandom ou testes de personalidade. */
+export type Grupo = "universo" | "personalidade";
+
+export interface Categoria {
+  key: string;
+  name: string;
+  /** Linha curta abaixo do nome (ex.: "O líder protetor"). */
+  sub?: string;
+  emoji: string;
+  /** Ilustração do resultado (aparece no lugar do emoji, num círculo). */
+  imagem?: string;
+  color: string;
+  /** Pode ter marcas de gênero ({a}, [a|o|e]), ajustadas com genderize. */
+  description: string;
+}
+
+export interface Opcao {
+  label: string;
+  /** Pontos que a opção soma para cada categoria (ou eixo, nos testes de escala). */
+  pesos: Record<string, number>;
+}
+
+export interface Pergunta {
+  id: string;
+  text: string;
+  options: Opcao[];
+}
+
+/** Formato salvo no backend (testeResultSchema). */
+export interface TesteResult {
+  result: string;
+  second?: string;
+  /** Porcentagem (0–100) de cada categoria ou polo. */
+  scores: Record<string, number>;
+  /** Detalhes próprios de cada teste (ex.: genero, faccoes). */
+  extra?: Record<string, string>;
+}
+
+export interface TesteDef {
+  id: TesteId;
+  /** Nome curto (grade e menu da página). */
+  titulo: string;
+  /** A pergunta do teste (ex.: "Qual irmão Pevensie você seria?"). */
+  pergunta: string;
+  descricao: string;
+  emoji: string;
+  /** Cor de destaque do teste. */
+  cor: string;
+  formato: Formato;
+  grupo: Grupo;
+  /** Frases com marcas de gênero: pergunta "feminino ou masculino" antes de começar. */
+  usaGenero?: boolean;
+  /** Texto fixo acima das duas opções (formato "pares"). */
+  enunciado?: string;
+  /** Categorias que recebem pontos (as barras do resultado). */
+  categorias: Categoria[];
+  /** Resultados que não são uma categoria pontuada (ex.: "Avatar", os 16 tipos do MBTI). */
+  especiais?: Categoria[];
+  /** Testes de escala com dois polos por eixo (MBTI): o resultado mostra uma barra por eixo. */
+  eixos?: [string, string][];
+  /** Segunda parte do aviso de fã (depois de "Projeto de fã, feito por diversão e sem fins comerciais."). */
+  aviso: string;
+  montar: (rand?: () => number) => Pergunta[];
+  calcular: (escolhas: Opcao[], gender?: Gender) => TesteResult;
+}
+
+/** O resultado (categoria ou especial) com esse id. */
+export function categoriaDe(def: TesteDef, key: string | undefined): Categoria | undefined {
+  if (!key) return undefined;
+  return def.categorias.find((c) => c.key === key) ?? def.especiais?.find((c) => c.key === key);
+}
+
+export function embaralhar<T>(list: T[], rand: () => number = Math.random): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Formato "categorias": embaralha a ordem das perguntas e das opções. */
+export function montarCategorias(perguntas: Pergunta[], rand: () => number = Math.random): Pergunta[] {
+  return embaralhar(perguntas, rand).map((q) => ({ ...q, options: embaralhar(q.options, rand) }));
+}
+
+/**
+ * Formato "categorias", igual ao computeHouse: soma os pesos de cada categoria.
+ * Empate: vence a mais forte nas últimas 3 respostas; se ainda empatar, a escolhida por último (como no calcularAmor).
+ * A % é a parte de cada categoria no total de pontos.
+ */
+export function calcularCategorias(escolhas: Opcao[], keys: string[]) {
+  const pontos = Object.fromEntries(keys.map((k) => [k, 0])) as Record<string, number>;
+  escolhas.forEach((o) => {
+    for (const [k, v] of Object.entries(o.pesos)) if (k in pontos) pontos[k] += v;
+  });
+  const recent = (k: string) => escolhas.slice(-3).reduce((s, o) => s + (o.pesos[k] ?? 0), 0);
+  const last = (k: string) => escolhas.findLastIndex((o) => (o.pesos[k] ?? 0) > 0);
+  const ordem = [...keys].sort((a, b) => pontos[b] - pontos[a] || recent(b) - recent(a) || last(b) - last(a));
+  const total = Object.values(pontos).reduce((a, b) => a + b, 0) || 1;
+  const scores = Object.fromEntries(keys.map((k) => [k, Math.round((pontos[k] / total) * 100)]));
+  return { result: ordem[0], second: ordem[1], scores, pontos, ordem };
+}
+
+/** Escala de 5 pontos dos testes em primeira pessoa. */
+export const ESCALA = [
+  { value: -2, label: "Discordo totalmente" },
+  { value: -1, label: "Discordo" },
+  { value: 0, label: "Neutro" },
+  { value: 1, label: "Concordo" },
+  { value: 2, label: "Concordo totalmente" },
+] as const;
+
+/** Opções de uma frase de escala: concordar soma para `chave`; itens invertidos (sinal -1) tiram. */
+export const opcoesEscala = (chave: string, sinal: 1 | -1 = 1): Opcao[] =>
+  ESCALA.map((e) => ({ label: e.label, pesos: { [chave]: e.value * sinal } }));
+
+/** Resultados "entre dois" (ex.: Divergente entre Abnegação e Audácia), guardados em extra.entre como "a,b". */
+export function entreDe(def: TesteDef, r: TesteResult): Categoria[] {
+  return (r.extra?.entre ?? "")
+    .split(",")
+    .map((k) => categoriaDe(def, k))
+    .filter((c): c is Categoria => !!c);
+}

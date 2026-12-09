@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { RotateCcw, Target, Trash2 } from "lucide-react";
 import type { Person } from "@/types";
 import { GOD_BY_KEY, GODS, ranked, type GodKey } from "@/lib/semideuses";
-import GodIcon from "./GodIcon";
+import GodIcon, { GodMedalhao, godImage } from "./GodIcon";
 import type { SemideusResult } from "./SemideusTest";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -52,9 +52,15 @@ export default function ClaimCard({ person, result, onRetake, onRemove }: Props)
             animate={{ opacity: [0.35, 0.7, 0.35], scale: [0.9, 1.1, 0.9] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
-          <span className="relative animate-bob motion-reduce:animate-none" style={{ color: god.color, filter: `drop-shadow(0 0 14px ${god.color})` }}>
-            <GodIcon name={god.icon} className="h-20 w-20" strokeWidth={1.4} />
-          </span>
+          {godImage(god.key) ? (
+            <span className="relative animate-bob motion-reduce:animate-none" style={{ filter: `drop-shadow(0 0 18px ${god.color})` }}>
+              <GodMedalhao godKey={god.key} px={112} />
+            </span>
+          ) : (
+            <span className="relative animate-bob motion-reduce:animate-none" style={{ color: god.color, filter: `drop-shadow(0 0 14px ${god.color})` }}>
+              <GodIcon name={god.icon} className="h-20 w-20" strokeWidth={1.4} />
+            </span>
+          )}
         </motion.div>
 
         <p className="relative mt-4 font-greek text-xs font-semibold uppercase tracking-[0.3em] text-mute">{person.name} foi reconhecida(o) por</p>
@@ -83,12 +89,16 @@ export default function ClaimCard({ person, result, onRetake, onRemove }: Props)
         <ul className="mt-5 grid gap-4">
           {top.map(({ god: g, pct }, i) => (
             <li key={g.key} className="flex items-center gap-3">
-              <span
-                className="flex h-10 w-10 flex-none items-center justify-center rounded-xl"
-                style={{ background: `${g.color}22`, color: g.color }}
-              >
-                <GodIcon name={g.icon} className="h-5 w-5" />
-              </span>
+              {godImage(g.key) ? (
+                <GodMedalhao godKey={g.key} px={40} />
+              ) : (
+                <span
+                  className="flex h-10 w-10 flex-none items-center justify-center rounded-xl"
+                  style={{ background: `${g.color}22`, color: g.color }}
+                >
+                  <GodIcon name={g.icon} className="h-5 w-5" />
+                </span>
+              )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-greek text-ink">{g.name}</span>

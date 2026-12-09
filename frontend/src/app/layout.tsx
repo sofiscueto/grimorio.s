@@ -21,10 +21,16 @@ const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], display: 
 // Aplica o tema antes da primeira pintura para não piscar (mesmo padrão da Locadora). Sem escolha salva, começa escuro.
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}})()`;
 
+// Endereço público do site: a prévia do link (WhatsApp etc.) precisa do endereço completo da imagem.
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
   title: { default: `${SITE_NAME} · ${SITE_TAGLINE}`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   robots: { index: false, follow: false },
+  // a imagem vem de app/opengraph-image.jpg
+  openGraph: { siteName: SITE_NAME, locale: "pt_BR", type: "website", title: `${SITE_NAME} · ${SITE_TAGLINE}`, description: SITE_DESCRIPTION },
 };
 
 export const viewport: Viewport = {

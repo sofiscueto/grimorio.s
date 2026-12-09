@@ -1,12 +1,16 @@
 import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import type { ApiResponse, User } from "@/types";
 import { BACKEND_URL, SESSION_COOKIE } from "@/lib/constants";
 
+export interface Session {
+  token: string;
+  user: User;
+}
+
 /** Sessão atual (token + usuário), conferida no backend. Uma consulta por requisição, graças ao `cache`. */
-export const getSession = cache(async (): Promise<{ token: string; user: User } | null> => {
+export const getSession = cache(async (): Promise<Session | null> => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const res = await fetch(`${BACKEND_URL}/auth/me`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
@@ -16,9 +20,14 @@ export const getSession = cache(async (): Promise<{ token: string; user: User } 
   return { token, user: json.data };
 });
 
-/** Exige login; sem sessão válida, manda para a tela de entrar (que apaga o cookie vencido). */
-export async function requireSession() {
-  const session = await getSession();
-  if (!session) redirect("/entrar?expirou=1");
-  return session;
+/**
+ * O site é aberto a visitantes: as páginas mostram a apresentação de cada mundo para quem não entrou
+ * e o caderno para quem entrou. "offline" = havia sessão, mas o backend não respondeu.
+ */
+export async function readSession(): Promise<Session | null | "offline"> {
+  try {
+    return await getSession();
+  } catch {
+    return "offline";
+  }
 }

@@ -10,6 +10,7 @@ import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import { HOUSES, SORTING_SIZE, type HogwartsResult, type House, type Wand } from "@/lib/hogwarts";
 import PeoplePicker from "../PeoplePicker";
+import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
 import Ornament, { SectionTitle } from "../Ornament";
 import { SchoolEmblem } from "./HouseCrest";
@@ -237,7 +238,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
               )}
             </AnimatePresence>
           ) : (
-            <p className="text-center text-mute">Adicione pessoas na aba Astros para começar.</p>
+            <EmptyCaderno />
           )}
 
           <p className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2 text-center text-xs text-mute">

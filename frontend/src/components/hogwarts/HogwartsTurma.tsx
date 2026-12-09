@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
+import { Sparkles } from "lucide-react";
 import type { Person } from "@/types";
-import { HOUSES, HOUSE_ORDER, houseText, patronusEmoji, type HogwartsResult } from "@/lib/hogwarts";
+import { HOUSES, HOUSE_ORDER, houseText, patronusImage, type HogwartsResult } from "@/lib/hogwarts";
 import HouseCrest from "./HouseCrest";
 
 interface Props {
@@ -65,11 +67,16 @@ export default function HogwartsTurma({ people, results, onSelect }: Props) {
                 </p>
                 <p className="truncate text-xs text-mute">{[r.wand?.wood, r.wand?.core].filter(Boolean).join(" · ") || "varinha a descobrir"}</p>
               </div>
-              {r.patronus && (
-                <span className="patronus-glow text-3xl" title={`Patrono: ${r.patronus}`}>
-                  {patronusEmoji(r.patronus)}
-                </span>
-              )}
+              {r.patronus &&
+                (patronusImage(r.patronus) ? (
+                  <span className="relative h-11 w-11 flex-none overflow-hidden rounded-full shadow-[0_0_18px_rgb(120_180_255/0.45)] ring-1 ring-white/15" title={`Patrono: ${r.patronus}`}>
+                    <Image src={patronusImage(r.patronus)!} alt={`Patrono: ${r.patronus}`} fill sizes="44px" className="object-cover" />
+                  </span>
+                ) : (
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#152c5c] text-[#e6f4ff] ring-1 ring-white/15" title={`Patrono: ${r.patronus}`}>
+                    <Sparkles className="h-5 w-5 drop-shadow-[0_0_8px_rgb(180_220_255/0.9)]" strokeWidth={1.5} />
+                  </span>
+                ))}
             </motion.button>
           );
         })}

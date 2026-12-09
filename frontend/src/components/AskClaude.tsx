@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookmarkPlus, Check, Copy, Loader2, Sparkles, Square } from "lucide-react";
@@ -95,6 +96,10 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
   return (
     <section id="perguntar" className="relative px-5 md:px-8 py-16 md:py-24">
       <div className="mx-auto max-w-4xl">
+        {/* fundo liso da ilustração some com a máscara radial */}
+        <div aria-hidden className="relative mx-auto -mb-4 h-36 w-36 [mask-image:radial-gradient(circle,black_45%,transparent_70%)] sm:h-44 sm:w-44">
+          <Image src="/images/ilustracoes/bola-de-cristal.png" alt="" fill sizes="176px" className="object-cover" />
+        </div>
         <SectionHeading
           eyebrow="Pergunte ao Claude"
           title={

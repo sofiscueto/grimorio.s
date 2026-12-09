@@ -1,0 +1,188 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Loader2, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
+import type { Person } from "@/types";
+import { genderize, type Gender } from "@/lib/semideuses";
+import { categoriaDe, entreDe, type TesteDef, type TesteResult } from "@/lib/testes";
+import Simbolo from "./Simbolo";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+interface Props {
+  def: TesteDef;
+  person: Person;
+  result: TesteResult;
+  onRetake: () => void;
+  onRemove?: () => void;
+  /** Resultado ainda não salvo (o salvamento falhou): mostra o aviso e o botão de tentar de novo. */
+  unsaved?: { saving: boolean; retry: () => void };
+}
+
+/** Resultado de qualquer teste: a categoria vencedora, o segundo lugar e as porcentagens. */
+export default function TesteResultado({ def, person, result, onRetake, onRemove, unsaved }: Props) {
+  const main = categoriaDe(def, result.result);
+  const second = categoriaDe(def, result.second);
+  const entre = entreDe(def, result);
+  const isEspecial = !!def.especiais?.some((c) => c.key === result.result);
+  const gender = (result.extra?.genero as Gender | undefined) ?? "f";
+  const g = (text: string) => genderize(text, gender);
+  if (!main) return null;
+
+  const ranked = def.categorias
+    .map((c) => ({ c, pct: result.scores[c.key] ?? 0 }))
+    .sort((a, b) => b.pct - a.pct);
+  const best = ranked[0]?.pct || 1;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: EASE }}
+      className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+    >
+      {/* Quem a pessoa é neste teste */}
+      <div
+        className="relative overflow-hidden rounded-[28px] bg-glass p-8 text-center ring-1 ring-glass-line backdrop-blur-xl"
+        style={{ boxShadow: `0 50px 100px -60px ${main.color}` }}
+      >
+        <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(circle at 50% 22%, ${main.color}33, transparent 60%)` }} />
+        <motion.div
+          initial={{ scale: 0.4, opacity: 0, rotate: -10 }}
+          animate={{ scale: 1, opacity: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 140, damping: 12 }}
+          className="relative mx-auto mt-4 flex h-28 w-28 items-center justify-center rounded-full text-6xl"
+          style={{ background: `${main.color}22`, boxShadow: `inset 0 0 0 2px ${main.color}66` }}
+        >
+          <Simbolo c={main} px={112} className="animate-bob motion-reduce:animate-none" />
+        </motion.div>
+        <p className="relative mt-5 text-xs font-semibold uppercase tracking-[0.28em] text-mute">
+          {person.name} · {def.titulo}
+        </p>
+        <h3 className="relative mt-2 font-serif text-5xl font-semibold" style={{ color: main.color }}>
+          {main.name}
+        </h3>
+        {main.sub && <p className="relative mt-1 font-serif text-xl italic text-ink/80">{g(main.sub)}</p>}
+        <p className="relative mx-auto mt-4 max-w-md text-ink/85">{g(main.description)}</p>
+        {entre.length > 1 ? (
+          <p className="relative mt-4 text-sm text-mute">
+            Entre{" "}
+            {entre.map((c, i) => (
+              <span key={c.key}>
+                {i > 0 && " e "}
+                <span className="font-semibold" style={{ color: c.color }}>
+                  {c.name}
+                </span>
+              </span>
+            ))}
+          </p>
+        ) : second && (
+          <p className="relative mt-4 text-sm text-mute">
+            {def.eixos ? "Tipo vizinho" : isEspecial ? "O mais forte" : "Em segundo lugar"}:{" "}
+            <span className="font-semibold" style={{ color: second.color }}>
+              {second.name}
+            </span>
+            {def.eixos && second.sub ? ` (${g(second.sub)})` : ""}
+          </p>
+        )}
+
+        {unsaved && (
+          <div className="relative mt-5 flex flex-col items-center gap-2">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-coral">
+              <TriangleAlert className="h-4 w-4" />
+              Este resultado ainda não foi salvo.
+            </p>
+            <button
+              type="button"
+              onClick={unsaved.retry}
+              disabled={unsaved.saving}
+              className="inline-flex h-9 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-ink ring-1 ring-line hover:ring-ink/30 disabled:opacity-60 cursor-pointer"
+            >
+              {unsaved.saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCcw className="h-3.5 w-3.5" />}
+              Tentar salvar de novo
+            </button>
+          </div>
+        )}
+
+        <div className="relative mt-7 flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            onClick={onRetake}
+            className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 cursor-pointer"
+            style={{ background: def.cor }}
+          >
+            <RotateCcw className="h-4 w-4" />
+            Refazer o teste
+          </button>
+          {onRemove && (
+            <button
+              type="button"
+              onClick={onRemove}
+              className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-mute ring-1 ring-line hover:text-coral hover:ring-coral/50 cursor-pointer"
+            >
+              <Trash2 className="h-4 w-4" />
+              Apagar
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Porcentagens */}
+      <div className="rounded-[28px] bg-glass p-6 ring-1 ring-glass-line backdrop-blur-xl sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">{def.eixos ? "Os quatro eixos" : "Como ficou cada um"}</p>
+        {def.eixos ? (
+          <div className="mt-6 grid gap-6">
+            {def.eixos.map(([a, b], i) => (
+              <Eixo key={a} a={categoriaDe(def, a)!} b={categoriaDe(def, b)!} pctA={result.scores[a] ?? 50} delay={i * 0.08} g={g} />
+            ))}
+          </div>
+        ) : (
+          <ul className="mt-5 grid gap-3.5">
+            {ranked.map(({ c, pct }, i) => (
+              <li key={c.key}>
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className={`font-semibold ${c.key === result.result ? "text-ink" : "text-ink/80"}`}>
+                    {c.name}
+                  </span>
+                  <span className="tabular-nums text-mute">{pct}%</span>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-2">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(pct / best) * 100}%` }}
+                    transition={{ duration: 0.9, delay: 0.2 + i * 0.06, ease: EASE }}
+                    className="h-full rounded-full"
+                    style={{ background: c.color }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+/** Barra de um eixo com dois polos (ex.: Extroversão × Introversão). */
+function Eixo({ a, b, pctA, delay, g }: { a: { key: string; name: string; color: string; description: string }; b: typeof a; pctA: number; delay: number; g: (t: string) => string }) {
+  const winner = pctA >= 50 ? a : b;
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3 text-sm">
+        <span className={pctA >= 50 ? "font-semibold text-ink" : "text-mute"}>
+          <span className="font-serif text-lg font-semibold" style={{ color: a.color }}>{a.key}</span> {a.name} · {pctA}%
+        </span>
+        <span className={pctA < 50 ? "font-semibold text-ink" : "text-mute"}>
+          {100 - pctA}% · {b.name} <span className="font-serif text-lg font-semibold" style={{ color: b.color }}>{b.key}</span>
+        </span>
+      </div>
+      <div className="relative mt-1.5 flex h-2.5 overflow-hidden rounded-full bg-surface-2">
+        <motion.div initial={{ width: "50%" }} animate={{ width: `${pctA}%` }} transition={{ duration: 0.9, delay: 0.2 + delay, ease: EASE }} style={{ background: a.color }} />
+        <div className="flex-1" style={{ background: b.color }} />
+        <span aria-hidden className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-bg/80" />
+      </div>
+      <p className="mt-1.5 text-xs text-mute">{g(winner.description)}</p>
+    </div>
+  );
+}

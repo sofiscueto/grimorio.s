@@ -399,3 +399,8 @@ body {
 /* Nome da casa: cor escura no pergaminho, versão clara no salão escuro */
 .house-text { color: var(--hc); }
 .dark .house-text { color: var(--hc-dark); }
+
+/* Grade dos resultados dos testes (GradeResultados): largura dos cartões pelo número de colunas, última linha centralizada */
+.grade-resultados > * { width: calc((100% - (var(--xs) - 1) * 0.75rem) / var(--xs)); }
+@media (min-width: 640px) { .grade-resultados > * { width: calc((100% - (var(--sm) - 1) * 0.75rem) / var(--sm)); } }
+@media (min-width: 1024px) { .grade-resultados > * { width: calc((100% - (var(--lg) - 1) * 0.75rem) / var(--lg)); } }

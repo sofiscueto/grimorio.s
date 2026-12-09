@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Person } from "@/types";
-import { ELEMENT_SOFT, ELEMENT_TEXT, POINTS, SIGNS, elementOf, formatDegree, hasPlacement } from "@/lib/astro";
+import { ELEMENT_SOFT, ELEMENT_TEXT, POINTS, SIGNS, elementOf, formatDegree, hasPlacement, pointImage } from "@/lib/astro";
 import { SectionTitle } from "./Ornament";
 
 export default function Positions({ person }: { person: Person | null }) {
@@ -37,9 +38,15 @@ export default function Positions({ person }: { person: Person | null }) {
                   transition={{ duration: 0.45, delay: (i % 4) * 0.04 }}
                   className="group flex w-full items-center gap-4 rounded-2xl bg-surface/70 p-4 ring-1 ring-line backdrop-blur transition-colors hover:ring-violet/50 sm:w-[calc(50%-6px)] lg:w-[calc(25%-9px)]"
                 >
-                  <span className={`sym flex h-11 w-11 flex-none items-center justify-center rounded-full text-lg ${ELEMENT_SOFT[el]} ${ELEMENT_TEXT[el]}`}>
-                    {point.glyph}
-                  </span>
+                  {pointImage(point.key) ? (
+                    <span className="relative block h-14 w-14 flex-none">
+                      <Image src={pointImage(point.key)!} alt="" fill sizes="56px" className="object-contain drop-shadow-sm" />
+                    </span>
+                  ) : (
+                    <span className={`sym flex h-14 w-14 flex-none items-center justify-center rounded-full text-lg ${ELEMENT_SOFT[el]} ${ELEMENT_TEXT[el]}`}>
+                      {point.glyph}
+                    </span>
+                  )}
                   <div className="min-w-0">
                     <p className="font-semibold text-ink">{point.label}</p>
                     <p className="text-sm text-mute">

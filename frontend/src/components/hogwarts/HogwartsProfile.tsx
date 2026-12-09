@@ -8,6 +8,7 @@ import {
   HOUSES,
   PETS,
   coreHint,
+  coreImage,
   houseText,
   patronusHint,
   patronusImage,
@@ -16,6 +17,7 @@ import {
   woodHint,
   type HogwartsResult,
 } from "@/lib/hogwarts";
+import { patronoForma } from "@/lib/patronos";
 import HouseCrest from "./HouseCrest";
 import WandArt from "./WandArt";
 
@@ -108,6 +110,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
               <>
                 <Title>{result.patronus}</Title>
                 {patronusHint(result.patronus) && <p className="mt-3 text-sm text-mute first-letter:uppercase">{patronusHint(result.patronus)}</p>}
+                {patronoDe(result.patronus) && <p className="mt-1 text-xs text-mute/80">Mesmo patrono de {patronoDe(result.patronus)}</p>}
                 <CardLink onClick={onPatronus}>Conjurar de novo</CardLink>
               </>
             ) : (
@@ -124,7 +127,12 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
                 <Title>{wand.wood}</Title>
                 <p className="mt-3 text-sm leading-relaxed text-mute">
                   {[wand.core, wand.length, wand.flexibility].filter(Boolean).map((line) => (
-                    <span key={line} className="block">
+                    <span key={line} className="flex items-center gap-1.5">
+                      {line === wand.core && coreImage(line) && (
+                        <span className="relative block h-6 w-6 flex-none overflow-hidden rounded-full">
+                          <Image src={coreImage(line)!} alt="" fill sizes="24px" className="object-cover" />
+                        </span>
+                      )}
                       {line}
                     </span>
                   ))}
@@ -219,6 +227,12 @@ function CardButton({ onClick, icon, children }: { onClick: () => void; icon: Re
   );
 }
 
+/** Personagem dos livros com o mesmo patrono (as formas que só existem no teste do Grimório não contam). */
+function patronoDe(name?: string): string | undefined {
+  const de = patronoForma(name)?.de;
+  return de && !de.startsWith("só ") ? de : undefined;
+}
+
 /** Círculo azul com o patrono prateado (ilustração, se houver; senão a silhueta brilhante). */
 function PatronusMedallion({ name }: { name?: string }) {
   const src = patronusImage(name);
@@ -241,9 +255,16 @@ function WandMedallion({ wood, length }: { wood?: string; length?: string }) {
   return (
     <div className="relative flex h-28 w-28 items-center justify-center">
       <div className="absolute inset-2 rounded-full bg-[radial-gradient(circle_at_45%_40%,#8b5bd6,#4a2486_60%,#2a1450)] ring-1 ring-white/15" />
-      <div className="relative w-40 -rotate-[32deg]">
-        {src ? <Image src={src} alt={`Varinha de ${wood}`} width={320} height={80} className="h-auto w-full drop-shadow-[0_8px_10px_rgb(0_0_0/0.5)]" /> : <WandArt length={length} />}
-      </div>
+      {src ? (
+        // a ilustração já vem na diagonal, com fundo transparente
+        <div className="relative h-32 w-32">
+          <Image src={src} alt={`Varinha de ${wood}`} fill sizes="128px" className="object-contain drop-shadow-[0_8px_10px_rgb(0_0_0/0.5)]" />
+        </div>
+      ) : (
+        <div className="relative w-40 -rotate-[32deg]">
+          <WandArt length={length} />
+        </div>
+      )}
     </div>
   );
 }

@@ -9,9 +9,12 @@ em vários universos:
   Patrono) ou o resultado que a pessoa tirou no site oficial.
 - **Meio-Sangue**: um teste de personalidade para descobrir o parente divino no universo de Percy Jackson, com
   516 frases em primeira pessoa, modo rápido ou "método dos três pontos", desempate e a turma dividida nos chalés.
+- **Testes** (`/testes`): outros universos (Nárnia, Avatar, Tinker Bell, Jogos Vorazes, Divergente) e testes de
+  personalidade (MBTI, Linguagem do amor), todos com a turma lado a lado.
 
-Cada pessoa cria a **sua conta** e monta o próprio caderno: as pessoas, leituras e resultados de uma conta não
-aparecem para as outras. A ideia é crescer com outros fandoms no futuro (Jogos Vorazes, por exemplo).
+A página inicial e a apresentação de cada mundo e teste são abertas a qualquer visitante. Para fazer os testes, cada
+pessoa cria a **sua conta** e monta o próprio caderno: as pessoas, leituras e resultados de uma conta não aparecem
+para as outras.
 
 > Projeto de fã, feito por diversão e sem fins comerciais. Não tem relação com a Warner Bros., a Wizarding World,
 > J.K. Rowling, Rick Riordan ou a Disney. Harry Potter, Hogwarts e Percy Jackson pertencem aos seus donos.
@@ -73,7 +76,8 @@ cp .env.example .env   # NEXT_PUBLIC_API_URL=http://localhost:3334/api
 npm run dev            # http://localhost:3000
 ```
 
-Abra **http://localhost:3000**, clique em **Criar conta** e pronto: o seu caderno começa vazio.
+Abra **http://localhost:3000**: a página inicial mostra tudo o que tem no site. Clique em **Entrar** ou **Criar meu
+grimório** e pronto: o seu caderno começa vazio (as pessoas são adicionadas na aba Astros).
 
 ### 4. Perguntar ao Claude (opcional)
 

@@ -4,6 +4,8 @@
  * as respostas pesam para várias casas ao mesmo tempo e são sorteadas e embaralhadas a cada vez.
  */
 
+import { patronoForma } from "./patronos";
+
 export type House = "grifinoria" | "sonserina" | "corvinal" | "lufalufa";
 export type Trait = "coragem" | "curiosidade" | "lealdade" | "ambicao" | "calma" | "intensidade" | "criatividade" | "empatia";
 
@@ -547,11 +549,19 @@ export function slug(text: string) {
 
 /**
  * Ilustrações já salvas em public/images. Quando chegar uma imagem nova, basta acrescentar o nome aqui.
- * Patrono: /images/patronos/<slug>.png · Varinha: /images/varinhas/<slug da madeira>.png (ou a genérica).
+ * Patrono: /images/patronos/<image>.png, com o `image` de PATRONO_FORMAS (patronos.ts); várias formas dividem a mesma imagem.
+ * Varinha: /images/varinhas/<slug da madeira>.png (ou a genérica).
  */
-const PATRONUS_IMAGES = new Set<string>([]);
-const WAND_IMAGES = new Set<string>([]);
-const GENERIC_WAND_IMAGE: string | null = null;
+const PATRONUS_IMAGES = new Set<string>([
+  "aguia", "beija-flor", "borboleta", "cao", "cavalo", "cervo", "cisne", "coruja", "gato", "gato-azul-russo",
+  "golfinho", "leao", "lebre", "lobo", "lontra", "raposa", "serpente", "urso",
+]);
+const WAND_IMAGES = new Set<string>([
+  "acacia", "azevinho", "carvalho", "castanheiro", "cedro", "cerejeira", "ebano", "espinheiro", "faia", "freixo", "macieira", "nogueira", "pinheiro",
+  "salgueiro", "videira", "teixo", "olmo", "abeto", "sorveira", "bordo", "choupo", "larico",
+]);
+/** Madeiras sem ilustração própria usam esta. */
+const GENERIC_WAND_IMAGE: string | null = "/images/varinhas/varinha.png";
 const PET_IMAGES = new Set<string>(["coruja", "gato", "sapo", "rato"]);
 
 /** Mascote: /images/mascotes/<slug>.png (coruja, gato, sapo, rato). */
@@ -563,7 +573,8 @@ export function petImage(name?: string): string | null {
 
 export function patronusImage(name?: string): string | null {
   if (!name) return null;
-  const key = slug(name);
+  // formas da lista usam a imagem compartilhada; as do teste do Grimório (Gato, Urso, Serpente…) usam o próprio nome
+  const key = patronoForma(name)?.image ?? slug(name);
   return PATRONUS_IMAGES.has(key) ? `/images/patronos/${key}.png` : null;
 }
 
@@ -577,6 +588,11 @@ export const petEmoji = (name?: string) => PETS.find((p) => p.name === name)?.em
 export const patronusEmoji = (name?: string) => PATRONUSES.find((p) => p.name === name)?.emoji ?? "✨";
 export const woodHint = (name?: string) => WOODS.find((w) => w.name === name)?.hint;
 export const coreHint = (name?: string) => CORES.find((c) => c.name === name)?.hint;
+/** Núcleo: /images/nucleos/<slug>.png (pena de fênix, coração de dragão, pelo de unicórnio). */
+export function coreImage(name?: string): string | null {
+  const key = name ? slug(name) : "";
+  return ["pena-de-fenix", "fibra-de-coracao-de-dragao", "pelo-de-unicornio"].includes(key) ? `/images/nucleos/${key}.png` : null;
+}
 export const patronusHint = (name?: string) => PATRONUSES.find((p) => p.name === name)?.hint;
 
 export interface HogwartsResult {

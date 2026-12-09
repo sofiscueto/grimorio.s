@@ -17,3 +17,15 @@ export const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:
 export function rememberPerson(id: number) {
   document.cookie = `${CURRENT_COOKIE}=${id}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
 }
+
+/** Endereço para voltar depois do login: só caminhos do próprio site (evita redirecionar para fora). */
+export function safeReturnPath(value: unknown): string | null {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/entrar")) return null;
+  return value;
+}
+
+/** Link para a tela de entrar que, depois do login, volta para `path`. */
+export function loginHref(path: string, mode?: "criar") {
+  const query = new URLSearchParams({ ...(mode ? { modo: mode } : {}), ...(path && path !== "/" ? { voltar: path } : {}) }).toString();
+  return query ? `/entrar?${query}` : "/entrar";
+}

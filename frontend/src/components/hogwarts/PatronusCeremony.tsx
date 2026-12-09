@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles, X } from "lucide-react";
 import type { Person } from "@/types";
-import { PATRONUS_ROUNDS, PATRONUS_SECONDS, computePatronus, patronusEmoji, patronusHint, type Trait } from "@/lib/hogwarts";
+import { PATRONUS_ROUNDS, PATRONUS_SECONDS, computePatronus, patronusHint, patronusImage, type Trait } from "@/lib/hogwarts";
 import SaveStatus, { useAutoSave } from "./SaveStatus";
 
 interface Props {
@@ -138,7 +139,15 @@ function Reveal({ shell, name, onClose, save }: { shell: string; name: string; o
           className="mt-6 text-8xl"
           aria-hidden
         >
-          <span className="patronus-glow inline-block animate-bob motion-reduce:animate-none">{patronusEmoji(name)}</span>
+          {patronusImage(name) ? (
+            <span className="relative block h-48 w-48 animate-bob overflow-hidden rounded-full shadow-[0_0_60px_rgb(120_180_255/0.55)] ring-1 ring-white/20 motion-reduce:animate-none">
+              <Image src={patronusImage(name)!} alt="" fill sizes="192px" className="object-cover" />
+            </span>
+          ) : (
+            <span className="inline-block animate-bob text-[#e6f4ff] motion-reduce:animate-none">
+              <Sparkles className="h-24 w-24 drop-shadow-[0_0_24px_rgb(180_220_255/0.9)]" strokeWidth={1.2} />
+            </span>
+          )}
         </motion.span>
         <motion.h3 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="mt-6 font-hogwarts text-5xl text-[#e8f5ff]">
           {name}

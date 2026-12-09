@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, MessageCircleHeart, PencilLine, Plus } from "lucide-react";
 import type { Person } from "@/types";
@@ -16,6 +17,7 @@ import {
   elementOf,
   formatDegree,
   hasPlacement,
+  pointImage,
 } from "@/lib/astro";
 import HeroBackground from "./HeroBackground";
 import ChartWheel from "./ChartWheel";
@@ -158,9 +160,15 @@ function ProfileCard({ person, onEdit }: { person: Person; onEdit: () => void })
           const point = POINT_BY_KEY[key];
           return (
             <li key={key} className="flex items-center gap-3">
-              <span className={`sym flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/5 text-[15px] ring-1 ring-white/10 ${hasPlacement(p) ? ELEMENT_TEXT[elementOf(p.sign)] : "text-white/40"}`}>
-                {point.glyph}
-              </span>
+              {pointImage(key) ? (
+                <span className={`relative block h-10 w-10 flex-none ${hasPlacement(p) ? "" : "opacity-40"}`}>
+                  <Image src={pointImage(key)!} alt="" fill sizes="40px" className="object-contain" />
+                </span>
+              ) : (
+                <span className={`sym flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/5 text-[15px] ring-1 ring-white/10 ${hasPlacement(p) ? ELEMENT_TEXT[elementOf(p.sign)] : "text-white/40"}`}>
+                  {point.glyph}
+                </span>
+              )}
               <span className="text-[15px] text-white/90">
                 {point.label}{" "}
                 {hasPlacement(p) ? (

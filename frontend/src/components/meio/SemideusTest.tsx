@@ -19,7 +19,7 @@ import {
   type GodKey,
   type Method,
 } from "@/lib/semideuses";
-import GodIcon from "./GodIcon";
+import GodIcon, { GodMedalhao, godImage } from "./GodIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -249,12 +249,16 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
         <AnimatePresence mode="wait">
           <motion.div key={godKey} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.35, ease: EASE }}>
             <div className="mt-7 flex items-center gap-4">
-              <span
-                className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl text-white shadow-lg"
-                style={{ background: draft.hidden ? "linear-gradient(135deg, var(--sea), var(--bronze))" : god.color }}
-              >
-                {draft.hidden ? <span className="font-greek text-xl">{toRoman(draft.chapter + 1)}</span> : <GodIcon name={god.icon} className="h-7 w-7" />}
-              </span>
+              {!draft.hidden && godImage(god.key) ? (
+                <GodMedalhao godKey={god.key} px={56} className="shadow-lg" />
+              ) : (
+                <span
+                  className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl text-white shadow-lg"
+                  style={{ background: draft.hidden ? "linear-gradient(135deg, var(--sea), var(--bronze))" : god.color }}
+                >
+                  {draft.hidden ? <span className="font-greek text-xl">{toRoman(draft.chapter + 1)}</span> : <GodIcon name={god.icon} className="h-7 w-7" />}
+                </span>
+              )}
               <div>
                 <h3 className="font-greek text-2xl sm:text-3xl text-ink">{draft.hidden ? `Grupo ${toRoman(draft.chapter + 1)}` : god.name}</h3>
                 <p className="text-sm text-mute">{draft.hidden ? "Quanto essas frases têm a ver com você?" : god.domain}</p>

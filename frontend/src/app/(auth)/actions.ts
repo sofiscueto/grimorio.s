@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { BACKEND_URL, FLASH_COOKIE, SESSION_COOKIE, SESSION_MAX_AGE } from "@/lib/constants";
+import { BACKEND_URL, FLASH_COOKIE, SESSION_COOKIE, SESSION_MAX_AGE, safeReturnPath } from "@/lib/constants";
 import type { ToastTone } from "@/components/Feedback";
 
 export interface AuthState {
@@ -56,7 +56,7 @@ export async function loginAction(_prev: AuthState, formData: FormData): Promise
   if ("error" in result) return result;
   const name = firstName((result as { name?: string }).name);
   await flash("magic", name ? `Que bom te ver de novo, ${name}` : "Que bom te ver de novo", "Seu grimório está do jeitinho que você deixou.");
-  redirect("/");
+  redirect(safeReturnPath(formData.get("voltar")) ?? "/");
 }
 
 export async function registerAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
@@ -72,7 +72,8 @@ export async function registerAction(_prev: AuthState, formData: FormData): Prom
   if ("error" in result) return result;
   const name = firstName((result as { name?: string }).name);
   await flash("magic", name ? `Boas-vindas, ${name}!` : "Boas-vindas!", "Sua conta foi criada. Comece adicionando alguém ao caderno.");
-  redirect("/");
+  // Conta nova ainda não tem ninguém no caderno: sem página de volta, começa pelo Astros, onde se adicionam as pessoas
+  redirect(safeReturnPath(formData.get("voltar")) ?? "/astros");
 }
 
 export async function logoutAction() {
@@ -87,5 +88,5 @@ export async function logoutAction() {
   }
   store.delete(SESSION_COOKIE);
   await flash("success", name ? `Até logo, ${name}!` : "Até logo!", "Você saiu da sua conta. Tudo fica guardado para a próxima vez.");
-  redirect("/entrar");
+  redirect("/");
 }

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { FLASH_COOKIE, SESSION_COOKIE } from "@/lib/constants";
+import { FLASH_COOKIE, SESSION_COOKIE, safeReturnPath } from "@/lib/constants";
 
 const EXPIRED_NOTICE = { tone: "info", title: "Sua sessão expirou", message: "Entre de novo para continuar de onde parou." };
 
@@ -20,6 +20,11 @@ function looksValid(token: string | undefined): boolean {
   }
 }
 
+/**
+ * O site é aberto: visitantes veem a página inicial e a apresentação de cada mundo e teste.
+ * O login é pedido só para usar o caderno (cada página decide o que mostrar, ver lib/session.ts).
+ * Aqui só cuidamos da tela de entrar e de apagar cookies vencidos.
+ */
 export function proxy(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const valid = looksValid(token);
@@ -28,24 +33,21 @@ export function proxy(request: NextRequest) {
   if (pathname === "/entrar") {
     // Veio para cá porque o backend recusou a sessão: apaga o cookie, deixa um aviso e limpa o endereço
     if (searchParams.has("expirou")) {
-      const response = NextResponse.redirect(new URL("/entrar", request.url));
+      const url = new URL("/entrar", request.url);
+      const back = safeReturnPath(searchParams.get("voltar"));
+      if (back) url.searchParams.set("voltar", back);
+      const response = NextResponse.redirect(url);
       if (token) response.cookies.delete(SESSION_COOKIE);
       response.cookies.set(FLASH_COOKIE, JSON.stringify(EXPIRED_NOTICE), { path: "/", maxAge: 60, sameSite: "lax" });
       return response;
     }
-    if (valid) return NextResponse.redirect(new URL("/", request.url));
-    const response = NextResponse.next();
-    if (token) response.cookies.delete(SESSION_COOKIE);
-    return response;
+    // Já tem sessão: segue para onde ia
+    if (valid) return NextResponse.redirect(new URL(safeReturnPath(searchParams.get("voltar")) ?? "/", request.url));
   }
 
-  // Páginas do caderno: sem sessão, vai para o login
-  if (!valid) {
-    const response = NextResponse.redirect(new URL("/entrar", request.url));
-    if (token) response.cookies.delete(SESSION_COOKIE);
-    return response;
-  }
-  return NextResponse.next();
+  const response = NextResponse.next();
+  if (token && !valid) response.cookies.delete(SESSION_COOKIE);
+  return response;
 }
 
 export const config = {

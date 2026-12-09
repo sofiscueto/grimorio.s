@@ -4,25 +4,32 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Castle, Landmark, Menu, Sparkles, X, type LucideIcon } from "lucide-react";
+import { Castle, Landmark, LogIn, Menu, Shapes, Sparkles, X, type LucideIcon } from "lucide-react";
 import type { User } from "@/types";
+import { loginHref } from "@/lib/constants";
 import ThemeToggle from "./ThemeToggle";
 import UserMenu from "./UserMenu";
 import Wordmark from "./Wordmark";
 import GrimoireMark from "./GrimoireMark";
 
-/** Os três mundos: cada um com ícone e cor de destaque próprios no cabeçalho. */
+/** Os três mundos principais e a aba Testes (onde ficam todos os outros universos), cada um com ícone e cor própria. */
 const WORLDS: { label: string; href: string; icon: LucideIcon; accent: string; font: string }[] = [
-  { label: "Astros", href: "/", icon: Sparkles, accent: "#a68cff", font: "font-serif" },
+  { label: "Astros", href: "/astros", icon: Sparkles, accent: "#a68cff", font: "font-serif" },
   { label: "Hogwarts", href: "/hogwarts", icon: Castle, accent: "#d9b24a", font: "font-serif" },
   { label: "Meio-Sangue", href: "/meio-sangue", icon: Landmark, accent: "#e0ab4a", font: "font-serif" },
+  { label: "Testes", href: "/testes", icon: Shapes, accent: "#e879b9", font: "font-serif" },
 ];
 
-export default function Header({ user }: { user: User }) {
+/** Cor do cabeçalho na página inicial (nenhum mundo selecionado). */
+const HOME_ACCENT = "#b79bff";
+
+/** `user` é null para visitantes: aparece o botão "Entrar" no lugar do menu da conta. */
+export default function Header({ user }: { user: User | null }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const active = WORLDS.find((w) => (w.href === "/" ? pathname === "/" : pathname.startsWith(w.href))) ?? WORLDS[0];
+  const active = WORLDS.find((w) => pathname.startsWith(w.href));
+  const accent = active?.accent ?? HOME_ACCENT;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -45,7 +52,7 @@ export default function Header({ user }: { user: User }) {
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         solid ? "bg-[#070815]/80 backdrop-blur-xl border-b border-white/10" : "border-b border-white/[0.06]"
       }`}
-      style={{ "--accent": active.accent } as React.CSSProperties}
+      style={{ "--accent": accent } as React.CSSProperties}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <Link href="/" className="group flex items-center gap-2 text-white">
@@ -80,7 +87,17 @@ export default function Header({ user }: { user: User }) {
 
         <div className="flex items-center gap-1">
           <ThemeToggle className="text-white ring-1 ring-white/15 hover:bg-white/10" />
-          <UserMenu user={user} accent={active.accent} />
+          {user ? (
+            <UserMenu user={user} accent={accent} />
+          ) : (
+            <Link
+              href={loginHref(pathname)}
+              className="ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-semibold text-[#120a24] transition-transform hover:-translate-y-0.5"
+            >
+              <LogIn className="h-4 w-4" />
+              Entrar
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}

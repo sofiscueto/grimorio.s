@@ -8,9 +8,10 @@ import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import { GOD_BY_KEY, GODS, SCORED_GODS, type GodKey } from "@/lib/semideuses";
 import PeoplePicker from "../PeoplePicker";
+import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
 import ClaimCard from "./ClaimCard";
-import GodIcon from "./GodIcon";
+import GodIcon, { GodMedalhao, godImage } from "./GodIcon";
 import HeroBackground from "../HeroBackground";
 import SemideusTest, { type SemideusResult } from "./SemideusTest";
 
@@ -122,11 +123,14 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
               activeClass="bg-[#e0ab4a]/15 ring-1 ring-[#e0ab4a]/70"
               badge={(p) => {
                 const g = godOf(p.id);
-                return g ? (
+                if (!g) return null;
+                return godImage(g.key) ? (
+                  <GodMedalhao godKey={g.key} px={20} />
+                ) : (
                   <span style={{ color: g.color }}>
                     <GodIcon name={g.icon} className="h-4 w-4" />
                   </span>
-                ) : null;
+                );
               }}
             />
           </div>
@@ -174,7 +178,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
               )}
             </AnimatePresence>
           ) : (
-            <p className="text-center text-mute">Adicione pessoas na aba Astros para começar.</p>
+            <EmptyCaderno />
           )}
         </div>
       </section>
@@ -205,12 +209,16 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
                     <span aria-hidden className="absolute inset-x-0 top-0 h-16 opacity-25" style={{ background: `radial-gradient(circle at 50% 0%, ${g.color}, transparent 70%)` }} />
                   )}
                   <p className="relative font-greek text-[11px] uppercase tracking-[0.2em] text-mute">{g.cabin ? `Chalé ${g.cabin}` : "Sem chalé"}</p>
-                  <span
-                    className={`relative mx-auto mt-2 flex h-11 w-11 items-center justify-center rounded-full ${lit ? "text-white" : ""}`}
-                    style={lit ? { background: g.color } : { color: g.color, background: `${g.color}18` }}
-                  >
-                    <GodIcon name={g.icon} className="h-5 w-5" />
-                  </span>
+                  {godImage(g.key) ? (
+                    <GodMedalhao godKey={g.key} px={56} className={`relative mx-auto mt-2 transition-[filter,opacity] ${lit ? "" : "opacity-60 grayscale-[60%]"}`} />
+                  ) : (
+                    <span
+                      className={`relative mx-auto mt-2 flex h-11 w-11 items-center justify-center rounded-full ${lit ? "text-white" : ""}`}
+                      style={lit ? { background: g.color } : { color: g.color, background: `${g.color}18` }}
+                    >
+                      <GodIcon name={g.icon} className="h-5 w-5" />
+                    </span>
+                  )}
                   <p className="relative mt-2 font-greek text-[15px] text-ink">{g.name}</p>
                 </motion.div>
               );
@@ -246,7 +254,9 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
                   }}
                   className="group flex items-center gap-4 rounded-xl bg-surface/70 p-4 text-left ring-1 ring-line transition-colors hover:ring-bronze/60 cursor-pointer"
                 >
-                  {g ? (
+                  {g && godImage(g.key) ? (
+                    <GodMedalhao godKey={g.key} px={48} className="ring-1 ring-bronze/40" />
+                  ) : g ? (
                     <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full ring-1 ring-bronze/40" style={{ color: g.color, background: `${g.color}14` }}>
                       <GodIcon name={g.icon} className="h-6 w-6" />
                     </span>

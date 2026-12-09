@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Loader2, X } from "lucide-react";
 import type { Person } from "@/types";
-import { CORES, FLEXIBILITIES, HOUSES, HOUSE_ORDER, houseText, PATRONUSES, PETS, WOODS, type HogwartsResult, type House } from "@/lib/hogwarts";
+import { CORES, FLEXIBILITIES, HOUSES, HOUSE_ORDER, houseText, PETS, WOODS, type HogwartsResult, type House } from "@/lib/hogwarts";
+import { PATRONO_FORMAS } from "@/lib/patronos";
 import HouseCrest from "./HouseCrest";
 
 interface Props {
@@ -98,7 +99,7 @@ export default function HogwartsOfficialForm({ person, initial, onCancel, onSave
       <datalist id="hw-woods">{WOODS.map((w) => <option key={w.name} value={w.name} />)}</datalist>
       <datalist id="hw-cores">{CORES.map((c) => <option key={c.name} value={c.name} />)}</datalist>
       <datalist id="hw-flex">{FLEXIBILITIES.map((f) => <option key={f} value={f} />)}</datalist>
-      <datalist id="hw-patronus">{PATRONUSES.map((p) => <option key={p.name} value={p.name} />)}</datalist>
+      <datalist id="hw-patronus">{PATRONO_FORMAS.filter((p) => p.oficial).map((p) => <option key={p.name} value={p.name} label={p.en} />)}</datalist>
       <datalist id="hw-pets">{PETS.map((p) => <option key={p.name} value={p.name} />)}</datalist>
 
       {error && <p className="mt-4 text-sm font-semibold text-[#a6192e]">{error}</p>}

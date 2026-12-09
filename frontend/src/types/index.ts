@@ -1,4 +1,5 @@
 import type { PointKey } from "@/lib/astro";
+import type { TesteId } from "@/lib/testes/comum";
 
 export interface Placement {
   /** 0 = Áries … 11 = Peixes */
@@ -38,7 +39,7 @@ export interface ApiResponse<T> {
   message?: string;
 }
 
-export type QuizKind = "hogwarts" | "semideus";
+export type QuizKind = "hogwarts" | "semideus" | TesteId;
 
 export interface QuizResult<T = unknown> {
   person_id: number;

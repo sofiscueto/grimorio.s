@@ -9,7 +9,7 @@ const API_URL = "/api";
 
 /** Sessão vencida no meio do uso: volta para a tela de entrar. */
 function handleExpired(res: Response) {
-  if (res.status === 401 && typeof window !== "undefined") window.location.href = "/entrar?expirou=1";
+  if (res.status === 401 && typeof window !== "undefined") window.location.href = `/entrar?expirou=1&voltar=${encodeURIComponent(window.location.pathname)}`;
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

@@ -13,3 +13,5 @@ async function get<T>(path: string, token: string): Promise<T> {
 export const getPeople = (token: string) => get<Person[]>("/people", token);
 export const getReadings = (token: string) => get<Reading[]>("/readings", token);
 export const getQuizResults = <T,>(quiz: QuizKind, token: string) => get<QuizResult<T>[]>(`/quiz-results?quiz=${quiz}`, token);
+/** Resultados de todos os testes de uma vez (grade da aba Testes). */
+export const getAllQuizResults = (token: string) => get<QuizResult[]>("/quiz-results", token);
