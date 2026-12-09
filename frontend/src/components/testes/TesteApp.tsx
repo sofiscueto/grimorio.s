@@ -18,6 +18,7 @@ import TesteResultado from "./TesteResultado";
 import TesteTurma from "./TesteTurma";
 import TesteFundo, { temCapa } from "./TesteFundo";
 import Simbolo from "./Simbolo";
+import ResultadosGuia from "./ResultadosGuia";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -195,6 +196,13 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
+        </div>
+      </section>
+
+      <section className="relative px-5 md:px-8 pb-12">
+        <div className="mx-auto max-w-5xl">
+          <SectionTitle title="Todos os resultados" subtitle="Clique em um para ver o que ele quer dizer e quem da turma tirou." accentClass="text-(--tc)" />
+          <ResultadosGuia def={def} />
         </div>
       </section>
 

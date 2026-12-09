@@ -142,3 +142,8 @@ export function entreDe(def: TesteDef, r: TesteResult): Categoria[] {
     .map((k) => categoriaDe(def, k))
     .filter((c): c is Categoria => !!c);
 }
+
+/** Os resultados possíveis de um teste: no MBTI, os 16 tipos; nos outros, as categorias e os especiais (como o Avatar). */
+export function resultadosDe(def: TesteDef): Categoria[] {
+  return def.eixos ? (def.especiais ?? []) : [...def.categorias, ...(def.especiais ?? [])];
+}

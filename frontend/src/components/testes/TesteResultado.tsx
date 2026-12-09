@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Loader2, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowRight, Loader2, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
 import type { Person } from "@/types";
 import { genderize, type Gender } from "@/lib/semideuses";
 import { categoriaDe, entreDe, type TesteDef, type TesteResult } from "@/lib/testes";
@@ -64,6 +65,10 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
         </h3>
         {main.sub && <p className="relative mt-1 font-serif text-xl italic text-ink/80">{g(main.sub)}</p>}
         <p className="relative mx-auto mt-4 max-w-md text-ink/85">{g(main.description)}</p>
+        <Link href={`/testes/${def.id}/${main.key}`} className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: main.color }}>
+          Tudo sobre {main.name}: fortes, desafios e quem da turma tirou
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
         {entre.length > 1 ? (
           <p className="relative mt-4 text-sm text-mute">
             Entre{" "}

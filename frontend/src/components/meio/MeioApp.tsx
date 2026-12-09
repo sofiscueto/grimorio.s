@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Target } from "lucide-react";
@@ -219,7 +220,9 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
                       <GodIcon name={g.icon} className="h-5 w-5" />
                     </span>
                   )}
-                  <p className="relative mt-2 font-greek text-[15px] text-ink">{g.name}</p>
+                  <Link href={`/meio-sangue/deuses/${g.key}`} className="relative mt-2 block font-greek text-[15px] text-ink after:absolute after:inset-0 after:content-[''] hover:underline">
+                    {g.name}
+                  </Link>
                 </motion.div>
               );
             })}

@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { Person } from "@/types";
 import { ELEMENT_SOFT, ELEMENT_TEXT, POINTS, SIGNS, elementOf, formatDegree, hasPlacement, pointImage } from "@/lib/astro";
+import { SIGNOS } from "@/lib/signos";
 import { SectionTitle } from "./Ornament";
 
 export default function Positions({ person }: { person: Person | null }) {
@@ -19,7 +21,7 @@ export default function Positions({ person }: { person: Person | null }) {
               Todas as posições de <em className="text-violet">{person.name}</em>
             </>
           }
-          subtitle="A cor de cada signo mostra o elemento: fogo, terra, ar ou água."
+          subtitle="A cor de cada signo mostra o elemento: fogo, terra, ar ou água. Clique em uma posição ou num signo para entender o que ele quer dizer."
         />
 
         {points.length === 0 ? (
@@ -48,9 +50,14 @@ export default function Positions({ person }: { person: Person | null }) {
                     </span>
                   )}
                   <div className="min-w-0">
-                    <p className="font-semibold text-ink">{point.label}</p>
+                    <Link href={`/astros/posicoes/${point.key}`} className="font-semibold text-ink hover:underline">
+                      {point.label}
+                    </Link>
                     <p className="text-sm text-mute">
-                      em <span className={ELEMENT_TEXT[el]}>{SIGNS[p.sign]}</span>
+                      em{" "}
+                      <Link href={`/astros/signos/${SIGNOS[p.sign].key}`} className={`${ELEMENT_TEXT[el]} hover:underline`}>
+                        {SIGNS[p.sign]}
+                      </Link>
                       {p.retrograde && <span className="ml-1.5 text-xs font-semibold text-coral">℞</span>}
                     </p>
                     {p.degree != null && <p className="text-xs text-mute/80">{formatDegree(p)}</p>}

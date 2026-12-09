@@ -399,6 +399,8 @@ body {
 /* Nome da casa: cor escura no pergaminho, versão clara no salão escuro */
 .house-text { color: var(--hc); }
 .dark .house-text { color: var(--hc-dark); }
+.guia-cor { --gc: var(--hc); }
+.dark .guia-cor { --gc: var(--hc-dark); }
 
 /* Grade dos resultados dos testes (GradeResultados): largura dos cartões pelo número de colunas, última linha centralizada */
 .grade-resultados > * { width: calc((100% - (var(--xs) - 1) * 0.75rem) / var(--xs)); }

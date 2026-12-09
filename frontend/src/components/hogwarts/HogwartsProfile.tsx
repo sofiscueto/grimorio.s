@@ -1,18 +1,22 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Bird, Cat, PawPrint, Rat, RotateCcw, ScrollText, Sparkles, Trash2, Wand2, type LucideIcon } from "lucide-react";
 import type { Person } from "@/types";
 import {
+  CORES,
   HOUSES,
   PETS,
+  WOODS,
   coreHint,
   coreImage,
   houseText,
   patronusHint,
   patronusImage,
   petImage,
+  slug,
   wandImage,
   woodHint,
   type HogwartsResult,
@@ -97,7 +101,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
         <div className="grid gap-6 pt-12 sm:grid-cols-3 sm:gap-4">
           {/* Casa */}
           <Card label="Casa" medallion={<HouseCrest house={result.house} className="h-28 w-24 drop-shadow-[0_10px_18px_rgb(0_0_0/0.45)]" />}>
-            <Title>{house.name}</Title>
+            <Title href={`/hogwarts/casas/${result.house}`}>{house.name}</Title>
             <p className="mt-3 text-sm text-mute">{house.values.join(", ")}</p>
             <p className="mt-1 text-xs text-mute/80">
               {house.animal} · {house.element}
@@ -108,7 +112,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
           <Card label="Patrono" medallion={<PatronusMedallion name={result.patronus} />}>
             {result.patronus ? (
               <>
-                <Title>{result.patronus}</Title>
+                <Title href={patronoForma(result.patronus) ? `/hogwarts/patronos/${slug(patronoForma(result.patronus)!.name)}` : undefined}>{result.patronus}</Title>
                 {patronusHint(result.patronus) && <p className="mt-3 text-sm text-mute first-letter:uppercase">{patronusHint(result.patronus)}</p>}
                 {patronoDe(result.patronus) && <p className="mt-1 text-xs text-mute/80">Mesmo patrono de {patronoDe(result.patronus)}</p>}
                 <CardLink onClick={onPatronus}>Conjurar de novo</CardLink>
@@ -124,7 +128,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
           <Card label="Varinha" medallion={<WandMedallion wood={wand.wood} length={wand.length} />}>
             {hasWand ? (
               <>
-                <Title>{wand.wood}</Title>
+                <Title href={WOODS.some((w) => w.name === wand.wood) ? `/hogwarts/varinhas/${slug(wand.wood!)}` : undefined}>{wand.wood}</Title>
                 <p className="mt-3 text-sm leading-relaxed text-mute">
                   {[wand.core, wand.length, wand.flexibility].filter(Boolean).map((line) => (
                     <span key={line} className="flex items-center gap-1.5">
@@ -133,7 +137,13 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
                           <Image src={coreImage(line)!} alt="" fill sizes="24px" className="object-cover" />
                         </span>
                       )}
-                      {line}
+                      {line === wand.core && CORES.some((c) => c.name === line) ? (
+                        <Link href={`/hogwarts/nucleos/${slug(line ?? "")}`} className="underline decoration-dotted underline-offset-4 hover:text-ink">
+                          {line}
+                        </Link>
+                      ) : (
+                        line
+                      )}
                     </span>
                   ))}
                 </p>
@@ -202,8 +212,15 @@ function Card({ label, medallion, children }: { label: string; medallion: React.
   );
 }
 
-function Title({ children }: { children: React.ReactNode }) {
-  return <p className="font-serif text-[28px] font-semibold leading-tight text-ink">{children}</p>;
+/** Título do cartão; com `href`, leva à página do guia (casa, varinha, patrono). */
+function Title({ children, href }: { children: React.ReactNode; href?: string }) {
+  const classe = "font-serif text-[28px] font-semibold leading-tight text-ink";
+  if (!href) return <p className={classe}>{children}</p>;
+  return (
+    <Link href={href} className={`${classe} underline decoration-gold/40 decoration-1 underline-offset-[6px] transition-colors hover:decoration-gold`} title="Ver no guia">
+      {children}
+    </Link>
+  );
 }
 
 function CardLink({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {

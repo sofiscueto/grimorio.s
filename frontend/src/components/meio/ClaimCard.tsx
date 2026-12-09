@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { RotateCcw, Target, Trash2 } from "lucide-react";
+import { ArrowRight, RotateCcw, Target, Trash2 } from "lucide-react";
 import type { Person } from "@/types";
 import { GOD_BY_KEY, GODS, ranked, type GodKey } from "@/lib/semideuses";
 import GodIcon, { GodMedalhao, godImage } from "./GodIcon";
@@ -81,6 +82,14 @@ export default function ClaimCard({ person, result, onRetake, onRemove }: Props)
           {result.tiebreak && <span className="rounded-full bg-bronze/15 px-3 py-1 text-sm text-bronze">decidido no desempate</span>}
         </div>
         {god.note && <p className="relative mx-auto mt-4 max-w-sm text-xs text-mute">{god.note}</p>}
+        <Link
+          href={`/meio-sangue/deuses/${god.key}`}
+          className="relative mt-5 inline-flex items-center gap-2 text-sm font-semibold transition-opacity hover:opacity-80"
+          style={{ color: god.color }}
+        >
+          Tudo sobre {god.name}: filhos, dons e curiosidades
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
 
       {/* Ranking */}
@@ -101,7 +110,9 @@ export default function ClaimCard({ person, result, onRetake, onRemove }: Props)
               )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-greek text-ink">{g.name}</span>
+                  <Link href={`/meio-sangue/deuses/${g.key}`} className="font-greek text-ink hover:underline">
+                    {g.name}
+                  </Link>
                   <span className="text-sm font-semibold text-ink">{pct}%</span>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-2">

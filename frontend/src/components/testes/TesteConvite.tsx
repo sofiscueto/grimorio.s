@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Info, LogIn } from "lucide-react";
-import { genderize } from "@/lib/semideuses";
 import { loginHref } from "@/lib/constants";
-import { AVISO_FA, type Categoria, type TesteDef } from "@/lib/testes";
+import { AVISO_FA, type TesteDef } from "@/lib/testes";
 import { SectionTitle } from "../Ornament";
 import TesteFundo, { temCapa } from "./TesteFundo";
-import Simbolo from "./Simbolo";
-import GradeResultados from "./GradeResultados";
+import ResultadosGuia from "./ResultadosGuia";
 
 const FORMATOS: Record<TesteDef["formato"], string> = {
   categorias: "Escolha a opção que mais combina com você",
@@ -18,8 +16,6 @@ const FORMATOS: Record<TesteDef["formato"], string> = {
 export default function TesteConvite({ def }: { def: TesteDef }) {
   const href = `/testes/${def.id}`;
   const perguntas = def.montar().length;
-  // Resultados possíveis: no MBTI, os 16 tipos; nos outros, as categorias (e os especiais, como o Avatar)
-  const resultados: Categoria[] = def.eixos ? (def.especiais ?? []) : [...def.categorias, ...(def.especiais ?? [])];
 
   return (
     <main className="sky relative flex-grow overflow-hidden text-ink">
@@ -59,18 +55,8 @@ export default function TesteConvite({ def }: { def: TesteDef }) {
 
       <section className="relative px-5 pb-12 md:px-8">
         <div className="mx-auto max-w-5xl">
-          <SectionTitle title="Os resultados possíveis" titleClass="font-serif text-3xl sm:text-4xl" accentClass="text-mute" />
-          <GradeResultados n={resultados.length}>
-            {resultados.map((c) => (
-              <div key={c.key} className="rounded-2xl bg-glass px-4 py-5 text-center ring-1 ring-glass-line backdrop-blur-xl" style={{ boxShadow: `inset 0 3px 0 ${c.color}` }}>
-                <Simbolo c={c} px={88} className="mx-auto block shadow-[0_10px_24px_-10px_rgb(0_0_0/0.8)]" semImagem="nada" />
-                <p className="mt-3 font-serif text-xl font-semibold" style={{ color: c.color }}>
-                  {c.name}
-                </p>
-                {c.sub && <p className="text-xs text-mute">{genderize(c.sub, "f")}</p>}
-              </div>
-            ))}
-          </GradeResultados>
+          <SectionTitle title="Os resultados possíveis" subtitle="Clique em um resultado para ver o que ele quer dizer." titleClass="font-serif text-3xl sm:text-4xl" accentClass="text-mute" />
+          <ResultadosGuia def={def} />
         </div>
       </section>
 

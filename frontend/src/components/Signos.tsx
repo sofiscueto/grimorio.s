@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ELEMENT_TEXT } from "@/lib/astro";
 import { SIGNOS_POR_ELEMENTO, type Signo } from "@/lib/signos";
 import { SectionTitle } from "./Ornament";
@@ -10,7 +11,7 @@ export default function Signos() {
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           title="Os 12 signos"
-          subtitle="Cada signo pertence a um dos quatro elementos e tem uma qualidade: os cardinais começam, os fixos sustentam e os mutáveis adaptam."
+          subtitle="Cada signo pertence a um dos quatro elementos e tem uma qualidade: os cardinais começam, os fixos sustentam e os mutáveis adaptam. Clique em um signo para ver tudo sobre ele."
           titleClass="font-serif text-3xl sm:text-4xl"
           accentClass="text-mute"
         />
@@ -46,7 +47,11 @@ export default function Signos() {
 function CartaoSigno({ s }: { s: Signo }) {
   const cor = `var(--${s.elemento})`;
   return (
-    <div className="flex flex-col rounded-2xl bg-glass p-5 ring-1 ring-glass-line backdrop-blur-xl" style={{ boxShadow: `inset 0 3px 0 ${cor}` }}>
+    <Link
+      href={`/astros/signos/${s.key}`}
+      className="flex flex-col rounded-2xl bg-glass p-5 ring-1 ring-glass-line backdrop-blur-xl transition-transform hover:-translate-y-0.5"
+      style={{ boxShadow: `inset 0 3px 0 ${cor}` }}
+    >
       <div className="flex items-center gap-3">
         {s.imagem ? (
           <span className="relative h-18 w-18 flex-none overflow-hidden rounded-full shadow-[0_10px_24px_-10px_rgb(0_0_0/0.8)]">
@@ -71,6 +76,6 @@ function CartaoSigno({ s }: { s: Signo }) {
       </p>
       <p className={`mt-1 text-sm font-semibold ${ELEMENT_TEXT[s.elemento]}`}>{s.palavras.join(" · ")}</p>
       <p className="mt-2 text-sm text-ink/85">{s.frase}</p>
-    </div>
+    </Link>
   );
 }
