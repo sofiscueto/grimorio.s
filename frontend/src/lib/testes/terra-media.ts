@@ -161,7 +161,7 @@ export const TERRA_MEDIA_PERGUNTAS: Pergunta[] = [
 
 export const TERRA_MEDIA: TesteDef = {
   id: "terra-media",
-  titulo: "Terra-média",
+  titulo: "Senhor dos Anéis",
   pergunta: "Qual povo da Terra-média seria o seu?",
   descricao: "Hobbit, Elfo, Anão, Homem ou Mago: descubra a que povo você pertenceria se morasse na Terra-média.",
   emoji: "",

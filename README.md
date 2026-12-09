@@ -9,7 +9,7 @@ em vários universos:
   Patrono) ou o resultado que a pessoa tirou no site oficial.
 - **Meio-Sangue**: um teste de personalidade para descobrir o parente divino no universo de Percy Jackson, com
   516 frases em primeira pessoa, modo rápido ou "método dos três pontos", desempate e a turma dividida nos chalés.
-- **Testes** (`/testes`): outros universos (Nárnia, Avatar, Tinker Bell, Jogos Vorazes, Divergente, Terra-média, Winx,
+- **Testes** (`/testes`): outros universos (Nárnia, Avatar, Tinker Bell, Jogos Vorazes, Divergente, Senhor dos Anéis, Winx,
   Caçadores de Sombras, My Little Pony, Pokémon, Descendentes, Crepúsculo, Monster High, Marvel: Vingadores e X-Men, DC: Liga da Justiça e Vilões de Gotham) e testes de personalidade
   (MBTI, Linguagem do amor, Dere, Eneagrama, Temperamentos, Emoções), todos com a turma lado a lado.
 
