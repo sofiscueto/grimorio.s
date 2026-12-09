@@ -20,6 +20,7 @@ export async function save(req: Request, res: Response) {
   const quiz = parseQuiz(req.params.quiz);
   const result = parseOrThrow(quizSchemas[quiz], req.body, {
     house: "Casa",
+    result: "Resultado",
     parent: "Parente divino",
     scores: "Pontuação",
     method: "Modo do teste",
