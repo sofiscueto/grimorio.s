@@ -27,6 +27,11 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Terra-média", href: "/testes/terra-media", sub: "Qual povo da Terra-média seria o seu?", cor: "#c9a227", imagem: "/images/testes/terra-media-bg.png" },
       { titulo: "Winx", href: "/testes/winx", sub: "Qual fada Winx você seria?", cor: "#e85aa8", imagem: "/images/testes/winx-bg.png" },
       { titulo: "Caçadores de Sombras", href: "/testes/cacadores", sub: "Qual seria o seu lugar no Mundo das Sombras?", cor: "#5b6fd6", imagem: "/images/testes/cacadores-bg.png" },
+      { titulo: "My Little Pony", href: "/testes/poneis", sub: "Qual pônei você seria?", cor: "#c26fe0", imagem: "/images/testes/poneis-bg.png" },
+      { titulo: "Pokémon", href: "/testes/pokemon", sub: "Qual seria o seu tipo de Pokémon?", cor: "#e3350d", imagem: "/images/testes/pokemon-bg.png" },
+      { titulo: "Descendentes", href: "/testes/descendentes", sub: "Qual descendente você seria?", cor: "#8e3fbf", imagem: "/images/testes/descendentes-bg.png" },
+      { titulo: "Crepúsculo", href: "/testes/crepusculo", sub: "Quem você seria em Crepúsculo?", cor: "#8b1a2b", imagem: "/images/testes/crepusculo-bg.png" },
+      { titulo: "Monster High", href: "/testes/monster", sub: "Qual monstro de Monster High você seria?", cor: "#d6297a", imagem: "/images/testes/monster-bg.png" },
     ],
   },
   {
@@ -36,6 +41,9 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "MBTI", href: "/testes/mbti", sub: "Qual é o seu tipo de personalidade?", cor: "#8e6cf0", imagem: "/images/testes/mbti-bg.png" },
       { titulo: "Linguagem do amor", href: "/testes/amor", sub: "Qual é a sua linguagem do amor?", cor: "#e8608a", imagem: "/images/testes/amor-bg.png" },
       { titulo: "Dere", href: "/testes/dere", sub: "Qual é o seu tipo de dere?", cor: "#ff7eb6", imagem: "/images/testes/mbti-bg.png" },
+      { titulo: "Eneagrama", href: "/testes/eneagrama", sub: "Qual é o seu tipo no Eneagrama?", cor: "#3aa89a", imagem: "/images/testes/eneagrama-bg.png" },
+      { titulo: "Temperamentos", href: "/testes/temperamentos", sub: "Qual é o seu temperamento?", cor: "#c98a3b", imagem: "/images/testes/temperamentos-bg.png" },
+      { titulo: "Emoções", href: "/testes/emocoes", sub: "Qual emoção comanda a sua cabeça?", cor: "#f5c518", imagem: "/images/testes/emocoes-bg.png" },
     ],
   },
 ];

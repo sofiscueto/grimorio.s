@@ -16,6 +16,14 @@ import { TERRA_MEDIA } from "./terra-media";
 import { WINX } from "./winx";
 import { CACADORES } from "./cacadores";
 import { DERE } from "./dere";
+import { PONEIS } from "./poneis";
+import { POKEMON } from "./pokemon";
+import { ENEAGRAMA } from "./eneagrama";
+import { DESCENDENTES } from "./descendentes";
+import { CREPUSCULO } from "./crepusculo";
+import { MONSTER } from "./monster";
+import { TEMPERAMENTOS } from "./temperamentos";
+import { EMOCOES } from "./emocoes";
 
 export * from "./comum";
 
@@ -28,9 +36,17 @@ export const TESTES: Record<TesteId, TesteDef> = {
   "terra-media": TERRA_MEDIA,
   winx: WINX,
   cacadores: CACADORES,
+  poneis: PONEIS,
+  pokemon: POKEMON,
+  descendentes: DESCENDENTES,
+  crepusculo: CREPUSCULO,
+  monster: MONSTER,
   mbti: MBTI,
   amor: AMOR,
   dere: DERE,
+  eneagrama: ENEAGRAMA,
+  temperamentos: TEMPERAMENTOS,
+  emocoes: EMOCOES,
 };
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);
@@ -39,8 +55,6 @@ export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);
  * Capa de cada teste (public/images/testes): aparece no cartão do catálogo e no topo da página do teste.
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
-// Capas já salvas para os testes que ainda vão ser criados (use estes ids): poneis,
-// emocoes, pokemon, eneagrama, descendentes, temperamentos, crepusculo e monster, todas com <id>-bg.png e <id>-bg-mobile.png.
 export type Capa = { desktop: string; mobile?: string } | { desktop?: string; mobile: string };
 
 export const CAPAS: Partial<Record<TesteId, Capa>> = {
@@ -54,6 +68,14 @@ export const CAPAS: Partial<Record<TesteId, Capa>> = {
   "terra-media": { desktop: "/images/testes/terra-media-bg.png", mobile: "/images/testes/terra-media-bg-mobile.png" },
   winx: { desktop: "/images/testes/winx-bg.png", mobile: "/images/testes/winx-bg-mobile.png" },
   cacadores: { desktop: "/images/testes/cacadores-bg.png", mobile: "/images/testes/cacadores-bg-mobile.png" },
+  poneis: { desktop: "/images/testes/poneis-bg.png", mobile: "/images/testes/poneis-bg-mobile.png" },
+  pokemon: { desktop: "/images/testes/pokemon-bg.png", mobile: "/images/testes/pokemon-bg-mobile.png" },
+  eneagrama: { desktop: "/images/testes/eneagrama-bg.png", mobile: "/images/testes/eneagrama-bg-mobile.png" },
+  descendentes: { desktop: "/images/testes/descendentes-bg.png", mobile: "/images/testes/descendentes-bg-mobile.png" },
+  crepusculo: { desktop: "/images/testes/crepusculo-bg.png", mobile: "/images/testes/crepusculo-bg-mobile.png" },
+  monster: { desktop: "/images/testes/monster-bg.png", mobile: "/images/testes/monster-bg-mobile.png" },
+  temperamentos: { desktop: "/images/testes/temperamentos-bg.png", mobile: "/images/testes/temperamentos-bg-mobile.png" },
+  emocoes: { desktop: "/images/testes/emocoes-bg.png", mobile: "/images/testes/emocoes-bg-mobile.png" },
 };
 
 /** Primeira parte do aviso de fã, igual ao README. */
