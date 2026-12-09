@@ -10,7 +10,7 @@ import { POINTS, pointImage } from "@/lib/astro";
 import { GUIA_PONTOS } from "@/lib/guia/astros";
 import { CORES, HOUSES, HOUSE_ORDER, WOODS, coreImage, patronusImage, slug, wandImage } from "@/lib/hogwarts";
 import { PATRONO_FORMAS } from "@/lib/patronos";
-import { GODS } from "@/lib/semideuses";
+import { GODS, genderizeAmbos } from "@/lib/semideuses";
 import { SIGNOS } from "@/lib/signos";
 import { CAPAS, TESTES_LISTA, resultadosDe } from "@/lib/testes";
 
@@ -155,7 +155,7 @@ export default function GuiaPage() {
                   <div className="px-3 pb-5 sm:px-5">
                     <GradeLadrilhos>
                       {resultadosDe(t).map((c) => (
-                        <Ladrilho key={c.key} href={`/testes/${t.id}/${c.key}`} imagem={c.imagem} nome={c.name} sub={t.eixos ? c.sub : undefined} cor={c.color} />
+                        <Ladrilho key={c.key} href={`/testes/${t.id}/${c.key}`} imagem={c.imagem} nome={c.name} sub={t.eixos && c.sub ? genderizeAmbos(c.sub) : undefined} cor={c.color} />
                       ))}
                     </GradeLadrilhos>
                     <div className="mt-4 text-center">

@@ -359,4 +359,148 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       diaADia: "Liga a música, puxa a dança e faz todo mundo esquecer o dia ruim.",
     },
   },
+  "terra-media": {
+    hobbit: {
+      fortes: ["Coragem que surpreende até a si mesmo", "Valoriza as coisas simples", "Resistência e lealdade aos amigos"],
+      desafios: ["Apego demais ao conforto", "Subestimar a própria força"],
+      diaADia: "É quem organiza o almoço de domingo, lembra do aniversário de todo mundo e topa a aventura depois de reclamar um pouquinho.",
+      historia: "Os hobbits vivem no Condado, longe das grandes guerras. Mesmo assim, foram dois deles que carregaram o destino da Terra-média.",
+    },
+    elfo: {
+      fortes: ["Sabedoria e visão de longo prazo", "Senso de beleza e de arte", "Calma diante do caos"],
+      desafios: ["Parecer distante ou superior", "Viver preso às memórias do passado"],
+      diaADia: "É quem dá o conselho mais sensato, tem a playlist mais bonita e percebe o que vai acontecer antes de todo mundo.",
+      historia: "Os elfos são imortais e vivem em florestas e cidades cheias de luz, como Valfenda e Lothlórien. São os mais antigos povos falantes da Terra-média.",
+    },
+    anao: {
+      fortes: ["Trabalho bem feito e persistência", "Lealdade de pedra", "Franqueza"],
+      desafios: ["Teimosia e orgulho", "Guardar rancor por muito tempo"],
+      diaADia: "É quem monta o móvel sem manual, defende a turma em qualquer discussão e não esquece uma promessa.",
+      historia: "Os anões vivem em reinos escavados nas montanhas, como Erebor e Moria. São mestres ferreiros e mineiros, orgulhosos da sua história.",
+    },
+    homem: {
+      fortes: ["Coragem nas horas difíceis", "Capacidade de mudar e se reerguer", "Senso de responsabilidade com os outros"],
+      desafios: ["Ceder ao orgulho ou à tentação do poder", "Duvidar de si mesmo"],
+      diaADia: "É quem assume o problema quando ninguém mais assume e aprende com cada erro.",
+      historia: "Os homens vivem pouco comparados a elfos e anões, mas por isso mesmo fazem escolhas que mudam a história. Aragorn, Boromir, Éowyn e Faramir são deles.",
+    },
+    mago: {
+      fortes: ["Orienta e inspira os outros", "Paciência e conhecimento", "Aparece na hora certa"],
+      desafios: ["Guardar segredos demais", "Ficar impaciente com quem não ouve conselhos"],
+      diaADia: "É quem todo mundo procura para pedir opinião, sempre tem uma história para contar e às vezes some sem avisar.",
+      historia: "Os magos (os Istari) foram enviados para guiar os povos da Terra-média contra a escuridão. Gandalf é o mais conhecido.",
+    },
+  },
+  winx: {
+    bloom: {
+      fortes: ["Coragem e iniciativa", "Coração enorme", "Puxa o grupo para a frente"],
+      desafios: ["Impulsividade", "Se cobrar demais por tudo"],
+      diaADia: "É quem resolve defender o colega que está sendo injustiçado antes de pensar nas consequências.",
+      historia: "Bloom cresceu na Terra sem saber que era fada, até descobrir que guarda a Chama do Dragão, o poder que criou o universo mágico.",
+    },
+    stella: {
+      fortes: ["Alegria contagiante", "Estilo e autoconfiança", "Lealdade às amigas"],
+      desafios: ["Vaidade", "Dramatizar pequenas coisas"],
+      diaADia: "É quem monta o look de todo mundo, anima a festa e defende os amigos com toda a energia.",
+      historia: "Princesa de Solaria, Stella tira o poder do Sol e da Lua. Foi ela quem levou Bloom para Alfea.",
+    },
+    flora: {
+      fortes: ["Gentileza", "Paciência", "Cuidado com tudo o que é vivo"],
+      desafios: ["Dificuldade de se impor", "Evitar conflitos a qualquer custo"],
+      diaADia: "É quem cuida das plantas, acalma a turma e percebe quando alguém não está bem.",
+      historia: "Flora vem de Linphea, um planeta coberto de natureza, e conversa com as plantas.",
+    },
+    musa: {
+      fortes: ["Sinceridade", "Sensibilidade artística", "Humor afiado"],
+      desafios: ["Guardar o que sente", "Mudanças de humor"],
+      diaADia: "É quem tem a música certa para cada momento e fala a verdade que ninguém quer dizer.",
+      historia: "Musa é de Melody, o planeta da música, e usa o som como magia.",
+    },
+    tecna: {
+      fortes: ["Lógica e organização", "Resolve problemas complexos", "Calma sob pressão"],
+      desafios: ["Dificuldade com emoções", "Parecer fria"],
+      diaADia: "É quem faz a planilha da viagem, conserta o celular de todo mundo e tem sempre um plano B.",
+      historia: "Tecna vem de Zenith, um planeta de tecnologia, e controla a magia digital.",
+    },
+    aisha: {
+      fortes: ["Energia e determinação", "Independência", "Adaptação"],
+      desafios: ["Teimosia", "Impaciência com regras sem sentido"],
+      diaADia: "É quem chama a turma para dançar, praticar esporte e sair da rotina.",
+      historia: "Princesa de Andros, Aisha (também chamada de Layla) controla a Morphix, uma substância mágica que muda de forma como a água.",
+    },
+  },
+  cacadores: {
+    cacador: {
+      fortes: ["Coragem e disciplina", "Senso de dever", "Lealdade ao parceiro"],
+      desafios: ["Colocar a missão acima dos sentimentos", "Rigidez com regras"],
+      diaADia: "É quem treina, protege os amigos e leva a sério cada compromisso.",
+      historia: "Os Caçadores de Sombras (Nephilim) têm sangue de anjo e protegem o mundo dos demônios, marcando a pele com runas de poder.",
+    },
+    feiticeiro: {
+      fortes: ["Inteligência e criatividade", "Charme e humor", "Sabedoria acumulada"],
+      desafios: ["Esconder a dor atrás da piada", "Medo de se apegar"],
+      diaADia: "É quem dá as melhores festas, tem a resposta mais criativa e o conselho mais sábio.",
+      historia: "Os feiticeiros são filhos de humanos com demônios, imortais e com magia própria. Magnus Bane, o Alto Feiticeiro do Brooklyn, é o mais famoso.",
+    },
+    lobisomem: {
+      fortes: ["Lealdade à matilha", "Instinto e franqueza", "Força para proteger"],
+      desafios: ["Perder a paciência", "Desconfiar de quem é diferente"],
+      diaADia: "É quem defende a turma sem pensar, fala o que sente e prefere uma pizza com os amigos a uma festa chique.",
+      historia: "Os lobisomens vivem em matilhas com um líder. Luke Garroway, que cuidou de Clary como um pai, é um deles.",
+    },
+    vampiro: {
+      fortes: ["Elegância e mistério", "Observação", "Intensidade"],
+      desafios: ["Se isolar", "Dificuldade de confiar"],
+      diaADia: "É quem prefere a noite, observa antes de falar e tem um magnetismo que atrai as pessoas.",
+      historia: "Os vampiros vivem em clãs, como o do Hotel Dumort, em Nova York. Simon Lewis vira um deles e precisa reaprender a viver.",
+    },
+    fada: {
+      fortes: ["Encanto e estratégia", "Amor pela natureza e pela beleza", "Domínio das palavras"],
+      desafios: ["Fazer jogos demais", "Difícil de decifrar"],
+      diaADia: "É quem nunca mente, mas também nunca conta tudo, e sempre sabe o que dizer.",
+      historia: "As fadas vivem nas Cortes Seelie e Unseelie. Não conseguem mentir, mas são mestres em dizer meias-verdades.",
+    },
+  },
+  dere: {
+    deredere: {
+      fortes: ["Carinho sem vergonha de mostrar", "Alegria contagiante", "Faz as pessoas se sentirem especiais"],
+      desafios: ["Se magoar quando o carinho não é retribuído", "Parecer ingênuo"],
+      diaADia: "Manda mensagem de bom dia, elogia sem motivo e abraça todo mundo na chegada.",
+    },
+    tsundere: {
+      fortes: ["Lealdade escondida e enorme", "Cuida sem fazer alarde", "Sinceridade (quando escapa)"],
+      desafios: ["Dificuldade de admitir o que sente", "Respostas atravessadas sem querer"],
+      diaADia: "Diz que não liga, mas aparece com o remédio quando você está doente. E fica vermelho se você agradecer.",
+    },
+    kuudere: {
+      fortes: ["Calma em qualquer situação", "Lealdade discreta", "Gestos que valem mais que palavras"],
+      desafios: ["Parecer frio ou desinteressado", "Pouca expressão dos sentimentos"],
+      diaADia: "Responde \"ok\", mas lembra exatamente do que você disse há três meses e resolve antes que você peça.",
+    },
+    dandere: {
+      fortes: ["Gentileza", "Atenção aos detalhes", "Amizade profunda depois que confia"],
+      desafios: ["Timidez que esconde quem é", "Medo de incomodar"],
+      diaADia: "Fala pouco no grupo grande, mas no privado é a pessoa mais engraçada e carinhosa que existe.",
+    },
+    yandere: {
+      fortes: ["Dedicação total", "Memória para cada detalhe", "Lealdade intensa"],
+      desafios: ["Ciúme que precisa ser vigiado", "Colocar a pessoa amada acima de tudo, até de si"],
+      diaADia: "Lembra da data de tudo, quer saber de tudo e defende quem ama como ninguém. No anime vai longe demais; na vida real, vale conversar sobre limites.",
+    },
+    himedere: {
+      fortes: ["Autoestima", "Generosidade com quem ama", "Sabe o que merece"],
+      desafios: ["Pedir atenção demais", "Dificuldade de ceder"],
+      diaADia: "Gosta de ser mimado, mas também mima. Escolhe o melhor restaurante e o melhor presente.",
+    },
+    kamidere: {
+      fortes: ["Confiança enorme", "Liderança", "Quer o melhor para quem ama"],
+      desafios: ["Parecer arrogante", "Dificuldade de admitir erro"],
+      diaADia: "Tem certeza do plano, dá conselho sem ninguém pedir e quase sempre está certo (e sabe disso).",
+    },
+    bakadere: {
+      fortes: ["Bom humor", "Coração sem maldade", "Faz todo mundo rir"],
+      desafios: ["Distração", "Trapalhadas nos momentos sérios"],
+      diaADia: "Esquece a chave, troca o nome do filme e tropeça no meio do recado, mas deixa o dia de todo mundo mais leve.",
+    },
+  },
 };

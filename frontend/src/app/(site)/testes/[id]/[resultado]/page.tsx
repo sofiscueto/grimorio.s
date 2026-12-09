@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import GuiaPagina, { Bloco, Lado, Lista, NaTurma } from "@/components/guia/GuiaPagina";
 import { GUIA_TESTES } from "@/lib/guia/testes";
 import { turmaDoGuia } from "@/lib/guia/turma";
-import { genderize } from "@/lib/semideuses";
+import { genderizeAmbos } from "@/lib/semideuses";
 import { TESTES, categoriaDe, isTesteId, resultadosDe, type TesteResult } from "@/lib/testes";
 
 interface Props {
@@ -30,7 +30,7 @@ export default async function ResultadoPage({ params }: Props) {
   const i = lista.indexOf(c);
   const anterior = lista[(i - 1 + lista.length) % lista.length];
   const proximo = lista[(i + 1) % lista.length];
-  const n = (t: string) => genderize(t, "n");
+  const n = genderizeAmbos;
   const href = `/testes/${id}/${resultado}`;
 
   const turma = await turmaDoGuia<TesteResult>(id);

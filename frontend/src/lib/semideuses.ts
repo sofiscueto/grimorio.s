@@ -22,6 +22,13 @@ export function genderize(text: string, gender: Gender): string {
     .replace(/\[([^|\]]*)\|([^|\]]*)\|([^\]]*)\]/g, (_, f: string, m: string, n: string) => [f, m, n][i]);
 }
 
+/** Para quem ainda não escolheu o gênero (páginas do guia): mostra as duas formas, como "bravo(a)" e "protetor/protetora". */
+export function genderizeAmbos(text: string): string {
+  return text
+    .replace(/\{a\}/g, "o(a)")
+    .replace(/\[([^|\]]*)\|([^|\]]*)\|([^\]]*)\]/g, (_, f: string, m: string) => (f === m ? f : `${m}/${f}`));
+}
+
 export type GodKey =
   | "zeus" | "hera" | "poseidon" | "demeter" | "ares" | "atena" | "apolo" | "artemis" | "hefesto" | "afrodite"
   | "hermes" | "dionisio" | "hades" | "iris" | "hipnos" | "nemesis" | "nice" | "hebe" | "tique" | "hecate"

@@ -24,6 +24,9 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Tinker Bell", href: "/testes/fadas", sub: "Qual seria o seu talento de fada?", cor: "#3f9d4a", imagem: "/images/testes/fadas-bg.png" },
       { titulo: "Jogos Vorazes", href: "/testes/vorazes", sub: "De qual distrito você seria?", cor: "#c0392b", imagem: "/images/testes/vorazes-bg.png" },
       { titulo: "Divergente", href: "/testes/divergente", sub: "Qual seria a sua facção?", cor: "#e0482d", imagem: "/images/testes/divergente-bg.png" },
+      { titulo: "Terra-média", href: "/testes/terra-media", sub: "Qual povo da Terra-média seria o seu?", cor: "#c9a227", imagem: "/images/testes/terra-media-bg.png" },
+      { titulo: "Winx", href: "/testes/winx", sub: "Qual fada Winx você seria?", cor: "#e85aa8", imagem: "/images/testes/winx-bg.png" },
+      { titulo: "Caçadores de Sombras", href: "/testes/cacadores", sub: "Qual seria o seu lugar no Mundo das Sombras?", cor: "#5b6fd6", imagem: "/images/testes/cacadores-bg.png" },
     ],
   },
   {
@@ -32,6 +35,7 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Astros", href: "/astros", sub: "O mapa astral de cada um", cor: "#a68cff", imagem: "/images/astros-bg.png" },
       { titulo: "MBTI", href: "/testes/mbti", sub: "Qual é o seu tipo de personalidade?", cor: "#8e6cf0", imagem: "/images/testes/mbti-bg.png" },
       { titulo: "Linguagem do amor", href: "/testes/amor", sub: "Qual é a sua linguagem do amor?", cor: "#e8608a", imagem: "/images/testes/amor-bg.png" },
+      { titulo: "Dere", href: "/testes/dere", sub: "Qual é o seu tipo de dere?", cor: "#ff7eb6", imagem: "/images/testes/mbti-bg.png" },
     ],
   },
 ];

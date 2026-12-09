@@ -4,7 +4,7 @@ import { z } from "zod";
  * Testes da aba "Testes": todos guardam o resultado no mesmo formato (testeResultSchema).
  * Ao criar um teste novo no site, acrescente o id aqui. A coluna quiz_results.quiz aceita até 30 caracteres.
  */
-export const TESTES = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente"] as const;
+export const TESTES = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere"] as const;
 
 export const QUIZZES = ["hogwarts", "semideus", ...TESTES] as const;
 export type Quiz = (typeof QUIZZES)[number];
@@ -51,5 +51,6 @@ export const testeResultSchema = z.object({
 export const quizSchemas: Record<Quiz, z.ZodTypeAny> = {
   hogwarts: hogwartsResultSchema,
   semideus: semideusResultSchema,
-  ...(Object.fromEntries(TESTES.map((id) => [id, testeResultSchema])) as Record<(typeof TESTES)[number], z.ZodTypeAny>),
+  // todos os testes da aba Testes usam o mesmo formato
+  ...(Object.fromEntries(TESTES.map((id) => [id, testeResultSchema])) as unknown as Record<(typeof TESTES)[number], z.ZodTypeAny>),
 };

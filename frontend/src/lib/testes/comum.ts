@@ -11,7 +11,7 @@
 import type { Gender } from "@/lib/semideuses";
 
 /** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
-export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente"] as const;
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere"] as const;
 export type TesteId = (typeof TESTE_IDS)[number];
 
 export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);

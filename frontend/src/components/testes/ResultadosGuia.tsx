@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { genderize } from "@/lib/semideuses";
+import { genderizeAmbos } from "@/lib/semideuses";
 import { resultadosDe, type TesteDef } from "@/lib/testes";
 import Simbolo from "./Simbolo";
 import GradeResultados from "./GradeResultados";
@@ -20,7 +20,7 @@ export default function ResultadosGuia({ def }: { def: TesteDef }) {
           <span className="mt-3 block font-serif text-xl font-semibold" style={{ color: c.color }}>
             {c.name}
           </span>
-          {c.sub && <span className="block text-xs text-mute">{genderize(c.sub, "f")}</span>}
+          {c.sub && <span className="block text-xs text-mute">{genderizeAmbos(c.sub)}</span>}
           <span className="mt-2 block text-xs font-semibold text-mute/80">Saber mais</span>
         </Link>
       ))}
