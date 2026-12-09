@@ -10,7 +10,8 @@ export interface ItemMundo {
   /** Linha curta abaixo do título. */
   sub: string;
   cor: string;
-  imagem: string;
+  /** Capa; sem ela o menu mostra a cor do mundo. */
+  imagem?: string;
 }
 
 export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
@@ -32,6 +33,10 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Descendentes", href: "/testes/descendentes", sub: "Qual descendente você seria?", cor: "#8e3fbf", imagem: "/images/testes/descendentes-bg.png" },
       { titulo: "Crepúsculo", href: "/testes/crepusculo", sub: "Quem você seria em Crepúsculo?", cor: "#8b1a2b", imagem: "/images/testes/crepusculo-bg.png" },
       { titulo: "Monster High", href: "/testes/monster", sub: "Qual monstro de Monster High você seria?", cor: "#d6297a", imagem: "/images/testes/monster-bg.png" },
+      { titulo: "Marvel: Vingadores", href: "/testes/vingadores", sub: "Qual Vingador você seria?", cor: "#e23636" },
+      { titulo: "Marvel: X-Men", href: "/testes/xmen", sub: "Qual X-Men você seria?", cor: "#e0b020" },
+      { titulo: "DC: Liga da Justiça", href: "/testes/liga", sub: "Qual herói da Liga da Justiça você seria?", cor: "#0476f2" },
+      { titulo: "DC: Vilões de Gotham", href: "/testes/gotham", sub: "Qual vilão de Gotham você seria?", cor: "#6a3fa0" },
     ],
   },
   {

@@ -24,6 +24,10 @@ import { CREPUSCULO } from "./crepusculo";
 import { MONSTER } from "./monster";
 import { TEMPERAMENTOS } from "./temperamentos";
 import { EMOCOES } from "./emocoes";
+import { VINGADORES } from "./vingadores";
+import { XMEN } from "./xmen";
+import { LIGA } from "./liga";
+import { GOTHAM } from "./gotham";
 
 export * from "./comum";
 
@@ -41,6 +45,10 @@ export const TESTES: Record<TesteId, TesteDef> = {
   descendentes: DESCENDENTES,
   crepusculo: CREPUSCULO,
   monster: MONSTER,
+  vingadores: VINGADORES,
+  xmen: XMEN,
+  liga: LIGA,
+  gotham: GOTHAM,
   mbti: MBTI,
   amor: AMOR,
   dere: DERE,

@@ -4,7 +4,7 @@ import { z } from "zod";
  * Testes da aba "Testes": todos guardam o resultado no mesmo formato (testeResultSchema).
  * Ao criar um teste novo no site, acrescente o id aqui. A coluna quiz_results.quiz aceita até 30 caracteres.
  */
-export const TESTES = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes"] as const;
+export const TESTES = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham"] as const;
 
 export const QUIZZES = ["hogwarts", "semideus", ...TESTES] as const;
 export type Quiz = (typeof QUIZZES)[number];

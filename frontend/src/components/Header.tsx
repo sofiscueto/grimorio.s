@@ -250,10 +250,14 @@ function Gatilho({
   );
 }
 
-function Miniatura({ src, cor, px }: { src: string; cor: string; px: number }) {
+function Miniatura({ src, cor, px }: { src?: string; cor: string; px: number }) {
   return (
     <span className="relative block flex-none overflow-hidden rounded-lg" style={{ width: px, height: px, boxShadow: `0 0 0 1px ${cor}66` }}>
-      <Image src={src} alt="" fill sizes={`${px * 2}px`} className="object-cover" />
+      {src ? (
+        <Image src={src} alt="" fill sizes={`${px * 2}px`} className="object-cover" />
+      ) : (
+        <span className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${cor}, ${cor}33)` }} />
+      )}
     </span>
   );
 }
