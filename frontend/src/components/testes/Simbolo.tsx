@@ -12,7 +12,7 @@ export default function Simbolo({ c, px, className = "", semImagem = "inicial" }
   if (semImagem === "nada") return null;
   return (
     <span aria-hidden className={`font-serif font-semibold leading-none ${className}`} style={{ color: c.color, fontSize: Math.round(px * 0.5) }}>
-      {c.name.charAt(0)}
+      {c.name.match(/\d+$/)?.[0] ?? c.name.charAt(0)}
     </span>
   );
 }

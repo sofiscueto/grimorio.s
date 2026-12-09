@@ -155,7 +155,7 @@ export default function GuiaPage() {
                   <div className="px-3 pb-5 sm:px-5">
                     <GradeLadrilhos>
                       {resultadosDe(t).map((c) => (
-                        <Ladrilho key={c.key} href={`/testes/${t.id}/${c.key}`} imagem={c.imagem} nome={c.name} sub={t.eixos && c.sub ? genderizeAmbos(c.sub) : undefined} cor={c.color} />
+                        <Ladrilho key={c.key} href={`/testes/${t.id}/${c.key}`} imagem={c.imagem} nome={c.name} sub={c.sub ? genderizeAmbos(c.sub) : undefined} cor={c.color} />
                       ))}
                     </GradeLadrilhos>
                     <div className="mt-4 text-center">

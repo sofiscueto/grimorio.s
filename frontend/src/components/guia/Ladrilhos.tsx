@@ -93,7 +93,7 @@ export function Ladrilho({
               />
             ) : (
               <span className="flex h-full w-full items-center justify-center rounded-full font-serif text-3xl" style={{ color: cor, background: cor ? `color-mix(in srgb, ${cor} 15%, transparent)` : undefined }}>
-                {nome.charAt(0)}
+                {nome.match(/\d+$/)?.[0] ?? nome.charAt(0)}
               </span>
             ))}
         </span>
