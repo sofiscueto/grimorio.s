@@ -555,6 +555,10 @@ export function slug(text: string) {
 const PATRONUS_IMAGES = new Set<string>([
   "aguia", "beija-flor", "borboleta", "cao", "cavalo", "cervo", "cisne", "coruja", "gato", "gato-azul-russo",
   "golfinho", "leao", "lebre", "lobo", "lontra", "raposa", "serpente", "urso",
+  "curiango", "deerhound", "doninha", "dragao", "egua", "elefante", "erumpente", "esquilo", "faisao", "falcao", "farosutil", "fenix",
+  "flamingo", "foca", "fox-terrier", "galgo",
+  "abraxano", "abutre", "albatroz", "andorinha", "baleia", "basset-hound", "beagle", "bloodhound", "bode", "borzoi", "bufalo", "bufo-real",
+  "camundongo", "cascavel", "castor", "chow-chow", "cobra-real", "coelho", "corca", "coruja-cinzenta", "coruja-das-neves", "corujinha-de-orelhas", "corvo",
 ]);
 const WAND_IMAGES = new Set<string>([
   "acacia", "azevinho", "carvalho", "castanheiro", "cedro", "cerejeira", "ebano", "espinheiro", "faia", "freixo", "macieira", "nogueira", "pinheiro",
