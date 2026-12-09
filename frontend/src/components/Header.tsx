@@ -132,7 +132,7 @@ export default function Header({ user }: { user: User | null }) {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={() => entrar(painel)}
-                className="absolute left-1/2 top-[calc(100%+1px)] w-[min(94vw,880px)] -translate-x-1/2 rounded-b-3xl border border-t-0 border-white/10 bg-[#0a0b1c]/95 p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
+                className="absolute left-1/2 top-[calc(100%+1px)] w-[min(94vw,880px)] -translate-x-1/2 rounded-b-3xl border border-t-0 border-white/10 bg-[#0a0b1c] p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
               >
                 {painel === "mundos" ? <PainelMundos atual={active?.href} /> : <PainelGuia />}
               </motion.div>
