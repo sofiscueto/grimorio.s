@@ -14,7 +14,7 @@ const HAR = "harry", AUD = "audrey", RED = "red", CHL = "chloe";
 const IMAGENS = new Set<string>(["mal", "evie", "jay", "carlos", "ben", "uma", "harry", "audrey", "red", "chloe"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/descendentes/${key}.png` : undefined);
 /** Recortes dos personagens (PNG sem fundo) em public/images/testes/descendentes/personagens/<key>.png. */
-const PERSONAGENS = new Set<string>(["chloe", "uma", "ben", "evie"]);
+const PERSONAGENS = new Set<string>(["chloe", "uma", "ben", "evie", "mal", "audrey", "harry", "carlos", "jay"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/descendentes/personagens/${key}.png` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
