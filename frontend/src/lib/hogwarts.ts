@@ -564,7 +564,7 @@ const PATRONUS_IMAGES = new Set<string>([
   "mamute", "marta", "martim-pescador", "mastim", "melro", "mocho-galego", "occami", "ocicat", "orangotango", "orca", "orix", "ourico", "pardal",
   "pavao", "pega", "pinguim", "piton", "pisco-de-peito-ruivo", "podengo-ibicenco", "porco-da-terra", "porco-espinho", "rato", "rinoceronte",
   "rottweiler", "runespoor", "salamandra", "salamandra-de-fogo", "salmao", "sao-bernardo", "tartaruga", "terra-nova", "testralio", "texugo",
-  "tigre", "toirao", "toupeira", "tubarao", "unicornio", "urso-polar", "westie",
+  "tigre", "toirao", "toupeira", "tubarao", "unicornio", "urso-polar", "westie", "morcego",
 ]);
 const WAND_IMAGES = new Set<string>([
   "acacia", "azevinho", "carvalho", "castanheiro", "cedro", "cerejeira", "ebano", "espinheiro", "faia", "freixo", "macieira", "nogueira", "pinheiro",
