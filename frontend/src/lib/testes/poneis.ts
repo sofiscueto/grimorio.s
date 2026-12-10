@@ -10,11 +10,11 @@ const TWI = "twilight", RAI = "rainbow", PIN = "pinkie", RAR = "rarity", APP = "
 
 /** Ilustrações já salvas em public/images/testes/poneis/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([
-  "applejack", "fluttershy", "rainbow", "rarity", "twilight",
+  "applejack", "fluttershy", "pinkie", "rainbow", "rarity", "twilight",
 ]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/poneis/${key}.webp` : undefined);
 /** Recortes dos personagens (sem fundo) em public/images/testes/poneis/personagens/<key>.webp. */
-const PERSONAGENS = new Set<string>(["fluttershy", "pinkie", "rainbow"]);
+const PERSONAGENS = new Set<string>(["applejack", "fluttershy", "pinkie", "rainbow", "rarity", "twilight"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/poneis/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({

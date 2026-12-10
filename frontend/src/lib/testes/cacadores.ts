@@ -10,7 +10,7 @@ const CAC = "cacador", FEI = "feiticeiro", LOB = "lobisomem", VAM = "vampiro", F
 
 /** Ilustrações já salvas em public/images/testes/cacadores/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([
-  "cacador", "feiticeiro", "lobisomem", "vampiro",
+  "cacador", "fada", "feiticeiro", "lobisomem", "vampiro",
 ]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/cacadores/${key}.webp` : undefined);
 
