@@ -10,8 +10,13 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const SUP = "superman", BAT = "batman", MAR = "maravilha", FLA = "flash", LAN = "lanterna", AQU = "aquaman", CIB = "ciborgue", CAC = "cacador";
 
 /** Ilustrações já salvas em public/images/testes/liga/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["superman", "batman", "maravilha", "flash", "lanterna", "aquaman", "ciborgue", "cacador"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/liga/${key}.png` : undefined);
+/** Recortes dos personagens em public/images/testes/liga/personagens/<key>.png. */
+const PERSONAGENS = new Set<string>(["superman", "batman", "maravilha", "flash", "lanterna", "aquaman", "ciborgue"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/liga/personagens/${key}.png` : undefined);
+/** Agachados ou de lado ficam pequenos no mesmo espaço: aumentam. */
+const ESCALA: Record<string, number> = { flash: 1.4, maravilha: 1.3 };
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -23,6 +28,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: SUP,
     imagem: imagem(SUP),
+    personagem: personagem(SUP),
+    personagemEscala: ESCALA[SUP],
     name: "Superman",
     sub: "A esperança em pessoa",
     emoji: "",
@@ -32,6 +39,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: BAT,
     imagem: imagem(BAT),
+    personagem: personagem(BAT),
+    personagemEscala: ESCALA[BAT],
     name: "Batman",
     sub: "O cavaleiro das trevas",
     emoji: "",
@@ -41,6 +50,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: MAR,
     imagem: imagem(MAR),
+    personagem: personagem(MAR),
+    personagemEscala: ESCALA[MAR],
     name: "Mulher-Maravilha",
     sub: "A guerreira da verdade e da compaixão",
     emoji: "",
@@ -50,6 +61,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: FLA,
     imagem: imagem(FLA),
+    personagem: personagem(FLA),
+    personagemEscala: ESCALA[FLA],
     name: "Flash",
     sub: "O mais rápido do mundo",
     emoji: "",
@@ -59,6 +72,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: LAN,
     imagem: imagem(LAN),
+    personagem: personagem(LAN),
+    personagemEscala: ESCALA[LAN],
     name: "Lanterna Verde",
     sub: "A força de vontade que vira luz",
     emoji: "",
@@ -68,6 +83,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: AQU,
     imagem: imagem(AQU),
+    personagem: personagem(AQU),
+    personagemEscala: ESCALA[AQU],
     name: "Aquaman",
     sub: "O rei entre dois mundos",
     emoji: "",
@@ -77,6 +94,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: CIB,
     imagem: imagem(CIB),
+    personagem: personagem(CIB),
+    personagemEscala: ESCALA[CIB],
     name: "Ciborgue",
     sub: "Metade máquina, inteiro coração",
     emoji: "",
@@ -86,6 +105,8 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   {
     key: CAC,
     imagem: imagem(CAC),
+    personagem: personagem(CAC),
+    personagemEscala: ESCALA[CAC],
     name: "Caçador de Marte",
     sub: "O coração que veio de longe",
     emoji: "",

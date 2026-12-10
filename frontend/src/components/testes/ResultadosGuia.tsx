@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { genderizeAmbos } from "@/lib/semideuses";
 import { resultadosDe, type TesteDef } from "@/lib/testes";
-import Simbolo from "./Simbolo";
+import Simbolo, { temPersonagem } from "./Simbolo";
 import GradeResultados from "./GradeResultados";
 
 /** Os resultados possíveis de um teste, cada um levando à página que explica o resultado. */
@@ -13,7 +13,7 @@ export default function ResultadosGuia({ def }: { def: TesteDef }) {
         <Link
           key={c.key}
           href={`/testes/${def.id}/${c.key}`}
-          className="rounded-2xl bg-glass px-4 py-5 text-center ring-1 ring-glass-line backdrop-blur-xl transition-transform hover:-translate-y-1"
+          className={`rounded-2xl bg-glass px-4 ${temPersonagem(c, 88) ? "pt-10" : "pt-5"} pb-5 text-center ring-1 ring-glass-line backdrop-blur-xl transition-transform hover:-translate-y-1`}
           style={{ boxShadow: `inset 0 3px 0 ${c.color}` }}
         >
           <Simbolo c={c} px={88} className="mx-auto block shadow-[0_10px_24px_-10px_rgb(0_0_0/0.8)]" semImagem="nada" />

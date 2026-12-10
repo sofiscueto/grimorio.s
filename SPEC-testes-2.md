@@ -36,6 +36,18 @@ Seguir os padrões que já existem (lib/testes/<id>.ts, TesteRunner, quiz_result
 | estetica | Qual sua estética | Estética | categorias | Dark Academia, Light Academia, Coquette, Cottagecore, Grunge, Y2K, Clean Girl, Fairycore, Old Money, Alt |
 | tarot | Carta do Tarot | Místico | categorias | Os 22 Arcanos Maiores (O Louco … O Mundo) |
 
+## Onda 1 — cálculos pela data de nascimento (não são testes de perguntas)
+Usam os dados de nascimento que as pessoas do caderno já têm no Astros. Ficam no grupo **Místico**, aparecem no perfil de cada pessoa e na turma (todo mundo lado a lado). Textos de significado escritos por nós.
+
+| id | Nome | Como calcular | Resultado |
+|---|---|---|---|
+| arcano | Arcano de nascimento | Somar todos os dígitos da data (dd/mm/aaaa) e reduzir somando os dígitos até dar entre 1 e 22 (22 = O Louco). | 1 dos 22 Arcanos Maiores. Usa as mesmas imagens do teste do Tarot. |
+| numerologia | Numerologia | **Caminho de vida:** reduzir dia, mês e ano separadamente e depois somar e reduzir até 1–9, mantendo 11, 22 e 33 (números mestres). **Expressão:** letras do nome completo pela tabela pitagórica (A, J, S = 1 … I, R = 9), somar e reduzir. **Alma:** só as vogais. **Personalidade:** só as consoantes. | 4 números com significado. Pedir "nome completo de nascimento" (campo opcional novo na pessoa); sem ele, mostrar só o Caminho de vida. |
+| chines | Astrologia chinesa | Animal pelo ano lunar: usar a data do Ano Novo Chinês de cada ano (quem nasceu antes dela é do ano anterior). Elemento pelo último dígito do ano lunar: 0–1 Metal, 2–3 Água, 4–5 Madeira, 6–7 Fogo, 8–9 Terra. | Animal + elemento (ex.: Cavalo de Fogo). 12 animais: Rato, Boi, Tigre, Coelho, Dragão, Serpente, Cavalo, Cabra, Macaco, Galo, Cão, Porco. |
+| horas | Horas e datas iguais | Página de consulta: a pessoa digita ou escolhe uma hora (11:11, 22:22, 12:21, 00:00…) ou uma data repetida (11/11, 12/12…) e vê o significado. Destacar no perfil se a data de nascimento tiver números repetidos ou espelhados. | Lista com as horas iguais (00:00 a 23:23), as espelhadas (01:10, 12:21…) e as datas iguais, cada uma com uma frase curta. |
+
+Obs.: o teste **tarot** (perguntas, "qual carta combina com você") continua na Onda 1. O **arcano** é diferente: sai da data de nascimento. Os dois usam as mesmas 22 imagens.
+
 ## Onda 2
 | id | Teste | Grupo | Formato | Resultados |
 |---|---|---|---|---|

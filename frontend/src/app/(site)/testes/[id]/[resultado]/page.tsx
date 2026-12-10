@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Simbolo, { SOBRA_PERSONAGEM, temPersonagem } from "@/components/testes/Simbolo";
 import GuiaPagina, { Bloco, Lado, Lista, NaTurma } from "@/components/guia/GuiaPagina";
 import { GUIA_TESTES } from "@/lib/guia/testes";
 import { turmaDoGuia } from "@/lib/guia/turma";
 import { genderizeAmbos } from "@/lib/semideuses";
-import { TESTES, categoriaDe, isTesteId, resultadosDe, type TesteResult } from "@/lib/testes";
+import { TESTES, categoriaDe, isTesteId, polosDoResultado, resultadosDe, type TesteResult } from "@/lib/testes";
 
 interface Props {
   params: Promise<{ id: string; resultado: string }>;
@@ -45,14 +46,20 @@ export default async function ResultadoPage({ params }: Props) {
           .map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: pct(r.result, resultado) }))
       : [];
 
-  const titulo = def.eixos ? `${c.key}` : c.name;
   return (
     <GuiaPagina
       voltar={{ href: `/testes/${id}`, texto: def.titulo }}
       eyebrow={`${def.titulo} · Resultados`}
-      titulo={titulo}
+      titulo={c.name}
       subtitulo={c.sub ? n(c.sub) : undefined}
       imagem={c.imagem}
+      visual={
+        temPersonagem(c, 176) ? (
+          <span className="flex-none" style={{ paddingTop: Math.round(176 * SOBRA_PERSONAGEM) }}>
+            <Simbolo c={c} px={176} className="shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]" />
+          </span>
+        ) : undefined
+      }
       cor={c.color}
       etiquetas={[def.pergunta]}
       anterior={{ href: `/testes/${id}/${anterior.key}`, texto: anterior.name }}
@@ -84,12 +91,9 @@ export default async function ResultadoPage({ params }: Props) {
         </Bloco>
       )}
       {def.eixos && (
-        <Bloco titulo="As quatro letras" cor={c.color}>
+        <Bloco titulo={def.eixos.length === 4 ? "As quatro letras" : "Os eixos"} cor={c.color}>
           <Lista
-            itens={c.key.split("").map((l) => {
-              const polo = categoriaDe(def, l);
-              return polo ? `${l}: ${polo.name}. ${n(polo.description)}` : l;
-            })}
+            itens={polosDoResultado(def, c.key).map((polo) => `${polo.sigla ?? polo.key}: ${polo.name}. ${n(polo.description)}`)}
             cor={c.color}
           />
         </Bloco>

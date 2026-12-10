@@ -6,20 +6,21 @@
  * - "categorias": cada opção soma peso para uma ou mais categorias (como a Seleção de Hogwarts).
  * - "pares": duas opções de categorias diferentes, frente a frente (Linguagem do amor).
  * - "escala": frase em primeira pessoa com uma escala de 5 pontos (como o Meio-Sangue).
+ * - "eixos": situações em que cada opção puxa para um lado de um eixo; o resultado junta os eixos (Alinhamento moral).
  */
 
 import type { Gender } from "@/lib/semideuses";
 
 /** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
-export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham"] as const;
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot"] as const;
 export type TesteId = (typeof TESTE_IDS)[number];
 
 export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);
 
-export type Formato = "categorias" | "pares" | "escala";
+export type Formato = "categorias" | "pares" | "escala" | "eixos";
 
-/** Onde o teste aparece no catálogo: universos de fandom ou testes de personalidade. */
-export type Grupo = "universo" | "personalidade";
+/** Onde o teste aparece no catálogo (os títulos ficam em GRUPOS, lib/catalogo.ts). */
+export type Grupo = "universo" | "personalidade" | "esportes" | "emocoes" | "estetica" | "mistico";
 
 export interface Categoria {
   key: string;
@@ -29,6 +30,12 @@ export interface Categoria {
   emoji: string;
   /** Ilustração do resultado (aparece no lugar do emoji, num círculo). */
   imagem?: string;
+  /** Recorte do personagem (PNG sem fundo), que aparece na frente da ilustração quando ela é grande. */
+  personagem?: string;
+  /** Aumenta o recorte (ex.: 1.4 para quem está agachado ou de lado, que fica pequeno no mesmo espaço). */
+  personagemEscala?: number;
+  /** Sem ilustração, aparece no lugar da inicial (ex.: o número romano de uma carta, a letra de um polo). */
+  sigla?: string;
   color: string;
   /** Pode ter marcas de gênero ({a}, [a|o|e]), ajustadas com genderize. */
   description: string;
@@ -76,8 +83,12 @@ export interface TesteDef {
   categorias: Categoria[];
   /** Resultados que não são uma categoria pontuada (ex.: "Avatar", os 16 tipos do MBTI). */
   especiais?: Categoria[];
-  /** Testes de escala com dois polos por eixo (MBTI): o resultado mostra uma barra por eixo. */
+  /** Testes com dois polos por eixo (MBTI, Alinhamento): o resultado mostra uma barra por eixo. */
   eixos?: [string, string][];
+  /** Eixos com meio-termo (Alinhamento): a categoria do meio de cada eixo, na mesma ordem de `eixos`. */
+  meios?: string[];
+  /** Os polos (ou meios) de um resultado, um por eixo. Sem isso, cada letra do resultado é um polo (MBTI). */
+  polosDe?: (resultado: string) => string[];
   /** Segunda parte do aviso de fã (depois de "Projeto de fã, feito por diversão e sem fins comerciais."). */
   aviso: string;
   montar: (rand?: () => number) => Pergunta[];
@@ -134,6 +145,12 @@ export const ESCALA = [
 /** Opções de uma frase de escala: concordar soma para `chave`; itens invertidos (sinal -1) tiram. */
 export const opcoesEscala = (chave: string, sinal: 1 | -1 = 1): Opcao[] =>
   ESCALA.map((e) => ({ label: e.label, pesos: { [chave]: e.value * sinal } }));
+
+/** Os polos de um resultado de um teste com eixos, um por eixo (ex.: "INTJ" → I, N, T, J). */
+export function polosDoResultado(def: TesteDef, key: string): Categoria[] {
+  const keys = def.polosDe ? def.polosDe(key) : key.split("");
+  return keys.map((k) => categoriaDe(def, k)).filter((c): c is Categoria => !!c);
+}
 
 /** Resultados "entre dois" (ex.: Divergente entre Abnegação e Audácia), guardados em extra.entre como "a,b". */
 export function entreDe(def: TesteDef, r: TesteResult): Categoria[] {

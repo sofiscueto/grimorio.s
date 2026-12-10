@@ -15,6 +15,8 @@ export interface Person {
   name: string;
   relation: string | null;
   birth_info: string | null;
+  /** Nome completo de nascimento (opcional), para a Numerologia. */
+  birth_name: string | null;
   placements: Placements;
 }
 
@@ -22,6 +24,7 @@ export interface PersonInput {
   name: string;
   relation: string;
   birth_info: string;
+  birth_name: string;
   placements: Placements;
 }
 

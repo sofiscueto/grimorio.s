@@ -5,14 +5,14 @@ import { CATALOGO, GRUPOS, type ItemCatalogo } from "@/lib/catalogo";
 import { SectionTitle } from "./Ornament";
 
 /**
- * Tudo o que tem no Grimório num lugar só, em dois grupos (Universos e Personalidade).
+ * Tudo o que tem no Grimório num lugar só, separado nos grupos do catálogo (os grupos ainda sem nada não aparecem).
  * Os mundos principais aparecem com a imagem do cenário; os testes, com a cor de cada um.
  * `rodape` troca o texto de baixo de cada cartão (ex.: "2 de 5 já fizeram").
  */
 export default function Catalogo({ rodape }: { rodape?: (item: ItemCatalogo) => string | undefined }) {
   return (
     <div className="grid gap-16">
-      {GRUPOS.map((g) => (
+      {GRUPOS.filter((g) => CATALOGO.some((item) => item.grupo === g.key)).map((g) => (
         <section key={g.key} id={g.key}>
           <SectionTitle title={g.titulo} subtitle={g.subtitulo} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -29,7 +29,7 @@ export default function Catalogo({ rodape }: { rodape?: (item: ItemCatalogo) => 
 function CatalogoCard({ item, rodape }: { item: ItemCatalogo; rodape?: string }) {
   const footer = (
     <p className="relative mt-5 flex items-center justify-between gap-3 text-sm">
-      <span className={item.imagem ? "text-white/70" : "text-mute"}>{rodape ?? (item.href.startsWith("/testes/") ? "Fazer o teste" : `Entrar em ${item.titulo}`)}</span>
+      <span className={item.imagem ? "text-white/70" : "text-mute"}>{rodape ?? item.acao ?? (item.href.startsWith("/testes/") ? "Fazer o teste" : `Entrar em ${item.titulo}`)}</span>
       <ArrowRight className="h-4 w-4 flex-none transition-transform group-hover:translate-x-1" style={{ color: item.cor }} />
     </p>
   );

@@ -45,6 +45,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
   const [name, setName] = useState(person?.name ?? "");
   const [relation, setRelation] = useState(person?.relation ?? "");
   const [birth, setBirth] = useState(person?.birth_info ?? "");
+  const [birthName, setBirthName] = useState(person?.birth_name ?? "");
   const [rows, setRows] = useState<Rows>(() => toRows(person?.placements ?? {}));
   const [busy, setBusy] = useState(false);
   const [importing, setImporting] = useState(false);
@@ -90,7 +91,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
     }
     setBusy(true);
     try {
-      await onSave({ name, relation, birth_info: birth, placements: toPlacements(rows) });
+      await onSave({ name, relation, birth_info: birth, birth_name: birthName, placements: toPlacements(rows) });
     } catch (error) {
       toast("error", "Não deu para salvar", errorText(error));
       setBusy(false);
@@ -136,7 +137,11 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
             </label>
             <label className="grid gap-1.5">
               <span className="text-[13px] text-mute">Nascimento (data, hora e cidade)</span>
-              <input value={birth} onChange={(e) => setBirth(e.target.value)} maxLength={160} autoComplete="off" className={field} />
+              <input value={birth} onChange={(e) => setBirth(e.target.value)} maxLength={160} autoComplete="off" placeholder="12/03/1998, 14:30, São Paulo" className={field} />
+            </label>
+            <label className="grid gap-1.5 sm:col-span-2">
+              <span className="text-[13px] text-mute">Nome completo de nascimento (opcional, para a Numerologia)</span>
+              <input value={birthName} onChange={(e) => setBirthName(e.target.value)} maxLength={160} autoComplete="off" className={field} />
             </label>
           </div>
 

@@ -10,8 +10,13 @@ em vários universos:
 - **Meio-Sangue**: um teste de personalidade para descobrir o parente divino no universo de Percy Jackson, com
   516 frases em primeira pessoa, modo rápido ou "método dos três pontos", desempate e a turma dividida nos chalés.
 - **Testes** (`/testes`): outros universos (Nárnia, Avatar, Tinker Bell, Jogos Vorazes, Divergente, Senhor dos Anéis, Winx,
-  Caçadores de Sombras, My Little Pony, Pokémon, Descendentes, Crepúsculo, Monster High, Marvel: Vingadores e X-Men, DC: Liga da Justiça e Vilões de Gotham) e testes de personalidade
-  (MBTI, Linguagem do amor, Dere, Eneagrama, Temperamentos, Emoções), todos com a turma lado a lado.
+  Caçadores de Sombras, My Little Pony, Pokémon, Descendentes, Crepúsculo, Monster High, Marvel: Vingadores e X-Men, DC: Liga da Justiça e Vilões de Gotham, Stranger Things,
+  The Vampire Diaries, The Originals, Bridgerton, Princesas Disney, Sanrio, FNAF), testes de personalidade
+  (MBTI, Linguagem do amor, Dere, Eneagrama, Temperamentos, Emoções, Alinhamento moral), Estética e Carta do Tarot,
+  todos com a turma lado a lado.
+- **Místico** (`/mistico/...`): Arcano de nascimento, Numerologia, Astrologia chinesa e Horas iguais, calculados
+  na hora pela data de nascimento de cada pessoa (e pelo nome completo de nascimento, na Numerologia). Aparecem
+  também no perfil de cada pessoa, no Astros.
 
 A página inicial e a apresentação de cada mundo e teste são abertas a qualquer visitante. Para fazer os testes, cada
 pessoa cria a **sua conta** e monta o próprio caderno: as pessoas, leituras e resultados de uma conta não aparecem

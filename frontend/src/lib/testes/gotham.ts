@@ -11,8 +11,13 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const COR = "coringa", ARL = "arlequina", HER = "hera", GAT = "gata", CHA = "charada", PIN = "pinguim", DUA = "duas-caras", ESP = "espantalho";
 
 /** Ilustrações já salvas em public/images/testes/gotham/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["coringa", "arlequina", "hera", "gata", "charada", "pinguim", "duas-caras", "espantalho"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/gotham/${key}.png` : undefined);
+/** Recortes dos personagens em public/images/testes/gotham/personagens/<key>.png. */
+const PERSONAGENS = new Set<string>(["coringa", "arlequina", "gata", "charada", "pinguim", "duas-caras", "espantalho"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/gotham/personagens/${key}.png` : undefined);
+/** Agachados ficam pequenos no mesmo espaço: aumentam. */
+const ESCALA: Record<string, number> = { gata: 1.35 };
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -24,6 +29,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: COR,
     imagem: imagem(COR),
+    personagem: personagem(COR),
+    personagemEscala: ESCALA[COR],
     name: "Coringa",
     sub: "O caos que dá risada",
     emoji: "",
@@ -33,6 +40,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: ARL,
     imagem: imagem(ARL),
+    personagem: personagem(ARL),
+    personagemEscala: ESCALA[ARL],
     name: "Arlequina",
     sub: "O caos com coração",
     emoji: "",
@@ -42,6 +51,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: HER,
     imagem: imagem(HER),
+    personagem: personagem(HER),
+    personagemEscala: ESCALA[HER],
     name: "Hera Venenosa",
     sub: "A natureza que se defende",
     emoji: "",
@@ -51,6 +62,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: GAT,
     imagem: imagem(GAT),
+    personagem: personagem(GAT),
+    personagemEscala: ESCALA[GAT],
     name: "Mulher-Gato",
     sub: "A ladra elegante de coração dividido",
     emoji: "",
@@ -60,6 +73,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: CHA,
     imagem: imagem(CHA),
+    personagem: personagem(CHA),
+    personagemEscala: ESCALA[CHA],
     name: "Charada",
     sub: "A mente que adora um enigma",
     emoji: "",
@@ -69,6 +84,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: PIN,
     imagem: imagem(PIN),
+    personagem: personagem(PIN),
+    personagemEscala: ESCALA[PIN],
     name: "Pinguim",
     sub: "O negociante que sempre sai ganhando",
     emoji: "",
@@ -78,6 +95,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: DUA,
     imagem: imagem(DUA),
+    personagem: personagem(DUA),
+    personagemEscala: ESCALA[DUA],
     name: "Duas-Caras",
     sub: "Dois lados de uma mesma moeda",
     emoji: "",
@@ -87,6 +106,8 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
     key: ESP,
     imagem: imagem(ESP),
+    personagem: personagem(ESP),
+    personagemEscala: ESCALA[ESP],
     name: "Espantalho",
     sub: "O estudioso dos medos",
     emoji: "",

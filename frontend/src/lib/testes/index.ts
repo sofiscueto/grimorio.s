@@ -28,6 +28,16 @@ import { VINGADORES } from "./vingadores";
 import { XMEN } from "./xmen";
 import { LIGA } from "./liga";
 import { GOTHAM } from "./gotham";
+import { STRANGER } from "./stranger";
+import { TVD } from "./tvd";
+import { ORIGINALS } from "./originals";
+import { BRIDGERTON } from "./bridgerton";
+import { DISNEY } from "./disney";
+import { SANRIO } from "./sanrio";
+import { FNAF } from "./fnaf";
+import { ALINHAMENTO } from "./alinhamento";
+import { ESTETICA } from "./estetica";
+import { TAROT } from "./tarot";
 
 export * from "./comum";
 
@@ -49,12 +59,22 @@ export const TESTES: Record<TesteId, TesteDef> = {
   xmen: XMEN,
   liga: LIGA,
   gotham: GOTHAM,
+  stranger: STRANGER,
+  tvd: TVD,
+  originals: ORIGINALS,
+  bridgerton: BRIDGERTON,
+  disney: DISNEY,
+  sanrio: SANRIO,
+  fnaf: FNAF,
   mbti: MBTI,
   amor: AMOR,
   dere: DERE,
   eneagrama: ENEAGRAMA,
   temperamentos: TEMPERAMENTOS,
   emocoes: EMOCOES,
+  alinhamento: ALINHAMENTO,
+  estetica: ESTETICA,
+  tarot: TAROT,
 };
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);
@@ -84,6 +104,10 @@ export const CAPAS: Partial<Record<TesteId, Capa>> = {
   monster: { desktop: "/images/testes/monster-bg.png", mobile: "/images/testes/monster-bg-mobile.png" },
   temperamentos: { desktop: "/images/testes/temperamentos-bg.png", mobile: "/images/testes/temperamentos-bg-mobile.png" },
   emocoes: { desktop: "/images/testes/emocoes-bg.png", mobile: "/images/testes/emocoes-bg-mobile.png" },
+  vingadores: { desktop: "/images/testes/vingadores-bg.png", mobile: "/images/testes/vingadores-bg-mobile.png" },
+  xmen: { desktop: "/images/testes/xmen-bg.png", mobile: "/images/testes/xmen-bg-mobile.png" },
+  liga: { desktop: "/images/testes/liga-bg.png", mobile: "/images/testes/liga-bg-mobile.png" },
+  gotham: { desktop: "/images/testes/gotham-bg.png", mobile: "/images/testes/gotham-bg-mobile.png" },
 };
 
 /** Primeira parte do aviso de fã, igual ao README. */

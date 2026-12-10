@@ -33,6 +33,7 @@ function toPayload(input: PersonInput) {
     name: input.name.trim(),
     relation: input.relation.trim() || null,
     birth_info: input.birth_info.trim() || null,
+    birth_name: input.birth_name.trim() || null,
     placements: input.placements,
   };
 }

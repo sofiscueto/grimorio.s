@@ -9,7 +9,7 @@ function toPerson(row: PersonRow, placementRows: PlacementRow[]): Person {
   for (const p of placementRows) {
     placements[p.point] = { sign: p.sign, degree: p.degree, retrograde: Boolean(p.retrograde) };
   }
-  return { id: row.id, name: row.name, relation: row.relation, birth_info: row.birth_info, placements };
+  return { id: row.id, name: row.name, relation: row.relation, birth_info: row.birth_info, birth_name: row.birth_name, placements };
 }
 
 /** Pessoas da conta, na ordem em que foram adicionadas. */
@@ -56,6 +56,7 @@ export async function createPerson(userId: number, input: PersonInput): Promise<
       name: input.name,
       relation: input.relation,
       birth_info: input.birth_info,
+      birth_name: input.birth_name,
       sort_order: (last?.max ?? -1) + 1,
     });
     await replacePlacements(trx, newId, input.placements);
@@ -67,7 +68,7 @@ export async function createPerson(userId: number, input: PersonInput): Promise<
 export async function updatePerson(id: number, userId: number, input: PersonInput): Promise<Person> {
   await db.transaction(async (trx) => {
     await assertOwner(id, userId, trx);
-    await trx("people").where({ id }).update({ name: input.name, relation: input.relation, birth_info: input.birth_info });
+    await trx("people").where({ id }).update({ name: input.name, relation: input.relation, birth_info: input.birth_info, birth_name: input.birth_name });
     await replacePlacements(trx, id, input.placements);
   });
   return getPerson(id, userId);

@@ -1,10 +1,11 @@
 /**
- * Catálogo do Grimório: os mundos principais (Astros, Hogwarts, Meio-Sangue) e todos os testes juntos,
- * separados em "Universos" (fandoms) e "Personalidade". Usado pela página inicial e por /testes.
+ * Catálogo do Grimório: os mundos principais (Astros, Hogwarts, Meio-Sangue), todos os testes e os cálculos
+ * do grupo Místico, separados nos grupos de GRUPOS. Usado pela página inicial e por /testes.
  */
 
 import type { QuizKind } from "@/types";
 import { MUNDO_BY_KEY } from "./mundos";
+import { MISTICOS_LISTA } from "./mistico";
 import { CAPAS, TESTES_LISTA, type Grupo } from "./testes";
 
 export interface ItemCatalogo {
@@ -20,6 +21,8 @@ export interface ItemCatalogo {
   imagem?: string;
   /** Teste guardado no backend (para contar quantos da turma já fizeram). */
   quiz?: QuizKind;
+  /** Texto do rodapé do cartão, quando não é "Fazer o teste" nem "Entrar em…". */
+  acao?: string;
 }
 
 const mundo = (key: "astros" | "hogwarts" | "meio", grupo: Grupo, emoji: string, quiz?: QuizKind): ItemCatalogo => {
@@ -43,9 +46,24 @@ export const CATALOGO: ItemCatalogo[] = [
     imagem: CAPAS[t.id]?.desktop ?? CAPAS[t.id]?.mobile,
     quiz: t.id,
   })),
+  ...MISTICOS_LISTA.map((m) => ({
+    key: m.id,
+    href: `/mistico/${m.id}`,
+    titulo: m.titulo,
+    pergunta: m.pergunta,
+    descricao: m.descricao,
+    emoji: "",
+    cor: m.cor,
+    grupo: "mistico" as Grupo,
+    acao: m.acao,
+  })),
 ];
 
 export const GRUPOS: { key: Grupo; titulo: string; subtitulo: string }[] = [
   { key: "universo", titulo: "Universos", subtitulo: "Quem você seria nos seus fandoms favoritos: casas, facções, distritos, elementos e muito mais." },
   { key: "personalidade", titulo: "Personalidade", subtitulo: "Mapa astral e testes para se conhecer melhor e entender a turma." },
+  { key: "esportes", titulo: "Esportes", subtitulo: "Qual time combina com o seu jeito (sem precisar trocar de torcida)." },
+  { key: "emocoes", titulo: "Emoções e relações", subtitulo: "Testes só para diversão sobre como você sente, ama e convive. Não são diagnóstico." },
+  { key: "estetica", titulo: "Estética", subtitulo: "O estilo, as cores e o clima que combinam com você." },
+  { key: "mistico", titulo: "Místico", subtitulo: "Tarot, numerologia, horóscopo chinês e horas iguais: o que a sua data de nascimento (e o seu jeito) diz." },
 ];

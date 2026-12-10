@@ -1,18 +1,45 @@
 import Image from "next/image";
 import type { Categoria } from "@/lib/testes";
 
+/** A partir deste tamanho, o recorte do personagem aparece na frente da ilustração. */
+const PX_PERSONAGEM = 64;
+
+/** Quanto o personagem sobe acima do topo do medalhão, em fração do tamanho: quem usa reserva esse espaço em cima. */
+export const SOBRA_PERSONAGEM = 0.2;
+
+/** O personagem aparece neste tamanho? */
+export const temPersonagem = (c: Categoria, px: number) => !!(c.imagem && c.personagem && px >= PX_PERSONAGEM);
+
 /**
  * O símbolo de um resultado: a ilustração redonda da categoria. O site não usa emoji:
- * sem ilustração, mostra a inicial do nome na cor da categoria (`inicial`) ou nada (`nada`, quando o nome já aparece ao lado).
+ * sem ilustração, mostra a sigla (ou a inicial do nome) na cor da categoria (`inicial`) ou nada (`nada`, quando o nome já aparece ao lado).
+ * Com recorte do personagem e tamanho grande, o personagem fica à direita, na frente só da borda do medalhão, para não esconder a ilustração.
  */
 export default function Simbolo({ c, px, className = "", semImagem = "inicial" }: { c: Categoria; px: number; className?: string; semImagem?: "inicial" | "nada" }) {
+  if (c.imagem && temPersonagem(c, px)) {
+    const escala = c.personagemEscala ?? 1;
+    const alto = Math.round(px * (1 + SOBRA_PERSONAGEM + 0.06) * escala);
+    const largo = Math.round(px * 0.85 * escala);
+    const inicio = Math.round(px * 0.74);
+    // o conjunto ocupa a largura do medalhão mais a do personagem: centralizado, nada sai pela borda do cartão
+    const sombra = className.split(" ").filter((k) => k.startsWith("shadow-")).join(" ");
+    const resto = className.split(" ").filter((k) => !k.startsWith("shadow-")).join(" ");
+    return (
+      <span className={`relative inline-block flex-none ${resto}`} style={{ width: inicio + largo, height: px }}>
+        <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${sombra}`} style={{ width: px, height: px }} />
+        <span className="pointer-events-none absolute" style={{ width: largo, height: alto, left: inicio, bottom: -Math.round(px * 0.06) }}>
+          <Image src={c.personagem!} alt="" fill sizes={`${largo}px`} className="object-contain object-left-bottom drop-shadow-[0_10px_14px_rgb(0_0_0/0.7)]" />
+        </span>
+      </span>
+    );
+  }
   if (c.imagem) {
     return <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${className}`} style={{ width: px, height: px }} />;
   }
   if (semImagem === "nada") return null;
   return (
-    <span aria-hidden className={`font-serif font-semibold leading-none ${className}`} style={{ color: c.color, fontSize: Math.round(px * 0.5) }}>
-      {c.name.match(/\d+$/)?.[0] ?? c.name.charAt(0)}
+    <span aria-hidden className={`font-serif font-semibold leading-none ${className}`} style={{ color: c.color, fontSize: Math.round(px * (c.sigla && c.sigla.length > 2 ? 0.34 : 0.5)) }}>
+      {c.sigla ?? c.name.match(/\d+$/)?.[0] ?? c.name.charAt(0)}
     </span>
   );
 }

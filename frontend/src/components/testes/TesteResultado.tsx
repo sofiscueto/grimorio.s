@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Loader2, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
 import type { Person } from "@/types";
 import { genderize, type Gender } from "@/lib/semideuses";
-import { categoriaDe, entreDe, type TesteDef, type TesteResult } from "@/lib/testes";
-import Simbolo from "./Simbolo";
+import { categoriaDe, entreDe, polosDoResultado, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
+import Simbolo, { temPersonagem } from "./Simbolo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -25,6 +25,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
   const main = categoriaDe(def, result.result);
   const second = categoriaDe(def, result.second);
   const entre = entreDe(def, result);
+  const polos = def.eixos ? polosDoResultado(def, result.result) : [];
   const isEspecial = !!def.especiais?.some((c) => c.key === result.result);
   const gender = (result.extra?.genero as Gender | undefined) ?? "f";
   const g = (text: string) => genderize(text, gender);
@@ -52,8 +53,12 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
           initial={{ scale: 0.4, opacity: 0, rotate: -10 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 140, damping: 12 }}
-          className="relative mx-auto mt-4 flex h-28 w-28 items-center justify-center rounded-full text-6xl"
-          style={{ background: `${main.color}22`, boxShadow: `inset 0 0 0 2px ${main.color}66` }}
+          className={
+            temPersonagem(main, 112)
+              ? "relative mx-auto mt-10 flex justify-center"
+              : "relative mx-auto mt-4 flex h-28 w-28 items-center justify-center rounded-full text-6xl"
+          }
+          style={temPersonagem(main, 112) ? undefined : { background: `${main.color}22`, boxShadow: `inset 0 0 0 2px ${main.color}66` }}
         >
           <Simbolo c={main} px={112} className="animate-bob motion-reduce:animate-none" />
         </motion.div>
@@ -134,12 +139,14 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
 
       {/* Porcentagens */}
       <div className="rounded-[28px] bg-glass p-6 ring-1 ring-glass-line backdrop-blur-xl sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">{def.eixos ? "Os quatro eixos" : "Como ficou cada um"}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">{def.eixos ? `Os ${NUMEROS[def.eixos.length] ?? def.eixos.length} eixos` : "Como ficou cada um"}</p>
         {def.eixos ? (
           <div className="mt-6 grid gap-6">
-            {def.eixos.map(([a, b], i) => (
-              <Eixo key={a} a={categoriaDe(def, a)!} b={categoriaDe(def, b)!} pctA={result.scores[a] ?? 50} delay={i * 0.08} g={g} />
-            ))}
+            {def.eixos.map(([a, b], i) => {
+              // eixo com meio-termo (Alinhamento): quem caiu no meio vê o meio, não o lado mais forte
+              const meio = def.meios?.[i] && polos[i]?.key === def.meios[i] ? polos[i] : undefined;
+              return <Eixo key={a} a={categoriaDe(def, a)!} b={categoriaDe(def, b)!} meio={meio} pctA={result.scores[a] ?? 50} delay={i * 0.08} g={g} />;
+            })}
           </div>
         ) : (
           <ul className="mt-5 grid gap-3.5">
@@ -169,17 +176,21 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
   );
 }
 
-/** Barra de um eixo com dois polos (ex.: Extroversão × Introversão). */
-function Eixo({ a, b, pctA, delay, g }: { a: { key: string; name: string; color: string; description: string }; b: typeof a; pctA: number; delay: number; g: (t: string) => string }) {
-  const winner = pctA >= 50 ? a : b;
+const NUMEROS: Record<number, string> = { 2: "dois", 3: "três", 4: "quatro" };
+
+/** Barra de um eixo com dois polos (ex.: Extroversão × Introversão). Com `meio`, a pessoa ficou no meio-termo do eixo. */
+function Eixo({ a, b, meio, pctA, delay, g }: { a: Categoria; b: Categoria; meio?: Categoria; pctA: number; delay: number; g: (t: string) => string }) {
+  const winner = meio ?? (pctA >= 50 ? a : b);
+  const ladoA = !meio && pctA >= 50, ladoB = !meio && pctA < 50;
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className={pctA >= 50 ? "font-semibold text-ink" : "text-mute"}>
-          <span className="font-serif text-lg font-semibold" style={{ color: a.color }}>{a.key}</span> {a.name} · {pctA}%
+        <span className={ladoA ? "font-semibold text-ink" : "text-mute"}>
+          <span className="font-serif text-lg font-semibold" style={{ color: a.color }}>{a.sigla ?? a.key}</span> {a.name} · {pctA}%
         </span>
-        <span className={pctA < 50 ? "font-semibold text-ink" : "text-mute"}>
-          {100 - pctA}% · {b.name} <span className="font-serif text-lg font-semibold" style={{ color: b.color }}>{b.key}</span>
+        {meio && <span className="font-semibold text-ink">{meio.name}</span>}
+        <span className={ladoB ? "font-semibold text-ink" : "text-mute"}>
+          {100 - pctA}% · {b.name} <span className="font-serif text-lg font-semibold" style={{ color: b.color }}>{b.sigla ?? b.key}</span>
         </span>
       </div>
       <div className="relative mt-1.5 flex h-2.5 overflow-hidden rounded-full bg-surface-2">

@@ -1,3 +1,4 @@
+import Simbolo, { SOBRA_PERSONAGEM, temPersonagem } from "@/components/testes/Simbolo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -154,8 +155,25 @@ export default function GuiaPage() {
                   </div>
                   <div className="px-3 pb-5 sm:px-5">
                     <GradeLadrilhos>
-                      {resultadosDe(t).map((c) => (
-                        <Ladrilho key={c.key} href={`/testes/${t.id}/${c.key}`} imagem={c.imagem} nome={c.name} sub={c.sub ? genderizeAmbos(c.sub) : undefined} cor={c.color} />
+                      {resultadosDe(t).map((c, _, todos) => (
+                        <Ladrilho
+                          key={c.key}
+                          href={`/testes/${t.id}/${c.key}`}
+                          imagem={c.imagem}
+                          nome={c.name}
+                          sub={c.sub ? genderizeAmbos(c.sub) : undefined}
+                          cor={c.color}
+                          // com recorte do personagem: o mesmo medalhão com o personagem ao lado que aparece dentro do teste
+                          destaque={
+                            temPersonagem(c, 88) ? (
+                              <span className="block flex-none" style={{ paddingTop: Math.round(88 * SOBRA_PERSONAGEM) }}>
+                                <Simbolo c={c} px={88} />
+                              </span>
+                            ) : undefined
+                          }
+                          // 8 ou 16 resultados: de 4 em 4, para não sobrar linha quebrada
+                          largura={todos.length > 6 && todos.length % 4 === 0 && todos.length % 6 !== 0 ? "quatro" : "normal"}
+                        />
                       ))}
                     </GradeLadrilhos>
                     <div className="mt-4 text-center">

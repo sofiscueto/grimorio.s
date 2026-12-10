@@ -40,6 +40,8 @@ const LARGURAS = {
   normal: "w-[calc((100%-1.5rem)/3)] sm:w-[calc((100%-2.25rem)/4)] lg:w-[calc((100%-3.75rem)/6)]",
   // 2 por linha no celular, 4 no computador (cartões com mais texto)
   largo: "w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]",
+  // 2 por linha no celular, 4 do tablet em diante (8 ou 16 itens fecham as linhas certinho)
+  quatro: "w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-2.25rem)/4)]",
 };
 
 export function GradeLadrilhos({ children }: { children: ReactNode }) {
@@ -55,6 +57,7 @@ export function Ladrilho({
   href,
   imagem,
   visual,
+  destaque,
   nome,
   sub,
   cor,
@@ -65,6 +68,8 @@ export function Ladrilho({
   href: string;
   imagem?: string | null;
   visual?: ReactNode;
+  /** Substitui a moldura inteira (ex.: medalhão com o personagem ao lado, que é mais largo que o quadrado). */
+  destaque?: ReactNode;
   nome: string;
   sub?: string;
   cor?: string;
@@ -81,7 +86,8 @@ export function Ladrilho({
         className="group flex h-full flex-col items-center rounded-2xl bg-glass px-2 pb-3 pt-4 text-center ring-1 ring-glass-line backdrop-blur-xl transition-[transform,box-shadow] duration-300 hover:-translate-y-1"
         style={cor ? { boxShadow: `inset 0 -2px 0 ${cor}` } : undefined}
       >
-        <span className={`relative block aspect-square w-[68%] max-w-24 flex-none ${moldura}`}>
+        {destaque ?? (
+          <span className={`relative block aspect-square w-[68%] max-w-24 flex-none ${moldura}`}>
           {visual ??
             (imagem ? (
               <Image
@@ -96,7 +102,8 @@ export function Ladrilho({
                 {nome.match(/\d+$/)?.[0] ?? nome.charAt(0)}
               </span>
             ))}
-        </span>
+          </span>
+        )}
         <span className={`mt-2.5 block ${fonteNome} text-[15px] font-semibold leading-tight text-ink sm:text-base`}>{nome}</span>
         {sub && <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-mute sm:text-xs">{sub}</span>}
       </Link>

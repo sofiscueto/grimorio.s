@@ -10,6 +10,7 @@ const FORMATOS: Record<TesteDef["formato"], string> = {
   categorias: "Escolha a opção que mais combina com você",
   pares: "Duas opções por vez: escolha a que mais tem a ver com você",
   escala: "Diga o quanto concorda com cada frase",
+  eixos: "Escolha o que você faria em cada situação",
 };
 
 /** Apresentação de um teste para visitantes: como funciona, os resultados possíveis e o convite para entrar. */

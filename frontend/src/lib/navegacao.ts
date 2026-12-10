@@ -33,10 +33,17 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Descendentes", href: "/testes/descendentes", sub: "Qual descendente você seria?", cor: "#8e3fbf", imagem: "/images/testes/descendentes-bg.png" },
       { titulo: "Crepúsculo", href: "/testes/crepusculo", sub: "Quem você seria em Crepúsculo?", cor: "#8b1a2b", imagem: "/images/testes/crepusculo-bg.png" },
       { titulo: "Monster High", href: "/testes/monster", sub: "Qual monstro de Monster High você seria?", cor: "#d6297a", imagem: "/images/testes/monster-bg.png" },
-      { titulo: "Marvel: Vingadores", href: "/testes/vingadores", sub: "Qual Vingador você seria?", cor: "#e23636" },
-      { titulo: "Marvel: X-Men", href: "/testes/xmen", sub: "Qual X-Men você seria?", cor: "#e0b020" },
-      { titulo: "DC: Liga da Justiça", href: "/testes/liga", sub: "Qual herói da Liga da Justiça você seria?", cor: "#0476f2" },
-      { titulo: "DC: Vilões de Gotham", href: "/testes/gotham", sub: "Qual vilão de Gotham você seria?", cor: "#6a3fa0" },
+      { titulo: "Marvel: Vingadores", href: "/testes/vingadores", sub: "Qual Vingador você seria?", cor: "#e23636", imagem: "/images/testes/vingadores-bg.png" },
+      { titulo: "Marvel: X-Men", href: "/testes/xmen", sub: "Qual X-Men você seria?", cor: "#e0b020", imagem: "/images/testes/xmen-bg.png" },
+      { titulo: "DC: Liga da Justiça", href: "/testes/liga", sub: "Qual herói da Liga da Justiça você seria?", cor: "#0476f2", imagem: "/images/testes/liga-bg.png" },
+      { titulo: "DC: Vilões de Gotham", href: "/testes/gotham", sub: "Qual vilão de Gotham você seria?", cor: "#6a3fa0", imagem: "/images/testes/gotham-bg.png" },
+      { titulo: "Stranger Things", href: "/testes/stranger", sub: "Quem você seria em Stranger Things?", cor: "#d62f2f" },
+      { titulo: "The Vampire Diaries", href: "/testes/tvd", sub: "Quem você seria em Mystic Falls?", cor: "#8b1a2b" },
+      { titulo: "The Originals", href: "/testes/originals", sub: "Quem você seria em Nova Orleans?", cor: "#7a1c2e" },
+      { titulo: "Bridgerton", href: "/testes/bridgerton", sub: "Quem você seria em Bridgerton?", cor: "#5b7fc7" },
+      { titulo: "Princesas Disney", href: "/testes/disney", sub: "Qual princesa Disney você seria?", cor: "#d65fa0" },
+      { titulo: "Sanrio", href: "/testes/sanrio", sub: "Qual personagem da Sanrio você seria?", cor: "#f06292" },
+      { titulo: "FNAF", href: "/testes/fnaf", sub: "Qual animatrônico você seria?", cor: "#8b5a2b" },
     ],
   },
   {
@@ -49,7 +56,22 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Eneagrama", href: "/testes/eneagrama", sub: "Qual é o seu tipo no Eneagrama?", cor: "#3aa89a", imagem: "/images/testes/eneagrama-bg.png" },
       { titulo: "Temperamentos", href: "/testes/temperamentos", sub: "Qual é o seu temperamento?", cor: "#c98a3b", imagem: "/images/testes/temperamentos-bg.png" },
       { titulo: "Emoções", href: "/testes/emocoes", sub: "Qual emoção comanda a sua cabeça?", cor: "#f5c518", imagem: "/images/testes/emocoes-bg.png" },
+      { titulo: "Alinhamento moral", href: "/testes/alinhamento", sub: "Leal, Neutro ou Caótico? Bom ou Mau?", cor: "#5a7fb0" },
     ],
+  },
+  {
+    titulo: "Místico",
+    itens: [
+      { titulo: "Carta do Tarot", href: "/testes/tarot", sub: "Qual carta combina com você?", cor: "#7a5cc8" },
+      { titulo: "Arcano de nascimento", href: "/mistico/arcano", sub: "A carta da sua data de nascimento", cor: "#9a6cf0" },
+      { titulo: "Numerologia", href: "/mistico/numerologia", sub: "Caminho de vida e os números do nome", cor: "#c9a227" },
+      { titulo: "Astrologia chinesa", href: "/mistico/chines", sub: "Seu animal e elemento", cor: "#d9482b" },
+      { titulo: "Horas iguais", href: "/mistico/horas", sub: "O que quer dizer 11:11?", cor: "#5a9ae0" },
+    ],
+  },
+  {
+    titulo: "Estética",
+    itens: [{ titulo: "Qual sua estética", href: "/testes/estetica", sub: "Dark Academia, Coquette, Y2K…", cor: "#c98aa8" }],
   },
 ];
 
@@ -94,6 +116,16 @@ export const GUIA_NAV: SecaoGuia[] = [
       { texto: "Distritos de Panem", href: "/guia#vorazes" },
       { texto: "Facções de Divergente", href: "/guia#divergente" },
       { texto: "Todos os resultados", href: "/guia#testes" },
+    ],
+  },
+  {
+    titulo: "Místico",
+    cor: "#9a6cf0",
+    links: [
+      { texto: "Os 22 Arcanos Maiores", href: "/guia#tarot" },
+      { texto: "Os números da numerologia", href: "/mistico/numerologia#significados" },
+      { texto: "Os 12 animais chineses", href: "/mistico/chines#significados" },
+      { texto: "Horas e datas iguais", href: "/mistico/horas#significados" },
     ],
   },
 ];

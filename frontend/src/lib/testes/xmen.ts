@@ -10,8 +10,13 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const WOL = "wolverine", JEA = "jean", CIC = "ciclope", TEM = "tempestade", VAM = "vampira", NOT = "noturno", PRO = "professor", MAG = "magneto";
 
 /** Ilustrações já salvas em public/images/testes/xmen/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["wolverine", "jean", "ciclope", "tempestade", "vampira", "noturno", "professor", "magneto"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/xmen/${key}.png` : undefined);
+/** Recortes dos personagens em public/images/testes/xmen/personagens/<key>.png. */
+const PERSONAGENS = new Set<string>(["wolverine", "jean", "ciclope", "tempestade", "vampira", "noturno", "professor", "magneto"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/xmen/personagens/${key}.png` : undefined);
+/** Sentados ou de lado ficam pequenos no mesmo espaço: aumentam. */
+const ESCALA: Record<string, number> = { professor: 1.25, wolverine: 1.15 };
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -23,6 +28,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: WOL,
     imagem: imagem(WOL),
+    personagem: personagem(WOL),
+    personagemEscala: ESCALA[WOL],
     name: "Wolverine",
     sub: "O solitário de garras e coração",
     emoji: "",
@@ -32,6 +39,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: JEA,
     imagem: imagem(JEA),
+    personagem: personagem(JEA),
+    personagemEscala: ESCALA[JEA],
     name: "Jean Grey",
     sub: "A mente que sente todo mundo",
     emoji: "",
@@ -41,6 +50,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: CIC,
     imagem: imagem(CIC),
+    personagem: personagem(CIC),
+    personagemEscala: ESCALA[CIC],
     name: "Ciclope",
     sub: "O líder que nunca tira os olhos do objetivo",
     emoji: "",
@@ -50,6 +61,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: TEM,
     imagem: imagem(TEM),
+    personagem: personagem(TEM),
+    personagemEscala: ESCALA[TEM],
     name: "Tempestade",
     sub: "A calma que comanda o céu",
     emoji: "",
@@ -59,6 +72,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: VAM,
     imagem: imagem(VAM),
+    personagem: personagem(VAM),
+    personagemEscala: ESCALA[VAM],
     name: "Vampira",
     sub: "O coração que quer chegar perto",
     emoji: "",
@@ -68,6 +83,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: NOT,
     imagem: imagem(NOT),
+    personagem: personagem(NOT),
+    personagemEscala: ESCALA[NOT],
     name: "Noturno",
     sub: "A gentileza que não liga para aparências",
     emoji: "",
@@ -77,6 +94,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: PRO,
     imagem: imagem(PRO),
+    personagem: personagem(PRO),
+    personagemEscala: ESCALA[PRO],
     name: "Professor X",
     sub: "O sonho de um mundo para todos",
     emoji: "",
@@ -86,6 +105,8 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   {
     key: MAG,
     imagem: imagem(MAG),
+    personagem: personagem(MAG),
+    personagemEscala: ESCALA[MAG],
     name: "Magneto",
     sub: "A convicção que não se dobra",
     emoji: "",

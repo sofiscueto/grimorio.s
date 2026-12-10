@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import type { Person } from "@/types";
-import { genderize, type Gender } from "@/lib/semideuses";
+import { genderize, genderizeAmbos, type Gender } from "@/lib/semideuses";
 import { categoriaDe, entreDe, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
-import Simbolo from "./Simbolo";
+import Simbolo, { temPersonagem } from "./Simbolo";
 import GradeResultados from "./GradeResultados";
 
 interface Props {
@@ -35,7 +35,7 @@ export default function TesteTurma({ def, people, results, onSelect }: Props) {
             return (
               <div
                 key={c.key}
-                className={`relative flex flex-col items-center overflow-hidden rounded-3xl px-4 pb-5 pt-6 text-center ring-1 transition-colors ${lit ? "bg-surface ring-transparent" : "bg-surface/50 ring-line"}`}
+                className={`relative flex flex-col items-center overflow-hidden rounded-3xl px-4 pb-5 ${temPersonagem(c, 72) ? "pt-10" : "pt-6"} text-center ring-1 transition-colors ${lit ? "bg-surface ring-transparent" : "bg-surface/50 ring-line"}`}
                 style={lit ? { boxShadow: `inset 0 0 0 1.5px ${c.color}, 0 20px 40px -28px ${c.color}` } : undefined}
               >
                 {lit && <span aria-hidden className="absolute inset-x-0 top-0 h-20 opacity-25" style={{ background: `radial-gradient(circle at 50% 0%, ${c.color}, transparent 70%)` }} />}
@@ -43,7 +43,7 @@ export default function TesteTurma({ def, people, results, onSelect }: Props) {
                 <p className="relative mt-2 font-serif text-2xl font-semibold" style={{ color: c.color }}>
                   {c.name}
                 </p>
-                {c.sub && <p className="relative text-xs text-mute">{genderize(c.sub, "f")}</p>}
+                {c.sub && <p className="relative text-xs text-mute">{genderizeAmbos(c.sub)}</p>}
                 <p className="relative mt-3 min-h-[2.5em] text-sm text-ink/90">
                   {lit ? members.map((m) => m.name).join(", ") : <span className="text-mute">ninguém ainda</span>}
                 </p>

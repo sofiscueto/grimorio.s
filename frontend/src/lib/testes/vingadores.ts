@@ -10,8 +10,13 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const FER = "ferro", CAP = "capitao", THO = "thor", VIU = "viuva", HUL = "hulk", GAV = "gaviao", WAN = "wanda", ARA = "aranha";
 
 /** Ilustrações já salvas em public/images/testes/vingadores/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["ferro", "capitao", "thor", "viuva", "hulk", "gaviao", "wanda", "aranha"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/vingadores/${key}.png` : undefined);
+/** Recortes dos personagens em public/images/testes/vingadores/personagens/<key>.png. */
+const PERSONAGENS = new Set<string>(["ferro", "capitao", "thor", "viuva", "hulk", "gaviao", "wanda", "aranha"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/vingadores/personagens/${key}.png` : undefined);
+/** Agachados ou de lado ficam pequenos no mesmo espaço: aumentam. */
+const ESCALA: Record<string, number> = { ferro: 1.25, viuva: 1.5, gaviao: 1.45, aranha: 1.35 };
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -23,6 +28,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: FER,
     imagem: imagem(FER),
+    personagem: personagem(FER),
+    personagemEscala: ESCALA[FER],
     name: "Homem de Ferro",
     sub: "Gênio, inventor e coração escondido na armadura",
     emoji: "",
@@ -32,6 +39,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: CAP,
     imagem: imagem(CAP),
+    personagem: personagem(CAP),
+    personagemEscala: ESCALA[CAP],
     name: "Capitão América",
     sub: "O escudo que nunca abaixa",
     emoji: "",
@@ -41,6 +50,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: THO,
     imagem: imagem(THO),
+    personagem: personagem(THO),
+    personagemEscala: ESCALA[THO],
     name: "Thor",
     sub: "A força do trovão e um coração aberto",
     emoji: "",
@@ -50,6 +61,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: VIU,
     imagem: imagem(VIU),
+    personagem: personagem(VIU),
+    personagemEscala: ESCALA[VIU],
     name: "Viúva Negra",
     sub: "A estrategista que nunca perde o controle",
     emoji: "",
@@ -59,6 +72,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: HUL,
     imagem: imagem(HUL),
+    personagem: personagem(HUL),
+    personagemEscala: ESCALA[HUL],
     name: "Hulk",
     sub: "A mente brilhante e a força que ninguém segura",
     emoji: "",
@@ -68,6 +83,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: GAV,
     imagem: imagem(GAV),
+    personagem: personagem(GAV),
+    personagemEscala: ESCALA[GAV],
     name: "Gavião Arqueiro",
     sub: "O pé no chão que nunca erra o alvo",
     emoji: "",
@@ -77,6 +94,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: WAN,
     imagem: imagem(WAN),
+    personagem: personagem(WAN),
+    personagemEscala: ESCALA[WAN],
     name: "Feiticeira Escarlate",
     sub: "O poder que nasce das emoções",
     emoji: "",
@@ -86,6 +105,8 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
     key: ARA,
     imagem: imagem(ARA),
+    personagem: personagem(ARA),
+    personagemEscala: ESCALA[ARA],
     name: "Homem-Aranha",
     sub: "O amigo da vizinhança",
     emoji: "",

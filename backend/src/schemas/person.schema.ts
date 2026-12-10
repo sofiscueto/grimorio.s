@@ -14,6 +14,7 @@ export const personSchema = z.object({
   name: z.string().trim().min(1).max(80),
   relation: zOptionalText(60).transform((v) => v ?? null),
   birth_info: zOptionalText(160).transform((v) => v ?? null),
+  birth_name: zOptionalText(160).transform((v) => v ?? null),
   placements: placementsSchema,
 });
 
@@ -21,5 +22,6 @@ export const personLabels = {
   name: "Nome",
   relation: "Quem é",
   birth_info: "Nascimento",
+  birth_name: "Nome completo de nascimento",
   placements: "Posições",
 };

@@ -11,6 +11,7 @@ import Positions from "./Positions";
 import Readings from "./Readings";
 import PersonEditor from "./PersonEditor";
 import Starfield from "./Starfield";
+import PerfilMistico from "./mistico/PerfilMistico";
 import { errorText, useFeedback } from "./Feedback";
 
 
@@ -140,6 +141,7 @@ export default function MapasApp({ initialPeople, initialReadings, initialCurren
             <AskClaude ref={askInput} people={people} selected={selected} onToggle={toggleSelected} onSave={saveReading} />
           )}
           <Positions person={current} />
+          {current && <PerfilMistico person={current} />}
           {current && <Readings person={current} people={people} readings={readings} onDelete={removeReading} />}
         </div>
       </main>

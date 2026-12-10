@@ -33,7 +33,7 @@ export const NARNIA_CATEGORIAS: Categoria[] = [
     sub: "O observador que aprendeu a ser leal",
     emoji: "🗡️",
     imagem: "/images/testes/narnia/edmundo.png",
-    color: "#7d3c98",
+    color: "#2e8b57",
     description: "Você percebe o que ninguém percebe e entende como as pessoas pensam, inclusive as difíceis. Já errou e aprendeu com isso, e hoje a sua lealdade vale ouro.",
   },
   {

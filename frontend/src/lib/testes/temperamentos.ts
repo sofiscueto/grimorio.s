@@ -63,7 +63,7 @@ export const TEMPERAMENTOS_FRASES: Pergunta[] = [
   frase("s6", "Me entedio fácil com rotina.", SAN),
   frase("c1", "Quando ninguém decide, eu decido.", COL),
   frase("c2", "Gosto de desafios e de competir.", COL),
-  frase("c3", "Fico impacient{a} com gente lenta ou indecisa.", COL),
+  frase("c3", "Fico impaciente com gente lenta ou indecisa.", COL),
   frase("c4", "Prefiro resolver agora a ficar conversando sobre o problema.", COL),
   frase("c5", "Tenho metas claras e corro atrás delas.", COL),
   frase("c6", "Às vezes falo de um jeito duro sem perceber.", COL),
