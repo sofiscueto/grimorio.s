@@ -2,7 +2,11 @@
  * O que aparece no menu de cima: todos os mundos (os três principais e cada teste) e as seções do guia.
  * Arquivo leve de propósito (o cabeçalho roda no navegador): não importa os testes inteiros.
  * Ao criar um teste novo, acrescente-o em MUNDOS_NAV e, se tiver página de resultados, em GUIA_NAV.
+ * A capa dos testes vem de CAPAS (lib/testes/capas.ts); aqui só vai imagem do que não é teste.
  */
+
+import { CAPAS } from "./testes/capas";
+import type { TesteId } from "./testes/comum";
 
 export interface ItemMundo {
   titulo: string;
@@ -10,33 +14,33 @@ export interface ItemMundo {
   /** Linha curta abaixo do título. */
   sub: string;
   cor: string;
-  /** Capa; sem ela o menu mostra a cor do mundo. */
+  /** Capa; nos testes vem de CAPAS. Sem ela o menu mostra a cor do mundo. */
   imagem?: string;
 }
 
-export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
+const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
   {
     titulo: "Universos",
     itens: [
       { titulo: "Hogwarts", href: "/hogwarts", sub: "Casa, varinha e patrono", cor: "#d9b24a", imagem: "/images/hogwarts-bg.webp" },
       { titulo: "Meio-Sangue", href: "/meio-sangue", sub: "Quem é seu parente divino?", cor: "#e0ab4a", imagem: "/images/meio-sangue-bg.webp" },
-      { titulo: "Nárnia", href: "/testes/narnia", sub: "Qual irmão Pevensie você seria?", cor: "#e0a526", imagem: "/images/testes/narnia-bg.webp" },
-      { titulo: "Avatar", href: "/testes/avatar", sub: "Qual elemento você dobraria?", cor: "#7a5cf0", imagem: "/images/testes/avatar-bg.webp" },
-      { titulo: "Tinker Bell", href: "/testes/fadas", sub: "Qual seria o seu talento de fada?", cor: "#3f9d4a", imagem: "/images/testes/fadas-bg.webp" },
-      { titulo: "Jogos Vorazes", href: "/testes/vorazes", sub: "De qual distrito você seria?", cor: "#c0392b", imagem: "/images/testes/vorazes-bg.webp" },
-      { titulo: "Divergente", href: "/testes/divergente", sub: "Qual seria a sua facção?", cor: "#e0482d", imagem: "/images/testes/divergente-bg.webp" },
-      { titulo: "Senhor dos Anéis", href: "/testes/terra-media", sub: "Qual povo da Terra-média seria o seu?", cor: "#c9a227", imagem: "/images/testes/terra-media-bg.webp" },
-      { titulo: "Winx", href: "/testes/winx", sub: "Qual fada Winx você seria?", cor: "#e85aa8", imagem: "/images/testes/winx-bg.webp" },
-      { titulo: "Caçadores de Sombras", href: "/testes/cacadores", sub: "Qual seria o seu lugar no Mundo das Sombras?", cor: "#5b6fd6", imagem: "/images/testes/cacadores-bg.webp" },
-      { titulo: "My Little Pony", href: "/testes/poneis", sub: "Qual pônei você seria?", cor: "#c26fe0", imagem: "/images/testes/poneis-bg.webp" },
-      { titulo: "Pokémon", href: "/testes/pokemon", sub: "Qual seria o seu tipo de Pokémon?", cor: "#e3350d", imagem: "/images/testes/pokemon-bg.webp" },
-      { titulo: "Descendentes", href: "/testes/descendentes", sub: "Qual descendente você seria?", cor: "#8e3fbf", imagem: "/images/testes/descendentes-bg.webp" },
-      { titulo: "Crepúsculo", href: "/testes/crepusculo", sub: "Quem você seria em Crepúsculo?", cor: "#8b1a2b", imagem: "/images/testes/crepusculo-bg.webp" },
-      { titulo: "Monster High", href: "/testes/monster", sub: "Qual monstro de Monster High você seria?", cor: "#d6297a", imagem: "/images/testes/monster-bg.webp" },
-      { titulo: "Marvel: Vingadores", href: "/testes/vingadores", sub: "Qual Vingador você seria?", cor: "#e23636", imagem: "/images/testes/vingadores-bg.webp" },
-      { titulo: "Marvel: X-Men", href: "/testes/xmen", sub: "Qual X-Men você seria?", cor: "#e0b020", imagem: "/images/testes/xmen-bg.webp" },
-      { titulo: "DC: Liga da Justiça", href: "/testes/liga", sub: "Qual herói da Liga da Justiça você seria?", cor: "#0476f2", imagem: "/images/testes/liga-bg.webp" },
-      { titulo: "DC: Vilões de Gotham", href: "/testes/gotham", sub: "Qual vilão de Gotham você seria?", cor: "#6a3fa0", imagem: "/images/testes/gotham-bg.webp" },
+      { titulo: "Nárnia", href: "/testes/narnia", sub: "Qual irmão Pevensie você seria?", cor: "#e0a526" },
+      { titulo: "Avatar", href: "/testes/avatar", sub: "Qual elemento você dobraria?", cor: "#7a5cf0" },
+      { titulo: "Tinker Bell", href: "/testes/fadas", sub: "Qual seria o seu talento de fada?", cor: "#3f9d4a" },
+      { titulo: "Jogos Vorazes", href: "/testes/vorazes", sub: "De qual distrito você seria?", cor: "#c0392b" },
+      { titulo: "Divergente", href: "/testes/divergente", sub: "Qual seria a sua facção?", cor: "#e0482d" },
+      { titulo: "Senhor dos Anéis", href: "/testes/terra-media", sub: "Qual povo da Terra-média seria o seu?", cor: "#c9a227" },
+      { titulo: "Winx", href: "/testes/winx", sub: "Qual fada Winx você seria?", cor: "#e85aa8" },
+      { titulo: "Caçadores de Sombras", href: "/testes/cacadores", sub: "Qual seria o seu lugar no Mundo das Sombras?", cor: "#5b6fd6" },
+      { titulo: "My Little Pony", href: "/testes/poneis", sub: "Qual pônei você seria?", cor: "#c26fe0" },
+      { titulo: "Pokémon", href: "/testes/pokemon", sub: "Qual seria o seu tipo de Pokémon?", cor: "#e3350d" },
+      { titulo: "Descendentes", href: "/testes/descendentes", sub: "Qual descendente você seria?", cor: "#8e3fbf" },
+      { titulo: "Crepúsculo", href: "/testes/crepusculo", sub: "Quem você seria em Crepúsculo?", cor: "#8b1a2b" },
+      { titulo: "Monster High", href: "/testes/monster", sub: "Qual monstro de Monster High você seria?", cor: "#d6297a" },
+      { titulo: "Marvel: Vingadores", href: "/testes/vingadores", sub: "Qual Vingador você seria?", cor: "#e23636" },
+      { titulo: "Marvel: X-Men", href: "/testes/xmen", sub: "Qual X-Men você seria?", cor: "#e0b020" },
+      { titulo: "DC: Liga da Justiça", href: "/testes/liga", sub: "Qual herói da Liga da Justiça você seria?", cor: "#0476f2" },
+      { titulo: "DC: Vilões de Gotham", href: "/testes/gotham", sub: "Qual vilão de Gotham você seria?", cor: "#6a3fa0" },
       { titulo: "Stranger Things", href: "/testes/stranger", sub: "Quem você seria em Stranger Things?", cor: "#d62f2f" },
       { titulo: "The Vampire Diaries", href: "/testes/tvd", sub: "Quem você seria em Mystic Falls?", cor: "#8b1a2b" },
       { titulo: "The Originals", href: "/testes/originals", sub: "Quem você seria em Nova Orleans?", cor: "#7a1c2e" },
@@ -54,12 +58,12 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
     titulo: "Personalidade",
     itens: [
       { titulo: "Astros", href: "/astros", sub: "O mapa astral de cada um", cor: "#a68cff", imagem: "/images/astros-bg.webp" },
-      { titulo: "MBTI", href: "/testes/mbti", sub: "Qual é o seu tipo de personalidade?", cor: "#8e6cf0", imagem: "/images/testes/mbti-bg.webp" },
-      { titulo: "Linguagem do amor", href: "/testes/amor", sub: "Qual é a sua linguagem do amor?", cor: "#e8608a", imagem: "/images/testes/amor-bg.webp" },
-      { titulo: "Dere", href: "/testes/dere", sub: "Qual é o seu tipo de dere?", cor: "#ff7eb6", imagem: "/images/testes/mbti-bg.webp" },
-      { titulo: "Eneagrama", href: "/testes/eneagrama", sub: "Qual é o seu tipo no Eneagrama?", cor: "#3aa89a", imagem: "/images/testes/eneagrama-bg.webp" },
-      { titulo: "Temperamentos", href: "/testes/temperamentos", sub: "Qual é o seu temperamento?", cor: "#c98a3b", imagem: "/images/testes/temperamentos-bg.webp" },
-      { titulo: "Emoções", href: "/testes/emocoes", sub: "Qual emoção comanda a sua cabeça?", cor: "#f5c518", imagem: "/images/testes/emocoes-bg.webp" },
+      { titulo: "MBTI", href: "/testes/mbti", sub: "Qual é o seu tipo de personalidade?", cor: "#8e6cf0" },
+      { titulo: "Linguagem do amor", href: "/testes/amor", sub: "Qual é a sua linguagem do amor?", cor: "#e8608a" },
+      { titulo: "Dere", href: "/testes/dere", sub: "Qual é o seu tipo de dere?", cor: "#ff7eb6" },
+      { titulo: "Eneagrama", href: "/testes/eneagrama", sub: "Qual é o seu tipo no Eneagrama?", cor: "#3aa89a" },
+      { titulo: "Temperamentos", href: "/testes/temperamentos", sub: "Qual é o seu temperamento?", cor: "#c98a3b" },
+      { titulo: "Emoções", href: "/testes/emocoes", sub: "Qual emoção comanda a sua cabeça?", cor: "#f5c518" },
       { titulo: "Alinhamento moral", href: "/testes/alinhamento", sub: "Leal, Neutro ou Caótico? Bom ou Mau?", cor: "#5a7fb0" },
       { titulo: "Big Five", href: "/testes/bigfive", sub: "Os cinco grandes traços, em %", cor: "#5a7fd0" },
       { titulo: "DISC", href: "/testes/disc", sub: "Dominância, Influência, Estabilidade ou Conformidade?", cor: "#c0562b" },
@@ -91,6 +95,15 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
     itens: [{ titulo: "Qual sua estética", href: "/testes/estetica", sub: "Dark Academia, Coquette, Y2K…", cor: "#c98aa8" }],
   },
 ];
+
+/** Os grupos do menu, com a capa de cada teste tirada de CAPAS. */
+export const MUNDOS_NAV = GRUPOS.map((g) => ({
+  ...g,
+  itens: g.itens.map((m) => {
+    const capa = m.href.startsWith("/testes/") ? CAPAS[m.href.slice("/testes/".length) as TesteId] : undefined;
+    return { ...m, imagem: m.imagem ?? capa?.desktop ?? capa?.mobile };
+  }),
+}));
 
 export const TODOS_MUNDOS: ItemMundo[] = MUNDOS_NAV.flatMap((g) => g.itens);
 
