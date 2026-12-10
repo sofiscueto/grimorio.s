@@ -1,28 +1,33 @@
 /**
  * Teste "Qual descendente você seria?" (universo de Descendentes). Formato "categorias".
- * Perguntas originais: 12 perguntas × 6 opções, uma de cada personagem (cada um aparece 12 vezes).
+ * Perguntas originais: 15 perguntas × 4 opções. São 10 personagens, e as combinações de cada pergunta
+ * foram montadas para que cada um apareça exatamente 6 vezes.
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const MAL = "mal", EVI = "evie", JAY = "jay", CAR = "carlos", BEN = "ben", UMA = "uma";
+const HAR = "harry", AUD = "audrey", RED = "red", CHL = "chloe";
 
 /** Ilustrações já salvas em public/images/testes/descendentes/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["mal", "evie", "jay", "carlos", "ben", "uma", "harry", "audrey", "red", "chloe"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/descendentes/${key}.png` : undefined);
+/** Recortes dos personagens (PNG sem fundo) em public/images/testes/descendentes/personagens/<key>.png. */
+const PERSONAGENS = new Set<string>(["chloe", "uma", "ben", "evie"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/descendentes/personagens/${key}.png` : undefined);
 
-/** Uma opção para cada personagem, na ordem: Mal, Evie, Jay, Carlos, Ben, Uma. */
-const seis = (id: string, text: string, ops: [string, string, string, string, string, string]): Pergunta => ({
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
   text,
-  options: [MAL, EVI, JAY, CAR, BEN, UMA].map((k, i) => ({ label: ops[i], pesos: { [k]: 1 } })),
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   {
     key: MAL,
     imagem: imagem(MAL),
+    personagem: personagem(MAL),
     name: "Mal",
     sub: "A filha da Malévola",
     emoji: "",
@@ -32,6 +37,7 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   {
     key: EVI,
     imagem: imagem(EVI),
+    personagem: personagem(EVI),
     name: "Evie",
     sub: "A filha da Rainha Má",
     emoji: "",
@@ -41,6 +47,7 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   {
     key: JAY,
     imagem: imagem(JAY),
+    personagem: personagem(JAY),
     name: "Jay",
     sub: "O filho de Jafar",
     emoji: "",
@@ -50,6 +57,7 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   {
     key: CAR,
     imagem: imagem(CAR),
+    personagem: personagem(CAR),
     name: "Carlos",
     sub: "O filho da Cruella",
     emoji: "",
@@ -59,6 +67,7 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   {
     key: BEN,
     imagem: imagem(BEN),
+    personagem: personagem(BEN),
     name: "Ben",
     sub: "O filho da Bela e da Fera",
     emoji: "",
@@ -68,110 +77,145 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   {
     key: UMA,
     imagem: imagem(UMA),
+    personagem: personagem(UMA),
     name: "Uma",
     sub: "A filha da Úrsula",
     emoji: "",
     color: "#1fa59a",
     description: "Você é forte, determinad{a} e não aceita ficar em segundo plano. Líder nat{a}, lembra de cada promessa quebrada e luta com tudo pelo que acha justo para os seus.",
   },
+  {
+    key: HAR,
+    imagem: imagem(HAR),
+    personagem: personagem(HAR),
+    name: "Harry Hook",
+    sub: "O filho do Capitão Gancho",
+    emoji: "",
+    color: "#9b2335",
+    description: "Você é intens{a}, teatral e leal até o fim. Adora uma provocação, vive cada momento como se fosse uma batalha no convés e nunca abandona quem escolheu seguir.",
+  },
+  {
+    key: AUD,
+    imagem: imagem(AUD),
+    personagem: personagem(AUD),
+    name: "Audrey",
+    sub: "A filha da Bela Adormecida",
+    emoji: "",
+    color: "#e07aa8",
+    description: "Você é elegante, ambicios{a} e sabe o que quer. Cresceu ouvindo que tudo daria certo, e por isso sente demais quando as coisas fogem do plano. No fundo, só quer ser [reconhecida|reconhecido|reconhecide] pelo que é.",
+  },
+  {
+    key: RED,
+    imagem: imagem(RED),
+    personagem: personagem(RED),
+    name: "Red",
+    sub: "A filha da Rainha de Copas",
+    emoji: "",
+    color: "#c8102e",
+    description: "Você é rebeldia, coragem e um coração que não aceita injustiça. Desafia quem manda, não tem medo de fazer barulho e quer mudar o mundo, mesmo que precise voltar no tempo para isso.",
+  },
+  {
+    key: CHL,
+    imagem: imagem(CHL),
+    personagem: personagem(CHL),
+    name: "Chloe Charming",
+    sub: "A filha da Cinderela",
+    emoji: "",
+    color: "#5b9bd5",
+    description: "Você é otimista, curios{a} e chei{a} de vontade de viver uma grande aventura. Acredita no lado bom das pessoas, gosta de seguir um plano e tem coragem de mudar de ideia quando descobre a verdade.",
+  },
 ];
 
 export const DESCENDENTES_PERGUNTAS: Pergunta[] = [
-  seis("talento", "Qual é o seu maior talento?", [
-    "Desenhar e criar coisas do nada.",
-    "Costurar, maquiar e montar um visual incrível.",
-    "Esportes e reflexo rápido.",
-    "Computadores e invenções.",
-    "Conversar e resolver conflitos.",
-    "Liderar e convencer uma multidão.",
+  q("talento", "Qual é o seu maior talento?", [
+    [EVI, "Costurar, maquiar e montar um visual incrível."],
+    [BEN, "Conversar e resolver conflitos."],
+    [UMA, "Liderar e convencer uma multidão."],
+    [RED, "Enfrentar quem acha que manda em tudo."],
   ]),
-  seis("ilha", "Você acabou de chegar de um lugar difícil. O que mais estranha no mundo novo?", [
-    "Ter que ser legal o tempo todo.",
-    "Ninguém me julgar só pelo espelho.",
-    "As coisas não precisarem ser roubadas.",
-    "Os cachorros. Eu tinha medo deles, agora amo.",
-    "Nada, eu sempre vivi aqui e quero receber bem quem chega.",
-    "Ver gente que me esqueceu vivendo melhor que eu.",
+  q("objeto", "Qual objeto mágico você levaria?", [
+    [MAL, "Um livro de feitiços."],
+    [JAY, "Uma lâmpada antiga."],
+    [CAR, "Um controle remoto que desliga barreiras mágicas."],
+    [HAR, "Um gancho de prata e um mapa do tesouro."],
   ]),
-  seis("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    "Guardo tudo para mim até explodir.",
-    "Me preocupo demais com o que vão achar.",
-    "Às vezes ajo antes de pensar.",
-    "Fico com medo e travo.",
-    "Confio demais nas pessoas.",
-    "Guardo rancor por muito tempo.",
+  q("sonho", "Qual é o seu maior sonho?", [
+    [MAL, "Ser eu mesm{a} sem ter que escolher entre dois mundos."],
+    [BEN, "Fazer um reino onde todo mundo tenha uma chance."],
+    [AUD, "Ter o lugar que sempre me prometeram."],
+    [CHL, "Viver uma grande aventura e salvar o dia."],
   ]),
-  seis("cor", "Qual cor tem mais a ver com você?", [
-    "Roxo e verde.",
-    "Azul e dourado.",
-    "Vermelho e amarelo.",
-    "Preto, branco e um toque de vermelho.",
-    "Azul real e dourado.",
-    "Verde-água e turquesa.",
+  q("cor", "Qual cor tem mais a ver com você?", [
+    [EVI, "Azul e dourado."],
+    [JAY, "Vermelho e amarelo."],
+    [RED, "Vermelho e preto, com corações."],
+    [CHL, "Azul-claro e cor-de-rosa."],
   ]),
-  seis("objeto", "Qual objeto mágico você levaria?", [
-    "Um livro de feitiços.",
-    "Um espelho mágico.",
-    "Uma lâmpada antiga.",
-    "Um controle remoto que desliga barreiras mágicas.",
-    "Um anel de família.",
-    "Uma concha que guarda a minha voz.",
+  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
+    [CAR, "Fico com medo e travo."],
+    [UMA, "Guardo rancor por muito tempo."],
+    [HAR, "Sou intens{a} e teatral demais."],
+    [AUD, "Fico com ciúme quando não sou o centro das atenções."],
   ]),
-  seis("festa", "Numa festa do colégio, você…", [
-    "Está no canto, pensando se deveria ter vindo.",
-    "Fez a roupa de metade das pessoas.",
-    "Está na quadra desafiando todo mundo.",
-    "Montou o som e as luzes.",
-    "Está cumprimentando todo mundo e garantindo que ninguém fique sozinho.",
-    "Chegou com a sua turma e roubou a cena.",
+  q("festa", "Numa festa do colégio, você…", [
+    [EVI, "Fez a roupa de metade das pessoas."],
+    [CAR, "Montou o som e as luzes."],
+    [BEN, "Está cumprimentando todo mundo e garantindo que ninguém fique sozinho."],
+    [AUD, "Espera ser [escolhida|escolhido|escolhide] para a realeza do baile."],
   ]),
-  seis("briga", "Alguém de fora da sua turma te desafia. O que você faz?", [
-    "Aceito, e mostro do que sou capaz.",
-    "Respondo com elegância e um sorriso.",
-    "Aceito na hora, adoro competir.",
-    "Tento resolver de um jeito esperto, sem briga.",
-    "Proponho uma conversa antes de qualquer coisa.",
-    "Aceito, e faço questão de ganhar com plateia.",
+  q("briga", "Alguém de fora da sua turma te desafia. O que você faz?", [
+    [JAY, "Aceito na hora, adoro competir."],
+    [UMA, "Aceito, e faço questão de ganhar com plateia."],
+    [HAR, "Aceito com um sorriso e uma provocação."],
+    [RED, "Já estou de pé antes de terminarem a frase."],
   ]),
-  seis("sonho", "Qual é o seu maior sonho?", [
-    "Ser eu mesm{a} sem ter que escolher entre dois mundos.",
-    "Ter a minha própria marca de roupas.",
-    "Ser a estrela do time e ganhar o campeonato.",
-    "Ter uma casa tranquila com um cachorro.",
-    "Fazer um reino onde todo mundo tenha uma chance.",
-    "Que a minha gente seja finalmente ouvida.",
+  q("medo", "Qual é o seu maior medo?", [
+    [MAL, "Virar exatamente o que esperam de mim."],
+    [AUD, "Perder o lugar que achei que era meu."],
+    [RED, "Ter que obedecer sem poder questionar."],
+    [CHL, "Ficar de fora da aventura."],
   ]),
-  seis("amigo", "O que você mais valoriza num amigo?", [
-    "Que me aceite com o lado claro e o escuro.",
-    "Que me ache incrível sem eu precisar me arrumar.",
-    "Que esteja comigo no jogo e fora dele.",
-    "Que me proteja quando eu tiver medo.",
-    "Que fale a verdade, mesmo quando dói.",
-    "Que seja leal à turma acima de tudo.",
+  q("lugar", "Onde você mais gosta de ficar?", [
+    [MAL, "Num telhado, olhando a cidade de cima."],
+    [JAY, "No campo, treinando."],
+    [UMA, "No cais, sentindo o cheiro do mar."],
+    [HAR, "No convés de um navio, com o vento no rosto."],
   ]),
-  seis("medo", "Qual é o seu maior medo?", [
-    "Virar exatamente o que esperam de mim.",
-    "Não ser suficiente.",
-    "Ser [pega|pego|pegue] no flagra.",
-    "Cachorros. Ou melhor, ficar sozinh{a}.",
-    "Decepcionar quem acredita em mim.",
-    "Ser esquecid{a}.",
+  q("amigo", "O que você mais valoriza num amigo?", [
+    [EVI, "Que me ache incrível sem eu precisar me arrumar."],
+    [CAR, "Que me proteja quando eu tiver medo."],
+    [BEN, "Que fale a verdade, mesmo quando dói."],
+    [CHL, "Que embarque nos meus planos malucos."],
   ]),
-  seis("feitico", "Se pudesse fazer um feitiço, seria para…", [
-    "Mudar a cor do meu cabelo e de tudo em volta.",
-    "Deixar todo mundo pronto para o baile.",
-    "Correr mais rápido no jogo.",
-    "Fazer um aparelho funcionar sozinho.",
-    "Unir dois lados que vivem em guerra.",
-    "Controlar as ondas do mar.",
+  q("feitico", "Se pudesse fazer um feitiço, seria para…", [
+    [MAL, "Mudar a cor do meu cabelo e de tudo em volta."],
+    [JAY, "Correr mais rápido no jogo."],
+    [AUD, "Fazer todo mundo me ver como eu mereço."],
+    [CHL, "Voltar no tempo para consertar um erro."],
   ]),
-  seis("lugar", "Onde você mais gosta de ficar?", [
-    "Num telhado, olhando a cidade de cima.",
-    "No meu ateliê, cercad{a} de tecidos.",
-    "No campo, treinando.",
-    "No laboratório, mexendo em fios.",
-    "No jardim do castelo, conversando.",
-    "No cais, sentindo o cheiro do mar.",
+  q("ilha", "Você acabou de chegar a um lugar novo. O que mais estranha?", [
+    [EVI, "Ninguém me julgar só pelo espelho."],
+    [BEN, "Nada: quero receber bem quem chega."],
+    [HAR, "Ter regra para tudo."],
+    [RED, "Todo mundo fingindo que está tudo bem."],
+  ]),
+  q("frase", "Qual frase combina com você?", [
+    [MAL, "Ninguém escolhe o meu destino."],
+    [CAR, "Calma, eu tenho um plano. Meio medroso, mas tenho."],
+    [BEN, "Todo mundo merece uma segunda chance."],
+    [UMA, "Quem manda aqui sou eu."],
+  ]),
+  q("livre", "Num dia livre, você…", [
+    [JAY, "Treina na quadra até cansar."],
+    [CAR, "Desmonta um aparelho para ver como funciona."],
+    [HAR, "Procura encrenca no porto."],
+    [CHL, "Lê sobre histórias e lendas do reino."],
+  ]),
+  q("elogio", "Que elogio você mais gosta de ouvir?", [
+    [EVI, "\"Que estilo!\""],
+    [UMA, "\"Ninguém tem a sua força.\""],
+    [AUD, "\"Você é pura elegância.\""],
+    [RED, "\"Você tem coragem de enfrentar quem manda.\""],
   ]),
 ];
 
@@ -179,7 +223,7 @@ export const DESCENDENTES: TesteDef = {
   id: "descendentes",
   titulo: "Descendentes",
   pergunta: "Qual descendente você seria?",
-  descricao: "Mal, Evie, Jay, Carlos, Ben ou Uma: descubra com quem você mais se parece entre os filhos dos heróis e dos vilões.",
+  descricao: "Mal, Evie, Jay, Carlos, Ben, Uma, Harry Hook, Audrey, Red ou Chloe Charming: descubra com quem você mais se parece entre os filhos dos heróis e dos vilões.",
   emoji: "",
   cor: "#8e3fbf",
   formato: "categorias",

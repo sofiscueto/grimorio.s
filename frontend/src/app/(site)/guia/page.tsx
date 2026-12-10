@@ -17,13 +17,15 @@ import { CAPAS, TESTES_LISTA, resultadosDe } from "@/lib/testes";
 
 export const metadata: Metadata = { title: "Guia" };
 
+/** Testes com página de resultados (os de escolha direta, como o time do coração, não têm). */
+const COM_GUIA = TESTES_LISTA.filter((t) => !t.escolha);
 const ASTROS = "#a68cff", HOGWARTS = "#d9b24a", MEIO = "#e0ab4a", TESTES = "#e879b9";
 
 const INDICE = [
   { id: "astros", titulo: "Astros", texto: `${SIGNOS.length} signos e ${POINTS.length} posições do mapa`, cor: ASTROS, imagem: "/images/astros-bg.png" },
   { id: "hogwarts", titulo: "Hogwarts", texto: `4 casas, ${WOODS.length + CORES.length} partes de varinha e ${PATRONO_FORMAS.length} patronos`, cor: HOGWARTS, imagem: "/images/hogwarts-bg.png" },
   { id: "meio-sangue", titulo: "Meio-Sangue", texto: `${GODS.length} deuses e o que cada um passa para os filhos`, cor: MEIO, imagem: "/images/meio-sangue-bg.png" },
-  { id: "testes", titulo: "Testes", texto: `${TESTES_LISTA.reduce((n, t) => n + resultadosDe(t).length, 0)} resultados de ${TESTES_LISTA.length} testes`, cor: TESTES, imagem: "/images/testes/narnia-bg.png" },
+  { id: "testes", titulo: "Testes", texto: `${COM_GUIA.reduce((n, t) => n + resultadosDe(t).length, 0)} resultados de ${COM_GUIA.length} testes`, cor: TESTES, imagem: "/images/testes/narnia-bg.png" },
 ];
 
 /** O guia inteiro numa página: um índice com os quatro mundos e, em cada um, tudo o que dá para abrir. Aberto a todos. */
@@ -141,7 +143,7 @@ export default function GuiaPage() {
         {/* Testes */}
         <Mundo id="testes" eyebrow="Testes" titulo="Cada resultado explicado" cor={TESTES} href="/testes" texto="Pontos fortes, desafios e como cada resultado aparece no dia a dia.">
           <div className="grid gap-5">
-            {TESTES_LISTA.map((t) => {
+            {COM_GUIA.map((t) => {
               const capa = CAPAS[t.id]?.desktop ?? CAPAS[t.id]?.mobile;
               return (
                 <section key={t.id} id={t.id} className="scroll-mt-32 overflow-hidden rounded-3xl bg-glass ring-1 ring-glass-line backdrop-blur-xl">

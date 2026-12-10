@@ -12,7 +12,7 @@
 import type { Gender } from "@/lib/semideuses";
 
 /** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
-export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot"] as const;
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete"] as const;
 export type TesteId = (typeof TESTE_IDS)[number];
 
 export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);
@@ -89,6 +89,11 @@ export interface TesteDef {
   meios?: string[];
   /** Os polos (ou meios) de um resultado, um por eixo. Sem isso, cada letra do resultado é um polo (MBTI). */
   polosDe?: (resultado: string) => string[];
+  /**
+   * Sem perguntas: a pessoa escolhe o resultado direto (ex.: o time do coração). `botao` é o texto do botão de começar;
+   * a categoria `outro`, se existir, abre um campo de texto e o nome digitado fica em extra.nome.
+   */
+  escolha?: { botao: string; refazer: string };
   /** Segunda parte do aviso de fã (depois de "Projeto de fã, feito por diversão e sem fins comerciais."). */
   aviso: string;
   montar: (rand?: () => number) => Pergunta[];

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import type { Person } from "@/types";
 import { genderize, genderizeAmbos, type Gender } from "@/lib/semideuses";
-import { categoriaDe, entreDe, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
+import { OUTRO, categoriaDe, entreDe, nomeDaEscolha, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
 import Simbolo, { temPersonagem } from "./Simbolo";
 import GradeResultados from "./GradeResultados";
 
@@ -45,7 +45,7 @@ export default function TesteTurma({ def, people, results, onSelect }: Props) {
                 </p>
                 {c.sub && <p className="relative text-xs text-mute">{genderizeAmbos(c.sub)}</p>}
                 <p className="relative mt-3 min-h-[2.5em] text-sm text-ink/90">
-                  {lit ? members.map((m) => m.name).join(", ") : <span className="text-mute">ninguém ainda</span>}
+                  {lit ? members.map((m) => (c.key === OUTRO && results[m.id].extra?.nome ? `${m.name} (${results[m.id].extra!.nome})` : m.name)).join(", ") : <span className="text-mute">ninguém ainda</span>}
                 </p>
               </div>
             );
@@ -59,7 +59,9 @@ export default function TesteTurma({ def, people, results, onSelect }: Props) {
           const main = categoriaDe(def, r.result);
           if (!main) return null;
           const entre = entreDe(def, r);
-          const extra = def.eixos
+          const extra = def.escolha
+            ? main.key === OUTRO ? undefined : main.sub
+            : def.eixos
             ? main.sub
             : entre.length > 1
               ? `Entre ${entre.map((c) => c.name).join(" e ")}`
@@ -84,7 +86,7 @@ export default function TesteTurma({ def, people, results, onSelect }: Props) {
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-ink">{p.name}</p>
                 <p className="font-serif text-lg leading-tight" style={{ color: main.color }}>
-                  {main.name}
+                  {nomeDaEscolha(main, r)}
                 </p>
                 {extra && <p className="truncate text-xs text-mute">{genderize(extra, (r.extra?.genero as Gender) ?? "f")}</p>}
               </div>

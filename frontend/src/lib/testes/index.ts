@@ -38,8 +38,21 @@ import { FNAF } from "./fnaf";
 import { ALINHAMENTO } from "./alinhamento";
 import { ESTETICA } from "./estetica";
 import { TAROT } from "./tarot";
+import { SCREAM } from "./scream";
+import { BARBIE } from "./barbie";
+import { MITOLOGIA } from "./mitologia";
+import { NORDICA } from "./nordica";
+import { BIGFIVE } from "./bigfive";
+import { DISC } from "./disc";
+import { ARQUETIPOS } from "./arquetipos";
+import { INTELIGENCIAS } from "./inteligencias";
+import { VIRTUDES } from "./virtudes";
+import { PECADOS } from "./pecados";
+import { FUTEBOL } from "./futebol";
+import { BASQUETE } from "./basquete";
 
 export * from "./comum";
+export { OUTRO, nomeDaEscolha } from "./escolha";
 
 export const TESTES: Record<TesteId, TesteDef> = {
   narnia: NARNIA,
@@ -75,6 +88,18 @@ export const TESTES: Record<TesteId, TesteDef> = {
   alinhamento: ALINHAMENTO,
   estetica: ESTETICA,
   tarot: TAROT,
+  scream: SCREAM,
+  barbie: BARBIE,
+  mitologia: MITOLOGIA,
+  nordica: NORDICA,
+  bigfive: BIGFIVE,
+  disc: DISC,
+  arquetipos: ARQUETIPOS,
+  inteligencias: INTELIGENCIAS,
+  virtudes: VIRTUDES,
+  pecados: PECADOS,
+  futebol: FUTEBOL,
+  basquete: BASQUETE,
 };
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);

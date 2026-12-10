@@ -44,6 +44,10 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Princesas Disney", href: "/testes/disney", sub: "Qual princesa Disney você seria?", cor: "#d65fa0" },
       { titulo: "Sanrio", href: "/testes/sanrio", sub: "Qual personagem da Sanrio você seria?", cor: "#f06292" },
       { titulo: "FNAF", href: "/testes/fnaf", sub: "Qual animatrônico você seria?", cor: "#8b5a2b" },
+      { titulo: "Pânico", href: "/testes/scream", sub: "Quem você seria em Pânico?", cor: "#b3121b" },
+      { titulo: "Barbie", href: "/testes/barbie", sub: "Quem você seria no mundo da Barbie?", cor: "#e0218a" },
+      { titulo: "Criatura mitológica", href: "/testes/mitologia", sub: "Qual criatura mitológica você seria?", cor: "#c9702b" },
+      { titulo: "Mitologia nórdica", href: "/testes/nordica", sub: "Qual deus nórdico seria o seu patrono?", cor: "#4a6a9a" },
     ],
   },
   {
@@ -57,6 +61,12 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Temperamentos", href: "/testes/temperamentos", sub: "Qual é o seu temperamento?", cor: "#c98a3b", imagem: "/images/testes/temperamentos-bg.png" },
       { titulo: "Emoções", href: "/testes/emocoes", sub: "Qual emoção comanda a sua cabeça?", cor: "#f5c518", imagem: "/images/testes/emocoes-bg.png" },
       { titulo: "Alinhamento moral", href: "/testes/alinhamento", sub: "Leal, Neutro ou Caótico? Bom ou Mau?", cor: "#5a7fb0" },
+      { titulo: "Big Five", href: "/testes/bigfive", sub: "Os cinco grandes traços, em %", cor: "#5a7fd0" },
+      { titulo: "DISC", href: "/testes/disc", sub: "Dominância, Influência, Estabilidade ou Conformidade?", cor: "#c0562b" },
+      { titulo: "Arquétipos de Jung", href: "/testes/arquetipos", sub: "Qual é o seu arquétipo?", cor: "#8a6cb0" },
+      { titulo: "Inteligências múltiplas", href: "/testes/inteligencias", sub: "Quais são as suas inteligências mais fortes?", cor: "#3a8fb0" },
+      { titulo: "Sua maior virtude", href: "/testes/virtudes", sub: "Qual é a sua maior virtude?", cor: "#c9a227" },
+      { titulo: "Sete pecados capitais", href: "/testes/pecados", sub: "Qual pecado capital é o seu?", cor: "#8a1f2a" },
     ],
   },
   {
@@ -67,6 +77,13 @@ export const MUNDOS_NAV: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Numerologia", href: "/mistico/numerologia", sub: "Caminho de vida e os números do nome", cor: "#c9a227" },
       { titulo: "Astrologia chinesa", href: "/mistico/chines", sub: "Seu animal e elemento", cor: "#d9482b" },
       { titulo: "Horas iguais", href: "/mistico/horas", sub: "O que quer dizer 11:11?", cor: "#5a9ae0" },
+    ],
+  },
+  {
+    titulo: "Esportes",
+    itens: [
+      { titulo: "Time de futebol", href: "/testes/futebol", sub: "Qual é o seu time do coração?", cor: "#2f8a3a" },
+      { titulo: "Time da NBA", href: "/testes/basquete", sub: "Qual é o seu time da NBA?", cor: "#d9581f" },
     ],
   },
   {

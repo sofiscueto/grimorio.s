@@ -8,12 +8,13 @@ import type { Person, QuizResult } from "@/types";
 import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import type { Gender } from "@/lib/semideuses";
-import { AVISO_FA, TESTES, categoriaDe, type Opcao, type TesteId, type TesteResult } from "@/lib/testes";
+import { AVISO_FA, TESTES, categoriaDe, nomeDaEscolha, type Opcao, type TesteId, type TesteResult } from "@/lib/testes";
 import PeoplePicker from "../PeoplePicker";
 import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
 import { SectionTitle } from "../Ornament";
 import TesteRunner from "./TesteRunner";
+import TesteEscolha from "./TesteEscolha";
 import TesteResultado from "./TesteResultado";
 import TesteTurma from "./TesteTurma";
 import TesteFundo, { temCapa } from "./TesteFundo";
@@ -59,7 +60,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
       setPending(null);
       const name = people.find((p) => p.id === personId)?.name ?? "";
       const cat = categoriaDe(def, r.result);
-      toast("magic", `${name}: ${cat?.name ?? r.result}`, "O resultado ficou guardado no caderno.");
+      toast("magic", `${name}: ${cat ? nomeDaEscolha(cat, r) : r.result}`, "O resultado ficou guardado no caderno.");
     } catch (error) {
       setPending({ personId, result: r });
       toast("error", "Não deu para salvar o resultado", errorText(error));
@@ -143,7 +144,11 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
             <AnimatePresence mode="wait">
               {testing ? (
                 <motion.div key="teste" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mx-auto max-w-3xl">
-                  <TesteRunner key={current.id} def={def} person={current} onCancel={() => setTesting(false)} onComplete={finish} />
+                  {def.escolha ? (
+                    <TesteEscolha key={current.id} def={def} person={current} onCancel={() => setTesting(false)} onComplete={finish} />
+                  ) : (
+                    <TesteRunner key={current.id} def={def} person={current} onCancel={() => setTesting(false)} onComplete={finish} />
+                  )}
                 </motion.div>
               ) : result ? (
                 <TesteResultado
@@ -166,13 +171,13 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
                   <h2 className="font-serif text-3xl text-ink sm:text-4xl">
                     E {current.name}, {def.pergunta.charAt(0).toLowerCase() + def.pergunta.slice(1)}
                   </h2>
-                  <p className="mx-auto mt-3 max-w-md text-mute">Dá para pausar no meio: o progresso fica salvo neste aparelho.</p>
+                  {!def.escolha && <p className="mx-auto mt-3 max-w-md text-mute">Dá para pausar no meio: o progresso fica salvo neste aparelho.</p>}
                   <button
                     type="button"
                     onClick={() => setTesting(true)}
                     className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-(--tc) px-8 text-[15px] font-semibold text-white shadow-[0_10px_30px_-10px_var(--tc)] transition-transform hover:-translate-y-0.5 cursor-pointer"
                   >
-                    Começar o teste
+                    {def.escolha?.botao ?? "Começar o teste"}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
                 </motion.div>
@@ -199,12 +204,14 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
         </div>
       </section>
 
+      {!def.escolha && (
       <section className="relative px-5 md:px-8 pb-12">
         <div className="mx-auto max-w-5xl">
           <SectionTitle title="Todos os resultados" subtitle="Clique em um para ver o que ele quer dizer e quem da turma tirou." accentClass="text-(--tc)" />
           <ResultadosGuia def={def} />
         </div>
       </section>
+      )}
 
       <p className="relative mx-auto flex max-w-2xl items-start justify-center gap-2 px-5 pb-14 text-center text-xs text-mute">
         <Info className="mt-0.5 h-3.5 w-3.5 flex-none" />

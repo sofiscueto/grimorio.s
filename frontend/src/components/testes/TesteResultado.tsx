@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Loader2, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
 import type { Person } from "@/types";
 import { genderize, type Gender } from "@/lib/semideuses";
-import { categoriaDe, entreDe, polosDoResultado, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
+import { categoriaDe, entreDe, nomeDaEscolha, polosDoResultado, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
 import Simbolo, { temPersonagem } from "./Simbolo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -30,6 +30,8 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
   const gender = (result.extra?.genero as Gender | undefined) ?? "f";
   const g = (text: string) => genderize(text, gender);
   if (!main) return null;
+  const escolha = !!def.escolha;
+  const nome = nomeDaEscolha(main, result);
 
   const ranked = def.categorias
     .map((c) => ({ c, pct: result.scores[c.key] ?? 0 }))
@@ -41,7 +43,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: EASE }}
-      className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+      className={escolha ? "mx-auto grid max-w-xl gap-5" : "grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"}
     >
       {/* Quem a pessoa é neste teste */}
       <div
@@ -66,14 +68,16 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
           {person.name} · {def.titulo}
         </p>
         <h3 className="relative mt-2 font-serif text-5xl font-semibold" style={{ color: main.color }}>
-          {main.name}
+          {nome}
         </h3>
         {main.sub && <p className="relative mt-1 font-serif text-xl italic text-ink/80">{g(main.sub)}</p>}
         <p className="relative mx-auto mt-4 max-w-md text-ink/85">{g(main.description)}</p>
+        {!escolha && (
         <Link href={`/testes/${def.id}/${main.key}`} className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: main.color }}>
           Tudo sobre {main.name}: fortes, desafios e quem da turma tirou
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
+        )}
         {entre.length > 1 ? (
           <p className="relative mt-4 text-sm text-mute">
             Entre{" "}
@@ -86,7 +90,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
               </span>
             ))}
           </p>
-        ) : second && (
+        ) : second && !escolha && (
           <p className="relative mt-4 text-sm text-mute">
             {def.eixos ? "Tipo vizinho" : isEspecial ? "O mais forte" : "Em segundo lugar"}:{" "}
             <span className="font-semibold" style={{ color: second.color }}>
@@ -122,7 +126,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
             style={{ background: def.cor }}
           >
             <RotateCcw className="h-4 w-4" />
-            Refazer o teste
+            {def.escolha?.refazer ?? "Refazer o teste"}
           </button>
           {onRemove && (
             <button
@@ -138,6 +142,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
       </div>
 
       {/* Porcentagens */}
+      {!escolha && (
       <div className="rounded-[28px] bg-glass p-6 ring-1 ring-glass-line backdrop-blur-xl sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">{def.eixos ? `Os ${NUMEROS[def.eixos.length] ?? def.eixos.length} eixos` : "Como ficou cada um"}</p>
         {def.eixos ? (
@@ -172,6 +177,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
           </ul>
         )}
       </div>
+      )}
     </motion.div>
   );
 }
