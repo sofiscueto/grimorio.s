@@ -7,6 +7,12 @@ const PX_PERSONAGEM = 64;
 /** Quanto o personagem sobe acima do topo do medalhão, em fração do tamanho: quem usa reserva esse espaço em cima. */
 export const SOBRA_PERSONAGEM = 0.2;
 
+/**
+ * Versão dos recortes, somada ao endereço: ao trocar arquivos de recorte, aumente aqui e em images.localPatterns (next.config.ts),
+ * senão o navegador continua mostrando a cópia antiga que guardou.
+ */
+const VERSAO_RECORTES = "?v=2";
+
 /** O personagem aparece neste tamanho? */
 export const temPersonagem = (c: Categoria, px: number) => !!(c.imagem && c.personagem && px >= PX_PERSONAGEM);
 
@@ -28,7 +34,7 @@ export default function Simbolo({ c, px, className = "", semImagem = "inicial" }
       <span className={`relative inline-block flex-none ${resto}`} style={{ width: inicio + largo, height: px }}>
         <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${sombra}`} style={{ width: px, height: px }} />
         <span className="pointer-events-none absolute" style={{ width: largo, height: alto, left: inicio, bottom: -Math.round(px * 0.06) }}>
-          <Image src={c.personagem!} alt="" fill sizes={`${largo}px`} className="object-contain object-left-bottom drop-shadow-[0_10px_14px_rgb(0_0_0/0.7)]" />
+          <Image src={c.personagem + VERSAO_RECORTES} alt="" fill sizes={`${largo}px`} className="object-contain object-left-bottom drop-shadow-[0_10px_14px_rgb(0_0_0/0.7)]" />
         </span>
       </span>
     );
