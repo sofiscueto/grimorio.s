@@ -33,7 +33,7 @@ export const MUNDOS: Mundo[] = [
     descricao: "O mapa astral de cada pessoa da turma, com a roda do mapa, o Big Three, o equilíbrio dos elementos e perguntas ao Claude sobre os mapas.",
     accent: "#a68cff",
     fonte: "font-serif",
-    bg: { desktop: "/images/astros-bg.png", mobile: "/images/astros-bg-mobile.png" },
+    bg: { desktop: "/images/astros-bg.webp", mobile: "/images/astros-bg-mobile.webp" },
     destaques: [
       { icone: Moon, titulo: "Big Three", texto: "Sol, Lua e Ascendente de cada pessoa, lado a lado." },
       { icone: Flame, titulo: "Elementos", texto: "Quanto de fogo, terra, ar e água tem em cada mapa." },
@@ -49,7 +49,7 @@ export const MUNDOS: Mundo[] = [
     descricao: "Três cerimônias para cada um: a Seleção da casa, a varinha e o patrono. Ou guarde o resultado que você tirou no site oficial.",
     accent: "#d9b24a",
     fonte: "font-serif",
-    bg: { desktop: "/images/hogwarts-bg.png", mobile: "/images/hogwarts-bg-mobile.png", desktopPosition: "object-[58%_center]" },
+    bg: { desktop: "/images/hogwarts-bg.webp", mobile: "/images/hogwarts-bg-mobile.webp", desktopPosition: "object-[58%_center]" },
     destaques: [
       { icone: Castle, titulo: "Seleção", texto: "Perguntas sorteadas de um banco grande, diferentes a cada vez." },
       { icone: WandSparkles, titulo: "Varinha", texto: "Madeira, núcleo, tamanho e flexibilidade feitos para você." },
@@ -65,7 +65,7 @@ export const MUNDOS: Mundo[] = [
     descricao: "Um teste de personalidade com 516 frases em primeira pessoa para descobrir qual deus grego reconheceria você.",
     accent: "#e0ab4a",
     fonte: "font-greek",
-    bg: { desktop: "/images/meio-sangue-bg.png", mobile: "/images/meio-sangue-bg-mobile.png" },
+    bg: { desktop: "/images/meio-sangue-bg.webp", mobile: "/images/meio-sangue-bg-mobile.webp" },
     destaques: [
       { icone: Zap, titulo: "26 deuses", texto: "Dos Olimpianos aos deuses menores, cada um com suas características." },
       { icone: Target, titulo: "Dois modos", texto: "Rápido (sim, não, mais ou menos) ou o método dos três pontos." },

@@ -10,7 +10,7 @@ const D = (n: number) => `d${n}`;
 
 const distrito = (n: number, sub: string, emoji: string, color: string, description: string): Categoria => ({
   key: D(n),
-  imagem: `/images/testes/vorazes/d${n}.png`,
+  imagem: `/images/testes/vorazes/d${n}.webp`,
   name: `Distrito ${n}`,
   sub,
   emoji,

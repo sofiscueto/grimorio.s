@@ -15,7 +15,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * Fundo da tela de entrar: o grimório ainda fechado, prestes a abrir (na página inicial ele aparece aberto).
  * No computador o livro fica à esquerda e o lado direito é vazio para o formulário; no celular, o livro fica em cima.
  */
-const LOGIN_BG = { desktop: "/images/login-bg.png", mobile: "/images/login-bg-mobile.png" };
+const LOGIN_BG = { desktop: "/images/login-bg.webp", mobile: "/images/login-bg-mobile.webp" };
 
 type Mode = "entrar" | "criar";
 

@@ -9,9 +9,9 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const PRU = "prudencia", JUS = "justica", COR = "coragem", TEM = "temperanca", FE = "fe", ESP = "esperanca", BON = "bondade";
 
-/** Ilustrações já salvas em public/images/testes/virtudes/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/virtudes/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/virtudes/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/virtudes/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

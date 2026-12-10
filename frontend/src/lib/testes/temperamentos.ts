@@ -9,9 +9,11 @@ import { embaralhar, opcoesEscala, type Categoria, type Opcao, type Pergunta, ty
 const SAN = "sanguineo", COL = "colerico", MEL = "melancolico", FLE = "fleumatico";
 const KEYS = [SAN, COL, MEL, FLE];
 
-/** Ilustrações já salvas em public/images/testes/temperamentos/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/temperamentos/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/temperamentos/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "colerico", "fleumatico", "melancolico", "sanguineo",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/temperamentos/${key}.webp` : undefined);
 
 export const TEMPERAMENTOS_CATEGORIAS: Categoria[] = [
   {

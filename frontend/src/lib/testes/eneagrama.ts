@@ -6,12 +6,12 @@
 
 import { embaralhar, opcoesEscala, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
 
-/** Ilustrações já salvas em public/images/testes/eneagrama/<key>.png (ex.: "tipo1"). Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/eneagrama/<key>.webp (ex.: "tipo1"). Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>(["tipo1", "tipo2", "tipo3", "tipo4", "tipo5", "tipo6", "tipo7", "tipo8", "tipo9"]);
 
 const tipo = (n: number, sub: string, color: string, description: string): Categoria => {
   const key = `tipo${n}`;
-  return { key, name: `Tipo ${n}`, sub, emoji: "", color, description, imagem: IMAGENS.has(key) ? `/images/testes/eneagrama/${key}.png` : undefined };
+  return { key, name: `Tipo ${n}`, sub, emoji: "", color, description, imagem: IMAGENS.has(key) ? `/images/testes/eneagrama/${key}.webp` : undefined };
 };
 
 export const ENEAGRAMA_CATEGORIAS: Categoria[] = [

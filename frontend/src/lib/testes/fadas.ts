@@ -17,7 +17,7 @@ const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
 export const FADAS_CATEGORIAS: Categoria[] = [
   {
     key: ART,
-    imagem: "/images/testes/fadas/artesa.png",
+    imagem: "/images/testes/fadas/artesa.webp",
     name: "Artesã",
     sub: "O talento de Tinker Bell",
     emoji: "🔨",
@@ -26,7 +26,7 @@ export const FADAS_CATEGORIAS: Categoria[] = [
   },
   {
     key: AGU,
-    imagem: "/images/testes/fadas/agua.png",
+    imagem: "/images/testes/fadas/agua.webp",
     name: "Água",
     sub: "O talento de Silvermist",
     emoji: "💧",
@@ -35,7 +35,7 @@ export const FADAS_CATEGORIAS: Categoria[] = [
   },
   {
     key: LUZ,
-    imagem: "/images/testes/fadas/luz.png",
+    imagem: "/images/testes/fadas/luz.webp",
     name: "Luz",
     sub: "O talento de Iridessa",
     emoji: "☀️",
@@ -44,7 +44,7 @@ export const FADAS_CATEGORIAS: Categoria[] = [
   },
   {
     key: JAR,
-    imagem: "/images/testes/fadas/jardim.png",
+    imagem: "/images/testes/fadas/jardim.webp",
     name: "Jardim",
     sub: "O talento de Rosetta",
     emoji: "🌹",
@@ -53,7 +53,7 @@ export const FADAS_CATEGORIAS: Categoria[] = [
   },
   {
     key: ANI,
-    imagem: "/images/testes/fadas/animais.png",
+    imagem: "/images/testes/fadas/animais.webp",
     name: "Animais",
     sub: "O talento de Fawn",
     emoji: "🐰",
@@ -62,7 +62,7 @@ export const FADAS_CATEGORIAS: Categoria[] = [
   },
   {
     key: VOO,
-    imagem: "/images/testes/fadas/voo.png",
+    imagem: "/images/testes/fadas/voo.webp",
     name: "Voo veloz",
     sub: "O talento de Vidia",
     emoji: "🌬️",
@@ -71,7 +71,7 @@ export const FADAS_CATEGORIAS: Categoria[] = [
   },
   {
     key: GEL,
-    imagem: "/images/testes/fadas/gelo.png",
+    imagem: "/images/testes/fadas/gelo.webp",
     name: "Gelo",
     sub: "O talento de Periwinkle",
     emoji: "❄️",
@@ -80,7 +80,7 @@ export const FADAS_CATEGORIAS: Categoria[] = [
   },
   {
     key: PO,
-    imagem: "/images/testes/fadas/po.png",
+    imagem: "/images/testes/fadas/po.webp",
     name: "Guardiã do pó mágico",
     sub: "Quem cuida do pó de fada",
     emoji: "✨",

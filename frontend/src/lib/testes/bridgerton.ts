@@ -9,9 +9,9 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const DAP = "daphne", ANT = "anthony", KAT = "kate", BEN = "benedict", COL = "colin", ELO = "eloise", PEN = "penelope", DAN = "danbury";
 
-/** Ilustrações já salvas em public/images/testes/bridgerton/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/bridgerton/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/bridgerton/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/bridgerton/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

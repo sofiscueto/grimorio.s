@@ -14,15 +14,14 @@ const ARO = "aro", CAI = "caius", MAR = "marcus", JAM = "james", VIC = "victoria
 const JAN = "jane", ALE = "alec";
 const CHA = "charlie", REE = "renee", BIL = "billy";
 
-/** Ilustrações já salvas em public/images/testes/crepusculo/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/crepusculo/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([
-  "bella", "edward", "jacob", "alice", "rosalie", "carlisle", "renesmee", "esme", "jasper", "emmett",
-  "sam", "seth", "leah", "quil", "paul", "embry",
+  "alec", "alice", "aro", "bella", "billy", "caius", "carlisle", "charlie", "edward", "embry", "emmett", "esme", "jacob", "james", "jane", "jasper", "laurent", "leah", "marcus", "paul", "quil", "renee", "renesmee", "rosalie", "sam", "seth", "victoria",
 ]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/crepusculo/${key}.png` : undefined);
-/** Recortes dos personagens (PNG sem fundo) em public/images/testes/crepusculo/personagens/<key>.png. */
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/crepusculo/${key}.webp` : undefined);
+/** Recortes dos personagens (PNG sem fundo) em public/images/testes/crepusculo/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>([]);
-const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/crepusculo/personagens/${key}.png` : undefined);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/crepusculo/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

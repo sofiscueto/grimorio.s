@@ -8,9 +8,14 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const TWI = "twilight", RAI = "rainbow", PIN = "pinkie", RAR = "rarity", APP = "applejack", FLU = "fluttershy";
 
-/** Ilustrações já salvas em public/images/testes/poneis/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/poneis/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/poneis/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "applejack", "fluttershy", "rainbow", "rarity", "twilight",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/poneis/${key}.webp` : undefined);
+/** Recortes dos personagens (sem fundo) em public/images/testes/poneis/personagens/<key>.webp. */
+const PERSONAGENS = new Set<string>(["fluttershy", "pinkie", "rainbow"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/poneis/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -22,6 +27,7 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
   {
     key: TWI,
     imagem: imagem(TWI),
+    personagem: personagem(TWI),
     name: "Twilight Sparkle",
     sub: "O Elemento da Magia",
     emoji: "",
@@ -31,6 +37,7 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
   {
     key: RAI,
     imagem: imagem(RAI),
+    personagem: personagem(RAI),
     name: "Rainbow Dash",
     sub: "O Elemento da Lealdade",
     emoji: "",
@@ -40,6 +47,7 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
   {
     key: PIN,
     imagem: imagem(PIN),
+    personagem: personagem(PIN),
     name: "Pinkie Pie",
     sub: "O Elemento do Riso",
     emoji: "",
@@ -49,6 +57,7 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
   {
     key: RAR,
     imagem: imagem(RAR),
+    personagem: personagem(RAR),
     name: "Rarity",
     sub: "O Elemento da Generosidade",
     emoji: "",
@@ -58,6 +67,7 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
   {
     key: APP,
     imagem: imagem(APP),
+    personagem: personagem(APP),
     name: "Applejack",
     sub: "O Elemento da Honestidade",
     emoji: "",
@@ -67,6 +77,7 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
   {
     key: FLU,
     imagem: imagem(FLU),
+    personagem: personagem(FLU),
     name: "Fluttershy",
     sub: "O Elemento da Bondade",
     emoji: "",

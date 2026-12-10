@@ -243,7 +243,7 @@ export const AMOR: TesteDef = {
   grupo: "personalidade",
   usaGenero: true,
   enunciado: AMOR_PERGUNTA,
-  categorias: AMOR_CATEGORIAS.map((c) => ({ key: c.key, name: c.name, description: c.description, ...AMOR_VISUAL[c.key], imagem: `/images/testes/amor/${c.key}.png` })),
+  categorias: AMOR_CATEGORIAS.map((c) => ({ key: c.key, name: c.name, description: c.description, ...AMOR_VISUAL[c.key], imagem: `/images/testes/amor/${c.key}.webp` })),
   aviso: "As oito expressões do amor deste teste foram escritas para o site e não são um teste psicológico.",
   montar: (rand) =>
     montarPerguntasAmor(rand).map((p, i) => ({

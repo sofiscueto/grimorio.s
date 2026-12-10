@@ -10,9 +10,9 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const ORG = "orgulho", AVA = "avareza", LUX = "luxuria", IRA = "ira", GUL = "gula", INV = "inveja", PRE = "preguica";
 
-/** Ilustrações já salvas em public/images/testes/pecados/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/pecados/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/pecados/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/pecados/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

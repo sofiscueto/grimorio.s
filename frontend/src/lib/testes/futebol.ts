@@ -6,7 +6,7 @@
 import type { Categoria, TesteDef } from "./comum";
 import { OUTRO, calcularEscolha, montarEscolha } from "./escolha";
 
-/** Ilustrações já salvas em public/images/testes/futebol/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/futebol/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
 
 const time = (key: string, name: string, sigla: string, sub: string, color: string, description: string): Categoria => ({
@@ -17,7 +17,7 @@ const time = (key: string, name: string, sigla: string, sub: string, color: stri
   emoji: "",
   color,
   description,
-  imagem: IMAGENS.has(key) ? `/images/testes/futebol/${key}.png` : undefined,
+  imagem: IMAGENS.has(key) ? `/images/testes/futebol/${key}.webp` : undefined,
 });
 
 export const FUTEBOL_CATEGORIAS: Categoria[] = [

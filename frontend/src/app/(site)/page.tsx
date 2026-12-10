@@ -26,7 +26,7 @@ export default async function Home() {
       <section className="relative overflow-hidden">
         <div className="dark absolute inset-0 bg-[#0b0614]">
           {/* ancorada embaixo: em telas largas o recorte corta o céu, nunca o livro */}
-          <HeroBackground desktop="/images/home-bg.png" mobile="/images/home-bg-mobile.png" desktopPosition="object-bottom" mobilePosition="object-bottom" />
+          <HeroBackground desktop="/images/home-bg.webp" mobile="/images/home-bg-mobile.webp" desktopPosition="object-bottom" mobilePosition="object-bottom" />
           <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/60 to-transparent" />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_38%,rgb(11_6_20/0.45),transparent_75%)]" />
         </div>

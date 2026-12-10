@@ -549,8 +549,8 @@ export function slug(text: string) {
 
 /**
  * Ilustrações já salvas em public/images. Quando chegar uma imagem nova, basta acrescentar o nome aqui.
- * Patrono: /images/patronos/<image>.png, com o `image` de PATRONO_FORMAS (patronos.ts); várias formas dividem a mesma imagem.
- * Varinha: /images/varinhas/<slug da madeira>.png (ou a genérica).
+ * Patrono: /images/patronos/<image>.webp, com o `image` de PATRONO_FORMAS (patronos.ts); várias formas dividem a mesma imagem.
+ * Varinha: /images/varinhas/<slug da madeira>.webp (ou a genérica).
  */
 const PATRONUS_IMAGES = new Set<string>([
   "aguia", "beija-flor", "borboleta", "cao", "cavalo", "cervo", "cisne", "coruja", "gato", "gato-azul-russo",
@@ -571,26 +571,26 @@ const WAND_IMAGES = new Set<string>([
   "salgueiro", "videira", "teixo", "olmo", "abeto", "sorveira", "bordo", "choupo", "larico",
 ]);
 /** Madeiras sem ilustração própria usam esta. */
-const GENERIC_WAND_IMAGE: string | null = "/images/varinhas/varinha.png";
+const GENERIC_WAND_IMAGE: string | null = "/images/varinhas/varinha.webp";
 const PET_IMAGES = new Set<string>(["coruja", "gato", "sapo", "rato"]);
 
-/** Mascote: /images/mascotes/<slug>.png (coruja, gato, sapo, rato). */
+/** Mascote: /images/mascotes/<slug>.webp (coruja, gato, sapo, rato). */
 export function petImage(name?: string): string | null {
   if (!name) return null;
   const key = slug(name);
-  return PET_IMAGES.has(key) ? `/images/mascotes/${key}.png` : null;
+  return PET_IMAGES.has(key) ? `/images/mascotes/${key}.webp` : null;
 }
 
 export function patronusImage(name?: string): string | null {
   if (!name) return null;
   // formas da lista usam a imagem compartilhada; as do teste do Grimório (Gato, Urso, Serpente…) usam o próprio nome
   const key = patronoForma(name)?.image ?? slug(name);
-  return PATRONUS_IMAGES.has(key) ? `/images/patronos/${key}.png` : null;
+  return PATRONUS_IMAGES.has(key) ? `/images/patronos/${key}.webp` : null;
 }
 
 export function wandImage(wood?: string): string | null {
   const key = wood ? slug(wood) : "";
-  if (key && WAND_IMAGES.has(key)) return `/images/varinhas/${key}.png`;
+  if (key && WAND_IMAGES.has(key)) return `/images/varinhas/${key}.webp`;
   return GENERIC_WAND_IMAGE;
 }
 
@@ -598,10 +598,10 @@ export const petEmoji = (name?: string) => PETS.find((p) => p.name === name)?.em
 export const patronusEmoji = (name?: string) => PATRONUSES.find((p) => p.name === name)?.emoji ?? "✨";
 export const woodHint = (name?: string) => WOODS.find((w) => w.name === name)?.hint;
 export const coreHint = (name?: string) => CORES.find((c) => c.name === name)?.hint;
-/** Núcleo: /images/nucleos/<slug>.png (pena de fênix, coração de dragão, pelo de unicórnio). */
+/** Núcleo: /images/nucleos/<slug>.webp (pena de fênix, coração de dragão, pelo de unicórnio). */
 export function coreImage(name?: string): string | null {
   const key = name ? slug(name) : "";
-  return ["pena-de-fenix", "fibra-de-coracao-de-dragao", "pelo-de-unicornio"].includes(key) ? `/images/nucleos/${key}.png` : null;
+  return ["pena-de-fenix", "fibra-de-coracao-de-dragao", "pelo-de-unicornio"].includes(key) ? `/images/nucleos/${key}.webp` : null;
 }
 export const patronusHint = (name?: string) => PATRONUSES.find((p) => p.name === name)?.hint;
 

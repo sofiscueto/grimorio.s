@@ -1,5 +1,5 @@
 /**
- * Todas as formas de patrono do Grimório e a imagem de cada uma (public/images/patronos/<image>.png).
+ * Todas as formas de patrono do Grimório e a imagem de cada uma (public/images/patronos/<image>.webp).
  * oficial: aparece no teste do Wizarding World. "de": personagem dos livros que tem esse patrono.
  * Várias formas dividem a mesma imagem (patrono é prateado, a cor do pelo não aparece).
  */

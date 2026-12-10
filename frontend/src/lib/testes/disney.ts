@@ -10,9 +10,9 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const BRA = "branca", CIN = "cinderela", AUR = "aurora", ARI = "ariel", BEL = "bela", JAS = "jasmine";
 const POC = "pocahontas", MUL = "mulan", TIA = "tiana", RAP = "rapunzel", MER = "merida", MOA = "moana";
 
-/** Ilustrações já salvas em public/images/testes/disney/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/disney/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/disney/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/disney/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

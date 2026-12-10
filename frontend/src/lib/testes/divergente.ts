@@ -18,7 +18,7 @@ const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
 export const DIVERGENTE_CATEGORIAS: Categoria[] = [
   {
     key: ABN,
-    imagem: "/images/testes/divergente/abnegacao.png",
+    imagem: "/images/testes/divergente/abnegacao.webp",
     name: "Abnegação",
     sub: "Os altruístas",
     emoji: "🤲",
@@ -27,7 +27,7 @@ export const DIVERGENTE_CATEGORIAS: Categoria[] = [
   },
   {
     key: AMI,
-    imagem: "/images/testes/divergente/amizade.png",
+    imagem: "/images/testes/divergente/amizade.webp",
     name: "Amizade",
     sub: "Os pacíficos",
     emoji: "🌻",
@@ -36,7 +36,7 @@ export const DIVERGENTE_CATEGORIAS: Categoria[] = [
   },
   {
     key: AUD,
-    imagem: "/images/testes/divergente/audacia.png",
+    imagem: "/images/testes/divergente/audacia.webp",
     name: "Audácia",
     sub: "Os corajosos",
     emoji: "🔥",
@@ -45,7 +45,7 @@ export const DIVERGENTE_CATEGORIAS: Categoria[] = [
   },
   {
     key: FRA,
-    imagem: "/images/testes/divergente/franqueza.png",
+    imagem: "/images/testes/divergente/franqueza.webp",
     name: "Franqueza",
     sub: "Os honestos",
     emoji: "⚖️",
@@ -54,7 +54,7 @@ export const DIVERGENTE_CATEGORIAS: Categoria[] = [
   },
   {
     key: ERU,
-    imagem: "/images/testes/divergente/erudicao.png",
+    imagem: "/images/testes/divergente/erudicao.webp",
     name: "Erudição",
     sub: "Os inteligentes",
     emoji: "📘",
@@ -65,7 +65,7 @@ export const DIVERGENTE_CATEGORIAS: Categoria[] = [
 
 export const DIVERGENTE_ESPECIAL: Categoria = {
   key: "divergente",
-  imagem: "/images/testes/divergente/divergente.png",
+  imagem: "/images/testes/divergente/divergente.webp",
   name: "Divergente",
   sub: "Não cabe numa facção só",
   emoji: "🧩",

@@ -9,12 +9,12 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const SUP = "superman", BAT = "batman", MAR = "maravilha", FLA = "flash", LAN = "lanterna", AQU = "aquaman", CIB = "ciborgue", CAC = "cacador";
 
-/** Ilustrações já salvas em public/images/testes/liga/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/liga/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>(["superman", "batman", "maravilha", "flash", "lanterna", "aquaman", "ciborgue", "cacador"]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/liga/${key}.png` : undefined);
-/** Recortes dos personagens em public/images/testes/liga/personagens/<key>.png. */
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/liga/${key}.webp` : undefined);
+/** Recortes dos personagens em public/images/testes/liga/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["superman", "batman", "maravilha", "flash", "lanterna", "aquaman", "ciborgue"]);
-const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/liga/personagens/${key}.png` : undefined);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/liga/personagens/${key}.webp` : undefined);
 /** Agachados ou de lado ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { flash: 1.4, maravilha: 1.3 };
 

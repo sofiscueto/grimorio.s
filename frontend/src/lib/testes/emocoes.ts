@@ -8,9 +8,14 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const ALE = "alegria", TRI = "tristeza", RAI = "raiva", MED = "medo", NOJ = "nojinho", ANS = "ansiedade", INV = "inveja", TED = "tedio";
 
-/** Ilustrações já salvas em public/images/testes/emocoes/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/emocoes/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/emocoes/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "alegria", "ansiedade", "inveja", "medo", "nojinho", "raiva", "tedio", "tristeza",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/emocoes/${key}.webp` : undefined);
+/** Recortes dos personagens (sem fundo) em public/images/testes/emocoes/personagens/<key>.webp. */
+const PERSONAGENS = new Set<string>(["alegria", "ansiedade", "inveja", "medo", "nojinho", "raiva", "tedio", "tristeza"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/emocoes/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -22,6 +27,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: ALE,
     imagem: imagem(ALE),
+    personagem: personagem(ALE),
     name: "Alegria",
     sub: "A luz que puxa todo mundo para cima",
     emoji: "",
@@ -31,6 +37,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: TRI,
     imagem: imagem(TRI),
+    personagem: personagem(TRI),
     name: "Tristeza",
     sub: "A empatia que acolhe",
     emoji: "",
@@ -40,6 +47,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: RAI,
     imagem: imagem(RAI),
+    personagem: personagem(RAI),
     name: "Raiva",
     sub: "O senso de justiça em chamas",
     emoji: "",
@@ -49,6 +57,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: MED,
     imagem: imagem(MED),
+    personagem: personagem(MED),
     name: "Medo",
     sub: "O cuidado que protege",
     emoji: "",
@@ -58,6 +67,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: NOJ,
     imagem: imagem(NOJ),
+    personagem: personagem(NOJ),
     name: "Nojinho",
     sub: "O bom gosto que filtra o mundo",
     emoji: "",
@@ -67,6 +77,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: ANS,
     imagem: imagem(ANS),
+    personagem: personagem(ANS),
     name: "Ansiedade",
     sub: "O plano para todos os futuros",
     emoji: "",
@@ -76,6 +87,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: INV,
     imagem: imagem(INV),
+    personagem: personagem(INV),
     name: "Inveja",
     sub: "A admiração que quer crescer",
     emoji: "",
@@ -85,6 +97,7 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
   {
     key: TED,
     imagem: imagem(TED),
+    personagem: personagem(TED),
     name: "Tédio",
     sub: "A calma que não se impressiona",
     emoji: "",

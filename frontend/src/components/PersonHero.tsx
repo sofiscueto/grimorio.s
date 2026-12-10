@@ -39,7 +39,7 @@ export default function PersonHero({ people, current, onSelect, onAdd, onEdit, o
   return (
     <section id="mapa" className="relative overflow-hidden">
       <div className="dark absolute inset-0 bg-[#0a0616]">
-        <HeroBackground desktop="/images/astros-bg.png" mobile="/images/astros-bg-mobile.png" desktopPosition="object-[20%_center] lg:object-left" />
+        <HeroBackground desktop="/images/astros-bg.webp" mobile="/images/astros-bg-mobile.webp" desktopPosition="object-[20%_center] lg:object-left" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-[#07040f]/80 to-transparent" />
         {/* no celular as ruínas ficam atrás do texto: escurece um pouco para dar leitura */}
         <div aria-hidden className="absolute inset-0 bg-[#07040f]/45 lg:bg-transparent" />

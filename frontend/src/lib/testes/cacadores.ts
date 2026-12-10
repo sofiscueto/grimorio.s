@@ -8,9 +8,11 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const CAC = "cacador", FEI = "feiticeiro", LOB = "lobisomem", VAM = "vampiro", FAD = "fada";
 
-/** Ilustrações já salvas em public/images/testes/cacadores/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/cacadores/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/cacadores/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "cacador", "feiticeiro", "lobisomem", "vampiro",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/cacadores/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

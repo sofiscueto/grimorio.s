@@ -27,7 +27,7 @@ export const DISC_POLOS: Categoria[] = [
   { key: PES, sigla: "P", name: "Pessoas", emoji: "", color: "#3fa86a", description: "Olha primeiro para quem está envolvido e para como todo mundo se sente." },
 ];
 
-/** Ilustrações já salvas em public/images/testes/disc/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/disc/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
 
 const estilo = (key: string, sigla: string, name: string, sub: string, color: string, description: string): Categoria => ({
@@ -38,7 +38,7 @@ const estilo = (key: string, sigla: string, name: string, sub: string, color: st
   emoji: "",
   color,
   description,
-  imagem: IMAGENS.has(key) ? `/images/testes/disc/${key}.png` : undefined,
+  imagem: IMAGENS.has(key) ? `/images/testes/disc/${key}.webp` : undefined,
 });
 
 export const DISC_ESTILOS: Categoria[] = [

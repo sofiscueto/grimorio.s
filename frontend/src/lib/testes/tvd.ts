@@ -9,9 +9,9 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const ELE = "elena", STE = "stefan", DAM = "damon", CAR = "caroline", BON = "bonnie", KAT = "katherine", ALA = "alaric", MAT = "matt";
 
-/** Ilustrações já salvas em public/images/testes/tvd/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/tvd/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/tvd/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/tvd/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

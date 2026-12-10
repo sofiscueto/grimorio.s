@@ -17,7 +17,7 @@ export default function GodIcon({ name, className, strokeWidth = 1.8 }: { name: 
   return <Icon className={className} strokeWidth={strokeWidth} aria-hidden />;
 }
 
-/** Medalhões já salvos em /images/deuses/<key>.png. Quando chegar uma imagem nova, basta acrescentar a chave aqui. */
+/** Medalhões já salvos em /images/deuses/<key>.webp. Quando chegar uma imagem nova, basta acrescentar a chave aqui. */
 // Arquivo de cada deus em /images/deuses. Ao trocar uma imagem, use um nome novo: o navegador guarda a antiga por horas.
 const GOD_IMAGES: Partial<Record<GodKey, string>> = {
   demeter: "demeter",
@@ -27,7 +27,7 @@ const GOD_IMAGES: Partial<Record<GodKey, string>> = {
   ),
 };
 
-export const godImage = (key: GodKey): string | null => (GOD_IMAGES[key] ? `/images/deuses/${GOD_IMAGES[key]}.png` : null);
+export const godImage = (key: GodKey): string | null => (GOD_IMAGES[key] ? `/images/deuses/${GOD_IMAGES[key]}.webp` : null);
 
 /** O medalhão do deus, redondo, no tamanho `px`. Só use quando `godImage(key)` existir. */
 export function GodMedalhao({ godKey, px, className = "" }: { godKey: GodKey; px: number; className?: string }) {

@@ -14,7 +14,7 @@ export default async function NotFound() {
       <main className="relative flex flex-grow flex-col items-center justify-center px-5 pb-20 pt-28 text-center text-ink">
         {/* fundo liso da ilustração some com a máscara */}
         <div aria-hidden className="relative h-56 w-full max-w-xl [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_72%)] sm:h-72">
-          <Image src="/images/ilustracoes/mapa-perdido.png" alt="" fill sizes="(min-width: 640px) 576px, 100vw" className="object-cover" priority />
+          <Image src="/images/ilustracoes/mapa-perdido.webp" alt="" fill sizes="(min-width: 640px) 576px, 100vw" className="object-cover" priority />
         </div>
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.3em] text-mute">Página não encontrada</p>
         <h1 className="mt-3 font-serif text-4xl font-medium text-ink sm:text-5xl">Esse caminho não está no mapa</h1>

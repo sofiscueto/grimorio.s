@@ -9,9 +9,9 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const FRE = "freddy", BON = "bonnie", CHI = "chica", FOX = "foxy", GOL = "golden", SPR = "springtrap", MAR = "marionete", BAB = "baby";
 
-/** Ilustrações já salvas em public/images/testes/fnaf/<key>.png (desenhos próprios, não os oficiais). Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/fnaf/<key>.webp (desenhos próprios, não os oficiais). Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/fnaf/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/fnaf/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

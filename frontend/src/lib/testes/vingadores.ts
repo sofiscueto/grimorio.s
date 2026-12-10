@@ -9,12 +9,12 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const FER = "ferro", CAP = "capitao", THO = "thor", VIU = "viuva", HUL = "hulk", GAV = "gaviao", WAN = "wanda", ARA = "aranha";
 
-/** Ilustrações já salvas em public/images/testes/vingadores/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/vingadores/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>(["ferro", "capitao", "thor", "viuva", "hulk", "gaviao", "wanda", "aranha"]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/vingadores/${key}.png` : undefined);
-/** Recortes dos personagens em public/images/testes/vingadores/personagens/<key>.png. */
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/vingadores/${key}.webp` : undefined);
+/** Recortes dos personagens em public/images/testes/vingadores/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["ferro", "capitao", "thor", "viuva", "hulk", "gaviao", "wanda", "aranha"]);
-const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/vingadores/personagens/${key}.png` : undefined);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/vingadores/personagens/${key}.webp` : undefined);
 /** Agachados ou de lado ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { ferro: 1.25, viuva: 1.5, gaviao: 1.45, aranha: 1.35 };
 

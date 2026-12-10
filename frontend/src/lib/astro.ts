@@ -68,14 +68,14 @@ export const POINTS = [
 
 export type PointKey = (typeof POINTS)[number]["key"];
 
-/** Astros com ilustração em /images/astros/<key>.png; os outros mostram o símbolo. */
+/** Astros com ilustração em /images/astros/<key>.webp; os outros mostram o símbolo. */
 // Ao trocar uma imagem, use um nome de arquivo novo: o navegador guarda a antiga por horas.
 const POINT_IMAGES: Record<string, string> = {
   sol: "sol-real", asc: "asc-real", lua: "lua-real", mercurio: "mercurio-real", venus: "venus-real", marte: "marte-real",
   jupiter: "jupiter-real", saturno: "saturno-real", urano: "urano-real", netuno: "netuno-real", plutao: "plutao-real",
   quiron: "quiron-real", lilith: "lilith-real", nodo: "nodo-real", fortuna: "fortuna-real", mc: "mc-real",
 };
-export const pointImage = (key: string): string | null => (POINT_IMAGES[key] ? `/images/astros/${POINT_IMAGES[key]}.png` : null);
+export const pointImage = (key: string): string | null => (POINT_IMAGES[key] ? `/images/astros/${POINT_IMAGES[key]}.webp` : null);
 export const POINT_BY_KEY = Object.fromEntries(POINTS.map((p) => [p.key, p])) as Record<
   PointKey,
   (typeof POINTS)[number]

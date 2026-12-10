@@ -6,7 +6,7 @@
 import type { Categoria, TesteDef } from "./comum";
 import { calcularEscolha, montarEscolha } from "./escolha";
 
-/** Ilustrações já salvas em public/images/testes/basquete/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/basquete/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
 
 const time = (key: string, name: string, sigla: string, sub: string, color: string): Categoria => ({
@@ -17,7 +17,7 @@ const time = (key: string, name: string, sigla: string, sub: string, color: stri
   emoji: "",
   color,
   description: `${sub.split(" · ")[1]}, ${sub.split(" · ")[0]}.`,
-  imagem: IMAGENS.has(key) ? `/images/testes/basquete/${key}.png` : undefined,
+  imagem: IMAGENS.has(key) ? `/images/testes/basquete/${key}.webp` : undefined,
 });
 
 const L = "Conferência Leste", O = "Conferência Oeste";

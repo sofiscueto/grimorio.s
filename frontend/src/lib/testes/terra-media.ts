@@ -7,9 +7,11 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const HOB = "hobbit", ELF = "elfo", ANA = "anao", HOM = "homem", MAG = "mago";
 
-/** Ilustrações já salvas em public/images/testes/terra-media/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/terra-media/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/terra-media/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "anao", "elfo", "hobbit", "homem", "mago",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/terra-media/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

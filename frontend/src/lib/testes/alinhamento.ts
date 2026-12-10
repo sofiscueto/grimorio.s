@@ -27,7 +27,7 @@ export const ALINHAMENTO_POLOS: Categoria[] = [
   { key: MEIO_MORAL, sigla: "N", name: "Neutro", emoji: "⚖️", color: "#8a8a9a", description: "Ajuda quando dá, mas não se esquece de si." },
 ];
 
-/** Ilustrações já salvas em public/images/testes/alinhamento/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/alinhamento/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
 
 const tipo = (key: string, sigla: string, name: string, sub: string, emoji: string, color: string, description: string): Categoria => ({
@@ -38,7 +38,7 @@ const tipo = (key: string, sigla: string, name: string, sub: string, emoji: stri
   emoji,
   color,
   description,
-  imagem: IMAGENS.has(key) ? `/images/testes/alinhamento/${key}.png` : undefined,
+  imagem: IMAGENS.has(key) ? `/images/testes/alinhamento/${key}.webp` : undefined,
 });
 
 export const ALINHAMENTO_TIPOS: Categoria[] = [

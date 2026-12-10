@@ -10,12 +10,12 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const MAL = "mal", EVI = "evie", JAY = "jay", CAR = "carlos", BEN = "ben", UMA = "uma";
 const HAR = "harry", AUD = "audrey", RED = "red", CHL = "chloe";
 
-/** Ilustrações já salvas em public/images/testes/descendentes/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/descendentes/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>(["mal", "evie", "jay", "carlos", "ben", "uma", "harry", "audrey", "red", "chloe"]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/descendentes/${key}.png` : undefined);
-/** Recortes dos personagens (PNG sem fundo) em public/images/testes/descendentes/personagens/<key>.png. */
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/descendentes/${key}.webp` : undefined);
+/** Recortes dos personagens (PNG sem fundo) em public/images/testes/descendentes/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["chloe", "uma", "ben", "evie", "mal", "audrey", "harry", "carlos", "jay"]);
-const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/descendentes/personagens/${key}.png` : undefined);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/descendentes/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

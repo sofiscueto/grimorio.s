@@ -4,10 +4,10 @@ import { HOUSES, type House } from "@/lib/hogwarts";
 
 /** Brasões ilustrados em public/images. Casa que ainda não tem imagem usa o escudo desenhado abaixo. */
 const CREST_IMAGES: Partial<Record<House, string>> = {
-  grifinoria: "/images/brasao-grifinoria.png",
-  sonserina: "/images/brasao-sonserina.png",
-  corvinal: "/images/brasao-corvinal.png",
-  lufalufa: "/images/brasao-lufalufa.png",
+  grifinoria: "/images/brasao-grifinoria.webp",
+  sonserina: "/images/brasao-sonserina.webp",
+  corvinal: "/images/brasao-corvinal.webp",
+  lufalufa: "/images/brasao-lufalufa.webp",
 };
 
 /** Brasão da casa: a ilustração, se existir, ou o escudo desenhado nas cores da casa com a inicial. */
@@ -52,11 +52,11 @@ export default function HouseCrest({ house, className = "h-24 w-20" }: { house: 
   );
 }
 
-/** Emblema da escola (ilustração em public/images/emblema-escola.png, proporção 2:3). */
+/** Emblema da escola (ilustração em public/images/emblema-escola.webp, proporção 2:3). */
 export function SchoolEmblem({ className = "h-40 w-28" }: { className?: string }) {
   return (
     <span className={`relative inline-block ${className}`}>
-      <Image src="/images/emblema-escola.png" alt="Emblema da escola" fill sizes="220px" className="object-contain" />
+      <Image src="/images/emblema-escola.webp" alt="Emblema da escola" fill sizes="220px" className="object-contain" />
     </span>
   );
 }

@@ -35,34 +35,34 @@ export const ELEMENTOS_INFO: Record<Element, ElementoInfo> = {
     nome: "Fogo",
     lema: "Impulso, coragem e entusiasmo",
     texto: "Os signos de fogo agem primeiro e pensam depois. Têm brilho, iniciativa e uma vontade enorme de viver tudo intensamente.",
-    imagem: "/images/elementos/fogo.png",
+    imagem: "/images/elementos/fogo.webp",
   },
   terra: {
     key: "terra",
     nome: "Terra",
     lema: "Constância, cuidado e construção",
     texto: "Os signos de terra querem resultados que durem. São práticos, pacientes e mostram carinho com presença e atitudes.",
-    imagem: "/images/elementos/terra.png",
+    imagem: "/images/elementos/terra.webp",
   },
   ar: {
     key: "ar",
     nome: "Ar",
     lema: "Ideias, conversa e conexões",
     texto: "Os signos de ar vivem no mundo das ideias. Curiosos e sociáveis, entendem as coisas conversando e ligando pontos.",
-    imagem: "/images/elementos/ar.png",
+    imagem: "/images/elementos/ar.webp",
   },
   agua: {
     key: "agua",
     nome: "Água",
     lema: "Emoção, intuição e profundidade",
     texto: "Os signos de água sentem antes de entender. Têm intuição afiada, memória afetiva e uma lealdade que vai fundo.",
-    imagem: "/images/elementos/agua.png",
+    imagem: "/images/elementos/agua.webp",
   },
 };
 
 const MODALIDADES: Modalidade[] = ["Cardinal", "Fixo", "Mutável"];
 
-/** Medalhões já salvos em /images/signos/<key>.png. Quando chegar uma imagem nova, basta acrescentar a chave aqui. */
+/** Medalhões já salvos em /images/signos/<key>.webp. Quando chegar uma imagem nova, basta acrescentar a chave aqui. */
 const SIGNO_IMAGENS = new Set<string>([
   "aries", "touro", "gemeos", "cancer", "leao", "virgem", "libra", "escorpiao", "sagitario", "capricornio", "aquario", "peixes",
 ]);
@@ -89,7 +89,7 @@ export const SIGNOS: Signo[] = DADOS.map((d, i) => ({
   glyph: SIGN_GLYPHS[i],
   elemento: elementOf(i),
   modalidade: MODALIDADES[i % 3],
-  imagem: SIGNO_IMAGENS.has(d.key) ? `/images/signos/${d.key}.png` : null,
+  imagem: SIGNO_IMAGENS.has(d.key) ? `/images/signos/${d.key}.webp` : null,
 }));
 
 /** Os signos de cada elemento, na ordem do zodíaco (ex.: fogo → Áries, Leão, Sagitário). */

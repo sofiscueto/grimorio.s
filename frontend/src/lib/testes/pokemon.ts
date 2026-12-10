@@ -8,9 +8,11 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const FOG = "fogo", AGU = "agua", PLA = "planta", ELE = "eletrico", PSI = "psiquico", FAN = "fantasma", DRA = "dragao", FAD = "fada";
 
-/** Ilustrações já salvas em public/images/testes/pokemon/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/pokemon/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/pokemon/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "agua", "dragao", "eletrico", "fada", "fantasma", "fogo", "planta", "psiquico",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/pokemon/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

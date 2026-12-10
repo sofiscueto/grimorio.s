@@ -9,12 +9,12 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const WOL = "wolverine", JEA = "jean", CIC = "ciclope", TEM = "tempestade", VAM = "vampira", NOT = "noturno", PRO = "professor", MAG = "magneto";
 
-/** Ilustrações já salvas em public/images/testes/xmen/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/xmen/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>(["wolverine", "jean", "ciclope", "tempestade", "vampira", "noturno", "professor", "magneto"]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/xmen/${key}.png` : undefined);
-/** Recortes dos personagens em public/images/testes/xmen/personagens/<key>.png. */
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/xmen/${key}.webp` : undefined);
+/** Recortes dos personagens em public/images/testes/xmen/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["wolverine", "jean", "ciclope", "tempestade", "vampira", "noturno", "professor", "magneto"]);
-const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/xmen/personagens/${key}.png` : undefined);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/xmen/personagens/${key}.webp` : undefined);
 /** Sentados ou de lado ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { professor: 1.25, wolverine: 1.15 };
 

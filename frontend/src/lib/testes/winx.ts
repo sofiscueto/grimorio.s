@@ -8,9 +8,14 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const BLO = "bloom", STE = "stella", FLO = "flora", MUS = "musa", TEC = "tecna", AIS = "aisha";
 
-/** Ilustrações já salvas em public/images/testes/winx/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/winx/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/winx/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "aisha", "bloom", "flora", "musa", "stella", "tecna",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/winx/${key}.webp` : undefined);
+/** Recortes dos personagens (sem fundo) em public/images/testes/winx/personagens/<key>.webp. */
+const PERSONAGENS = new Set<string>(["aisha", "bloom", "flora", "musa", "stella"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/winx/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -22,6 +27,7 @@ export const WINX_CATEGORIAS: Categoria[] = [
   {
     key: BLO,
     imagem: imagem(BLO),
+    personagem: personagem(BLO),
     name: "Bloom",
     sub: "A Chama do Dragão",
     emoji: "",
@@ -31,6 +37,7 @@ export const WINX_CATEGORIAS: Categoria[] = [
   {
     key: STE,
     imagem: imagem(STE),
+    personagem: personagem(STE),
     name: "Stella",
     sub: "A fada do Sol e da Lua",
     emoji: "",
@@ -40,6 +47,7 @@ export const WINX_CATEGORIAS: Categoria[] = [
   {
     key: FLO,
     imagem: imagem(FLO),
+    personagem: personagem(FLO),
     name: "Flora",
     sub: "A fada da Natureza",
     emoji: "",
@@ -49,6 +57,7 @@ export const WINX_CATEGORIAS: Categoria[] = [
   {
     key: MUS,
     imagem: imagem(MUS),
+    personagem: personagem(MUS),
     name: "Musa",
     sub: "A fada da Música",
     emoji: "",
@@ -58,6 +67,7 @@ export const WINX_CATEGORIAS: Categoria[] = [
   {
     key: TEC,
     imagem: imagem(TEC),
+    personagem: personagem(TEC),
     name: "Tecna",
     sub: "A fada da Tecnologia",
     emoji: "",
@@ -67,6 +77,7 @@ export const WINX_CATEGORIAS: Categoria[] = [
   {
     key: AIS,
     imagem: imagem(AIS),
+    personagem: personagem(AIS),
     name: "Aisha",
     sub: "A fada das Ondas",
     emoji: "",

@@ -98,7 +98,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
       {/* Topo: o acampamento à noite */}
       <section className="relative overflow-hidden">
         <div className="dark absolute inset-0 bg-[#050b16]">
-          <HeroBackground desktop="/images/meio-sangue-bg.png" mobile="/images/meio-sangue-bg-mobile.png" />
+          <HeroBackground desktop="/images/meio-sangue-bg.webp" mobile="/images/meio-sangue-bg-mobile.webp" />
           <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-[#03070f]/80 to-transparent" />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_50%_35%,rgb(3_7_15/0.55),transparent_70%)]" />
         </div>

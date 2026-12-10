@@ -9,9 +9,11 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const DER = "deredere", TSU = "tsundere", KUU = "kuudere", DAN = "dandere", YAN = "yandere", HIM = "himedere", KAM = "kamidere", BAK = "bakadere";
 
-/** Ilustrações já salvas em public/images/testes/dere/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/dere/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/dere/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "bakadere", "dandere", "deredere", "himedere", "kamidere", "kuudere", "tsundere", "yandere",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/dere/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,

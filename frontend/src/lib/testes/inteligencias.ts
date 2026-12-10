@@ -11,7 +11,7 @@ import { calcularNiveis } from "./escala-niveis";
 const LIN = "linguistica", LOG = "logica", ESP = "espacial", MUS = "musical", COR = "corporal", INT = "interpessoal", INA = "intrapessoal", NAT = "naturalista";
 const KEYS = [LIN, LOG, ESP, MUS, COR, INT, INA, NAT];
 
-/** Ilustrações já salvas em public/images/testes/inteligencias/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/inteligencias/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
 
 const tipo = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({
@@ -21,7 +21,7 @@ const tipo = (key: string, name: string, sub: string, color: string, description
   emoji: "",
   color,
   description,
-  imagem: IMAGENS.has(key) ? `/images/testes/inteligencias/${key}.png` : undefined,
+  imagem: IMAGENS.has(key) ? `/images/testes/inteligencias/${key}.webp` : undefined,
 });
 
 export const INTELIGENCIAS_CATEGORIAS: Categoria[] = [

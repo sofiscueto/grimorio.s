@@ -13,9 +13,9 @@ const ENA = "enamorados", CAR = "carro", FOR = "forca", ERE = "eremita", ROD = "
 const ENF = "enforcado", MOR = "morte", TEM = "temperanca", DIA = "diabo", TOR = "torre", EST = "estrela";
 const LUA = "lua", SOL = "sol", JUL = "julgamento", MUN = "mundo";
 
-/** Ilustrações já salvas em public/images/testes/tarot/<key>.png (desenhos próprios). Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/tarot/<key>.webp (desenhos próprios). Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/tarot/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/tarot/${key}.webp` : undefined);
 
 const ROMANOS = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
 

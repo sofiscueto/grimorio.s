@@ -98,7 +98,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
       {/* Topo: sempre à noite, com o castelo */}
       <section className="relative overflow-hidden">
         <div className="dark absolute inset-0 bg-[#070a1c]">
-          <HeroBackground desktop="/images/hogwarts-bg.png" mobile="/images/hogwarts-bg-mobile.png" desktopPosition="object-[58%_center]" />
+          <HeroBackground desktop="/images/hogwarts-bg.webp" mobile="/images/hogwarts-bg-mobile.webp" desktopPosition="object-[58%_center]" />
           {/* leitura do menu no topo, do título no centro e passagem para o conteúdo */}
           <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-[#050716]/80 to-transparent" />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_32%,rgb(5_7_22/0.55),transparent_70%)]" />
@@ -111,7 +111,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
             className="pointer-events-none absolute left-[3%] top-[13%] hidden w-[clamp(180px,20vw,330px)] md:block"
           >
             <div className="animate-bob motion-reduce:animate-none">
-              <Image src="/images/coruja.png" alt="" width={1536} height={1024} sizes="330px" className="h-auto w-full drop-shadow-[0_20px_30px_rgb(0_0_0/0.5)]" />
+              <Image src="/images/coruja.webp" alt="" width={1536} height={1024} sizes="330px" className="h-auto w-full drop-shadow-[0_20px_30px_rgb(0_0_0/0.5)]" />
             </div>
           </motion.div>
         </div>

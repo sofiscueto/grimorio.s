@@ -22,10 +22,10 @@ const COM_GUIA = TESTES_LISTA.filter((t) => !t.escolha);
 const ASTROS = "#a68cff", HOGWARTS = "#d9b24a", MEIO = "#e0ab4a", TESTES = "#e879b9";
 
 const INDICE = [
-  { id: "astros", titulo: "Astros", texto: `${SIGNOS.length} signos e ${POINTS.length} posições do mapa`, cor: ASTROS, imagem: "/images/astros-bg.png" },
-  { id: "hogwarts", titulo: "Hogwarts", texto: `4 casas, ${WOODS.length + CORES.length} partes de varinha e ${PATRONO_FORMAS.length} patronos`, cor: HOGWARTS, imagem: "/images/hogwarts-bg.png" },
-  { id: "meio-sangue", titulo: "Meio-Sangue", texto: `${GODS.length} deuses e o que cada um passa para os filhos`, cor: MEIO, imagem: "/images/meio-sangue-bg.png" },
-  { id: "testes", titulo: "Testes", texto: `${COM_GUIA.reduce((n, t) => n + resultadosDe(t).length, 0)} resultados de ${COM_GUIA.length} testes`, cor: TESTES, imagem: "/images/testes/narnia-bg.png" },
+  { id: "astros", titulo: "Astros", texto: `${SIGNOS.length} signos e ${POINTS.length} posições do mapa`, cor: ASTROS, imagem: "/images/astros-bg.webp" },
+  { id: "hogwarts", titulo: "Hogwarts", texto: `4 casas, ${WOODS.length + CORES.length} partes de varinha e ${PATRONO_FORMAS.length} patronos`, cor: HOGWARTS, imagem: "/images/hogwarts-bg.webp" },
+  { id: "meio-sangue", titulo: "Meio-Sangue", texto: `${GODS.length} deuses e o que cada um passa para os filhos`, cor: MEIO, imagem: "/images/meio-sangue-bg.webp" },
+  { id: "testes", titulo: "Testes", texto: `${COM_GUIA.reduce((n, t) => n + resultadosDe(t).length, 0)} resultados de ${COM_GUIA.length} testes`, cor: TESTES, imagem: "/images/testes/narnia-bg.webp" },
 ];
 
 /** O guia inteiro numa página: um índice com os quatro mundos e, em cada um, tudo o que dá para abrir. Aberto a todos. */

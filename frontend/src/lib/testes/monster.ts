@@ -8,9 +8,14 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const DRA = "draculaura", FRA = "frankie", CLA = "clawdeen", CLE = "cleo", LAG = "lagoona", GHO = "ghoulia";
 
-/** Ilustrações já salvas em public/images/testes/monster/<key>.png. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/monster/${key}.png` : undefined);
+/** Ilustrações já salvas em public/images/testes/monster/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "clawdeen", "cleo", "draculaura", "frankie", "ghoulia", "lagoona",
+]);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/monster/${key}.webp` : undefined);
+/** Recortes dos personagens (sem fundo) em public/images/testes/monster/personagens/<key>.webp. */
+const PERSONAGENS = new Set<string>(["clawdeen", "cleo", "draculaura", "frankie", "ghoulia", "lagoona"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/monster/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -22,6 +27,7 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
   {
     key: DRA,
     imagem: imagem(DRA),
+    personagem: personagem(DRA),
     name: "Draculaura",
     sub: "A filha do Drácula",
     emoji: "",
@@ -31,6 +37,7 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
   {
     key: FRA,
     imagem: imagem(FRA),
+    personagem: personagem(FRA),
     name: "Frankie Stein",
     sub: "A filha do Frankenstein",
     emoji: "",
@@ -40,6 +47,7 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
   {
     key: CLA,
     imagem: imagem(CLA),
+    personagem: personagem(CLA),
     name: "Clawdeen Wolf",
     sub: "A filha do Lobisomem",
     emoji: "",
@@ -49,6 +57,7 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
   {
     key: CLE,
     imagem: imagem(CLE),
+    personagem: personagem(CLE),
     name: "Cleo de Nile",
     sub: "A filha da Múmia",
     emoji: "",
@@ -58,6 +67,7 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
   {
     key: LAG,
     imagem: imagem(LAG),
+    personagem: personagem(LAG),
     name: "Lagoona Blue",
     sub: "A filha do Monstro do Mar",
     emoji: "",
@@ -67,6 +77,7 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
   {
     key: GHO,
     imagem: imagem(GHO),
+    personagem: personagem(GHO),
     name: "Ghoulia Yelps",
     sub: "A filha dos Zumbis",
     emoji: "",

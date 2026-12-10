@@ -10,9 +10,9 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const DAR = "dark-academia", LIG = "light-academia", COQ = "coquette", COT = "cottagecore", GRU = "grunge";
 const Y2K = "y2k", CLE = "clean-girl", FAI = "fairycore", OLD = "old-money", ALT = "alt";
 
-/** Ilustrações já salvas em public/images/testes/estetica/<key>.png. Ao salvar uma nova, acrescente aqui. */
+/** Ilustrações já salvas em public/images/testes/estetica/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([]);
-const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/estetica/${key}.png` : undefined);
+const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/estetica/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
