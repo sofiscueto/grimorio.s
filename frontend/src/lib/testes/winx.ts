@@ -14,7 +14,7 @@ const IMAGENS = new Set<string>([
 ]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/winx/${key}.webp` : undefined);
 /** Recortes dos personagens (sem fundo) em public/images/testes/winx/personagens/<key>.webp. */
-const PERSONAGENS = new Set<string>(["aisha", "bloom", "flora", "musa", "stella"]);
+const PERSONAGENS = new Set<string>(["aisha", "bloom", "flora", "musa", "stella", "tecna"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/winx/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
