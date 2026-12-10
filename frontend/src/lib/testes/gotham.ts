@@ -14,7 +14,7 @@ const COR = "coringa", ARL = "arlequina", HER = "hera", GAT = "gata", CHA = "cha
 const IMAGENS = new Set<string>(["coringa", "arlequina", "hera", "gata", "charada", "pinguim", "duas-caras", "espantalho"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/gotham/${key}.webp` : undefined);
 /** Recortes dos personagens em public/images/testes/gotham/personagens/<key>.webp. */
-const PERSONAGENS = new Set<string>(["coringa", "arlequina", "gata", "charada", "pinguim", "duas-caras", "espantalho"]);
+const PERSONAGENS = new Set<string>(["coringa", "arlequina", "hera", "gata", "charada", "pinguim", "duas-caras", "espantalho"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/gotham/personagens/${key}.webp` : undefined);
 /** Agachados ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { gata: 1.35 };

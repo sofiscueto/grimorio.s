@@ -23,8 +23,9 @@ export const temPersonagem = (c: Categoria, px: number) => !!(c.imagem && c.pers
  */
 export default function Simbolo({ c, px, className = "", semImagem = "inicial" }: { c: Categoria; px: number; className?: string; semImagem?: "inicial" | "nada" }) {
   if (c.imagem && temPersonagem(c, px)) {
+    // a escala só alarga a caixa (personagem largo ou agachado não fica miúdo); a altura nunca passa do espaço reservado em cima
     const escala = c.personagemEscala ?? 1;
-    const alto = Math.round(px * (1 + SOBRA_PERSONAGEM + 0.06) * escala);
+    const alto = Math.round(px * (1 + SOBRA_PERSONAGEM + 0.06));
     const largo = Math.round(px * 0.85 * escala);
     const inicio = Math.round(px * 0.74);
     // o conjunto ocupa a largura do medalhão mais a do personagem: centralizado, nada sai pela borda do cartão
