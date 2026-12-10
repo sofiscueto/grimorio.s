@@ -21,7 +21,7 @@ const IMAGENS = new Set<string>([
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/crepusculo/${key}.webp` : undefined);
 /** Recortes dos personagens (PNG sem fundo) em public/images/testes/crepusculo/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>([
-  "alec", "alice", "aro", "bella", "billy", "caius", "carlisle", "edward", "embry", "emmett", "esme", "jacob", "james", "jane", "jasper", "laurent", "leah", "marcus", "paul", "quil", "renee", "renesmee", "rosalie", "sam", "seth", "victoria",
+  "alec", "alice", "aro", "bella", "billy", "caius", "carlisle", "charlie", "edward", "embry", "emmett", "esme", "jacob", "james", "jane", "jasper", "laurent", "leah", "marcus", "paul", "quil", "renee", "renesmee", "rosalie", "sam", "seth", "victoria",
 ]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/crepusculo/personagens/${key}.webp` : undefined);
 
