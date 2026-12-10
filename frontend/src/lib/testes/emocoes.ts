@@ -1,20 +1,21 @@
 /**
  * Teste "Qual emoção comanda a sua cabeça?" (universo de Divertidamente). Formato "categorias".
- * Perguntas originais: 12 perguntas × 4 opções. São 8 emoções, e as combinações de cada pergunta foram montadas
+ * Perguntas originais: 15 perguntas × 4 opções. São 10 emoções, e as combinações de cada pergunta foram montadas
  * para que cada emoção apareça exatamente 6 vezes. Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
-const ALE = "alegria", TRI = "tristeza", RAI = "raiva", MED = "medo", NOJ = "nojinho", ANS = "ansiedade", INV = "inveja", TED = "tedio";
+const ALE = "alegria", TRI = "tristeza", RAI = "raiva", MED = "medo", NOJ = "nojinho", ANS = "ansiedade", INV = "inveja", TED = "tedio",
+  NOS = "nostalgia", VER = "vergonha";
 
 /** Ilustrações já salvas em public/images/testes/emocoes/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([
-  "alegria", "ansiedade", "inveja", "medo", "nojinho", "raiva", "tedio", "tristeza",
+  "alegria", "ansiedade", "inveja", "medo", "nojinho", "nostalgia", "raiva", "tedio", "tristeza", "vergonha",
 ]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/emocoes/${key}.webp` : undefined);
 /** Recortes dos personagens (sem fundo) em public/images/testes/emocoes/personagens/<key>.webp. */
-const PERSONAGENS = new Set<string>(["alegria", "ansiedade", "inveja", "medo", "nojinho", "raiva", "tedio", "tristeza"]);
+const PERSONAGENS = new Set<string>(["alegria", "ansiedade", "inveja", "medo", "nojinho", "nostalgia", "raiva", "tedio", "tristeza", "vergonha"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/emocoes/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
@@ -104,6 +105,26 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
     color: "#5a4a8a",
     description: "Você é tranquil{a}, irônic{a} e difícil de impressionar. Economiza energia para o que vale a pena e, por trás do \"tanto faz\", guarda opiniões bem certeiras.",
   },
+  {
+    key: NOS,
+    imagem: imagem(NOS),
+    personagem: personagem(NOS),
+    name: "Nostalgia",
+    sub: "A saudade que guarda tudo",
+    emoji: "",
+    color: "#c9a27a",
+    description: "Você guarda lembranças com carinho: fotos, bilhetes, músicas de outras fases da vida. Sentimental e carinhos{a}, valoriza de onde veio, e só precisa lembrar que o agora também vai virar uma boa lembrança.",
+  },
+  {
+    key: VER,
+    imagem: imagem(VER),
+    personagem: personagem(VER),
+    name: "Vergonha",
+    sub: "O coração enorme que fica vermelho",
+    emoji: "",
+    color: "#e0608f",
+    description: "Você sente tudo em dobro quando tem gente olhando. Tímid{a} e gentil, prefere passar despercebid{a}, mas tem um coração enorme e uma lealdade rara com quem conquista a sua confiança.",
+  },
 ];
 
 export const EMOCOES_PERGUNTAS: Pergunta[] = [
@@ -117,10 +138,10 @@ export const EMOCOES_PERGUNTAS: Pergunta[] = [
     ["raiva", "Buzino, xingo, e não adianta nada."],
     ["tedio", "Olho o celular, e nada me interessa."],
     ["medo", "Penso em todos os compromissos que vou perder."],
-    ["inveja", "Fico olhando para a faixa do lado, que sempre anda mais rápido."],
+    ["vergonha", "Já fico ensaiando o pedido de desculpas pelo atraso."],
   ]),
   q("festa", "Chega um convite para uma festa. O que você pensa?", [
-    ["nojinho", "Depende de quem vai e de onde vai ser."],
+    ["vergonha", "Vou, e passo a noite torcendo para ninguém me notar."],
     ["tedio", "Festa é tudo igual. Mas tanto faz, eu vou."],
     ["ansiedade", "Que roupa? Quem vai estar lá? E se eu não souber o que dizer?"],
     ["inveja", "Quero ver como as outras pessoas vão estar."],
@@ -138,7 +159,7 @@ export const EMOCOES_PERGUNTAS: Pergunta[] = [
     ["nojinho", "Irritad{a} com o material mal feito que deram para estudar."],
   ]),
   q("futuro", "Quando você pensa no futuro, o que sente?", [
-    ["tristeza", "Uma saudade do que ainda nem aconteceu."],
+    ["nostalgia", "Saudade de como as coisas eram antes."],
     ["tedio", "Nada demais. Vai ser igual a agora."],
     ["medo", "Penso em tudo que pode dar errado."],
     ["ansiedade", "Preciso planejar tudo agora, já."],
@@ -162,7 +183,7 @@ export const EMOCOES_PERGUNTAS: Pergunta[] = [
     ["nojinho", "Cheiro, olho, analiso e talvez prove um pedacinho."],
   ]),
   q("presente", "Você ganha um presente de que não gostou. O que faz?", [
-    ["alegria", "Agradeço de verdade. A intenção é o que conta."],
+    ["nostalgia", "Guardo mesmo assim. Um dia vira lembrança."],
     ["inveja", "Reparo que o presente do outro foi melhor."],
     ["raiva", "Fico chatead{a}. A pessoa não me conhece?"],
     ["nojinho", "Faço uma careta que não consigo esconder."],
@@ -170,14 +191,32 @@ export const EMOCOES_PERGUNTAS: Pergunta[] = [
   q("chuva", "Um domingo inteiro de chuva. Você…", [
     ["tristeza", "Fico olhando pela janela, pensando na vida."],
     ["tedio", "Fico rolando a tela sem ver nada de interessante."],
-    ["medo", "Fico de olho nos trovões."],
+    ["nostalgia", "Revejo fotos antigas e lembro de como era bom."],
     ["ansiedade", "Tento ser produtiv{a} e me sinto culpad{a} quando não consigo."],
   ]),
   q("filme", "No meio de um filme, qual é a sua reação mais comum?", [
     ["alegria", "Rio alto das partes engraçadas."],
     ["medo", "Cubro o rosto nas cenas tensas."],
     ["tristeza", "Choro, mesmo nos filmes que não são tristes."],
-    ["raiva", "Brigo com o personagem que tomou uma decisão burra."],
+    ["vergonha", "Sinto vergonha alheia quando o personagem passa mico."],
+  ]),
+  q("diario", "Você encontra um diário antigo seu. Você…", [
+    ["nostalgia", "Leio tudo devagar, com saudade daquela época."],
+    ["vergonha", "Leio uma página e fecho, mort{a} de vergonha do que eu escrevia."],
+    ["tristeza", "Fico mexid{a} com coisas que eu já tinha esquecido."],
+    ["nojinho", "Que letra horrível. Que ideias eram essas?"],
+  ]),
+  q("fotinha", "Acham uma foto sua de criança e mostram para todo mundo. Você…", [
+    ["nostalgia", "Fico lembrando daquele dia. Que saudade."],
+    ["vergonha", "Tento pegar o celular e esconder a foto o mais rápido possível."],
+    ["alegria", "Acho a coisa mais fofa do mundo e rio junto."],
+    ["raiva", "Fico brav{a} com quem mostrou sem pedir."],
+  ]),
+  q("musica", "Toca uma música que você ouvia sem parar anos atrás. Você…", [
+    ["nostalgia", "Viajo no tempo e lembro de tudo daquela fase."],
+    ["vergonha", "Canto baixinho, torcendo para ninguém perceber que eu sei a letra inteira."],
+    ["medo", "Bate um frio na barriga de ver como o tempo passa rápido."],
+    ["inveja", "Lembro de quem fazia sucesso naquela época, e não era eu."],
   ]),
 ];
 
@@ -185,7 +224,7 @@ export const EMOCOES: TesteDef = {
   id: "emocoes",
   titulo: "Emoções",
   pergunta: "Qual emoção comanda a sua cabeça?",
-  descricao: "Alegria, Tristeza, Raiva, Medo, Nojinho, Ansiedade, Inveja ou Tédio: descubra quem fica no painel de controle da sua mente.",
+  descricao: "Alegria, Tristeza, Raiva, Medo, Nojinho, Ansiedade, Inveja, Tédio, Nostalgia ou Vergonha: descubra quem fica no painel de controle da sua mente.",
   emoji: "",
   cor: "#f5c518",
   formato: "categorias",

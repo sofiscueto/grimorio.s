@@ -970,6 +970,16 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       desafios: ["Passar a impressão de desinteresse", "Preguiça de começar"],
       diaADia: "Responde com uma palavra, revira os olhos para a novidade e solta o comentário mais engraçado do dia.",
     },
+    nostalgia: {
+      fortes: ["Memória afetiva", "Carinho", "Valorizar as raízes"],
+      desafios: ["Viver no passado", "Achar que antes era sempre melhor"],
+      diaADia: "Guarda bilhete, ingresso e foto antiga, e é quem lembra a data de tudo que aconteceu com o grupo.",
+    },
+    vergonha: {
+      fortes: ["Gentileza", "Lealdade", "Sensibilidade"],
+      desafios: ["Timidez", "Medo de passar mico"],
+      diaADia: "Fica com o rosto vermelho a cada elogio, prefere o canto da foto e é a pessoa mais fiel que os amigos conhecem.",
+    },
   },
   vingadores: {
     ferro: {
