@@ -12,11 +12,10 @@ const DRA = "draculaura", FRA = "frankie", CLA = "clawdeen", CLE = "cleo", LAG =
 const IMAGENS = new Set<string>([]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/monster/${key}.png` : undefined);
 
-/** Uma opção para cada personagem, na ordem: Draculaura, Frankie, Clawdeen, Cleo, Lagoona, Ghoulia. */
-const seis = (id: string, text: string, ops: [string, string, string, string, string, string]): Pergunta => ({
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
   text,
-  options: [DRA, FRA, CLA, CLE, LAG, GHO].map((k, i) => ({ label: ops[i], pesos: { [k]: 1 } })),
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const MONSTER_CATEGORIAS: Categoria[] = [
@@ -77,101 +76,101 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
 ];
 
 export const MONSTER_PERGUNTAS: Pergunta[] = [
-  seis("intervalo", "O que você faz no intervalo das aulas?", [
-    "Abraço todo mundo e conto as fofocas boas.",
-    "Tento descobrir como tudo funciona na escola.",
-    "Dou dicas de moda para as amigas.",
-    "Organizo o próximo ensaio da equipe de torcida.",
-    "Vou para a piscina.",
-    "Leio um quadrinho na biblioteca.",
+  q("intervalo", "No intervalo, você costuma estar…", [
+    ["draculaura", "Conversando sobre quem está gostando de quem."],
+    ["ghoulia", "Lendo alguma coisa, e só levanto o olho se a conversa for boa."],
+    ["frankie", "Perguntando sobre tudo para quem chegou agora, porque quero entender o lugar."],
+    ["lagoona", "Do lado de fora, sem pressa nenhuma."],
+    ["clawdeen", "Defendendo um amigo que alguém resolveu provocar."],
+    ["cleo", "Decidindo o que o grupo vai fazer no fim de semana."],
   ]),
-  seis("cor", "Qual dessas combinações é a sua cara?", [
-    "Rosa e preto.",
-    "Preto, branco e verde-menta.",
-    "Roxo e estampa de oncinha.",
-    "Dourado e azul-turquesa.",
-    "Azul-oceano e verde.",
-    "Azul e vermelho, com óculos de gatinho.",
+  q("estilo", "Alguém elogia a sua roupa. Qual é a sua reação mais provável?", [
+    ["draculaura", "Fico toda feliz e devolvo com três elogios."],
+    ["ghoulia", "Agradeço, meio sem graça. Nem pensei muito nela."],
+    ["frankie", "Conto a história inteira de onde veio cada peça."],
+    ["lagoona", "Rio. Peguei a primeira coisa confortável que vi."],
+    ["clawdeen", "Agradeço, e já dou umas dicas de como a pessoa usaria algo parecido."],
+    ["cleo", "Agradeço. Sei que está bonita, foi pensada para isso."],
   ]),
-  seis("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    "Sou ingênu{a} demais.",
-    "Às vezes perco a linha e solto faísca.",
-    "Sou franc{a} até demais.",
-    "Gosto de mandar em tudo.",
-    "Às vezes sou relaxad{a} demais.",
-    "Sou tímid{a} com quem não conheço.",
+  q("cor", "Qual destas frases você usaria como legenda de uma foto sua?", [
+    ["draculaura", "Coração mole, mas mordida firme."],
+    ["ghoulia", "Pensando demais, como sempre."],
+    ["frankie", "Primeira vez em tudo e amando cada segundo."],
+    ["lagoona", "Sem pressa, sem drama."],
+    ["clawdeen", "Quem mexe com os meus, mexe comigo."],
+    ["cleo", "Não é arrogância, é padrão."],
   ]),
-  seis("pet", "Qual bichinho de estimação você teria?", [
-    "Um morcego fofinho.",
-    "Um cachorro feito de pedaços.",
-    "Um gato elegante.",
-    "Uma serpente real.",
-    "Um peixinho que adora passear.",
-    "Uma coruja de estimação.",
+  q("medo", "O que mais te machucaria?", [
+    ["draculaura", "Descobrir que alguém que eu adoro não gosta de mim de verdade."],
+    ["ghoulia", "Ser subestimad{a} porque não falo muito."],
+    ["frankie", "Ser tratad{a} como estranh{a} só por ser diferente."],
+    ["lagoona", "Ver um lugar que eu amo ser destruído por descuido."],
+    ["clawdeen", "Ver alguém da minha família sendo humilhado."],
+    ["cleo", "Perder o respeito que demorei para conquistar."],
   ]),
-  seis("problema", "Uma amiga está chateada. Você…", [
-    "Dou o abraço mais longo do mundo.",
-    "Faço mil perguntas para entender o que houve.",
-    "Vou tirar satisfação com quem a magoou.",
-    "Planejo um dia de spa para animá-la.",
-    "Chamo para dar um mergulho e esfriar a cabeça.",
-    "Encontro uma solução prática e mostro no papel.",
+  q("defeito", "Qual crítica você já ouviu mais de uma vez?", [
+    ["draculaura", "Você confia em todo mundo rápido demais."],
+    ["ghoulia", "Você esquece de responder as mensagens."],
+    ["frankie", "Você fala antes de pensar."],
+    ["lagoona", "Você deixa tudo para depois."],
+    ["clawdeen", "Você perde a paciência fácil."],
+    ["cleo", "Você quer mandar em tudo."],
   ]),
-  seis("festa", "Qual seria a festa perfeita para você?", [
-    "Uma festa do pijama cheia de doces.",
-    "Uma festa com luzes neon e música eletrônica.",
-    "Um desfile de moda no meio da festa.",
-    "Um baile de gala com tema de faraó.",
-    "Um luau na praia.",
-    "Uma maratona de jogos e filmes.",
+  q("amizade", "O que você mais oferece numa amizade?", [
+    ["draculaura", "Carinho e incentivo. Faço festa para cada conquista sua."],
+    ["ghoulia", "Lealdade em silêncio. Apareço quando importa."],
+    ["frankie", "Entusiasmo. Topo qualquer coisa nova com você."],
+    ["lagoona", "Calma. Comigo ninguém precisa fingir nada."],
+    ["clawdeen", "Proteção. Ninguém fala mal de você perto de mim."],
+    ["cleo", "Portas abertas. Se eu gosto de você, você entra em qualquer lugar."],
   ]),
-  seis("materia", "Qual seria a sua matéria preferida em Monster High?", [
-    "Culinária assustadora.",
-    "Biologia monstruosa.",
-    "Arte e design.",
-    "História dos monstros.",
-    "Educação física aquática.",
-    "Matemática morta.",
+  q("pet", "Que tipo de bicho de estimação combina com você?", [
+    ["draculaura", "Um bichinho carente que dorme no meu colo."],
+    ["ghoulia", "Um bicho quieto que não exige muito."],
+    ["frankie", "Um bicho meio esquisito que ninguém queria adotar."],
+    ["lagoona", "Um bicho que eu resgatei e que vive solto pelo quintal."],
+    ["clawdeen", "Um cachorro grande e protetor."],
+    ["cleo", "Um bicho de raça, cheio de personalidade e manias."],
   ]),
-  seis("medo", "Qual é o seu maior medo?", [
-    "Que alguém fique triste por minha causa.",
-    "Não ser aceit{a} do jeito que eu sou.",
-    "Ver a minha matilha separada.",
-    "Perder o meu lugar de destaque.",
-    "Ver os oceanos poluídos.",
-    "Ter que falar em público.",
+  q("sonho", "Se você pudesse mudar uma coisa no mundo, seria…", [
+    ["draculaura", "Que as pessoas fossem mais gentis umas com as outras."],
+    ["ghoulia", "Que as pessoas lessem mais antes de opinar."],
+    ["frankie", "Que ninguém precisasse esconder quem é."],
+    ["lagoona", "Que cuidassem melhor da natureza."],
+    ["clawdeen", "Que o talento de cada um fosse levado a sério."],
+    ["cleo", "Que as coisas fossem feitas direito, para variar."],
   ]),
-  seis("sonho", "Qual é o seu maior sonho?", [
-    "Viver um grande amor.",
-    "Mostrar ao mundo que ser diferente é incrível.",
-    "Ter a minha própria grife.",
-    "Ser lembrad{a} para sempre.",
-    "Salvar o planeta.",
-    "Inventar algo que mude o mundo.",
+  q("problema", "Uma amiga chega chorando. O que você faz primeiro?", [
+    ["draculaura", "Abraço e só depois pergunto o que houve."],
+    ["ghoulia", "Escuto tudo e depois aponto onde está o problema."],
+    ["frankie", "Pergunto mil coisas, porque quero entender direito."],
+    ["lagoona", "Levo ela para dar uma volta e respirar."],
+    ["clawdeen", "Pergunto quem fez isso. Na hora."],
+    ["cleo", "Digo para ela se recompor e já monto um plano."],
   ]),
-  seis("estilo", "Como você descreveria o seu estilo?", [
-    "Fofo e gótico ao mesmo tempo.",
-    "Criativo, cheio de costuras e misturas.",
-    "Ousado, com muita atitude.",
-    "Luxuoso, digno da realeza.",
-    "Esportivo e praiano.",
-    "Nerd chique.",
+  q("superpoder", "Num trabalho em grupo, você é quem…", [
+    ["draculaura", "Mantém todo mundo motivado com mensagem de apoio."],
+    ["ghoulia", "Faz a parte difícil sem alarde."],
+    ["frankie", "Tem a ideia mais diferente."],
+    ["lagoona", "Acalma quando a coisa aperta."],
+    ["clawdeen", "Cuida da apresentação e do visual."],
+    ["cleo", "Divide as tarefas e cobra os prazos."],
   ]),
-  seis("superpoder", "Qual seria o seu poder?", [
-    "Virar morcego e voar pela noite.",
-    "Soltar faíscas de eletricidade.",
-    "Ter os sentidos de um lobo.",
-    "Controlar os ventos do deserto.",
-    "Respirar debaixo d'água.",
-    "Pensar mais rápido que um computador.",
+  q("festa", "Você está organizando uma festa. Qual é a sua prioridade?", [
+    ["draculaura", "Que todo mundo se sinta convidado e querido."],
+    ["ghoulia", "Que tenha um cantinho para quem quer conversar sem barulho."],
+    ["frankie", "Que tenha algo inesperado que ninguém viu antes."],
+    ["lagoona", "Que seja ao ar livre e sem cerimônia."],
+    ["clawdeen", "Que o visual esteja impecável."],
+    ["cleo", "Que seja a festa de que todo mundo vai falar na segunda."],
   ]),
-  seis("amizade", "O que mais importa numa amizade?", [
-    "Carinho todo dia.",
-    "Aceitação total.",
-    "Lealdade de matilha.",
-    "Que estejam do meu lado em público e no privado.",
-    "Leveza e boas risadas.",
-    "Confiança, mesmo sem muitas palavras.",
+  q("materia", "Qual destes elogios você mais gostaria de ouvir?", [
+    ["draculaura", "Você faz as pessoas se sentirem amadas."],
+    ["ghoulia", "Você é mais inteligente do que deixa parecer."],
+    ["frankie", "Você é corajos{a} de ser quem é."],
+    ["lagoona", "Do seu lado tudo fica mais leve."],
+    ["clawdeen", "Você tem um talento que ninguém mais tem."],
+    ["cleo", "Você nasceu para liderar."],
   ]),
 ];
 

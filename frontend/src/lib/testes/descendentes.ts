@@ -127,95 +127,95 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
 ];
 
 export const DESCENDENTES_PERGUNTAS: Pergunta[] = [
-  q("talento", "Qual é o seu maior talento?", [
-    [EVI, "Costurar, maquiar e montar um visual incrível."],
-    [BEN, "Conversar e resolver conflitos."],
-    [UMA, "Liderar e convencer uma multidão."],
-    [RED, "Enfrentar quem acha que manda em tudo."],
+  q("talento", "Do que você mais se orgulha em você?", [
+    ["evie", "De ser subestimad{a} e provar todo dia que sou mais do que parece."],
+    ["red", "De nunca ter me dobrado para ninguém."],
+    ["ben", "De conseguir enxergar o melhor nas pessoas."],
+    ["uma", "De ter construído tudo sem ajuda de ninguém."],
   ]),
-  q("objeto", "Qual objeto mágico você levaria?", [
-    [MAL, "Um livro de feitiços."],
-    [JAY, "Uma lâmpada antiga."],
-    [CAR, "Um controle remoto que desliga barreiras mágicas."],
-    [HAR, "Um gancho de prata e um mapa do tesouro."],
+  q("amigo", "Um amigo novo está com dificuldade de se enturmar. Você…", [
+    ["evie", "Dou uma força no visual e na autoestima dele."],
+    ["chloe", "Chamo para a próxima aventura do grupo, sem nem perguntar."],
+    ["carlos", "Me identifico na hora e fico do lado dele."],
+    ["ben", "Apresento para todo mundo e garanto que seja bem recebido."],
   ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [MAL, "Ser eu mesm{a} sem ter que escolher entre dois mundos."],
-    [BEN, "Fazer um reino onde todo mundo tenha uma chance."],
-    [AUD, "Ter o lugar que sempre me prometeram."],
-    [CHL, "Viver uma grande aventura e salvar o dia."],
+  q("objeto", "Qual destes objetos você guardaria para sempre?", [
+    ["mal", "Um caderno com tudo que eu desenhei quando ninguém me entendia."],
+    ["harry", "Algo que uma pessoa muito importante me deu, e que eu exibo para todo mundo."],
+    ["jay", "Uma medalha de uma competição que eu ganhei suando."],
+    ["carlos", "Uma coisa que eu mesm{a} consertei e que ninguém achava que ia funcionar."],
   ]),
-  q("cor", "Qual cor tem mais a ver com você?", [
-    [EVI, "Azul e dourado."],
-    [JAY, "Vermelho e amarelo."],
-    [RED, "Vermelho e preto, com corações."],
-    [CHL, "Azul-claro e cor-de-rosa."],
+  q("livre", "Uma tarde livre, sem ninguém te cobrando nada. O que faz?", [
+    ["jay", "Treino ou jogo alguma coisa até cansar."],
+    ["chloe", "Vou para um lugar novo e vejo o que acontece."],
+    ["carlos", "Fico mexendo em algum projeto meu, de fone, sem ver a hora."],
+    ["harry", "Arrumo uma confusão divertida com os amigos."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [CAR, "Fico com medo e travo."],
-    [UMA, "Guardo rancor por muito tempo."],
-    [HAR, "Sou intens{a} e teatral demais."],
-    [AUD, "Fico com ciúme quando não sou o centro das atenções."],
+  q("sonho", "O que você mais quer da vida?", [
+    ["mal", "Ser aceit{a} sem precisar fingir ser outra pessoa."],
+    ["chloe", "Viver coisas que ninguém da minha família viveu."],
+    ["ben", "Deixar o lugar onde vivo mais justo do que encontrei."],
+    ["audrey", "O reconhecimento que eu sempre achei que era meu."],
   ]),
-  q("festa", "Numa festa do colégio, você…", [
-    [EVI, "Fez a roupa de metade das pessoas."],
-    [CAR, "Montou o som e as luzes."],
-    [BEN, "Está cumprimentando todo mundo e garantindo que ninguém fique sozinho."],
-    [AUD, "Espera ser [escolhida|escolhido|escolhide] para a realeza do baile."],
+  q("ilha", "Você cresceu num lugar difícil. O que levou de lá?", [
+    ["evie", "Aprendi a me virar e a fazer muito com pouco."],
+    ["red", "Raiva de quem manda. E vontade de mudar isso."],
+    ["ben", "Nada disso. Cresci com tudo, e por isso me sinto em dívida."],
+    ["harry", "Um jeito de sobreviver: barulho, pose e lealdade a quem me acolheu."],
   ]),
-  q("briga", "Alguém de fora da sua turma te desafia. O que você faz?", [
-    [JAY, "Aceito na hora, adoro competir."],
-    [UMA, "Aceito, e faço questão de ganhar com plateia."],
-    [HAR, "Aceito com um sorriso e uma provocação."],
-    [RED, "Já estou de pé antes de terminarem a frase."],
+  q("cor", "Você entra numa festa. Qual é a sua vibe?", [
+    ["evie", "Arrumad{a} com capricho, puxando conversa com todo mundo."],
+    ["chloe", "Animad{a}, procurando quem topa fazer algo diferente depois."],
+    ["jay", "Confiante, já conhecendo meio mundo."],
+    ["red", "Desconfiad{a}, perto da saída, mas atent{a} a tudo."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    [MAL, "Virar exatamente o que esperam de mim."],
-    [AUD, "Perder o lugar que achei que era meu."],
-    [RED, "Ter que obedecer sem poder questionar."],
-    [CHL, "Ficar de fora da aventura."],
+  q("lugar", "Num grupo, qual é a sua posição natural?", [
+    ["mal", "Líder relutante. Não pedi, mas assumo."],
+    ["harry", "Braço direito fiel, e o mais barulhento."],
+    ["jay", "Quem vai na frente quando precisa de força."],
+    ["uma", "Quem manda. E todo mundo sabe disso."],
   ]),
-  q("lugar", "Onde você mais gosta de ficar?", [
-    [MAL, "Num telhado, olhando a cidade de cima."],
-    [JAY, "No campo, treinando."],
-    [UMA, "No cais, sentindo o cheiro do mar."],
-    [HAR, "No convés de um navio, com o vento no rosto."],
+  q("defeito", "Qual é o seu maior defeito?", [
+    ["carlos", "Fico nervos{a} e travo nas horas erradas."],
+    ["audrey", "Sinto inveja de quem recebe o que eu queria."],
+    ["uma", "Guardo rancor por anos."],
+    ["harry", "Ajo antes de pensar, e exagero."],
   ]),
-  q("amigo", "O que você mais valoriza num amigo?", [
-    [EVI, "Que me ache incrível sem eu precisar me arrumar."],
-    [CAR, "Que me proteja quando eu tiver medo."],
-    [BEN, "Que fale a verdade, mesmo quando dói."],
-    [CHL, "Que embarque nos meus planos malucos."],
+  q("feitico", "Se pudesse mudar uma coisa em você num estalar de dedos, seria…", [
+    ["mal", "Parar de achar que não mereço as coisas boas."],
+    ["chloe", "Ter mais paciência para o que é devagar."],
+    ["jay", "Parar de querer pegar o que não é meu."],
+    ["audrey", "Parar de me comparar com os outros."],
   ]),
-  q("feitico", "Se pudesse fazer um feitiço, seria para…", [
-    [MAL, "Mudar a cor do meu cabelo e de tudo em volta."],
-    [JAY, "Correr mais rápido no jogo."],
-    [AUD, "Fazer todo mundo me ver como eu mereço."],
-    [CHL, "Voltar no tempo para consertar um erro."],
+  q("festa", "Na organização de uma festa, qual parte você pega?", [
+    ["evie", "As roupas e o visual de todo mundo."],
+    ["audrey", "Garantir que tudo saia perfeito e na etiqueta."],
+    ["carlos", "Som, luz e qualquer coisa que tenha fio."],
+    ["ben", "Os convites, para não deixar ninguém de fora."],
   ]),
-  q("ilha", "Você acabou de chegar a um lugar novo. O que mais estranha?", [
-    [EVI, "Ninguém me julgar só pelo espelho."],
-    [BEN, "Nada: quero receber bem quem chega."],
-    [HAR, "Ter regra para tudo."],
-    [RED, "Todo mundo fingindo que está tudo bem."],
+  q("frase", "Qual destas frases você diria?", [
+    ["mal", "Eu não sou o que esperavam de mim, e tudo bem."],
+    ["uma", "Quem me subestimou vai se arrepender."],
+    ["carlos", "Tenho medo, mas vou assim mesmo."],
+    ["ben", "Todo mundo merece uma segunda chance."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [MAL, "Ninguém escolhe o meu destino."],
-    [CAR, "Calma, eu tenho um plano. Meio medroso, mas tenho."],
-    [BEN, "Todo mundo merece uma segunda chance."],
-    [UMA, "Quem manda aqui sou eu."],
+  q("briga", "Alguém mexe com um amigo seu. Você…", [
+    ["jay", "Me coloco na frente. Quero ver repetir."],
+    ["red", "Rebato com uma resposta que deixa a pessoa sem chão."],
+    ["uma", "Não faço nada agora. Mas vou me lembrar."],
+    ["harry", "Entro na briga rindo, antes de alguém me impedir."],
   ]),
-  q("livre", "Num dia livre, você…", [
-    [JAY, "Treina na quadra até cansar."],
-    [CAR, "Desmonta um aparelho para ver como funciona."],
-    [HAR, "Procura encrenca no porto."],
-    [CHL, "Lê sobre histórias e lendas do reino."],
+  q("elogio", "Qual elogio te deixa mais feliz?", [
+    ["evie", "Você é muito mais inteligente do que as pessoas imaginam."],
+    ["red", "Você tem coragem de dizer o que ninguém diz."],
+    ["uma", "Você é [uma líder|um líder|ume líder] de verdade."],
+    ["audrey", "Você é impecável."],
   ]),
-  q("elogio", "Que elogio você mais gosta de ouvir?", [
-    [EVI, "\"Que estilo!\""],
-    [UMA, "\"Ninguém tem a sua força.\""],
-    [AUD, "\"Você é pura elegância.\""],
-    [RED, "\"Você tem coragem de enfrentar quem manda.\""],
+  q("medo", "Qual destes medos é o seu?", [
+    ["mal", "Virar justamente quem eu jurei que nunca seria."],
+    ["chloe", "Passar a vida inteira sem ter vivido nada marcante."],
+    ["audrey", "Perder o meu lugar para alguém."],
+    ["red", "Ser controlad{a} por alguém."],
   ]),
 ];
 

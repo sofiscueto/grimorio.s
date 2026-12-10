@@ -95,101 +95,101 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
 ];
 
 export const SANRIO_PERGUNTAS: Pergunta[] = [
-  q("tarde", "Uma tarde perfeita seria…", [
-    [KIT, "Fazer biscoitos com os amigos."],
-    [MEL, "Tomar chá no jardim."],
-    [CIN, "Ir a um café fofo e comer um doce."],
-    [POM, "Cochilar no sofá."],
+  q("tarde", "Uma tarde livre. O que você faz?", [
+    ["kitty", "Chamo amigos para casa e preparo um lanche para todo mundo."],
+    ["pompompurin", "Durmo. Depois como. Depois durmo de novo."],
+    ["melody", "Ajudo alguém da família com alguma coisa e depois tomo um chá."],
+    ["cinnamoroll", "Fico olhando pela janela, imaginando coisas."],
   ]),
-  q("roupa", "Seu estilo de roupa é…", [
-    [MEL, "Tons pastel e detalhes de renda."],
-    [KUR, "Preto, com um toque de rosa."],
-    [POM, "O mais confortável possível."],
-    [KER, "Prático, para qualquer aventura."],
+  q("amizade", "Que tipo de amig{a} você é?", [
+    ["melody", "Quem sempre é educad{a}, mesmo quando está chatead{a}."],
+    ["badtz", "Ranzinza, mas apareço quando importa."],
+    ["kuromi", "Implicante por fora, fiel por dentro."],
+    ["pochacco", "Quem chama para fazer alguma coisa toda hora."],
   ]),
-  q("grupo", "No grupo de amigos, você é…", [
-    [KUR, "Quem implica com todo mundo, mas ama todos."],
-    [CIN, "Quem é tímid{a} no começo e depois vira a pessoa mais engraçada."],
-    [KER, "Quem inventa os passeios."],
-    [POC, "Quem chama todo mundo para jogar."],
+  q("roupa", "Como você se veste num dia comum?", [
+    ["melody", "Com algo delicado, sempre arrumadinh{a}."],
+    ["keroppi", "Com roupa confortável para sair andando por aí."],
+    ["kuromi", "De preto, mas com um detalhe fofo escondido."],
+    ["pompompurin", "Com a primeira coisa que achei. Confortável é o que importa."],
   ]),
-  q("defeito", "Seu defeito é…", [
-    [CIN, "Fico com vergonha de tudo."],
-    [POM, "Sou preguiços{a} demais."],
-    [POC, "Não consigo ficar parad{a}."],
-    [BAD, "Sou meio marrent{a}."],
+  q("elogio", "Qual elogio você mais gosta de ouvir?", [
+    ["keroppi", "Você deixa tudo mais divertido."],
+    ["cinnamoroll", "Você é tão gentil que nem parece real."],
+    ["pochacco", "Você tem uma energia contagiante."],
+    ["kuromi", "Você tem personalidade."],
   ]),
-  q("comida", "Qual comida combina com você?", [
-    [POM, "Pudim, com certeza."],
-    [KER, "Um lanche no meio da trilha."],
-    [BAD, "Qualquer coisa, desde que seja eu que escolha."],
-    [KIT, "Torta de maçã caseira."],
+  q("grupo", "No seu grupo de amigos, você é quem…", [
+    ["kuromi", "Implica com todo mundo, mas não deixa ninguém de fora."],
+    ["pochacco", "Topa qualquer programa, a qualquer hora."],
+    ["cinnamoroll", "Fala pouco, mas todo mundo adora ter por perto."],
+    ["keroppi", "Puxa o grupo para as aventuras."],
   ]),
-  q("chuva", "Num dia de chuva, você…", [
-    [KER, "Pula nas poças de propósito."],
-    [POC, "Fica impaciente esperando para sair."],
-    [KIT, "Faz um chocolate quente para todo mundo."],
-    [MEL, "Olha a chuva pela janela, sonhando."],
+  q("talento", "Qual é o seu talento?", [
+    ["cinnamoroll", "Acalmar qualquer pessoa só de estar perto."],
+    ["melody", "Dar bons conselhos, de um jeito doce."],
+    ["pompompurin", "Achar o lugar mais confortável de qualquer ambiente."],
+    ["kitty", "Fazer amizade com todo mundo."],
   ]),
-  q("presente", "O presente que você mais gostaria:", [
-    [POC, "Uma bola nova."],
-    [BAD, "Uma coroa (de brincadeira ou não)."],
-    [MEL, "Um laço lindo para o cabelo."],
-    [KUR, "Um diário com cadeado."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["cinnamoroll", "Sou tímid{a} demais."],
+    ["badtz", "Sou do contra e reclamo de tudo."],
+    ["pompompurin", "Sou preguiços{a} demais."],
+    ["pochacco", "Sou desastrad{a} e não paro quiet{a}."],
   ]),
-  q("raiva", "Quando fica com raiva, você…", [
-    [BAD, "Faz cara feia e cruza os braços."],
-    [KIT, "Respira fundo e tenta conversar."],
-    [KUR, "Planeja uma pequena vingança."],
-    [CIN, "Se esconde e espera passar."],
+  q("frase", "Qual destas frases é sua?", [
+    ["badtz", "Não pedi a opinião de ninguém."],
+    ["keroppi", "Bora ver o que tem ali?"],
+    ["kitty", "Mais gente, mais alegria."],
+    ["pompompurin", "Pode ser amanhã?"],
   ]),
-  q("fds", "No fim de semana, você…", [
-    [KIT, "Visita a família."],
-    [MEL, "Faz piquenique com a melhor amiga."],
-    [KER, "Vai nadar ou fazer uma trilha."],
-    [POC, "Joga basquete até cansar."],
+  q("comida", "Qual comida tem a sua cara?", [
+    ["pompompurin", "Uma sobremesa cremosa, comida bem devagar."],
+    ["kitty", "Uma torta feita em casa, para dividir."],
+    ["keroppi", "Um lanche rápido no meio do passeio."],
+    ["badtz", "Qualquer coisa que os outros acham estranha."],
   ]),
-  q("amizade", "O que mais importa numa amizade?", [
-    [MEL, "Sinceridade."],
-    [KUR, "Lealdade acima de tudo."],
-    [POC, "Ter alguém para todas as aventuras."],
-    [BAD, "Alguém que aguente o meu jeito."],
+  q("sonho", "Qual é o seu sonho?", [
+    ["kuromi", "Ser [a líder|o líder|e líder] da minha própria turma."],
+    ["kitty", "Ter amigos no mundo inteiro."],
+    ["cinnamoroll", "Uma vida tranquila, sem pressa nenhuma."],
+    ["badtz", "Mandar em tudo, nem que seja por um dia."],
   ]),
-  q("sonho", "Qual seu sonho?", [
-    [KUR, "Ser famos{a} e admirad{a} (e mostrar para todo mundo)."],
-    [CIN, "Ter o meu próprio cantinho fofo."],
-    [BAD, "Ser o chefe de tudo."],
-    [KIT, "Ter amigos no mundo inteiro."],
+  q("chuva", "Dia de chuva. O que você faz?", [
+    ["keroppi", "Saio para pular nas poças."],
+    ["melody", "Faço bolo com a minha mãe e ouço música calma."],
+    ["pochacco", "Fico agitad{a} porque não posso sair."],
+    ["kitty", "Chamo os amigos para uma tarde de jogos em casa."],
   ]),
-  q("talento", "Seu talento escondido:", [
-    [CIN, "Fazer todo mundo sorrir sem dizer nada."],
-    [POM, "Dormir em qualquer lugar."],
-    [KIT, "Fazer presentes à mão."],
-    [MEL, "Ser gentil com quem ninguém é."],
+  q("festa", "Numa festa, você está…", [
+    ["pompompurin", "Na mesa de doces, há meia hora."],
+    ["kuromi", "Pregando uma peça em alguém."],
+    ["keroppi", "Organizando uma brincadeira."],
+    ["melody", "Ajudando a servir e conversando com os mais velhos."],
   ]),
-  q("festa", "Numa festa, você…", [
-    [POM, "Fica perto da mesa de doces."],
-    [KER, "Inventa uma brincadeira para todo mundo."],
-    [MEL, "Ajuda a anfitriã a arrumar tudo."],
-    [KUR, "Chega fazendo uma entrada dramática."],
+  q("presente", "Qual presente você daria?", [
+    ["pochacco", "Uma bola, ou algo para brincar junto."],
+    ["kuromi", "Algo meio sombrio, mas fofo."],
+    ["badtz", "Uma piada embrulhada para presente."],
+    ["melody", "Algo que eu fiz à mão, com um bilhete carinhoso."],
   ]),
-  q("elogio", "Qual elogio é mais seu?", [
-    [KER, "Você é muito divertid{a}!"],
-    [POC, "Você tem energia para dar e vender."],
-    [KUR, "Você é diferente de todo mundo."],
-    [CIN, "Você é muito fof{a}."],
+  q("viagem", "Numa viagem, você…", [
+    ["pochacco", "Quer fazer todas as atividades de uma vez."],
+    ["pompompurin", "Quer um hotel com cama boa e café da manhã."],
+    ["badtz", "Reclama da viagem inteira, mas adora."],
+    ["cinnamoroll", "Fica encantad{a} com o céu e as nuvens."],
   ]),
-  q("viagem", "Numa viagem, você leva…", [
-    [POC, "Tênis e uma bola."],
-    [BAD, "Nada: compro lá e reclamo do preço."],
-    [CIN, "Um travesseiro macio."],
-    [POM, "Lanches para a viagem inteira."],
+  q("raiva", "Quando você fica com raiva, você…", [
+    ["badtz", "Fico emburrad{a} e faço uma travessura."],
+    ["cinnamoroll", "Fico em silêncio e vou embora."],
+    ["kitty", "Respiro fundo e tento conversar."],
+    ["kuromi", "Escrevo o nome da pessoa no meu caderno."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [BAD, "Eu faço o que eu quero."],
-    [KIT, "Um amigo nunca é demais."],
-    [POM, "Sem pressa, a vida é boa."],
-    [KER, "Bora, que hoje tem aventura!"],
+  q("fds", "Seu fim de semana ideal é…", [
+    ["kitty", "Com muitos amigos e muita gente em volta."],
+    ["pochacco", "Correndo, jogando, praticando esporte."],
+    ["melody", "Em família, com tudo tranquilo e gostoso."],
+    ["keroppi", "Explorando um lugar novo perto de casa."],
   ]),
 ];
 

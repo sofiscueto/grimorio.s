@@ -96,77 +96,77 @@ export const DERE_CATEGORIAS: Categoria[] = [
 
 // Cada pergunta usa 4 dos 8 tipos; os grupos se repetem duas vezes ao longo das 12 perguntas.
 export const DERE_PERGUNTAS: Pergunta[] = [
-  q("crush", "A pessoa de quem você gosta te dá bom dia. Você…", [
-    [DER, "Respondo com mil corações e pergunto como foi a noite."],
-    [TSU, "Respondo \"hm, bom dia\" e fico o dia inteiro pensando nisso."],
-    [KUU, "Respondo \"bom dia\" e sigo, mas guardo o momento."],
-    [DAN, "Travo, demoro dez minutos para responder e apago três versões."],
+  q("crush", "A pessoa de quem você gosta senta do seu lado. O que acontece?", [
+    ["deredere", "Puxo conversa na hora e já ofereço metade do meu lanche."],
+    ["dandere", "Fico vermelh{a} e passo dez minutos pensando no que dizer."],
+    ["tsundere", "Reclamo que ela sentou no meu espaço. Mas não peço para sair."],
+    ["kuudere", "Continuo o que estava fazendo. Por dentro, o coração disparou."],
   ]),
-  q("ciume", "A pessoa que você ama está conversando animad{a} com outra pessoa. Você…", [
-    [YAN, "Quero saber quem é, de onde conhece e por que está rindo tanto."],
-    [HIM, "Espero que venha me dar atenção. Eu mereço."],
-    [KAM, "Não me preocupo. Ninguém se compara a mim."],
-    [BAK, "Nem percebo. Estou tentando abrir um pacote de bolacha."],
+  q("ajuda", "Alguém derruba os livros no corredor. Você…", [
+    ["kuudere", "Ajudo a pegar em silêncio e vou embora sem esperar agradecimento."],
+    ["bakadere", "Vou ajudar, tropeço e derrubo os meus também."],
+    ["dandere", "Ajudo, sem conseguir olhar no olho da pessoa."],
+    ["kamidere", "Ajudo, e explico como carregar livros do jeito certo."],
+  ]),
+  q("ciume", "A pessoa de quem você gosta está rindo com outra. Você…", [
+    ["yandere", "Fico tranquil{a} por fora e anoto mentalmente o nome da outra pessoa."],
+    ["bakadere", "Nem percebo. Estou distraíd{a} com outra coisa."],
+    ["himedere", "Faço questão de que ela perceba que eu mereço mais atenção."],
+    ["kamidere", "Acho graça. Ninguém se compara a mim."],
+  ]),
+  q("mensagem", "Você mandou mensagem e não teve resposta faz duas horas. O que faz?", [
+    ["yandere", "Mando mais algumas. E confiro quando ela esteve online pela última vez."],
+    ["bakadere", "Esqueço que mandei e mando de novo a mesma coisa."],
+    ["himedere", "Espero que ela venha se desculpar pela demora."],
+    ["kamidere", "Ela é que está perdendo. Não mando nada."],
   ]),
   q("presente", "Como você entrega um presente?", [
-    [DER, "Embrulhado com laço, cartinha e um abraço apertado."],
-    [TSU, "Jogo na mão da pessoa e digo que estava sobrando."],
-    [YAN, "Algo que mostra que eu lembro de cada detalhe da vida da pessoa."],
-    [HIM, "Escolho o mais bonito e caro. E espero um à altura em troca."],
+    ["deredere", "Com um abraço, um cartão enorme e muita empolgação."],
+    ["himedere", "Esperando que o meu seja mais bonito do que o de todo mundo."],
+    ["tsundere", "Jogo na mão da pessoa e digo que estava sobrando."],
+    ["yandere", "Algo feito com as minhas mãos, com muito, muito significado."],
   ]),
-  q("festa", "Numa festa cheia de gente, você…", [
-    [KUU, "Fico num canto, observando, com cara de quem não está ligando."],
-    [DAN, "Fico perto da única pessoa que conheço."],
-    [KAM, "Sou o centro das atenções, e isso é natural."],
-    [BAK, "Derrubo o refrigerante, peço desculpa e faço três amigos novos."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["tsundere", "Digo o contrário do que sinto."],
+    ["bakadere", "Sou distraíd{a} demais."],
+    ["dandere", "Não consigo falar com gente que não conheço."],
+    ["himedere", "Gosto de ser tratad{a} como prioridade."],
   ]),
-  q("elogio", "Alguém te faz um elogio sincero. Sua reação?", [
-    [DER, "Agradeço toda feliz e elogio de volta."],
-    [KUU, "\"Obrigad{a}.\" Por dentro, fico feliz o resto do dia."],
-    [YAN, "Guardo esse elogio para sempre e lembro dele toda noite."],
-    [KAM, "Eu sei. Mas é bom ouvir."],
+  q("festa", "Numa festa, você…", [
+    ["kuudere", "Fico num canto, de braços cruzados, observando."],
+    ["bakadere", "Derrubo uma bebida em alguém no primeiro minuto."],
+    ["dandere", "Fico perto do único amigo que conheço."],
+    ["kamidere", "Fico no centro, explicando a todos como as coisas deveriam ser."],
   ]),
-  q("briga", "Você brigou com alguém que ama. O que faz?", [
-    [TSU, "Fico emburrad{a}, mas faço o lanche favorito da pessoa \"sem querer\"."],
-    [DAN, "Escrevo uma mensagem longa e demoro para ter coragem de mandar."],
-    [HIM, "Espero o pedido de desculpas. Com flores, de preferência."],
-    [BAK, "Esqueço o motivo da briga em dez minutos."],
+  q("amigos", "Como você trata os amigos?", [
+    ["deredere", "Com carinho, elogio e mensagem de bom dia."],
+    ["himedere", "Com generosidade, mas eles precisam saber o meu valor."],
+    ["tsundere", "Com implicância. É assim que eu demonstro que gosto."],
+    ["yandere", "Com uma dedicação total. Talvez até demais."],
   ]),
-  q("encontro", "Qual seria o primeiro encontro ideal?", [
-    [DER, "Parque de diversões, algodão-doce e foto em todo brinquedo."],
-    [TSU, "Qualquer um, mas eu digo que só fui porque não tinha nada para fazer."],
-    [KUU, "Um café tranquilo ou uma biblioteca, com conversa baixinha."],
-    [DAN, "Um filme no cinema: assim não preciso falar muito."],
+  q("elogio", "Alguém te elogia. Qual é a sua reação?", [
+    ["deredere", "Agradeço super feliz e elogio de volta."],
+    ["kamidere", "Eu sei. Mas obrigad{a} por perceber."],
+    ["kuudere", "Digo só obrigad{a}, sem mudar a expressão."],
+    ["yandere", "Guardo esse momento para sempre."],
   ]),
-  q("mensagem", "Como são as suas mensagens para quem você gosta?", [
-    [YAN, "Muitas. E eu fico olhando se a pessoa já visualizou."],
-    [HIM, "Curtas. Quem quer falar comigo que puxe assunto."],
-    [KAM, "Dou conselhos sobre como a pessoa poderia melhorar a vida dela."],
-    [BAK, "Cheias de erro de digitação e figurinha aleatória."],
+  q("confissao", "Como você diria que gosta de alguém?", [
+    ["deredere", "Na hora. Por que esperar?"],
+    ["kamidere", "Deixando claro que ela tem sorte de eu ter escolhido ela."],
+    ["kuudere", "Com uma frase curta e direta, sem rodeios."],
+    ["yandere", "Já disse. Várias vezes. Ela vai entender."],
   ]),
-  q("amigos", "Como os seus amigos te descreveriam?", [
-    [DER, "Um raio de sol."],
-    [TSU, "Difícil de lidar, mas a pessoa mais leal do grupo."],
-    [YAN, "Intens{a} em tudo, inclusive nas amizades."],
-    [HIM, "Exigente, mas muito generos{a}."],
+  q("briga", "Numa briga, você…", [
+    ["tsundere", "Grito, bato a porta, e depois mando mensagem pedindo desculpas."],
+    ["bakadere", "Esqueço por que estávamos brigando."],
+    ["dandere", "Não falo nada e choro depois, sozinh{a}."],
+    ["himedere", "Espero que a outra pessoa venha pedir desculpas."],
   ]),
-  q("ajuda", "Um amigo precisa de ajuda com algo difícil. Você…", [
-    [KUU, "Ajudo sem falar nada e resolvo antes que ele perceba."],
-    [DAN, "Ofereço ajuda baixinho e fico feliz quando ele aceita."],
-    [KAM, "Explico exatamente o que ele está fazendo de errado."],
-    [BAK, "Tento ajudar, quebro alguma coisa, mas a gente ri muito."],
-  ]),
-  q("confissao", "Como você confessaria o que sente?", [
-    [DER, "Falo na hora, com um sorriso enorme."],
-    [KUU, "\"Gosto de você.\" Simples, direto e sem mudar a expressão."],
-    [YAN, "Com uma carta enorme e uma lista de tudo o que eu admiro."],
-    [KAM, "Aviso que a pessoa teve muita sorte de ser a escolhida."],
-  ]),
-  q("defeito", "Qual é o seu defeito no amor, com toda a sinceridade?", [
-    [TSU, "Tenho vergonha de admitir o que sinto."],
-    [DAN, "Fico na minha e a pessoa nunca sabe o que eu penso."],
-    [HIM, "Peço atenção demais."],
-    [BAK, "Esqueço datas importantes (mas lembro do sabor de pizza favorito)."],
+  q("encontro", "Como seria o encontro ideal?", [
+    ["deredere", "Um piquenique com tudo feito por mim."],
+    ["dandere", "Um lugar quieto, onde a gente possa conversar sem pressa."],
+    ["tsundere", "Um lugar qualquer. Não é como se eu tivesse planejado nada."],
+    ["kuudere", "Um museu, ou qualquer lugar onde não precise falar muito."],
   ]),
 ];
 

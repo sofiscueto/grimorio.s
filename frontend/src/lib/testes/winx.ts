@@ -1,6 +1,7 @@
 /**
  * Teste "Qual fada Winx você seria?" (universo do Clube das Winx). Formato "categorias".
  * Perguntas originais: 12 perguntas × 6 opções, uma de cada fada (cada fada aparece 12 vezes).
+ * As opções falam de jeitos de agir do dia a dia, sem poderes nem marcas da série, para não entregar a fada.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
@@ -11,11 +12,10 @@ const BLO = "bloom", STE = "stella", FLO = "flora", MUS = "musa", TEC = "tecna",
 const IMAGENS = new Set<string>([]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/winx/${key}.png` : undefined);
 
-/** Uma opção para cada fada, na ordem: Bloom, Stella, Flora, Musa, Tecna, Aisha. */
-const seis = (id: string, text: string, ops: [string, string, string, string, string, string]): Pergunta => ({
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
   text,
-  options: [BLO, STE, FLO, MUS, TEC, AIS].map((k, i) => ({ label: ops[i], pesos: { [k]: 1 } })),
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const WINX_CATEGORIAS: Categoria[] = [
@@ -76,101 +76,101 @@ export const WINX_CATEGORIAS: Categoria[] = [
 ];
 
 export const WINX_PERGUNTAS: Pergunta[] = [
-  seis("sabado", "Como seria o seu sábado ideal?", [
-    "Uma aventura que ninguém planejou, com a turma do lado.",
-    "Shopping, salão e uma festa à noite.",
-    "Cuidar do jardim e fazer um piquenique tranquilo.",
-    "Ensaiar com a banda ou ir a um show.",
-    "Montar um projeto novo no computador.",
-    "Praticar esporte e dançar até cansar.",
+  q("critica", "Você recebe uma crítica dura de alguém que respeita. O que passa pela sua cabeça?", [
+    [BLO, "Vou provar que consigo, nem que precise tentar dez vezes."],
+    [STE, "Fico chatead{a}, desabafo com alguém e no dia seguinte já passou."],
+    [FLO, "Será que eu magoei alguém sem perceber?"],
+    [MUS, "Não falo nada, mas fico remoendo por dias."],
+    [TEC, "Separo o que faz sentido do que é exagero e ajusto o que der."],
+    [AIS, "Escuto, mas no fim faço do meu jeito."],
   ]),
-  seis("quarto", "Como é o seu quarto?", [
-    "Bagunçado, mas cheio de coisas que contam a minha história.",
-    "Um closet gigante com um quarto em volta.",
-    "Cheio de plantas e luz natural.",
-    "Instrumentos, fones e pôsteres na parede.",
-    "Organizado, com gadgets em todo canto.",
-    "Simples, com espaço para treinar e alongar.",
+  q("grupo", "Num trabalho em grupo, qual parte sempre sobra para você?", [
+    [BLO, "Decidir quando ninguém tem coragem de decidir."],
+    [STE, "Deixar a apresentação bonita e o grupo animado."],
+    [FLO, "Garantir que todo mundo foi ouvido."],
+    [MUS, "Avisar quando a ideia está ruim, sem rodeio."],
+    [TEC, "Dividir as tarefas e montar o cronograma."],
+    [AIS, "Fazer a minha parte rápido, do meu jeito."],
   ]),
-  seis("perigo", "Uma bruxa ameaça a escola. Qual é a sua primeira reação?", [
-    "Corro para a linha de frente.",
-    "Chamo a turma e mando ela sair de perto do meu cabelo.",
-    "Tento entender por que ela está fazendo isso.",
-    "Fico com raiva e respondo à altura.",
-    "Analiso os pontos fracos dela e monto um plano.",
-    "Ataco rápido, antes que ela se organize.",
+  q("sabado", "Sábado sem nenhum plano. O que você faz?", [
+    [BLO, "Saio para conhecer algum lugar onde nunca fui."],
+    [STE, "Chamo todo mundo e transformo o dia num programa."],
+    [FLO, "Fico em casa, cuidando das minhas coisas sem pressa."],
+    [MUS, "Fico no meu canto, sem querer muita conversa."],
+    [TEC, "Resolvo aquela pendência que estava me incomodando."],
+    [AIS, "Faço alguma coisa ao ar livre até cansar."],
   ]),
-  seis("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    "Ajo por impulso e às vezes me arrependo.",
-    "Me preocupo demais com aparência.",
-    "Tenho dificuldade de dizer não.",
-    "Fico de mau humor e guardo o que sinto.",
-    "Às vezes pareço fria demais.",
-    "Tenho a cabeça dura e não gosto de receber ordens.",
+  q("segredo", "Uma amiga te conta um problema sério. Você…", [
+    [BLO, "Já quer resolver, mesmo que ela não tenha pedido."],
+    [STE, "Tenta animar ela antes de qualquer coisa."],
+    [FLO, "Fica do lado e deixa ela falar o quanto precisar."],
+    [MUS, "Diz com sinceridade o que acha, mesmo que doa."],
+    [TEC, "Pensa nas opções e mostra as mais seguras."],
+    [AIS, "Respeita o espaço dela e fica por perto."],
   ]),
-  seis("amizade", "O que você mais valoriza numa amizade?", [
-    "Saber que a pessoa estaria do meu lado contra o mundo.",
-    "Ter com quem dividir todas as alegrias e fofocas.",
-    "Carinho e cuidado no dia a dia.",
-    "Sinceridade, mesmo quando dói.",
-    "Confiança e respeito pelo meu espaço.",
-    "Liberdade para cada um ser quem é.",
+  q("irrita", "O que mais te irrita numa pessoa?", [
+    [BLO, "Ver alguém sendo injusto com quem não pode se defender."],
+    [STE, "Gente que estraga o clima à toa."],
+    [FLO, "Grosseria gratuita."],
+    [MUS, "Falsidade."],
+    [TEC, "Gente que fala sem pensar e sem argumento."],
+    [AIS, "Alguém querendo mandar na minha vida."],
   ]),
-  seis("materia", "Qual matéria de Alfea você amaria?", [
-    "Controle dos próprios poderes.",
-    "Feitiços de transformação e estilo.",
-    "Herbologia mágica.",
-    "Magia do som e da harmonia.",
-    "Tecnomagia e lógica de feitiços.",
-    "Treino físico e combate.",
+  q("frase", "Qual frase você mais diria?", [
+    [BLO, "Deixa comigo."],
+    [STE, "Vai dar tudo certo, confia."],
+    [FLO, "Calma, a gente conversa."],
+    [MUS, "Não tô a fim de falar sobre isso agora."],
+    [TEC, "Vamos por partes."],
+    [AIS, "Ninguém me segura."],
   ]),
-  seis("presente", "Qual presente te deixaria mais feliz?", [
-    "Uma pista sobre um segredo do meu passado.",
-    "Um vestido de festa único.",
-    "Uma muda de planta rara.",
-    "Ingressos para o show do ano.",
-    "Um aparelho que ainda nem foi lançado.",
-    "Uma viagem para surfar.",
+  q("folga", "Você ganhou uma semana de folga. Qual é o plano?", [
+    [BLO, "Ir atrás de um mistério que sempre me intrigou."],
+    [STE, "Viajar com os amigos para um lugar animado."],
+    [FLO, "Um lugar tranquilo, longe de todo barulho."],
+    [MUS, "Visitar alguém de quem eu sinto falta."],
+    [TEC, "Aprender alguma coisa que eu queria há tempos."],
+    [AIS, "Uma aventura com bastante adrenalina."],
   ]),
-  seis("briga", "Dois amigos brigaram. Você…", [
-    "Junto os dois e digo que a gente é mais forte unida.",
-    "Organizo um programa divertido para fazer as pazes.",
-    "Escuto cada um com paciência e ajudo a se entenderem.",
-    "Falo a verdade para os dois, sem rodeios.",
-    "Mostro, com fatos, que a briga não faz sentido.",
-    "Dou espaço. Uma hora eles se resolvem.",
+  q("choro", "Alguém começa a chorar perto de você. Como você reage?", [
+    [BLO, "Pergunto quem fez isso e já quero tomar uma atitude."],
+    [STE, "Abraço e tento arrancar um sorriso."],
+    [FLO, "Fico com o coração apertado e acolho com calma."],
+    [MUS, "Entendo de verdade, porque também sinto tudo muito forte."],
+    [TEC, "Fico sem saber o que dizer, mas ofereço ajuda prática."],
+    [AIS, "Fico por perto, sem forçar conversa."],
   ]),
-  seis("cor", "Qual cor tem mais a ver com você?", [
-    "Vermelho e azul, como fogo e céu.",
-    "Dourado e laranja, como o sol.",
-    "Rosa e verde, como uma flor.",
-    "Vermelho escuro e preto, como um palco.",
-    "Roxo e verde-limão, como uma tela acesa.",
-    "Verde-água e azul, como o mar.",
+  q("medo", "Qual destes medos é mais seu?", [
+    [BLO, "Não conseguir proteger quem eu amo."],
+    [STE, "Ficar sozinh{a} e ser [esquecida|esquecido|esquecide]."],
+    [FLO, "Ser o motivo de uma briga."],
+    [MUS, "Perder alguém importante."],
+    [TEC, "Perder o controle do que eu sinto."],
+    [AIS, "Viver uma vida que eu não escolhi."],
   ]),
-  seis("medo", "Qual é o seu maior medo?", [
-    "Perder o controle e machucar quem eu amo.",
-    "Ficar sozinh{a} e esquecid{a}.",
-    "Ver a natureza destruída.",
-    "Perder alguém sem ter dito o que eu sentia.",
-    "Não ter resposta para um problema.",
-    "Viver uma vida que eu não escolhi.",
+  q("conflito", "Você discutiu com alguém que ama. Você…", [
+    [BLO, "Fala na hora, de cabeça quente."],
+    [STE, "Faz um drama, mas perdoa rápido."],
+    [FLO, "Cede para a coisa não piorar."],
+    [MUS, "Se fecha e fica dias sem tocar no assunto."],
+    [TEC, "Espera esfriar e volta com argumentos."],
+    [AIS, "Sai para dar uma volta e esfriar a cabeça sozinh{a}."],
   ]),
-  seis("missao", "Numa missão em grupo, você fica com qual parte?", [
-    "Liderar e encarar o chefão.",
-    "Distrair o inimigo com muito brilho.",
-    "Cuidar das feridas e acalmar todo mundo.",
-    "Manter o moral da equipe lá em cima.",
-    "Abrir as portas trancadas e hackear os sistemas.",
-    "Ir na frente, correndo, para explorar o caminho.",
+  q("elogio", "Qual elogio mais combina com você?", [
+    [BLO, "\"Você não desiste de ninguém.\""],
+    [STE, "\"Com você tudo fica mais divertido.\""],
+    [FLO, "\"Você tem um jeito que acalma.\""],
+    [MUS, "\"Você é de verdade.\""],
+    [TEC, "\"Você sempre tem uma solução.\""],
+    [AIS, "\"Você faz o próprio caminho.\""],
   ]),
-  seis("transformacao", "Na sua transformação de fada, o que não pode faltar?", [
-    "Asas fortes e uma chama ao redor.",
-    "Muito brilho e um look impecável.",
-    "Pétalas e cores suaves.",
-    "Um ritmo marcante, como uma batida.",
-    "Linhas geométricas e luzes digitais.",
-    "Movimento, como uma onda que gira.",
+  q("decisao", "Diante de uma decisão importante, você…", [
+    [BLO, "Vai pelo instinto e depois vê no que dá."],
+    [STE, "Pede opinião para todo mundo."],
+    [FLO, "Pensa em como cada escolha vai afetar os outros."],
+    [MUS, "Segue o que sente, mesmo que não seja o mais lógico."],
+    [TEC, "Faz uma lista de prós e contras."],
+    [AIS, "Escolhe o caminho que te deixa mais livre."],
   ]),
 ];
 

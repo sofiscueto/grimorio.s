@@ -7,7 +7,12 @@
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const ART = "artesa", AGU = "agua", LUZ = "luz", JAR = "jardim", ANI = "animais", VOO = "voo", GEL = "gelo", PO = "po";
-const um = (k: string) => ({ [k]: 1 });
+
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
+  id,
+  text,
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
+});
 
 export const FADAS_CATEGORIAS: Categoria[] = [
   {
@@ -85,126 +90,78 @@ export const FADAS_CATEGORIAS: Categoria[] = [
 ];
 
 export const FADAS_PERGUNTAS: Pergunta[] = [
-  {
-    id: "chegada",
-    text: "Você chega ao Refúgio das Fadas pela primeira vez. O que chama a sua atenção?",
-    options: [
-      { label: "Uma oficina cheia de engrenagens, parafusos e coisas que ninguém mais quer.", pesos: um(ART) },
-      { label: "O riacho, com gotas de orvalho brilhando nas folhas.", pesos: um(AGU) },
-      { label: "O jeito como o sol atravessa as asas das fadas.", pesos: um(LUZ) },
-      { label: "As flores de todas as cores abrindo ao mesmo tempo.", pesos: um(JAR) },
-    ],
-  },
-  {
-    id: "primavera",
-    text: "Qual tarefa da chegada da primavera você escolheria?",
-    options: [
-      { label: "Pendurar gotas de orvalho nas teias de aranha.", pesos: um(AGU) },
-      { label: "Levar a luz do sol para os campos que ainda estão frios.", pesos: um(LUZ) },
-      { label: "Acordar os botões de flor, um por um.", pesos: um(JAR) },
-      { label: "Ensinar os passarinhos filhotes a cantar.", pesos: um(ANI) },
-    ],
-  },
-  {
-    id: "folga",
-    text: "Seu dia de folga perfeito seria…",
-    options: [
-      { label: "Ver o pôr do sol do alto de uma colina.", pesos: um(LUZ) },
-      { label: "Cuidar das plantas e deixar tudo bonito.", pesos: um(JAR) },
-      { label: "Passear pela floresta conversando com os bichos.", pesos: um(ANI) },
-      { label: "Voar o mais rápido possível, só pela sensação.", pesos: um(VOO) },
-    ],
-  },
-  {
-    id: "refugio",
-    text: "Qual lugar é o seu refúgio?",
-    options: [
-      { label: "Um canteiro perfumado, cheio de cor.", pesos: um(JAR) },
-      { label: "Uma toca quentinha com coelhos dormindo.", pesos: um(ANI) },
-      { label: "O céu aberto, bem acima das nuvens.", pesos: um(VOO) },
-      { label: "Uma floresta silenciosa coberta de neve.", pesos: um(GEL) },
-    ],
-  },
-  {
-    id: "amigos",
-    text: "Como os seus amigos te descreveriam?",
-    options: [
-      { label: "Coração mole e paciência infinita.", pesos: um(ANI) },
-      { label: "Velocidade, independência e língua afiada.", pesos: um(VOO) },
-      { label: "Calmaria por fora e muita curiosidade por dentro.", pesos: um(GEL) },
-      { label: "Responsabilidade e cuidado com o que importa.", pesos: um(PO) },
-    ],
-  },
-  {
-    id: "tempestade",
-    text: "Uma tempestade se aproxima do Refúgio. O que você faz?",
-    options: [
-      { label: "Voo na frente para avisar todo mundo antes que ela chegue.", pesos: um(VOO) },
-      { label: "Mantenho a calma: frio e vento não me assustam.", pesos: um(GEL) },
-      { label: "Protejo o estoque de pó mágico antes de qualquer coisa.", pesos: um(PO) },
-      { label: "Invento um jeito de proteger as casas com o que tiver por perto.", pesos: um(ART) },
-    ],
-  },
-  {
-    id: "aventura",
-    text: "Qual objeto você levaria numa aventura?",
-    options: [
-      { label: "Um floco de neve que nunca derrete.", pesos: um(GEL) },
-      { label: "Um frasquinho de pó mágico, bem guardado.", pesos: um(PO) },
-      { label: "Uma caixa de ferramentas feita de casca de noz.", pesos: um(ART) },
-      { label: "Uma gota de orvalho que reflete lugares distantes.", pesos: um(AGU) },
-    ],
-  },
-  {
-    id: "irrita",
-    text: "O que mais te irrita?",
-    options: [
-      { label: "Desperdício, ainda mais do que é precioso.", pesos: um(PO) },
-      { label: "Ouvir que algo não tem conserto.", pesos: um(ART) },
-      { label: "Briga e gritaria. Gosto quando tudo flui.", pesos: um(AGU) },
-      { label: "Dias cinzentos que não acabam nunca.", pesos: um(LUZ) },
-    ],
-  },
-  {
-    id: "admira",
-    text: "Qual talento você mais admiraria em outra fada?",
-    options: [
-      { label: "Transformar sucata em invenção.", pesos: um(ART) },
-      { label: "Fazer um arco-íris aparecer no céu.", pesos: um(LUZ) },
-      { label: "Acalmar um animal assustado só com a voz.", pesos: um(ANI) },
-      { label: "Desenhar cristais de gelo nas janelas.", pesos: um(GEL) },
-    ],
-  },
-  {
-    id: "defeito",
-    text: "Qual é o seu maior defeito?",
-    options: [
-      { label: "Fico no meu mundo e me distraio fácil.", pesos: um(AGU) },
-      { label: "Não suporto me sujar nem bagunça.", pesos: um(JAR) },
-      { label: "A competitividade às vezes fala mais alto.", pesos: um(VOO) },
-      { label: "Me preocupo demais e não deixo ninguém ajudar.", pesos: um(PO) },
-    ],
-  },
-  {
-    id: "criar",
-    text: "Você ganhou uma tarde inteira para criar alguma coisa. O que faz?",
-    options: [
-      { label: "Um carrinho que anda sozinho, feito de peças velhas.", pesos: um(ART) },
-      { label: "Um jardim suspenso em cima de uma vitória-régia.", pesos: um(JAR) },
-      { label: "Uma casinha de inverno para os esquilos.", pesos: um(ANI) },
-      { label: "Um sistema para o pó mágico nunca faltar.", pesos: um(PO) },
-    ],
-  },
-  {
-    id: "estacao",
-    text: "Qual estação do ano é a sua?",
-    options: [
-      { label: "Primavera chuvosa, com os riachos cheios.", pesos: um(AGU) },
-      { label: "Verão, com sol o dia inteiro.", pesos: um(LUZ) },
-      { label: "Outono, com vento forte para voar.", pesos: um(VOO) },
-      { label: "Inverno, claro.", pesos: um(GEL) },
-    ],
-  },
+  q("chegada", "Primeiro dia num lugar novo. O que você faz antes de tudo?", [
+    ["artesa", "Fuço em tudo para entender como as coisas funcionam por ali."],
+    ["jardim", "Arrumo o meu espaço até ele parecer meu."],
+    ["agua", "Reparo em quem parece tão perdido quanto eu e puxo conversa."],
+    ["luz", "Me apresento para todo mundo, com o maior sorriso."],
+  ]),
+  q("defeito", "Qual é o seu defeito mais conhecido?", [
+    ["agua", "Me emociono com tudo, até com propaganda."],
+    ["po", "Me preocupo tanto em ajudar que esqueço de mim."],
+    ["jardim", "Quero tudo perfeito e sofro quando não fica."],
+    ["voo", "Tenho orgulho demais e não peço desculpas fácil."],
+  ]),
+  q("primavera", "Um evento grande está chegando e todo mundo tem uma tarefa. Qual você pega?", [
+    ["agua", "Os detalhes delicados que ninguém tem paciência de fazer."],
+    ["animais", "Convencer quem não quer participar a participar."],
+    ["luz", "A abertura, na frente de todo mundo."],
+    ["jardim", "Deixar o lugar bonito."],
+  ]),
+  q("irrita", "O que mais te irrita?", [
+    ["po", "Gente que promete e não cumpre."],
+    ["luz", "Gente que reclama de tudo."],
+    ["artesa", "Ouvir que não dá para fazer de outro jeito."],
+    ["agua", "Gente que não liga para o que o outro sente."],
+  ]),
+  q("folga", "Dia de folga. Qual é a sua?", [
+    ["luz", "Pegar sol e chamar alguém para fazer qualquer coisa ao ar livre."],
+    ["voo", "Fazer alguma coisa rápida e intensa, com adrenalina."],
+    ["jardim", "Cuidar das plantas e da casa, sem pressa."],
+    ["animais", "Sair por aí e ver aonde o dia me leva."],
+  ]),
+  q("estacao", "Como você reage a uma notícia triste?", [
+    ["agua", "Choro sem vergonha, e depois me sinto mais leve."],
+    ["gelo", "Mantenho a calma por fora e sinto tudo por dentro."],
+    ["luz", "Procuro alguma coisa boa no meio daquilo."],
+    ["voo", "Me fecho e não deixo ninguém ver."],
+  ]),
+  q("refugio", "Para onde você foge quando precisa pensar?", [
+    ["jardim", "Para um lugar bonito e organizado, que acalma."],
+    ["gelo", "Para um lugar frio e silencioso."],
+    ["animais", "Para o meio do mato, longe de gente."],
+    ["voo", "Para lugar nenhum. Eu penso em movimento."],
+  ]),
+  q("admira", "O que você mais admira numa pessoa?", [
+    ["artesa", "Criatividade para fazer muito com pouco."],
+    ["gelo", "Coragem para ir até onde ninguém foi."],
+    ["luz", "Alegria que contagia."],
+    ["animais", "Coragem de se aproximar de quem todo mundo evita."],
+  ]),
+  q("amigos", "Que tipo de amizade você oferece?", [
+    ["animais", "Faço amizade com qualquer um, até com quem tem fama de difícil."],
+    ["po", "Estou sempre ali, sem fazer barulho."],
+    ["voo", "Demoro para me abrir, mas quando me abro é para sempre."],
+    ["gelo", "Mostro um mundo que a pessoa não conhecia."],
+  ]),
+  q("criar", "Você vai fazer um presente para alguém. O que faz?", [
+    ["artesa", "Monto algo com peças de coisas que iam para o lixo."],
+    ["po", "Algo útil, que a pessoa vai usar todos os dias."],
+    ["jardim", "Algo vivo, que cresce com o tempo."],
+    ["animais", "Algo que lembre um momento que a gente viveu junto."],
+  ]),
+  q("tempestade", "Tudo está dando errado e o grupo está em pânico. Você…", [
+    ["voo", "Resolvo por conta própria, mais rápido do que explicaria."],
+    ["artesa", "Invento uma solução com o que tiver à mão."],
+    ["gelo", "Mantenho a calma e faço o que precisa ser feito."],
+    ["po", "Vou de pessoa em pessoa garantindo que ninguém ficou para trás."],
+  ]),
+  q("aventura", "Você descobre que existe um lugar onde é proibido ir. E agora?", [
+    ["gelo", "Quero ir, mas com cuidado. Só quero ver."],
+    ["agua", "Penso em quem poderia sair magoado se eu fosse."],
+    ["po", "Fico, mas acompanho de longe quem foi."],
+    ["artesa", "Já estou lá. Pensando bem, já estava a caminho."],
+  ]),
 ];
 
 export const FADAS: TesteDef = {

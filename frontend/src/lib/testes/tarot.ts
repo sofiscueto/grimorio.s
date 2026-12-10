@@ -63,137 +63,137 @@ export const ARCANOS: Categoria[] = [
 ];
 
 export const TAROT_PERGUNTAS: Pergunta[] = [
-  q("plano", "Quando surge uma oportunidade inesperada, você…", [
-    [LOU, "Aceita na hora e descobre o resto no caminho."],
-    [IMP, "Pensa se ela vai fazer bem a você e a quem você ama."],
-    [FOR, "Respira fundo e encara com calma."],
-    [ENF, "Espera um pouco para ver de outro ângulo."],
+  q("plano", "Um plano seu deu errado. O que você faz?", [
+    ["louco", "Rio e invento outro na hora. Plano é superestimado."],
+    ["enforcado", "Paro tudo e espero. Às vezes olhar de outro ângulo resolve."],
+    ["imperatriz", "Cuido de mim primeiro, com comida boa e descanso, depois penso."],
+    ["forca", "Respiro, tenho paciência comigo e tento de novo, com calma."],
   ]),
-  q("trabalho", "Num trabalho em grupo, você…", [
-    [MAG, "Tem a ideia e mostra como fazer."],
-    [IMR, "Organiza as tarefas e cobra os prazos."],
-    [ERE, "Prefere fazer a sua parte sozinh{a}, em silêncio."],
-    [MOR, "Propõe jogar tudo fora e começar de novo."],
+  q("futuro", "Quando pensa nos próximos anos, o que sente?", [
+    ["estrela", "Esperança. Mesmo depois do que passei, acho que vem coisa boa."],
+    ["carro", "Pressa. Tenho metas e quero chegar lá."],
+    ["julgamento", "Que está chegando a hora de virar outra pessoa."],
+    ["imperatriz", "Vontade de construir uma vida farta e bonita."],
   ]),
-  q("conselho", "Um amigo pede um conselho. Você…", [
-    [SAC, "Diz o que a sua intuição está mandando."],
-    [HIE, "Lembra do que já deu certo antes."],
-    [ROD, "Diz que essa fase vai passar."],
-    [TEM, "Ajuda a encontrar o meio-termo."],
+  q("trabalho", "Como você trabalha melhor?", [
+    ["mago", "Com poucas ferramentas e muita criatividade."],
+    ["morte", "Acabando com o que não funciona e começando do zero."],
+    ["imperador", "Com regras claras, metas e uma hierarquia que funcione."],
+    ["eremita", "Sozinh{a}, em silêncio, no meu tempo."],
   ]),
-  q("casa", "Sua casa ideal é…", [
-    [IMP, "Cheia de plantas, comida boa e gente."],
-    [ENA, "Um cantinho para dividir com quem você ama."],
-    [JUS, "Organizada, com tudo no seu lugar."],
-    [DIA, "Luxuosa, com tudo de que você gosta."],
+  q("crise", "Uma grande crise chega na sua vida. Como você atravessa?", [
+    ["morte", "Aceito que algo terminou. Dói, mas abre espaço."],
+    ["imperatriz", "Me cerco de quem amo e de coisas que me fazem bem."],
+    ["torre", "Desmorono de uma vez, e depois reconstruo diferente."],
+    ["mundo", "Sei que é só mais um ciclo e que vou fechar ele também."],
   ]),
-  q("obstaculo", "Diante de um obstáculo, você…", [
-    [IMR, "Monta uma estratégia."],
-    [CAR, "Passa por cima com pura força de vontade."],
-    [ENF, "Para, espera e procura outro caminho."],
-    [TOR, "Derruba tudo e reconstrói."],
+  q("conselho", "Que conselho você costuma dar?", [
+    ["sacerdotisa", "Escuta o que o seu instinto está dizendo."],
+    ["temperanca", "Nem tanto ao céu, nem tanto à terra."],
+    ["hierofante", "Pergunta para quem já passou por isso."],
+    ["roda", "Tudo muda. Espera a maré virar."],
   ]),
-  q("crenca", "O que te faz seguir em frente?", [
-    [HIE, "Os valores que aprendi em casa."],
-    [FOR, "A coragem que eu sei que tenho."],
-    [MOR, "Saber que tudo se transforma."],
-    [EST, "A esperança de que vai melhorar."],
+  q("conquista", "Depois de uma grande conquista, você…", [
+    ["mundo", "Sinto que fechei um capítulo e quero viajar."],
+    ["justica", "Sinto que colhi exatamente o que plantei."],
+    ["sacerdotisa", "Guardo a alegria só para mim."],
+    ["carro", "Comemoro rápido e já miro a próxima."],
   ]),
-  q("amor", "No amor, você…", [
-    [ENA, "Segue o coração, sempre."],
-    [ERE, "Precisa de alguém que respeite o seu espaço."],
-    [TEM, "Busca equilíbrio e calma."],
-    [LUA, "Se apaixona pelo mistério da pessoa."],
+  q("casa", "Como é a sua casa?", [
+    ["imperatriz", "Cheia de plantas, comida e conforto."],
+    ["diabo", "Cheia de coisas de que eu não consigo me desfazer."],
+    ["enamorados", "Pensada para dividir com alguém."],
+    ["justica", "Organizada, cada coisa no seu lugar."],
   ]),
-  q("objetivo", "Quando quer muito uma coisa, você…", [
-    [CAR, "Vai atrás sem desviar o foco."],
-    [ROD, "Confia que a hora certa vai chegar."],
-    [DIA, "Quer agora e por inteiro."],
-    [SOL, "Já comemora antes de conseguir."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["diabo", "Me apego demais a prazeres e a pessoas."],
+    ["hierofante", "Sou tradicional demais e resisto ao novo."],
+    ["lua", "Imagino coisas e me assusto com elas."],
+    ["mago", "Sei convencer as pessoas até demais."],
   ]),
-  q("injustica", "Você vê uma injustiça acontecendo. Você…", [
-    [FOR, "Interfere com calma, mas com firmeza."],
-    [JUS, "Não descansa até ver tudo corrigido."],
-    [TOR, "Explode e fala tudo o que pensa."],
-    [JUL, "Chama a pessoa para refletir sobre o que fez."],
+  q("obstaculo", "Um obstáculo enorme aparece no caminho. Você…", [
+    ["imperador", "Organizo um plano e sigo à risca."],
+    ["torre", "Derrubo tudo e começo de novo."],
+    ["carro", "Passo por cima com pura força de vontade."],
+    ["enforcado", "Espero. Talvez o obstáculo seja o recado."],
   ]),
-  q("sozinho", "Um dia inteiro sozinh{a} seria…", [
-    [ERE, "Perfeito: tempo para pensar."],
-    [ENF, "Ótimo para ver a vida por outro ângulo."],
-    [EST, "Uma chance de sonhar com o futuro."],
-    [MUN, "Uma viagem a um lugar novo."],
+  q("energia", "Onde está a sua energia num dia comum?", [
+    ["sol", "Lá no alto. Acordo animad{a} sem motivo."],
+    ["eremita", "Para dentro. Preciso de silêncio para recarregar."],
+    ["louco", "Por todo lado. Faço o que der vontade."],
+    ["hierofante", "Na rotina. Ela me dá segurança."],
   ]),
-  q("mudanca", "Como você encara mudanças?", [
-    [ROD, "Faz parte da vida, é só se adaptar."],
-    [MOR, "Adoro: é hora de renascer."],
-    [LUA, "Com um pouco de medo e muita imaginação."],
-    [LOU, "Como uma aventura."],
+  q("crenca", "No que você acredita?", [
+    ["hierofante", "Nas tradições que vieram antes de mim."],
+    ["estrela", "Que as coisas melhoram."],
+    ["forca", "Que gentileza vence brutalidade."],
+    ["morte", "Que tudo precisa acabar para recomeçar."],
   ]),
-  q("decisao", "Na hora de decidir, você…", [
-    [JUS, "Pesa os prós e os contras com cuidado."],
-    [TEM, "Procura um jeito de agradar a todos."],
-    [SOL, "Escolhe o que te deixa mais feliz."],
-    [MAG, "Confia no que sabe fazer."],
+  q("segredo", "Você tem um segredo. Qual tipo?", [
+    ["enforcado", "Uma escolha que fiz e que ninguém entendeu."],
+    ["sacerdotisa", "Sei coisas que ninguém sabe que eu sei."],
+    ["diabo", "Um vício que eu escondo."],
+    ["julgamento", "Um arrependimento que ainda vou consertar."],
   ]),
-  q("segredo", "Com segredos, você…", [
-    [ENF, "Guarda até entender o que fazer com eles."],
-    [DIA, "Adora saber, mas não promete guardar."],
-    [JUL, "Acha que a verdade sempre aparece um dia."],
-    [SAC, "Guarda para sempre, sem contar a ninguém."],
+  q("amor", "Como você é no amor?", [
+    ["enamorados", "Apaixonad{a}, mas sempre diante de uma escolha difícil."],
+    ["lua", "Confus{a}. Nunca sei bem o que é real."],
+    ["eremita", "Precisando de espaço, mesmo amando."],
+    ["temperanca", "Equilibrad{a}. Dou e recebo na medida."],
   ]),
-  q("crise", "Depois de uma fase difícil, você…", [
-    [MOR, "Volta outra pessoa, mais forte."],
-    [TOR, "Agradece por ter caído o que precisava cair."],
-    [MUN, "Sente que fechou um ciclo inteiro."],
-    [IMP, "Se cuida e cuida de quem ficou do lado."],
+  q("festa", "Numa festa, você…", [
+    ["temperanca", "Bebo pouco, converso com todo mundo e vou embora no horário."],
+    ["imperador", "Organizei, e está tudo saindo como planejado."],
+    ["estrela", "Inspiro as pessoas com uma conversa sobre sonhos."],
+    ["louco", "Cheguei sem convite e fui embora com dez amigos novos."],
   ]),
-  q("festa", "Numa festa, você é quem…", [
-    [TEM, "Conversa com todo mundo e mantém a paz."],
-    [EST, "Inspira todo mundo com os seus planos."],
-    [LOU, "Topa qualquer ideia maluca."],
-    [IMR, "Organizou a festa inteira."],
+  q("objetivo", "Qual é o seu grande objetivo?", [
+    ["carro", "Vencer."],
+    ["sol", "Ser feliz, simples assim."],
+    ["roda", "Aproveitar a sorte quando ela vier."],
+    ["diabo", "Ter tudo o que eu quero."],
   ]),
-  q("defeito", "Seu defeito, sendo sincer{a}:", [
-    [DIA, "Exagero em tudo que gosto."],
-    [LUA, "Me perco nos meus próprios pensamentos."],
-    [MAG, "Às vezes prometo mais do que posso."],
-    [HIE, "Sou apegad{a} demais ao jeito de sempre."],
+  q("verdade", "Uma verdade dura vem à tona. Você…", [
+    ["torre", "Deixo tudo cair. Era melhor mesmo."],
+    ["enamorados", "Penso em como isso afeta quem eu amo."],
+    ["sol", "Prefiro saber. A luz faz bem."],
+    ["sacerdotisa", "Já sabia. Só estava esperando."],
   ]),
-  q("verdade", "Sobre falar a verdade, você…", [
-    [TOR, "Fala na lata, mesmo que doa."],
-    [SOL, "É transparente: todo mundo sabe o que você sente."],
-    [SAC, "Prefere sentir a verdade do que dizê-la."],
-    [ENA, "Fala com o coração, com cuidado."],
+  q("injustica", "Você presencia uma injustiça. O que faz?", [
+    ["forca", "Enfrento com calma, sem perder a ternura."],
+    ["julgamento", "Chamo a pessoa para responder pelo que fez."],
+    ["justica", "Procuro a regra e garanto que seja cumprida."],
+    ["torre", "Exponho tudo, mesmo que derrube alguém."],
   ]),
-  q("futuro", "Quando pensa no futuro, você…", [
-    [EST, "Sente esperança."],
-    [JUL, "Pensa em quem você quer se tornar."],
-    [IMP, "Imagina a família e a casa que quer ter."],
-    [CAR, "Já tem um plano de cinco anos."],
+  q("noite", "O que você faz à noite, quando todo mundo dorme?", [
+    ["lua", "Sonho acordad{a}, com mil pensamentos estranhos."],
+    ["forca", "Cuido de quem precisa, com paciência."],
+    ["mundo", "Planejo a próxima viagem."],
+    ["imperador", "Reviso as tarefas do dia seguinte."],
   ]),
-  q("noite", "Uma noite perfeita é…", [
-    [LUA, "Olhando a lua e pensando na vida."],
-    [MUN, "Num lugar novo, do outro lado do mundo."],
-    [IMR, "Em casa, com tudo sob controle."],
-    [FOR, "Ao ar livre, perto de uma fogueira."],
+  q("sozinho", "Quando está sozinh{a}, você…", [
+    ["eremita", "Fico em paz. Gosto da minha companhia."],
+    ["mundo", "Me sinto inteir{a}."],
+    ["enforcado", "Repenso a vida de cabeça para baixo."],
+    ["estrela", "Faço planos e desejos."],
   ]),
-  q("energia", "Como as pessoas te descrevem?", [
-    [SOL, "Radiante."],
-    [LOU, "Livre."],
-    [HIE, "Sábi{a}."],
-    [ERE, "Profund{a}."],
+  q("chamado", "Você sente que precisa mudar de vida. O que faz?", [
+    ["julgamento", "Atendo ao chamado, sem olhar para trás."],
+    ["roda", "Deixo o destino mostrar o caminho."],
+    ["mago", "Uso tudo o que tenho para fazer acontecer."],
+    ["enamorados", "Escolho com o coração."],
   ]),
-  q("chamado", "Você sente que a sua missão é…", [
-    [JUL, "Ajudar as pessoas a recomeçar."],
-    [MAG, "Criar coisas novas."],
-    [ENA, "Amar e ser amad{a}."],
-    [ROD, "Aproveitar cada fase da vida."],
+  q("mudanca", "Como você lida com mudanças?", [
+    ["roda", "A vida gira. Eu giro junto."],
+    ["louco", "Adoro. Quanto mais, melhor."],
+    ["morte", "Aceito, mesmo quando dói."],
+    ["lua", "Fico insegur{a} sem saber o que vem."],
   ]),
-  q("conquista", "Uma grande conquista para você seria…", [
-    [MUN, "Conhecer o mundo inteiro."],
-    [SAC, "Entender os mistérios da vida."],
-    [CAR, "Chegar em primeiro lugar."],
-    [JUS, "Ser lembrad{a} como alguém just{a}."],
+  q("decisao", "Uma decisão difícil. Como você decide?", [
+    ["justica", "Pesando os prós e contras com honestidade."],
+    ["mago", "Confiando nas minhas habilidades."],
+    ["temperanca", "Buscando o meio-termo."],
+    ["sol", "Escolhendo o que me deixa mais feliz."],
   ]),
 ];
 

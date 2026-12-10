@@ -116,101 +116,101 @@ export const XMEN_CATEGORIAS: Categoria[] = [
 ];
 
 export const XMEN_PERGUNTAS: Pergunta[] = [
-  q("grupo", "Num trabalho em grupo, você…", [
-    [WOL, "Prefiro fazer a minha parte sozinh{a}."],
-    [JEA, "Percebo quem está [perdida|perdido|perdide] e ajudo."],
-    [CIC, "Monto o cronograma e cobro todo mundo."],
-    [TEM, "Mantenho a calma quando o grupo entra em pânico."],
+  q("grupo", "Num trabalho em grupo, você é quem…", [
+    ["wolverine", "Some, faz a parte difícil sozinh{a} e reaparece no dia da entrega."],
+    ["tempestade", "Mantém a calma quando todo mundo começa a brigar."],
+    ["jean", "Percebe quem está mal e conversa com essa pessoa."],
+    ["ciclope", "Faz o cronograma e cobra cada prazo."],
   ]),
-  q("problema", "Seu jeito de resolver um problema é…", [
-    [VAM, "Encarar de frente, mesmo com medo."],
-    [NOT, "Procurar o lado bom e seguir com fé."],
-    [PRO, "Conversar até todo mundo se entender."],
-    [MAG, "Fazer o que for preciso, do meu jeito."],
+  q("dia-livre", "Um dia livre. O que você faz?", [
+    ["ciclope", "Organizo a semana seguinte. Descansar me deixa inquiet{a}."],
+    ["magneto", "Leio sobre história, para entender os erros que o mundo repete."],
+    ["tempestade", "Fico ao ar livre, cuidando das plantas, em silêncio."],
+    ["professor", "Jogo xadrez e converso longamente com alguém."],
   ]),
-  q("sexta", "Numa sexta à noite livre, você…", [
-    [WOL, "Vou para um bar tranquilo, sozinh{a}."],
-    [JEA, "Encontro os amigos para conversar."],
-    [VAM, "Topo qualquer programa, desde que seja com a minha turma."],
-    [NOT, "Vejo um filme antigo e como pipoca."],
+  q("problema", "Um problema sério aparece. Qual é a sua primeira reação?", [
+    ["vampira", "Digo que não é comigo, mas acabo me envolvendo."],
+    ["magneto", "Desconfio de quem diz que quer ajudar."],
+    ["noturno", "Rezo, faço uma piada nervosa e vou."],
+    ["professor", "Escuto todos os lados antes de agir."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [CIC, "Sou rígid{a} demais com regras e planos."],
-    [TEM, "Guardo o que sinto até ficar pesado."],
-    [PRO, "Acho que sei o que é melhor para todo mundo."],
-    [MAG, "Não sei perdoar."],
+  q("frase", "Qual destas frases você diria?", [
+    ["vampira", "Queria que as pessoas pudessem chegar perto de mim sem medo."],
+    ["magneto", "Ninguém vai proteger a gente além da gente."],
+    ["noturno", "Não julgue ninguém pela aparência."],
+    ["professor", "Toda pessoa merece uma chance de ser compreendida."],
   ]),
-  q("amigo", "Um amigo está passando por um momento difícil. Você…", [
-    [WOL, "Não falo muito, mas fico do lado e resolvo o que der."],
-    [CIC, "Monto um plano para ajudar."],
-    [VAM, "Conto que também já passei por isso."],
-    [PRO, "Ajudo a pessoa a enxergar a própria força."],
+  q("sexta", "Sexta à noite. Onde você está?", [
+    ["wolverine", "Num bar qualquer, sozinh{a}, e de mau humor se alguém puxar conversa."],
+    ["noturno", "Contando histórias engraçadas para a turma."],
+    ["jean", "Num programa calmo com quem eu amo."],
+    ["vampira", "Numa festa, mas de luva e a uma distância segura de todo mundo."],
   ]),
-  q("irrita", "O que mais te irrita?", [
-    [JEA, "Gente que não se importa com os outros."],
-    [TEM, "Gritaria e confusão."],
-    [NOT, "Julgar alguém pela aparência."],
-    [MAG, "Injustiça contra quem é diferente."],
+  q("motiva", "O que mais te motiva?", [
+    ["jean", "Ajudar os outros a entenderem o que sentem."],
+    ["magneto", "Garantir que nunca mais façam com a gente o que já fizeram."],
+    ["tempestade", "Ser exemplo para os mais novos."],
+    ["noturno", "Provar que dá para ser gentil num mundo duro."],
   ]),
-  q("critica", "Como você reage a uma crítica?", [
-    [WOL, "Dou de ombros. Já ouvi coisa pior."],
-    [JEA, "Penso se magoei alguém sem querer."],
-    [CIC, "Anoto e tento melhorar."],
-    [TEM, "Escuto com calma e decido o que guardar."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["ciclope", "Sou rígid{a} e levo tudo a sério demais."],
+    ["magneto", "Não consigo perdoar."],
+    ["tempestade", "Pareço distante, mesmo quando estou sentindo muito."],
+    ["professor", "Acho que sei o que é melhor para todo mundo."],
   ]),
-  q("elogio", "O que as pessoas mais elogiam em você?", [
-    [VAM, "A coragem."],
-    [NOT, "A gentileza."],
-    [PRO, "Os conselhos."],
-    [MAG, "A determinação."],
+  q("sonho", "Qual é o seu grande sonho?", [
+    ["ciclope", "Construir algo estável e duradouro para a próxima geração."],
+    ["magneto", "Um lugar só nosso, onde ninguém precise se esconder."],
+    ["tempestade", "Liderar com sabedoria, sem precisar levantar a voz."],
+    ["professor", "Um mundo onde todo mundo conviva em paz."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    [WOL, "Perder mais alguém."],
-    [JEA, "Não conseguir controlar o que sinto."],
-    [VAM, "Nunca conseguir chegar perto de ninguém."],
-    [NOT, "Ser rejeitad{a} por ser diferente."],
-  ]),
-  q("dia-livre", "Você ganhou um dia inteiro sem compromissos. O que faz?", [
-    [CIC, "Organizo a casa e as metas da semana."],
-    [TEM, "Cuido das plantas e fico ao ar livre."],
-    [PRO, "Leio, jogo xadrez e penso na vida."],
-    [MAG, "Trabalho num projeto pessoal importante."],
+  q("amigo", "Que tipo de amig{a} você é?", [
+    ["wolverine", "Ranzinza por fora, [protetora|protetor|protetore] por dentro."],
+    ["professor", "Quem sempre tem um bom conselho."],
+    ["ciclope", "Quem sempre aparece no horário combinado."],
+    ["vampira", "Engraçad{a} e sincer{a}, mas difícil de abraçar."],
   ]),
   q("discussao", "Numa discussão, você…", [
-    [WOL, "Falo pouco, mas o que falo é definitivo."],
-    [CIC, "Uso argumentos e fatos."],
-    [VAM, "Falo o que penso, com sotaque e tudo."],
-    [PRO, "Tento entender o outro lado antes de responder."],
+    ["wolverine", "Perco a paciência e saio batendo a porta."],
+    ["professor", "Falo baixo e calmo até todo mundo ouvir."],
+    ["ciclope", "Lembro as regras que a gente combinou."],
+    ["vampira", "Solto uma resposta afiada e mudo de assunto."],
   ]),
-  q("motiva", "O que te motiva a levantar da cama?", [
-    [JEA, "As pessoas que eu amo."],
-    [TEM, "A sensação de que o mundo é lindo, apesar de tudo."],
-    [NOT, "A fé de que hoje pode ser melhor."],
-    [MAG, "Os meus objetivos."],
+  q("irrita", "O que mais te irrita?", [
+    ["jean", "Gente que não percebe o mal que faz aos outros."],
+    ["magneto", "Gente ingênua que acha que os outros sempre vão ser bons."],
+    ["tempestade", "Gente que perde o controle por qualquer coisa."],
+    ["noturno", "Gente que zomba de quem é diferente."],
   ]),
-  q("regras", "Como você lida com regras?", [
-    [WOL, "Regra é para os outros."],
-    [JEA, "Sigo as que protegem as pessoas."],
-    [CIC, "Sigo e faço seguir."],
-    [TEM, "Respeito, mas não deixo que me prendam."],
+  q("regras", "O que você pensa das regras?", [
+    ["wolverine", "Regra é coisa dos outros."],
+    ["tempestade", "Sigo, mas sei quando chegou a hora de mudá-las."],
+    ["jean", "Sigo, mas o coração às vezes fala mais alto."],
+    ["ciclope", "Sem regras, vira bagunça."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [VAM, "Ninguém chega perto, mas eu chego em todo mundo."],
-    [NOT, "Não julgue ninguém pela aparência."],
-    [PRO, "Todo mundo merece um lugar."],
-    [MAG, "Eu protejo os meus."],
+  q("critica", "Alguém te critica. Você…", [
+    ["wolverine", "Dou de ombros. Já ouvi coisa pior."],
+    ["tempestade", "Ouço com calma e respondo com firmeza."],
+    ["jean", "Tento entender o que a pessoa está sentindo."],
+    ["ciclope", "Fico chatead{a}, mas reconheço se tiver razão."],
   ]),
-  q("viagem", "Numa viagem com amigos, você é quem…", [
-    [WOL, "Vai junto, mas some para dar uma volta sozinh{a}."],
-    [JEA, "Garante que todo mundo está bem."],
-    [VAM, "Topa qualquer aventura."],
-    [NOT, "Faz todo mundo rir no caminho."],
+  q("viagem", "Numa viagem, você…", [
+    ["wolverine", "Prefere ir de moto, sem roteiro."],
+    ["noturno", "Quer conhecer igrejas antigas e o circo da cidade."],
+    ["jean", "Organiza tudo para que todo mundo se divirta."],
+    ["vampira", "Vai no banco de trás, ouvindo música alta."],
   ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [CIC, "Liderar um time de que eu me orgulhe."],
-    [TEM, "Viver em paz e em harmonia com a natureza."],
-    [PRO, "Um mundo onde todo mundo possa ser quem é."],
-    [MAG, "Que ninguém nunca mais machuque os meus."],
+  q("elogio", "Qual elogio te toca mais?", [
+    ["vampira", "Você não é o que tem medo de ser."],
+    ["magneto", "Você é a pessoa mais determinada que eu conheço."],
+    ["noturno", "Sua bondade é contagiante."],
+    ["professor", "Você muda a vida de quem passa por você."],
+  ]),
+  q("medo", "Qual é o seu maior medo?", [
+    ["wolverine", "Esquecer quem eu sou."],
+    ["noturno", "Ser rejeitad{a} pela minha aparência."],
+    ["jean", "Perder o controle do que existe dentro de mim."],
+    ["vampira", "Nunca poder ficar perto de quem eu amo."],
   ]),
 ];
 

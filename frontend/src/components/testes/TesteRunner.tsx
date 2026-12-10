@@ -153,7 +153,7 @@ export default function TesteRunner({ def, person, onCancel, onComplete }: Props
           {def.formato === "pares" ? (
             <Pares text={g(q.text)} options={q.options.map((o) => g(o.label))} selected={answers[step]} onChoose={choose} />
           ) : def.formato === "escala" ? (
-            <Escala text={g(q.text)} options={q.options.map((o) => o.label)} selected={answers[step]} onChoose={choose} />
+            <Escala text={g(q.text)} options={q.options.map((o) => g(o.label))} selected={answers[step]} onChoose={choose} />
           ) : (
             <Lista text={g(q.text)} options={q.options.map((o) => g(o.label))} selected={answers[step]} onChoose={choose} />
           )}
@@ -228,13 +228,27 @@ function Pares({ text, options, selected, onChoose }: ViewProps) {
   );
 }
 
-/** Escala: frase em primeira pessoa e 5 pontos, de "discordo totalmente" a "concordo totalmente". */
+/**
+ * Escala: frase em primeira pessoa e 5 pontos, de "discordo totalmente" a "concordo totalmente".
+ * Num par de frases opostas (as pontas não são "discordo/concordo"), as duas frases aparecem grandes, uma de cada lado.
+ */
 function Escala({ text, options, selected, onChoose }: ViewProps) {
   const sizes = ["h-12 w-12", "h-10 w-10", "h-8 w-8", "h-10 w-10", "h-12 w-12"];
+  const par = options[0] !== "Discordo totalmente";
   return (
     <>
-      <h3 className="mt-10 text-center font-serif text-2xl sm:text-3xl leading-snug text-ink text-balance">&ldquo;{text}&rdquo;</h3>
-      <div className="mt-10 flex items-center justify-center gap-3 sm:gap-6" role="radiogroup" aria-label="Quanto essa frase tem a ver com você">
+      {par ? (
+        <>
+          <p className="mt-8 text-center text-sm font-semibold text-mute">{text}</p>
+          <div className="mx-auto mt-5 grid max-w-xl grid-cols-2 gap-6">
+            <p className="font-serif text-xl sm:text-2xl leading-snug text-ink text-balance">{options[0]}</p>
+            <p className="text-right font-serif text-xl sm:text-2xl leading-snug text-ink text-balance">{options[options.length - 1]}</p>
+          </div>
+        </>
+      ) : (
+        <h3 className="mt-10 text-center font-serif text-2xl sm:text-3xl leading-snug text-ink text-balance">&ldquo;{text}&rdquo;</h3>
+      )}
+      <div className="mt-10 flex items-center justify-center gap-3 sm:gap-6" role="radiogroup" aria-label={par ? "De que lado você fica" : "Quanto essa frase tem a ver com você"}>
         {options.map((label, i) => (
           <button
             key={label}
@@ -250,10 +264,12 @@ function Escala({ text, options, selected, onChoose }: ViewProps) {
           />
         ))}
       </div>
-      <div className="mx-auto mt-3 flex max-w-md justify-between text-xs font-semibold text-mute">
-        <span>{options[0]}</span>
-        <span>{options[options.length - 1]}</span>
-      </div>
+      {!par && (
+        <div className="mx-auto mt-3 flex max-w-md justify-between text-xs font-semibold text-mute">
+          <span>{options[0]}</span>
+          <span>{options[options.length - 1]}</span>
+        </div>
+      )}
     </>
   );
 }

@@ -35,95 +35,95 @@ export const MITOLOGIA_CATEGORIAS: Categoria[] = [
 ];
 
 export const MITOLOGIA_PERGUNTAS: Pergunta[] = [
-  q("problema", "Diante de um problema difícil, você…", [
-    [DRA, "Enfrenta de frente, com toda a força."],
-    [GRI, "Protege primeiro quem está do seu lado."],
-    [SER, "Segue a intuição."],
-    [MIN, "Insiste até derrubar o problema."],
+  q("problema", "Um problema sério aparece. Qual é a sua primeira reação?", [
+    ["dragao", "Defendo o que é meu antes de qualquer outra coisa."],
+    ["minotauro", "Fico com raiva, e a raiva me dá força para enfrentar."],
+    ["grifo", "Protejo quem está perto, depois penso no resto."],
+    ["sereia", "Uso a conversa: convenço quem precisa ser convencido."],
   ]),
-  q("lugar", "Onde você mais gostaria de morar?", [
-    [PEG, "No alto das nuvens."],
-    [UNI, "Numa floresta encantada."],
-    [ESF, "Num templo antigo cheio de segredos."],
-    [HID, "Num pântano que ninguém tem coragem de explorar."],
+  q("noite", "Uma noite sem sono. No que você pensa?", [
+    ["grifo", "Se todo mundo que eu amo está seguro."],
+    ["minotauro", "Em como as pessoas me entendem errado."],
+    ["sereia", "Em alguém que eu não deveria estar pensando."],
+    ["unicornio", "Em como o mundo poderia ser mais bonito."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [FEN, "Às vezes deixo tudo queimar para começar do zero."],
-    [UNI, "Sou ingênu{a} demais."],
-    [MIN, "Sou teimos{a} e me fecho."],
-    [KIT, "Adoro uma travessura, mesmo quando não devo."],
+  q("lugar", "Onde você se sente livre?", [
+    ["pegaso", "No alto, com o vento no rosto."],
+    ["hidra", "Em qualquer lugar onde eu possa fazer mil coisas ao mesmo tempo."],
+    ["unicornio", "Num lugar intocado, que pouca gente conhece."],
+    ["esfinge", "Numa biblioteca silenciosa, cheia de perguntas."],
   ]),
-  q("grupo", "No grupo de amigos, você é quem…", [
-    [FEN, "Sempre levanta o astral depois de uma fase ruim."],
-    [GRI, "Defende todo mundo."],
-    [PEG, "Tem as ideias mais criativas."],
-    [HID, "Resolve dez coisas ao mesmo tempo."],
+  q("sonho", "Qual é o seu sonho?", [
+    ["fenix", "Recomeçar quantas vezes for preciso e sair cada vez melhor."],
+    ["hidra", "Ser capaz de fazer tudo, sem depender de ninguém."],
+    ["pegaso", "Inspirar alguém a criar algo bonito."],
+    ["kitsune", "Viver mil vidas diferentes numa só."],
   ]),
-  q("tesouro", "Qual seria o seu tesouro?", [
-    [DRA, "Uma montanha de ouro, só minha."],
-    [SER, "Uma pérola rara do fundo do mar."],
-    [ESF, "Um livro com todas as respostas do mundo."],
-    [KIT, "Uma joia mágica que eu peguei emprestada."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["fenix", "Às vezes, preciso queimar tudo para recomeçar."],
+    ["kitsune", "Minto por diversão, só para ver no que dá."],
+    ["unicornio", "Sou idealista e me decepciono fácil."],
+    ["minotauro", "Fico pres{a} nos meus próprios pensamentos."],
   ]),
-  q("elogio", "O que mais elogiam em você?", [
-    [DRA, "A força."],
-    [PEG, "A criatividade."],
-    [MIN, "A lealdade."],
-    [ESF, "A inteligência."],
+  q("poder", "Se pudesse ter um dom, qual seria?", [
+    ["dragao", "Ser impossível de vencer."],
+    ["hidra", "Estar em vários lugares ao mesmo tempo."],
+    ["pegaso", "Chegar a qualquer lugar num instante."],
+    ["kitsune", "Virar quem eu quisesse, quando quisesse."],
   ]),
-  q("fase-ruim", "Depois de uma fase ruim, você…", [
-    [FEN, "Volto mais forte do que antes."],
-    [SER, "Mergulho nos meus sentimentos até entender tudo."],
-    [UNI, "Cuido de mim com carinho."],
-    [HID, "Nem paro: já estou no próximo desafio."],
+  q("grupo", "No seu grupo, você é quem…", [
+    ["fenix", "Já caiu muitas vezes e sempre levantou."],
+    ["hidra", "Faz várias coisas ao mesmo tempo e não desiste nunca."],
+    ["grifo", "Protege todo mundo e é quem mais tem lealdade."],
+    ["pegaso", "Traz as ideias mais criativas."],
   ]),
-  q("amizade", "O que mais importa numa amizade?", [
-    [DRA, "Lealdade total."],
-    [GRI, "Proteção mútua."],
-    [KIT, "Diversão e cumplicidade."],
-    [HID, "Estar junto em todas as batalhas."],
+  q("frase", "Qual destas frases é a sua cara?", [
+    ["fenix", "Isso também vai passar."],
+    ["kitsune", "Por que fazer do jeito óbvio?"],
+    ["pegaso", "Deixa eu ir, eu volto."],
+    ["esfinge", "Responda primeiro a minha pergunta."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [FEN, "Eu sempre recomeço."],
-    [PEG, "Deixa eu voar."],
-    [ESF, "Responda primeiro a minha pergunta."],
-    [KIT, "Nada é o que parece."],
+  q("tesouro", "O que você guarda com mais cuidado?", [
+    ["dragao", "Tudo o que eu conquistei."],
+    ["kitsune", "Meus segredos."],
+    ["sereia", "Minhas memórias mais bonitas."],
+    ["esfinge", "O que eu sei e ninguém mais sabe."],
   ]),
-  q("noite", "Uma noite perfeita para você é…", [
-    [GRI, "Vigiar as estrelas do alto de uma montanha."],
-    [SER, "Cantar à beira-mar sob a lua."],
-    [UNI, "Passear por uma floresta silenciosa."],
-    [MIN, "Ficar em casa, no meu canto."],
+  q("medo", "Qual é o seu medo?", [
+    ["sereia", "Ser amad{a} só pela aparência."],
+    ["esfinge", "Encontrar alguém mais esperto que eu."],
+    ["unicornio", "Perder a minha inocência."],
+    ["minotauro", "Ficar pres{a} num lugar sem saída."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    [SER, "Ser incompreendid{a}."],
-    [UNI, "Perder a minha bondade."],
-    [MIN, "Ficar [presa|preso|prese] para sempre."],
-    [ESF, "Encontrar alguém mais espert{a} que eu."],
-  ]),
-  q("poder", "Qual poder você escolheria?", [
-    [DRA, "Cuspir fogo."],
-    [PEG, "Voar mais alto que qualquer um."],
-    [KIT, "Mudar de forma."],
-    [HID, "Nunca ser derrotad{a}."],
+  q("elogio", "Qual elogio te toca?", [
+    ["dragao", "Você é imponente."],
+    ["esfinge", "Você é a pessoa mais sábia que eu conheço."],
+    ["pegaso", "Você me inspira."],
+    ["minotauro", "Por trás dessa força, você tem um bom coração."],
   ]),
   q("conflito", "Numa briga, você…", [
-    [FEN, "Deixo arder e depois perdoo."],
-    [GRI, "Fico do lado de quem é mais fraco."],
-    [MIN, "Não recuo nem um passo."],
-    [ESF, "Desarmo o outro com uma pergunta certeira."],
+    ["fenix", "Perco tudo, e depois volto mais forte."],
+    ["esfinge", "Faço uma pergunta que desmonta a pessoa."],
+    ["grifo", "Fico entre os dois para ninguém se machucar."],
+    ["minotauro", "Avanço sem pensar."],
   ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [FEN, "Viver muitas vidas numa só."],
-    [PEG, "Ser livre de verdade."],
-    [KIT, "Viver mil aventuras."],
-    [HID, "Ser impossível de parar."],
+  q("fase-ruim", "Numa fase ruim, você…", [
+    ["fenix", "Sei que vou sair dela renovad{a}."],
+    ["hidra", "Para cada problema que resolvo, surgem dois, mas eu sigo."],
+    ["sereia", "Me escondo e só volto quando estou pront{a}."],
+    ["unicornio", "Procuro algo bonito para me apegar."],
   ]),
-  q("presente", "Qual presente você daria para um amigo?", [
-    [DRA, "Algo valioso que eu guardei por anos."],
-    [GRI, "Um amuleto de proteção."],
-    [SER, "Uma concha que guarda o som do mar."],
-    [UNI, "Um chá calmante e um abraço."],
+  q("presente", "Que presente você daria?", [
+    ["dragao", "Algo raro e valioso."],
+    ["unicornio", "Algo puro e simples, com muito carinho."],
+    ["grifo", "Algo que proteja a pessoa."],
+    ["sereia", "Uma música que eu escolhi para ela."],
+  ]),
+  q("amizade", "Como você é como amig{a}?", [
+    ["dragao", "[Protetora|Protetor|Protetore] do que é meu, e meus amigos são meus."],
+    ["hidra", "Impossível de se livrar."],
+    ["grifo", "Leal até o fim."],
+    ["kitsune", "Divertid{a}, chei{a} de surpresas."],
   ]),
 ];
 

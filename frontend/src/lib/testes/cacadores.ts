@@ -12,11 +12,10 @@ const CAC = "cacador", FEI = "feiticeiro", LOB = "lobisomem", VAM = "vampiro", F
 const IMAGENS = new Set<string>([]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/cacadores/${key}.png` : undefined);
 
-/** Uma opção para cada lado, na ordem: Caçador de Sombras, Feiticeiro, Lobisomem, Vampiro, Fada. */
-const cinco = (id: string, text: string, ops: [string, string, string, string, string]): Pergunta => ({
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
   text,
-  options: [CAC, FEI, LOB, VAM, FAD].map((k, i) => ({ label: ops[i], pesos: { [k]: 1 } })),
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const CACADORES_CATEGORIAS: Categoria[] = [
@@ -68,89 +67,89 @@ export const CACADORES_CATEGORIAS: Categoria[] = [
 ];
 
 export const CACADORES_PERGUNTAS: Pergunta[] = [
-  cinco("noite", "Sexta à noite em Nova York. Onde você está?", [
-    "Patrulhando os telhados da cidade.",
-    "Dando uma festa no meu loft, com convidados de outro mundo.",
-    "Num bar com a minha turma, rindo alto.",
-    "Numa boate escura, observando quem entra.",
-    "Num parque, à luz da lua, ouvindo a música das árvores.",
+  q("noite", "São duas da manhã e você está acordad{a}. Por quê?", [
+    ["cacador", "Terminando algo que prometi entregar, porque não deixo para depois."],
+    ["vampiro", "Porque é quando eu funciono melhor. O dia é barulhento demais."],
+    ["feiticeiro", "Porque comecei a conversar com alguém interessante e perdi a hora."],
+    ["fada", "Porque estou num lugar onde ninguém sabe que estou."],
+    ["lobisomem", "Porque um amigo ligou precisando de mim e eu fui."],
   ]),
-  cinco("arma", "Qual seria a sua arma?", [
-    "Uma lâmina serafim com o nome de um anjo.",
-    "Faíscas azuis saindo das minhas mãos.",
-    "Minhas garras, e mais nada.",
-    "Minha velocidade e minha força.",
-    "Uma palavra bem escolhida, na hora certa.",
+  q("estilo", "Como as pessoas te descrevem na primeira impressão?", [
+    ["cacador", "Séri{a}, focad{a}, meio difícil de chegar perto."],
+    ["vampiro", "Elegante e um pouco intimidante."],
+    ["feiticeiro", "Divertid{a}, exagerad{a}, impossível de esquecer."],
+    ["fada", "[Encantadora|Encantador|Encantadore], mas ninguém sabe muito bem o que você está pensando."],
+    ["lobisomem", "Simples, diret{a}, gente como a gente."],
   ]),
-  cinco("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    "Coloco o dever na frente dos meus sentimentos.",
-    "Escondo o que sinto atrás de uma piada.",
-    "Perco a paciência rápido.",
-    "Me afasto das pessoas para não me machucar.",
-    "Faço jogos demais, até com quem gosta de mim.",
+  q("arma", "Numa discussão, qual é a sua melhor arma?", [
+    ["cacador", "Os fatos. Estudei o assunto antes."],
+    ["vampiro", "A calma. Quem perde a cabeça primeiro perde a discussão."],
+    ["feiticeiro", "O humor. Desarmo a pessoa fazendo ela rir."],
+    ["fada", "As palavras. Digo exatamente a verdade, do jeito que me convém."],
+    ["lobisomem", "A sinceridade. Falo o que sinto, alto e claro."],
   ]),
-  cinco("lar", "Como seria a sua casa?", [
-    "Um Instituto cheio de armas, livros antigos e treino.",
-    "Um apartamento lindo, cheio de cor, gatos e artefatos raros.",
-    "Uma delegacia antiga que virou casa da matilha.",
-    "Um hotel abandonado, elegante e silencioso.",
-    "Um palácio escondido debaixo de um lago.",
+  q("festa", "Numa festa cheia, onde você fica?", [
+    ["cacador", "Perto da saída, de olho em tudo."],
+    ["vampiro", "Num canto mais escuro, e as pessoas vêm até mim."],
+    ["feiticeiro", "No centro, e provavelmente fui eu que dei a festa."],
+    ["fada", "Passeando entre os grupos, ouvindo mais do que falando."],
+    ["lobisomem", "Com a minha turma de sempre, rindo alto."],
   ]),
-  cinco("amizade", "O que você mais valoriza num amigo?", [
-    "Lealdade até o fim: alguém para lutar do meu lado.",
-    "Que me faça rir e me aceite do jeito que sou.",
-    "Que esteja lá quando a coisa ficar feia.",
-    "Que me veja além do que eu pareço.",
-    "Que entenda as entrelinhas sem eu precisar explicar.",
+  q("defeito", "Qual é o seu pior defeito?", [
+    ["cacador", "Acho que o certo é o que eu aprendi, e pronto."],
+    ["vampiro", "Seguro tanto o que sinto que pareço frio."],
+    ["feiticeiro", "Faço piada de tudo, até do que deveria levar a sério."],
+    ["fada", "Guardo rancor com uma memória impressionante."],
+    ["lobisomem", "Explodo rápido e me arrependo depois."],
   ]),
-  cinco("regra", "Uma regra antiga diz que você não pode ajudar quem precisa. Você…", [
-    "Fico dividid{a}, mas penso em como mudar a regra por dentro.",
-    "Ajudo e cobro um favor depois. Com charme.",
-    "Ajudo. Regra burra não se respeita.",
-    "Ajudo em segredo, sem ninguém saber.",
-    "Encontro uma brecha nas palavras da regra.",
+  q("legado", "Como você gostaria de ser lembrad{a}?", [
+    ["cacador", "Como alguém que cumpriu o próprio dever até o fim."],
+    ["vampiro", "Como alguém que nunca perdeu a classe."],
+    ["feiticeiro", "Como alguém que viveu muito e aproveitou cada década."],
+    ["fada", "Como um mistério que ninguém conseguiu decifrar."],
+    ["lobisomem", "Como alguém que nunca abandonou os seus."],
   ]),
-  cinco("medo", "Qual é o seu maior medo?", [
-    "Falhar com quem eu jurei proteger.",
-    "Viver tanto que perco todo mundo que amo.",
-    "Perder o controle e machucar alguém.",
-    "Ficar sozinh{a} para sempre.",
-    "Ficar pres{a} a uma promessa que não posso quebrar.",
+  q("lar", "Como é a sua casa ideal?", [
+    ["cacador", "Organizada, funcional, com tudo à mão."],
+    ["vampiro", "Antiga, silenciosa, com cortinas pesadas."],
+    ["feiticeiro", "Cheia de objetos de viagem, cor e bagunça com história."],
+    ["fada", "Escondida no meio do verde, difícil de achar."],
+    ["lobisomem", "Barulhenta, com sempre alguém chegando para jantar."],
   ]),
-  cinco("festa", "Numa festa do Submundo, você…", [
-    "Fico de olho em tudo, pront{a} se algo der errado.",
-    "Sou quem organizou a festa, claro.",
-    "Danço, como e brigo com quem provocar.",
-    "Fico perto da parede, com um copo e um ar misterioso.",
-    "Ofereço uma fruta encantada para alguém e vejo no que dá.",
+  q("talento", "Qual é a coisa que você faz melhor do que quase todo mundo?", [
+    ["cacador", "Manter a disciplina quando todo mundo desiste."],
+    ["vampiro", "Convencer as pessoas sem levantar a voz."],
+    ["feiticeiro", "Achar uma saída criativa para o que parece sem saída."],
+    ["fada", "Perceber o que as pessoas querem antes de elas dizerem."],
+    ["lobisomem", "Aguentar o tranco. Sou resistente."],
   ]),
-  cinco("talento", "Qual é o seu maior talento?", [
-    "Lutar e proteger.",
-    "Resolver problemas que ninguém mais entende.",
-    "Sentir o que os outros estão sentindo pelo cheiro, pelo jeito, pelo olhar.",
-    "Perceber detalhes que passam despercebidos.",
-    "Convencer qualquer pessoa de qualquer coisa.",
+  q("amizade", "Como você demonstra que gosta de alguém?", [
+    ["cacador", "Protejo essa pessoa sem ela nem saber."],
+    ["vampiro", "Deixo ela ver um lado meu que mais ninguém vê."],
+    ["feiticeiro", "Abro a minha casa e a minha vida para ela."],
+    ["fada", "Dou um presente que tem um significado escondido."],
+    ["lobisomem", "Apareço sempre, sem precisar ser chamad{a}."],
   ]),
-  cinco("estilo", "Qual é o seu estilo?", [
-    "Roupa preta, prática e pronta para a luta.",
-    "Cores, brilho e acessórios que ninguém mais usaria.",
-    "Jaqueta de couro, jeans e bota.",
-    "Clássico, escuro e impecável.",
-    "Tecidos leves, flores no cabelo e um toque de mistério.",
+  q("amor", "O que você mais valoriza num romance?", [
+    ["cacador", "Lealdade. Escolher um ao outro mesmo quando é difícil."],
+    ["vampiro", "Intensidade. Prefiro pouco e profundo."],
+    ["feiticeiro", "Diversão. Se não tiver risada, não tem graça."],
+    ["fada", "Mistério. Gosto de não saber tudo de uma vez."],
+    ["lobisomem", "Parceria. Alguém que entre de verdade na minha vida."],
   ]),
-  cinco("amor", "No amor, você é…", [
-    "Intens{a} e [protetora|protetor|protetore], mas demora para se abrir.",
-    "Romântic{a}, generos{a} e um pouco dramátic{a}.",
-    "Fiel, ciument{a} às vezes, mas muito carinhos{a}.",
-    "Devot{a}, mesmo com medo do que sente.",
-    "[Encantadora|Encantador|Encantadore], mas difícil de decifrar.",
+  q("regra", "Uma regra te parece injusta. O que você faz?", [
+    ["cacador", "Cumpro, mas brigo pelos caminhos certos para mudar."],
+    ["vampiro", "Encontro um jeito discreto de contornar."],
+    ["feiticeiro", "Ignoro com charme e peço desculpas depois."],
+    ["fada", "Sigo ao pé da letra, de um jeito que ninguém esperava."],
+    ["lobisomem", "Quebro, se for para proteger alguém."],
   ]),
-  cinco("legado", "Como você quer ser lembrad{a}?", [
-    "Como alguém que protegeu o mundo sem pedir nada em troca.",
-    "Como a pessoa mais fabulosa que já existiu.",
-    "Como quem nunca abandonou os seus.",
-    "Como alguém que escolheu ser bom, mesmo podendo não ser.",
-    "Como um mistério que ninguém resolveu.",
+  q("medo", "O que mais te assusta?", [
+    ["cacador", "Falhar com a missão que me confiaram."],
+    ["vampiro", "Perder o controle de mim."],
+    ["feiticeiro", "Ver todo mundo que eu amo ir embora antes de mim."],
+    ["fada", "Ficar pres{a} a uma promessa que não posso desfazer."],
+    ["lobisomem", "Machucar quem eu amo sem querer."],
   ]),
 ];
 

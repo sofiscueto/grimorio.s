@@ -94,77 +94,77 @@ export const EMOCOES_CATEGORIAS: Categoria[] = [
 ];
 
 export const EMOCOES_PERGUNTAS: Pergunta[] = [
-  q("acordar", "Qual é o primeiro pensamento quando você acorda?", [
-    [ALE, "Que dia lindo, o que vamos fazer hoje?"],
-    [TRI, "Queria ficar mais um pouco debaixo das cobertas."],
-    [RAI, "Quem colocou o despertador tão cedo?"],
-    [MED, "Será que esqueci alguma coisa importante?"],
+  q("acordar", "O despertador toca na segunda-feira. O que passa pela sua cabeça?", [
+    ["alegria", "Bora! Hoje pode acontecer alguma coisa boa."],
+    ["medo", "Será que esqueci de alguma coisa importante?"],
+    ["tristeza", "Mais cinco minutos. Talvez mais uma hora."],
+    ["raiva", "Quem inventou a segunda-feira?"],
   ]),
-  q("festa", "Você chegou numa festa onde não conhece ninguém. Você…", [
-    [NOJ, "Avalio a música, a comida e a roupa de todo mundo."],
-    [ANS, "Penso em cinco jeitos de puxar conversa e não uso nenhum."],
-    [INV, "Reparo em quem está fazendo mais sucesso e queria ser assim."],
-    [TED, "Fico no celular até alguém interessante aparecer."],
+  q("transito", "Você está parad{a} num trânsito enorme. Você…", [
+    ["raiva", "Buzino, xingo, e não adianta nada."],
+    ["tedio", "Olho o celular, e nada me interessa."],
+    ["medo", "Penso em todos os compromissos que vou perder."],
+    ["inveja", "Fico olhando para a faixa do lado, que sempre anda mais rápido."],
   ]),
-  q("prova", "Amanhã tem prova. Hoje à noite você…", [
-    [ALE, "Estudo com música e muito lanche, vai dar tudo certo."],
-    [TRI, "Fico desanimad{a} achando que não vou conseguir."],
-    [NOJ, "Me recuso a estudar por aquele resumo malfeito."],
-    [ANS, "Faço um cronograma, revejo tudo três vezes e não durmo."],
+  q("festa", "Chega um convite para uma festa. O que você pensa?", [
+    ["nojinho", "Depende de quem vai e de onde vai ser."],
+    ["tedio", "Festa é tudo igual. Mas tanto faz, eu vou."],
+    ["ansiedade", "Que roupa? Quem vai estar lá? E se eu não souber o que dizer?"],
+    ["inveja", "Quero ver como as outras pessoas vão estar."],
   ]),
-  q("injustica", "Alguém leva o crédito pelo seu trabalho. Você…", [
-    [RAI, "Falo na frente de todo mundo, na hora."],
-    [MED, "Fico quiet{a} com medo de piorar as coisas."],
-    [INV, "Fico remoendo por que as coisas sempre dão certo para os outros."],
-    [TED, "Suspiro e penso: típico."],
+  q("mensagem", "Alguém responde a sua mensagem com um simples ok. Você…", [
+    ["nojinho", "Ok com ponto? Que falta de educação."],
+    ["tedio", "Respondo também com ok. Pronto."],
+    ["ansiedade", "Releio a conversa inteira cinco vezes procurando o que eu fiz."],
+    ["inveja", "Penso que com outras pessoas ela conversa bem mais."],
   ]),
-  q("comida", "Te oferecem uma comida que você nunca viu. Você…", [
-    [ALE, "Provo na hora, adoro novidade."],
-    [RAI, "Fico irritad{a} por não terem perguntado antes."],
-    [NOJ, "Brócolis? Na pizza? Não, obrigad{a}."],
-    [INV, "Experimento porque todo mundo está dizendo que é incrível."],
+  q("prova", "Véspera de uma prova importante. Como você está?", [
+    ["alegria", "Confiante. Vai dar tudo certo."],
+    ["ansiedade", "Revisando tudo pela décima vez, sem conseguir dormir."],
+    ["tristeza", "Desanimad{a}, achando que não vou passar."],
+    ["nojinho", "Irritad{a} com o material mal feito que deram para estudar."],
   ]),
-  q("chuva", "Começou a chover no meio do passeio. Você…", [
-    [TRI, "Fico olhando a chuva e pensando na vida."],
-    [MED, "Corro antes que caia um raio."],
-    [ANS, "Já tinha trazido guarda-chuva, capa e plano B."],
-    [TED, "Tanto faz, eu nem queria tanto sair."],
+  q("futuro", "Quando você pensa no futuro, o que sente?", [
+    ["tristeza", "Uma saudade do que ainda nem aconteceu."],
+    ["tedio", "Nada demais. Vai ser igual a agora."],
+    ["medo", "Penso em tudo que pode dar errado."],
+    ["ansiedade", "Preciso planejar tudo agora, já."],
   ]),
-  q("filme", "Qual filme você escolhe numa sexta à noite?", [
-    [ALE, "Uma comédia bem boba."],
-    [TRI, "Um drama para chorar abraçad{a} na almofada."],
-    [RAI, "Ação, com muita explosão."],
-    [MED, "Nada de terror, por favor."],
+  q("injustica", "Você vê uma injustiça na sua frente. Como reage?", [
+    ["raiva", "Falo na hora, alto e sem filtro."],
+    ["tedio", "Suspiro. O mundo é assim mesmo."],
+    ["medo", "Quero ajudar, mas tenho receio de me meter."],
+    ["inveja", "Penso que comigo isso nunca aconteceria."],
   ]),
-  q("mensagem", "Seu amigo visualizou e não respondeu. Você…", [
-    [NOJ, "Visualizo as mensagens dele também. Simples."],
-    [ANS, "Releio tudo o que mandei procurando onde errei."],
-    [INV, "Vejo que ele está online respondendo outra pessoa."],
-    [TED, "Nem percebi, na verdade."],
+  q("frase", "Qual destas frases você diria?", [
+    ["alegria", "Olha o lado bom!"],
+    ["ansiedade", "E se…?"],
+    ["tristeza", "Tudo bem não estar bem."],
+    ["nojinho", "Eca. Não."],
   ]),
-  q("frase", "Qual frase você mais fala?", [
-    [ALE, "Vai dar tudo certo!"],
-    [TRI, "Tô meio pra baixo hoje."],
-    [NOJ, "Credo."],
-    [ANS, "E se…?"],
+  q("comida", "Alguém te oferece uma comida que você nunca provou. Você…", [
+    ["alegria", "Provo animad{a}, e aposto que vou gostar."],
+    ["inveja", "Queria ter tido a ideia de trazer isso."],
+    ["raiva", "Provo, e reclamo se tiver alguma coisa errada."],
+    ["nojinho", "Cheiro, olho, analiso e talvez prove um pedacinho."],
   ]),
-  q("transito", "Você está [presa|preso|prese] num trânsito enorme. Você…", [
-    [RAI, "Buzino e reclamo de cada motorista."],
-    [MED, "Fico com medo de alguém bater no carro."],
-    [INV, "Olho para a moto passando e queria estar nela."],
-    [TED, "Encosto a cabeça na janela e espero."],
+  q("presente", "Você ganha um presente de que não gostou. O que faz?", [
+    ["alegria", "Agradeço de verdade. A intenção é o que conta."],
+    ["inveja", "Reparo que o presente do outro foi melhor."],
+    ["raiva", "Fico chatead{a}. A pessoa não me conhece?"],
+    ["nojinho", "Faço uma careta que não consigo esconder."],
   ]),
-  q("presente", "Você ganhou um presente que não gostou. Você…", [
-    [ALE, "Agradeço com um abraço, o carinho é o que importa."],
-    [RAI, "Fico chatead{a}, achei que me conheciam melhor."],
-    [NOJ, "Minha cara entrega na hora."],
-    [INV, "Fico pensando no presente melhor que a outra pessoa ganhou."],
+  q("chuva", "Um domingo inteiro de chuva. Você…", [
+    ["tristeza", "Fico olhando pela janela, pensando na vida."],
+    ["tedio", "Fico rolando a tela sem ver nada de interessante."],
+    ["medo", "Fico de olho nos trovões."],
+    ["ansiedade", "Tento ser produtiv{a} e me sinto culpad{a} quando não consigo."],
   ]),
-  q("futuro", "Quando pensa no futuro, você sente…", [
-    [TRI, "Uma saudade antecipada do que vai passar."],
-    [MED, "Um frio na barriga com tudo que pode dar errado."],
-    [ANS, "Que preciso planejar cada passo desde já."],
-    [TED, "Que o futuro pode esperar, eu tô de boa."],
+  q("filme", "No meio de um filme, qual é a sua reação mais comum?", [
+    ["alegria", "Rio alto das partes engraçadas."],
+    ["medo", "Cubro o rosto nas cenas tensas."],
+    ["tristeza", "Choro, mesmo nos filmes que não são tristes."],
+    ["raiva", "Brigo com o personagem que tomou uma decisão burra."],
   ]),
 ];
 

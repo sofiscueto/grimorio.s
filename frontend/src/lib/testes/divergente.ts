@@ -9,17 +9,10 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const ABN = "abnegacao", AMI = "amizade", AUD = "audacia", FRA = "franqueza", ERU = "erudicao";
 
-/** Uma opção para cada facção, na ordem: Abnegação, Amizade, Audácia, Franqueza, Erudição. */
-const cinco = (id: string, text: string, [abn, ami, aud, fra, eru]: [string, string, string, string, string]): Pergunta => ({
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
   text,
-  options: [
-    { label: abn, pesos: { [ABN]: 1 } },
-    { label: ami, pesos: { [AMI]: 1 } },
-    { label: aud, pesos: { [AUD]: 1 } },
-    { label: fra, pesos: { [FRA]: 1 } },
-    { label: eru, pesos: { [ERU]: 1 } },
-  ],
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const DIVERGENTE_CATEGORIAS: Categoria[] = [
@@ -81,110 +74,110 @@ export const DIVERGENTE_ESPECIAL: Categoria = {
 };
 
 export const DIVERGENTE_PERGUNTAS: Pergunta[] = [
-  cinco("compras", "Alguém deixa cair as compras no meio da rua. Você…", [
-    "Paro na hora para ajudar a juntar tudo.",
-    "Ajudo e já puxo conversa, rindo da situação.",
-    "Corro atrás da laranja que rolou para o meio dos carros.",
-    "Aviso que a sacola está rasgada e vai acontecer de novo.",
-    "Penso qual seria o jeito mais esperto de carregar tudo aquilo.",
+  q("compras", "Você está na fila do mercado com pressa. A pessoa de trás tem só um item.", [
+    ["abnegacao", "Deixo passar na frente sem pensar duas vezes."],
+    ["franqueza", "Digo que estou com pressa também e explico o porquê."],
+    ["amizade", "Puxo conversa, e no fim a gente decide junto quem vai."],
+    ["erudicao", "Olho as outras filas e calculo qual anda mais rápido."],
+    ["audacia", "Troco de fila na hora e torço para dar certo."],
   ]),
-  cinco("valor", "Qual valor é o mais importante para você?", [
-    "Pensar nos outros antes de mim.",
-    "Viver em paz com todo mundo.",
-    "Ter coragem de agir.",
-    "Dizer sempre a verdade.",
-    "Entender como as coisas funcionam.",
+  q("elogio", "Qual elogio mais combina com você?", [
+    ["abnegacao", "Você sempre pensa nos outros primeiro."],
+    ["franqueza", "Com você eu sei que vou ouvir a verdade."],
+    ["amizade", "Do seu lado é impossível brigar."],
+    ["erudicao", "Você sabe explicar qualquer coisa."],
+    ["audacia", "Você não tem medo de nada."],
   ]),
-  cinco("grupo", "Num trabalho em grupo, você…", [
-    "Faço a parte que ninguém quer fazer.",
-    "Garanto que todo mundo se dê bem.",
-    "Tomo a frente e assumo os riscos.",
-    "Digo o que está ruim, mesmo que doa.",
-    "Pesquiso tudo e monto o plano.",
+  q("valor", "Se tivesse que escolher uma coisa para ensinar a uma criança, seria…", [
+    ["abnegacao", "Dividir o que tem, mesmo quando tem pouco."],
+    ["franqueza", "Nunca mentir, nem para se livrar de bronca."],
+    ["amizade", "Fazer as pazes antes de ir dormir."],
+    ["erudicao", "Perguntar por que antes de aceitar uma resposta."],
+    ["audacia", "Tentar mesmo com medo de cair."],
   ]),
-  cinco("sabado", "Qual seria o seu sábado ideal?", [
-    "Ajudar num projeto voluntário.",
-    "Um piquenique com os amigos no parque.",
-    "Tirolesa, escalada ou qualquer coisa com adrenalina.",
-    "Uma boa discussão sobre um assunto polêmico.",
-    "Uma tarde inteira numa biblioteca ou museu.",
+  q("jamais", "Qual destas coisas você nunca faria?", [
+    ["abnegacao", "Comprar algo caro só para me exibir."],
+    ["franqueza", "Fingir que gostei de um presente."],
+    ["amizade", "Cortar relações com alguém por causa de uma briga."],
+    ["erudicao", "Dar opinião sobre um assunto que não estudei."],
+    ["audacia", "Deixar de fazer algo só porque os outros acham perigoso."],
   ]),
-  cinco("frase", "Qual frase mais combina com você?", [
-    "\"O que eu posso fazer por você?\"",
-    "\"Vamos resolver isso numa boa.\"",
-    "\"Está com medo? Então vamos.\"",
-    "\"Prefiro uma verdade dura a uma mentira gentil.\"",
-    "\"Deixa eu pesquisar antes de responder.\"",
+  q("grupo", "O grupo precisa escolher um líder. Você…", [
+    ["abnegacao", "Indico outra pessoa. Prefiro servir a mandar."],
+    ["franqueza", "Digo claramente quem eu acho que não deveria ser."],
+    ["amizade", "Proponho que a gente decida tudo junto, sem líder."],
+    ["erudicao", "Sugiro escolher quem mais entende do assunto."],
+    ["audacia", "Me ofereço. Alguém tem que ir na frente."],
   ]),
-  cinco("medo", "Qual é o seu maior medo?", [
-    "Ser egoísta sem perceber.",
-    "Ver as pessoas que eu amo brigando.",
-    "Travar na hora em que mais precisarem de mim.",
-    "Descobrir que mentiram para mim a vida inteira.",
-    "Não entender o que está acontecendo.",
+  q("profissao", "Qual trabalho você aceitaria mesmo ganhando pouco?", [
+    ["abnegacao", "Um que ajude quem mais precisa."],
+    ["franqueza", "Um em que eu possa dizer o que penso sem sofrer punição."],
+    ["amizade", "Um com uma equipe que parece família."],
+    ["erudicao", "Um em que eu aprenda algo novo todo dia."],
+    ["audacia", "Um que tenha adrenalina e risco."],
   ]),
-  cinco("carteira", "Você acha uma carteira cheia de dinheiro. O que faz?", [
-    "Devolvo e recuso qualquer recompensa.",
-    "Devolvo e ainda convido a pessoa para um café.",
-    "Saio atrás do dono pela cidade, nem que leve o dia todo.",
-    "Devolvo e conto exatamente onde e como achei.",
-    "Uso as pistas de dentro da carteira para descobrir quem é o dono.",
+  q("sabado", "O que você faria num sábado sem planos?", [
+    ["abnegacao", "Ajudaria alguém da família com alguma tarefa."],
+    ["franqueza", "Finalmente teria aquela conversa difícil que estou adiando."],
+    ["amizade", "Chamaria todo mundo para cozinhar junto."],
+    ["erudicao", "Leria sobre um assunto que me chamou a atenção na semana."],
+    ["audacia", "Iria para um lugar que nunca fui, sem pesquisar nada antes."],
   ]),
-  cinco("casa", "Onde você escolheria morar?", [
-    "Numa casa simples, só com o necessário.",
-    "Numa fazenda cheia de gente e de comida.",
-    "No alto de um prédio, com vista para a cidade inteira.",
-    "No centro, perto de tudo o que acontece.",
-    "Numa casa com uma biblioteca enorme.",
+  q("injustica", "Você vê alguém sendo tratado injustamente por um chefe. Você…", [
+    ["abnegacao", "Ofereço ajuda à pessoa depois, em particular."],
+    ["franqueza", "Digo ao chefe, na frente de todos, que aquilo não foi certo."],
+    ["amizade", "Tento acalmar os dois antes que piore."],
+    ["erudicao", "Anoto o que aconteceu e procuro a regra que foi violada."],
+    ["audacia", "Me meto na hora, mesmo sabendo que posso sobrar para mim."],
   ]),
-  cinco("injustica", "Como você reage a uma injustiça?", [
-    "Ofereço ajuda a quem foi prejudicado.",
-    "Tento conversar e acalmar os dois lados.",
-    "Enfrento quem causou, na hora.",
-    "Falo em voz alta para todo mundo saber.",
-    "Junto provas antes de fazer qualquer coisa.",
+  q("frase", "Qual destas frases você diria com mais convicção?", [
+    ["abnegacao", "Não é sobre mim."],
+    ["franqueza", "Prefiro uma verdade que dói a uma mentira que conforta."],
+    ["amizade", "Ninguém precisa perder para alguém ganhar."],
+    ["erudicao", "Me mostra a fonte."],
+    ["audacia", "O pior que pode acontecer é dar errado."],
   ]),
-  cinco("elogio", "Qual elogio te deixaria mais feliz?", [
-    "\"Você pensa em todo mundo.\"",
-    "\"Perto de você tudo fica leve.\"",
-    "\"Você não tem medo de nada.\"",
-    "\"Você é a pessoa mais sincera que eu conheço.\"",
-    "\"Você sabe de tudo!\"",
+  q("discussao", "No meio de uma discussão, você percebe que não tem razão. O que faz?", [
+    ["abnegacao", "Peço desculpas e já deixo a outra pessoa à vontade."],
+    ["franqueza", "Admito na hora, com todas as letras."],
+    ["amizade", "Mudo de assunto com uma piada e seguimos amigos."],
+    ["erudicao", "Pergunto onde a pessoa aprendeu aquilo. Quero entender o meu erro."],
+    ["audacia", "Admito, e já proponho outra aposta."],
   ]),
-  cinco("discussao", "Numa discussão, você…", [
-    "Cedo para que a outra pessoa fique bem.",
-    "Procuro um meio-termo que agrade a todos.",
-    "Não recuo.",
-    "Falo tudo o que penso, sem filtro.",
-    "Uso fatos e argumentos.",
+  q("medo", "Qual destes pesadelos te parece o pior?", [
+    ["abnegacao", "Que lembrem de mim como alguém egoísta."],
+    ["franqueza", "Descobrir que passei a vida acreditando numa mentira."],
+    ["amizade", "Perder todo mundo depois de uma briga."],
+    ["erudicao", "Esquecer tudo o que aprendi."],
+    ["audacia", "Ficar num lugar fechado, sem poder me mexer."],
   ]),
-  cinco("profissao", "Qual destes trabalhos você escolheria?", [
-    "Ajudar famílias num abrigo.",
-    "Plantar e colher alimentos para a cidade.",
-    "Combater incêndios.",
-    "Julgar casos num tribunal.",
-    "Pesquisar curas num laboratório.",
+  q("hora", "Num dia de folga, o que te faz perder a noção do tempo?", [
+    ["abnegacao", "Cuidar de alguém ou de alguma coisa."],
+    ["franqueza", "Um debate bom, de igual para igual."],
+    ["amizade", "Conversar com gente querida sem olhar o relógio."],
+    ["erudicao", "Um assunto novo que puxa outro e mais outro."],
+    ["audacia", "Algo físico que me desafie."],
   ]),
-  cinco("hora", "Você ganhou uma hora livre. O que faz?", [
-    "Ligo para alguém que está passando por um momento difícil.",
-    "Toco violão e canto com quem estiver por perto.",
-    "Vou correr ou praticar algum esporte radical.",
-    "Escrevo o que penso sobre algo que me incomodou.",
-    "Leio sobre um assunto novo.",
+  q("carteira", "Você acha uma carteira cheia de dinheiro na rua.", [
+    ["abnegacao", "Devolvo e não aceito recompensa."],
+    ["franqueza", "Levo direto numa delegacia e conto tudo como foi."],
+    ["amizade", "Procuro o dono pelas redes e acabo virando amigo dele."],
+    ["erudicao", "Investigo os documentos até descobrir quem é."],
+    ["audacia", "Vou atrás do dono pessoalmente, onde quer que ele esteja."],
   ]),
-  cinco("jamais", "O que você jamais faria?", [
-    "Pegar o último pedaço sem oferecer a ninguém.",
-    "Guardar rancor por muito tempo.",
-    "Fugir de um desafio.",
-    "Mentir para me livrar de uma enrascada.",
-    "Dar opinião sobre algo que não estudei.",
+  q("objeto", "Qual objeto você levaria para uma ilha deserta?", [
+    ["abnegacao", "Um kit de primeiros socorros, para quem precisar."],
+    ["franqueza", "Um diário, para registrar tudo sem filtro."],
+    ["amizade", "Sementes, para plantar e dividir a colheita."],
+    ["erudicao", "Um livro grande sobre como sobreviver."],
+    ["audacia", "Uma faca, e o resto eu me viro."],
   ]),
-  cinco("objeto", "No teste de aptidão, cinco objetos estão numa mesa. Qual você pega?", [
-    "Um cobertor, para dar a quem estiver com frio.",
-    "Uma cesta de frutas para dividir.",
-    "Uma faca afiada.",
-    "Um espelho, que mostra as coisas como elas são.",
-    "Um livro com a resposta para tudo.",
+  q("casa", "Como seria a sua casa?", [
+    ["abnegacao", "Simples, só com o necessário."],
+    ["franqueza", "Sem portas fechadas. Nada a esconder."],
+    ["amizade", "Com uma mesa grande e sempre um prato a mais."],
+    ["erudicao", "Com uma estante do chão ao teto."],
+    ["audacia", "Num lugar alto, com uma vista de dar vertigem."],
   ]),
 ];
 

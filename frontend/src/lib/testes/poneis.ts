@@ -12,11 +12,10 @@ const TWI = "twilight", RAI = "rainbow", PIN = "pinkie", RAR = "rarity", APP = "
 const IMAGENS = new Set<string>([]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/poneis/${key}.png` : undefined);
 
-/** Uma opção para cada pônei, na ordem: Twilight, Rainbow, Pinkie, Rarity, Applejack, Fluttershy. */
-const seis = (id: string, text: string, ops: [string, string, string, string, string, string]): Pergunta => ({
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
   text,
-  options: [TWI, RAI, PIN, RAR, APP, FLU].map((k, i) => ({ label: ops[i], pesos: { [k]: 1 } })),
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const PONEIS_CATEGORIAS: Categoria[] = [
@@ -77,101 +76,101 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
 ];
 
 export const PONEIS_PERGUNTAS: Pergunta[] = [
-  seis("tarde", "Como seria a sua tarde perfeita em Ponyville?", [
-    "Na biblioteca, lendo e organizando minhas anotações.",
-    "Voando o mais rápido possível e treinando manobras.",
-    "Preparando uma festa surpresa para alguém.",
-    "No meu ateliê, criando um vestido novo.",
-    "Trabalhando na fazenda e depois tomando cidra com a família.",
-    "Cuidando dos bichinhos no meu chalé, em silêncio.",
+  q("tarde", "Você ganhou uma tarde livre, sem ninguém te pedindo nada. Como ela termina?", [
+    ["twilight", "Com uma lista riscada e a sensação de ter aprendido alguma coisa."],
+    ["rainbow", "Suad{a} e com a sensação de que bati meu próprio recorde."],
+    ["pinkie", "Com gente que eu nem conhecia de manhã virando meus amigos."],
+    ["rarity", "Com alguma coisa bonita que eu fiz e que ninguém tinha pedido."],
+    ["applejack", "Com aquela tarefa chata finalmente resolvida, e eu satisfeit{a}."],
+    ["fluttershy", "Em silêncio, em paz, sem ter precisado falar com ninguém."],
   ]),
-  seis("problema", "Um problema mágico ameaça a cidade. Você…", [
-    "Pesquiso em todos os livros até achar a solução.",
-    "Vou direto para cima do problema, sem medo.",
-    "Faço todo mundo rir para ninguém entrar em pânico.",
-    "Penso em como fazer isso com estilo e organização.",
-    "Arregaço as mangas e trabalho até resolver.",
-    "Fico com medo, mas vou se meus amigos precisarem de mim.",
+  q("problema", "O grupo está diante de um problema que ninguém sabe resolver. Qual é o seu primeiro impulso?", [
+    ["twilight", "Pesquisar como outras pessoas já resolveram isso antes."],
+    ["rainbow", "Partir para a ação. A gente descobre no caminho."],
+    ["pinkie", "Aliviar o clima, porque gente nervosa não pensa direito."],
+    ["rarity", "Pensar numa solução que não deixe tudo uma bagunça depois."],
+    ["applejack", "Arregaçar as mangas e fazer o que precisa ser feito, mesmo cansativo."],
+    ["fluttershy", "Esperar alguém dar a ideia e ajudar do jeito que eu puder."],
   ]),
-  seis("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    "Fico ansios{a} quando as coisas saem do plano.",
-    "Me exibo um pouquinho demais.",
-    "Às vezes exagero e não sei a hora de parar.",
-    "Sou dramátic{a}.",
-    "Sou teimos{a} e não gosto de pedir ajuda.",
-    "Tenho dificuldade de dizer não.",
+  q("defeito", "Qual dessas frases alguém próximo diria sobre você num dia ruim?", [
+    ["twilight", "Você se cobra demais e surta quando foge do plano."],
+    ["rainbow", "Você não sabe perder, nem num jogo besta."],
+    ["pinkie", "Você não percebe quando é hora de parar."],
+    ["rarity", "Você transforma qualquer contratempo numa tragédia."],
+    ["applejack", "Você é teimos{a} e não aceita ajuda nem quando precisa."],
+    ["fluttershy", "Você diz sim para tudo e depois fica sobrecarregad{a}."],
   ]),
-  seis("presente", "Qual presente você daria para um amigo?", [
-    "Um livro que tem tudo a ver com ele.",
-    "Um ingresso para um show aéreo.",
-    "Uma festa inteira só para ele.",
-    "Algo feito por mim, sob medida.",
-    "Uma torta de maçã caseira.",
-    "Um bichinho de pelúcia e um cartão escrito à mão.",
+  q("presente", "Um amigo faz aniversário amanhã e você esqueceu. O que você faz?", [
+    ["twilight", "Pesquiso a noite inteira até achar algo que tenha a ver com ele."],
+    ["rainbow", "Levo para um programa diferente, algo que dê um friozinho na barriga."],
+    ["pinkie", "Junto todo mundo em cima da hora e faço surpresa."],
+    ["rarity", "Faço algo com as minhas mãos, nem que eu vire a noite."],
+    ["applejack", "Admito que esqueci e compenso ajudando ele no que precisar."],
+    ["fluttershy", "Escrevo um bilhete carinhoso. Ele vai entender."],
   ]),
-  seis("medo", "Qual é o seu maior medo?", [
-    "Falhar numa prova importante.",
-    "Ser vist{a} como lent{a} ou frac{a}.",
-    "Que meus amigos não queiram mais brincar comigo.",
-    "Que algo que eu criei seja um fracasso.",
-    "Não conseguir sustentar a minha família.",
-    "Ter que falar em público.",
+  q("medo", "Qual dessas situações tira mais o seu sono?", [
+    ["twilight", "Ser cobrad{a} por algo que eu deveria saber e não sei."],
+    ["rainbow", "Ficar para trás enquanto todo mundo avança."],
+    ["pinkie", "Perceber que me deixaram de fora de um plano."],
+    ["rarity", "Me dedicar muito a algo e ninguém dar valor."],
+    ["applejack", "Decepcionar alguém que conta comigo."],
+    ["fluttershy", "Ter que confrontar alguém cara a cara."],
   ]),
-  seis("festa", "Numa festa, você é quem…", [
-    "Ficou responsável pela lista de tarefas.",
-    "Desafia todo mundo para uma competição.",
-    "Organizou tudo, encheu os balões e está pulando no meio da pista.",
-    "Está com a roupa mais bonita da festa.",
-    "Trouxe a comida e está ajudando na cozinha.",
-    "Fica num cantinho, feliz de estar com os amigos.",
+  q("festa", "Você está numa festa onde conhece pouca gente. Onde te encontram?", [
+    ["twilight", "Conversando a fundo com uma única pessoa sobre um assunto que me interessa."],
+    ["rainbow", "No meio de uma aposta ou brincadeira que eu mesm{a} comecei."],
+    ["pinkie", "Apresentando gente para gente. Saio de lá com dez contatos novos."],
+    ["rarity", "Elogiando alguém e reparando em cada detalhe da decoração."],
+    ["applejack", "Ajudando o dono da casa a repor as coisas."],
+    ["fluttershy", "Perto do cachorro da casa, bem mais à vontade."],
   ]),
-  seis("talento", "Qual seria a sua marca especial?", [
-    "Uma estrela mágica.",
-    "Uma nuvem com um raio colorido.",
-    "Balões de festa.",
-    "Três diamantes.",
-    "Três maçãs.",
-    "Três borboletas.",
+  q("talento", "No trabalho ou na escola, você é reconhecid{a} por…", [
+    ["twilight", "Ser quem mais se prepara."],
+    ["rainbow", "Ser rápid{a} e não ter medo de arriscar."],
+    ["pinkie", "Deixar qualquer ambiente mais leve."],
+    ["rarity", "Ter bom gosto e caprichar no acabamento."],
+    ["applejack", "Ser de confiança e cumprir o que promete."],
+    ["fluttershy", "Ter paciência com quem ninguém tem."],
   ]),
-  seis("amizade", "O que mais importa numa amizade?", [
-    "Aprender junto e crescer um com o outro.",
-    "Lealdade: estar lá, aconteça o que acontecer.",
-    "Rir junto todos os dias.",
-    "Generosidade: dividir o que se tem.",
-    "Honestidade, mesmo quando é difícil.",
-    "Gentileza e paciência.",
+  q("amizade", "O que faria você se afastar de um amigo?", [
+    ["twilight", "Ele parar de querer crescer e só repetir os mesmos erros."],
+    ["rainbow", "Ele me abandonar num momento difícil."],
+    ["pinkie", "Ele não ter mais alegria nenhuma quando a gente se vê."],
+    ["rarity", "Ele ser mesquinho e nunca retribuir nada."],
+    ["applejack", "Ele mentir para mim, mesmo que seja coisa pequena."],
+    ["fluttershy", "Ele ser grosso com quem não pode se defender."],
   ]),
-  seis("dia-chuvoso", "Num dia de chuva, você…", [
-    "Aproveita para estudar um feitiço novo.",
-    "Fica entediad{a} porque não dá para voar.",
-    "Inventa uma brincadeira dentro de casa.",
-    "Costura e assiste a um filme romântico.",
-    "Conserta o telhado do celeiro.",
-    "Coloca uma coberta nos bichinhos e faz chá.",
+  q("dia-chuvoso", "Você precisa esperar três horas numa sala sem internet. O que faz?", [
+    ["twilight", "Tiro um caderno e organizo os planos da semana."],
+    ["rainbow", "Fico inquiet{a}, ando de um lado para o outro, invento um desafio."],
+    ["pinkie", "Puxo conversa com quem estiver do lado."],
+    ["rarity", "Reparo em tudo e penso em como deixaria aquela sala mais bonita."],
+    ["applejack", "Procuro alguma coisa útil para fazer enquanto isso."],
+    ["fluttershy", "Fico tranquil{a}. Gosto de um pouco de silêncio."],
   ]),
-  seis("briga", "Dois amigos brigaram. O que você faz?", [
-    "Escrevo uma carta sobre o que aprendemos com isso.",
-    "Proponho uma corrida para resolver de uma vez.",
-    "Faço os dois rirem até esquecerem a briga.",
-    "Mostro aos dois que a generosidade vale mais do que ter razão.",
-    "Digo a verdade para os dois, sem rodeios.",
-    "Escuto cada um com calma e ajudo a fazerem as pazes.",
+  q("briga", "Dois amigos seus brigaram feio. Qual é a sua parte?", [
+    ["twilight", "Entender o que deu errado para não acontecer de novo."],
+    ["rainbow", "Ficar do lado de quem eu acho que tem razão, sem ficar em cima do muro."],
+    ["pinkie", "Juntar os dois num programa até eles esquecerem a briga."],
+    ["rarity", "Lembrar a cada um o que o outro já fez de bom por ele."],
+    ["applejack", "Falar a verdade para os dois, mesmo que nenhum goste."],
+    ["fluttershy", "Ouvir cada um em particular, com calma."],
   ]),
-  seis("lugar", "Onde você moraria?", [
-    "Num castelo de cristal com uma biblioteca enorme.",
-    "Numa casa nas nuvens.",
-    "Em cima de uma confeitaria.",
-    "Numa boutique elegante.",
-    "Numa fazenda cheia de macieiras.",
-    "Num chalé perto da floresta, cheio de bichos.",
+  q("lugar", "Ao montar o seu quarto, o que não pode faltar?", [
+    ["twilight", "Um lugar para cada coisa, e tudo no lugar."],
+    ["rainbow", "Espaço livre. Não aguento ambiente apertado."],
+    ["pinkie", "Cor, fotos dos amigos e coisa pendurada na parede."],
+    ["rarity", "Uma peça especial que faça a pessoa parar e olhar."],
+    ["applejack", "Coisas que duram e que alguém da família me deu."],
+    ["fluttershy", "Plantas, luz baixa e um cantinho aconchegante."],
   ]),
-  seis("sonho", "Qual é o seu maior sonho?", [
-    "Ser uma pessoa sábia e ensinar os outros.",
-    "Ser [a mais rápida|o mais rápido|e mais rápide] do céu e entrar para a elite.",
-    "Fazer o mundo inteiro sorrir.",
-    "Ver minhas criações nas maiores vitrines.",
-    "Ver minha família e minha fazenda prosperando.",
-    "Viver em paz, cercad{a} de quem eu amo.",
+  q("sonho", "Daqui a dez anos, o que faria você se sentir realizad{a}?", [
+    ["twilight", "Ser referência no que eu faço e poder ensinar alguém."],
+    ["rainbow", "Ser reconhecid{a} como [a melhor|o melhor|e melhor] em alguma coisa."],
+    ["pinkie", "Olhar em volta e ver muita gente feliz por minha causa."],
+    ["rarity", "Ver o meu trabalho admirado por quem eu admiro."],
+    ["applejack", "Ver minha família estável e bem cuidada."],
+    ["fluttershy", "Ter uma vida calma ao lado de quem eu amo."],
   ]),
 ];
 

@@ -32,89 +32,89 @@ export const VIRTUDES_CATEGORIAS: Categoria[] = [
 ];
 
 export const VIRTUDES_PERGUNTAS: Pergunta[] = [
-  q("amigo", "Um amigo está passando por um momento difícil. Você…", [
-    [JUS, "Ajuda a entender o que aconteceu e quem tem razão."],
-    [FE, "Diz que tudo acontece por um motivo."],
-    [ESP, "Lembra que dias melhores vão chegar."],
-    [BON, "Aparece com comida e um abraço."],
+  q("amigo", "Um amigo fez uma besteira e te conta. Você…", [
+    ["justica", "Digo que ele precisa assumir e consertar o que fez."],
+    ["bondade", "Acolho primeiro. O sermão pode esperar."],
+    ["fe", "Lembro que ele é melhor do que esse erro."],
+    ["esperanca", "Digo que amanhã vai parecer menor do que hoje."],
   ]),
-  q("decisao", "Na hora de tomar uma decisão importante, você…", [
-    [PRU, "Pesa todos os prós e contras."],
-    [COR, "Escolhe o caminho mais difícil, se for o certo."],
-    [TEM, "Espera a cabeça esfriar."],
-    [FE, "Confia na intuição e no que sente."],
+  q("dinheiro", "Você recebe um dinheiro inesperado. O que faz?", [
+    ["justica", "Pago o que devo antes de qualquer coisa."],
+    ["bondade", "Separo uma parte para ajudar alguém."],
+    ["coragem", "Invisto naquele projeto que todo mundo acha arriscado."],
+    ["fe", "Agradeço e acho que veio na hora certa por um motivo."],
   ]),
-  q("injustica", "Você presencia uma injustiça. Você…", [
-    [PRU, "Pensa no melhor jeito de resolver sem piorar."],
-    [JUS, "Exige que seja corrigida."],
-    [COR, "Intervém na hora, sem medo."],
-    [TEM, "Respira e fala com calma, sem perder a razão."],
+  q("decisao", "Uma decisão importante. Como você decide?", [
+    ["prudencia", "Pesquiso, comparo e durmo antes de responder."],
+    ["fe", "Sigo o que eu acredito, mesmo sem garantias."],
+    ["coragem", "Escolho o caminho que me dá mais medo."],
+    ["temperanca", "Procuro um meio-termo que não me leve a extremos."],
   ]),
-  q("elogio", "O que as pessoas mais elogiam em você?", [
-    [TEM, "O equilíbrio."],
-    [FE, "A força interior."],
-    [ESP, "O otimismo."],
-    [BON, "A gentileza."],
+  q("legado", "O que você gostaria de deixar?", [
+    ["prudencia", "Boas decisões que protegeram quem eu amo."],
+    ["bondade", "Pessoas que se sentiram amadas por mim."],
+    ["coragem", "O exemplo de alguém que não recuou."],
+    ["fe", "Algo em que as pessoas possam continuar acreditando."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    [PRU, "Fazer uma escolha que eu me arrependa."],
-    [JUS, "Ser injust{a} com alguém."],
-    [COR, "Me acovardar quando mais importar."],
-    [BON, "Magoar quem eu amo."],
+  q("injustica", "Você presencia uma injustiça. O que faz?", [
+    ["prudencia", "Penso na melhor forma de agir sem piorar as coisas."],
+    ["temperanca", "Respiro fundo antes, para não agir de cabeça quente."],
+    ["justica", "Exijo que seja corrigida."],
+    ["coragem", "Me meto na hora, mesmo que sobre para mim."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [JUS, "Certo é certo, errado é errado."],
-    [COR, "Vai com medo mesmo."],
-    [FE, "Eu acredito."],
-    [ESP, "Amanhã vai ser melhor."],
+  q("conselho", "Que conselho você costuma dar?", [
+    ["justica", "Trate os outros como gostaria de ser tratad{a}."],
+    ["fe", "Confia no processo."],
+    ["coragem", "Vai com medo mesmo."],
+    ["temperanca", "Nada em excesso."],
   ]),
-  q("crise", "Tudo dá errado no mesmo dia. Você…", [
-    [PRU, "Organiza as prioridades e resolve uma coisa de cada vez."],
-    [TEM, "Não perde a calma."],
-    [ESP, "Acha que pelo menos o dia seguinte vai ser bom."],
-    [BON, "Ainda ajuda quem está pior que você."],
+  q("elogio", "Qual elogio te toca?", [
+    ["temperanca", "Você é a pessoa mais equilibrada que eu conheço."],
+    ["bondade", "Você tem um coração enorme."],
+    ["fe", "A sua convicção me inspira."],
+    ["esperanca", "Você sempre me faz acreditar que vai melhorar."],
   ]),
-  q("heroi", "Que tipo de herói você seria?", [
-    [JUS, "O que pune os vilões."],
-    [FE, "O que nunca deixa de acreditar."],
-    [ESP, "O que devolve a esperança à cidade."],
-    [BON, "O que salva até os inimigos."],
+  q("grupo", "No seu grupo, você é quem…", [
+    ["prudencia", "Pensa nas consequências antes de todo mundo."],
+    ["esperanca", "Levanta o ânimo quando tudo parece perdido."],
+    ["coragem", "Vai na frente quando ninguém quer ir."],
+    ["temperanca", "Acalma os ânimos e evita exageros."],
   ]),
-  q("grupo", "No grupo de amigos, você é quem…", [
-    [PRU, "Pensa no que pode dar errado."],
-    [COR, "Topa os desafios primeiro."],
-    [TEM, "Acalma as brigas."],
-    [ESP, "Anima todo mundo."],
+  q("medo", "Qual é o seu medo?", [
+    ["prudencia", "Tomar uma decisão precipitada."],
+    ["bondade", "Ferir alguém sem perceber."],
+    ["justica", "Ser cúmplice de algo errado."],
+    ["coragem", "Me arrepender de não ter tentado."],
   ]),
-  q("dinheiro", "Você ganhou um dinheiro inesperado. Você…", [
-    [JUS, "Divide com quem me ajudou."],
-    [COR, "Investe num sonho arriscado."],
-    [FE, "Agradeço e acredito que veio na hora certa."],
-    [BON, "Ajudo alguém que precisa."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["prudencia", "Penso tanto que às vezes perco a hora."],
+    ["bondade", "Não sei dizer não."],
+    ["temperanca", "Fujo de qualquer intensidade."],
+    ["esperanca", "Às vezes acredito demais e me decepciono."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [PRU, "Penso demais antes de agir."],
-    [TEM, "Às vezes sou contid{a} demais."],
-    [ESP, "Acredito demais que tudo vai dar certo."],
-    [BON, "Não sei dizer não."],
+  q("frase", "Qual destas frases é sua?", [
+    ["justica", "O certo é o certo, mesmo que ninguém esteja olhando."],
+    ["esperanca", "Amanhã é outro dia."],
+    ["coragem", "Se não for agora, quando?"],
+    ["fe", "Eu sei no que eu acredito."],
   ]),
-  q("conselho", "Qual conselho você mais dá?", [
-    [JUS, "Seja justo com todo mundo."],
-    [COR, "Não tenha medo de tentar."],
-    [TEM, "Nada em excesso."],
-    [FE, "Confie no processo."],
+  q("simbolo", "Qual destas imagens te representa?", [
+    ["prudencia", "Um mapa bem dobrado no bolso."],
+    ["esperanca", "Uma janela aberta de manhã."],
+    ["justica", "Uma promessa cumprida."],
+    ["temperanca", "Uma xícara de chá na temperatura certa."],
   ]),
-  q("simbolo", "Qual símbolo combina mais com você?", [
-    [PRU, "Uma coruja."],
-    [JUS, "Uma balança."],
-    [TEM, "Uma ampulheta."],
-    [ESP, "Uma estrela."],
+  q("crise", "Numa crise, você…", [
+    ["prudencia", "Analiso tudo com cuidado antes de agir."],
+    ["bondade", "Cuido de quem está sofrendo mais."],
+    ["temperanca", "Mantenho a calma para não piorar."],
+    ["esperanca", "Lembro todo mundo de que isso vai passar."],
   ]),
-  q("legado", "Como você quer ser lembrad{a}?", [
-    [PRU, "Como alguém sábi{a}."],
-    [COR, "Como alguém [corajosa|corajoso|corajose]."],
-    [FE, "Como alguém que nunca desistiu de acreditar."],
-    [BON, "Como alguém bom de coração."],
+  q("heroi", "Quem você admira?", [
+    ["justica", "Quem luta pelos direitos dos outros."],
+    ["bondade", "Quem ajuda sem esperar nada em troca."],
+    ["fe", "Quem não abandona o que acredita, mesmo sob pressão."],
+    ["esperanca", "Quem recomeça depois de perder tudo."],
   ]),
 ];
 

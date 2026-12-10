@@ -95,101 +95,101 @@ export const FNAF_CATEGORIAS: Categoria[] = [
 ];
 
 export const FNAF_PERGUNTAS: Pergunta[] = [
-  q("festa", "Numa festa de aniversário, você é quem…", [
-    [FRE, "Puxa o parabéns e comanda a festa."],
-    [BON, "Cuida da música."],
-    [FOX, "Inventa uma brincadeira de pirata."],
-    [GOL, "Aparece só na foto e ninguém viu chegar."],
+  q("festa", "Numa festa, onde você está?", [
+    ["freddy", "No centro, puxando o parabéns e cuidando para tudo andar."],
+    ["golden", "Ninguém sabe. Apareço na foto e ninguém lembra de ter me visto."],
+    ["bonnie", "Perto do som, escolhendo a próxima música."],
+    ["foxy", "Num canto isolado, com a turma que não se encaixa."],
   ]),
-  q("noite", "São três da manhã. Você está…", [
-    [BON, "Andando pela casa sem fazer barulho."],
-    [CHI, "Assaltando a geladeira."],
-    [GOL, "Olhando pela janela, sem sono nenhum."],
-    [SPR, "Mexendo em alguma coisa velha no porão."],
+  q("presente", "Que presente você daria?", [
+    ["bonnie", "Uma playlist feita especialmente para a pessoa."],
+    ["baby", "Algo chamativo, que todo mundo vai notar."],
+    ["foxy", "Uma aventura: um passeio que ela nunca faria por conta própria."],
+    ["marionete", "Algo que a pessoa vai guardar para sempre."],
   ]),
-  q("talento", "Seu talento é…", [
-    [CHI, "Cozinhar para muita gente."],
-    [FOX, "Correr mais rápido do que todo mundo."],
-    [SPR, "Consertar (ou desmontar) qualquer coisa."],
-    [MAR, "Perceber quem está precisando de ajuda."],
+  q("noite", "São três da manhã e você está acordad{a}. Por quê?", [
+    ["bonnie", "Tocando algo baixinho, sem querer acordar ninguém."],
+    ["springtrap", "Porque eu nunca durmo direito."],
+    ["chica", "Porque bateu fome e eu fui cozinhar."],
+    ["golden", "Ninguém sabe. Nem eu."],
   ]),
-  q("grupo", "No grupo de amigos, você…", [
-    [FOX, "Vive meio à parte, mas aparece nas melhores horas."],
-    [GOL, "É o mistério que ninguém desvenda."],
-    [MAR, "Cuida de todo mundo de longe."],
-    [BAB, "Tem sempre um plano para o rolê."],
+  q("plano", "Você precisa resolver um problema difícil. Qual é o seu plano?", [
+    ["springtrap", "Paciência. Espero o momento certo, por quanto tempo for."],
+    ["foxy", "Vou direto, rápido, antes que alguém me impeça."],
+    ["baby", "Convenço alguém a fazer por mim, com muito charme."],
+    ["chica", "Resolvo com cuidado e boa vontade."],
   ]),
-  q("medo", "O que te dá medo de verdade?", [
-    [GOL, "Ser completamente compreendid{a}."],
-    [SPR, "Ficar trancad{a} para sempre."],
-    [BAB, "Perder o controle da situação."],
-    [FRE, "Um palco vazio."],
+  q("talento", "Qual é o seu talento?", [
+    ["chica", "Cozinhar para muita gente e deixar todo mundo feliz."],
+    ["marionete", "Perceber quando alguém está triste, mesmo de longe."],
+    ["foxy", "Correr riscos sem pensar duas vezes."],
+    ["springtrap", "Resistir. Sobrevivo a qualquer coisa."],
   ]),
-  q("defeito", "Seu defeito, sendo sincer{a}:", [
-    [SPR, "Sou teimos{a} demais para desistir."],
-    [MAR, "Fico ansios{a} se ninguém me dá atenção."],
-    [FRE, "Gosto demais de ser o centro das atenções."],
-    [BON, "Sumo sem avisar ninguém."],
+  q("escola", "Como você era na escola?", [
+    ["foxy", "Quem matava aula e tinha as melhores histórias."],
+    ["bonnie", "Quem tocava algum instrumento e falava pouco."],
+    ["springtrap", "Quem ninguém queria irritar."],
+    ["freddy", "Representante de turma, claro."],
   ]),
-  q("musica", "Qual música é a sua cara?", [
-    [MAR, "Uma caixinha de música tocando baixinho."],
-    [BAB, "Uma música de circo, meio doce e meio estranha."],
-    [BON, "Um rock com solo de guitarra."],
-    [CHI, "Qualquer música que dê para cantar comendo."],
+  q("grupo", "No seu grupo, você é quem…", [
+    ["foxy", "Vive afastad{a}, mas aparece quando precisam."],
+    ["baby", "Quer sempre ser o centro das atenções."],
+    ["golden", "É meio misterios{a} e ninguém conhece direito."],
+    ["marionete", "Cuida dos mais novos sem eles perceberem."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [BAB, "Eu sempre consigo o que quero."],
-    [FRE, "O show tem que continuar."],
-    [CHI, "Bora comer!"],
-    [FOX, "Ninguém me prende nessa enseada."],
+  q("fds", "Como é o seu fim de semana?", [
+    ["baby", "Num lugar cheio de luz, de cor e de gente olhando."],
+    ["springtrap", "Num lugar abandonado, explorando."],
+    ["bonnie", "Ensaiando com a banda."],
+    ["golden", "Sumid{a}. Volto na segunda."],
   ]),
-  q("trabalho", "Seu emprego dos sonhos seria…", [
-    [FRE, "[Cantora|Cantor|Cantore] famos{a}."],
-    [CHI, "Don{a} de uma pizzaria."],
-    [SPR, "[Restauradora|Restaurador|Restauradore] de coisas antigas."],
-    [MAR, "[Cuidadora|Cuidador|Cuidadore] de crianças."],
+  q("medo", "Qual é o seu medo?", [
+    ["golden", "Ser esquecid{a} de vez."],
+    ["freddy", "Decepcionar quem conta comigo."],
+    ["springtrap", "Ficar pres{a} num lugar para sempre."],
+    ["baby", "Ser substituíd{a} por algo mais novo."],
   ]),
-  q("presente", "Você daria de presente…", [
-    [BON, "Uma playlist feita sob medida."],
-    [FOX, "Um mapa do tesouro."],
-    [MAR, "Uma caixa misteriosa com algo especial."],
-    [BAB, "Um sorvete (e um favor em troca)."],
+  q("raiva", "Quando você fica com raiva, você…", [
+    ["chica", "Desconto na comida. Cozinho com força."],
+    ["freddy", "Mantenho a pose em público, desabafo depois."],
+    ["golden", "Desapareço por um tempo."],
+    ["baby", "Sorrio e começo a planejar."],
   ]),
-  q("raiva", "Quando fica com raiva, você…", [
-    [CHI, "Come para esquecer."],
-    [GOL, "Some e reaparece quando quiser."],
-    [BAB, "Sorri e planeja o próximo passo."],
-    [FRE, "Ri alto e muda de assunto."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["springtrap", "Guardo rancor por décadas."],
+    ["bonnie", "Fico de mau humor quando me tiram do meu espaço."],
+    ["marionete", "Me preocupo demais com todo mundo."],
+    ["freddy", "Quero agradar todo mundo."],
   ]),
-  q("escola", "Na escola, você era quem…", [
-    [FOX, "Ficava de castigo por correr no corredor."],
-    [SPR, "Sempre voltava depois de cada bronca."],
-    [FRE, "Era representante da turma."],
-    [BON, "Tocava na banda da escola."],
+  q("casa", "Como é a sua casa?", [
+    ["golden", "Antiga, cheia de objetos que ninguém sabe de onde vieram."],
+    ["chica", "Com uma cozinha enorme, sempre cheirando a comida."],
+    ["marionete", "Cheia de presentes que eu guardo para os outros."],
+    ["bonnie", "Com um canto só para os meus instrumentos."],
   ]),
-  q("casa", "Seu quarto é…", [
-    [GOL, "Escuro e cheio de coisas que ninguém entende."],
-    [MAR, "Arrumadinho, com presentes guardados para os outros."],
-    [BON, "Cheio de instrumentos e cabos."],
-    [CHI, "Com uma cozinha particular, se possível."],
+  q("musica", "Qual música te representa?", [
+    ["marionete", "Uma caixinha de música, triste e bonita."],
+    ["chica", "Algo animado para cantar na cozinha."],
+    ["baby", "Um som de circo, alegre e meio assustador."],
+    ["bonnie", "Rock com um solo de guitarra bem longo."],
   ]),
-  q("plano", "Seu jeito de resolver um problema:", [
-    [SPR, "Tentar até dar certo, quantas vezes precisar."],
-    [BAB, "Montar um plano e convencer todo mundo a seguir."],
-    [CHI, "Juntar todo mundo em volta de uma mesa."],
-    [FOX, "Ir direto, sem pensar muito."],
+  q("elogio", "Qual elogio te toca?", [
+    ["marionete", "Você cuida de todo mundo, mesmo sem ninguém ver."],
+    ["golden", "Você é um mistério fascinante."],
+    ["freddy", "Você é a pessoa que mantém todo mundo unido."],
+    ["foxy", "Você tem coragem de verdade."],
   ]),
-  q("elogio", "O elogio que você mais ouve:", [
-    [MAR, "Você sempre está lá quando eu preciso."],
-    [FRE, "Você tem presença de palco."],
-    [FOX, "Você é muito corajos{a}."],
-    [GOL, "Você é muito misterios{a}."],
+  q("frase", "Qual destas frases é sua?", [
+    ["baby", "Olha para mim."],
+    ["foxy", "Ninguém me chama, mas eu vou assim mesmo."],
+    ["freddy", "O show tem que continuar."],
+    ["chica", "Já comeu?"],
   ]),
-  q("fds", "Seu fim de semana ideal:", [
-    [BAB, "Ir ao circo e ver tudo dos bastidores."],
-    [BON, "Ensaiar com a banda."],
-    [GOL, "Ninguém sabe, nem eu."],
-    [SPR, "Explorar um lugar abandonado."],
+  q("trabalho", "Como você é no trabalho?", [
+    ["freddy", "Quem coordena tudo e põe ordem."],
+    ["marionete", "Quem cuida para ninguém se machucar."],
+    ["chica", "Quem cuida da parte que alimenta todo mundo."],
+    ["springtrap", "Quem fica até o fim do expediente, e além."],
   ]),
 ];
 

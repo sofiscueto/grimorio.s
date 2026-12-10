@@ -95,101 +95,101 @@ export const SCREAM_CATEGORIAS: Categoria[] = [
 ];
 
 export const SCREAM_PERGUNTAS: Pergunta[] = [
-  q("papel", "Num filme de terror, você seria quem…", [
-    [SID, "Sobrevive até o final, sem perder a cabeça."],
-    [GAL, "Grava tudo para contar a história depois."],
-    [DEW, "Tenta proteger todo mundo, mesmo com medo."],
-    [RAN, "Explica as regras do filme para os outros."],
+  q("papel", "Num grupo de amigos, você é quem…", [
+    ["sidney", "Já passou por muita coisa e não se deixa abalar fácil."],
+    ["randy", "Sabe uma curiosidade sobre tudo e não para de contar."],
+    ["gale", "Sabe da vida de todo mundo, e às vezes usa isso."],
+    ["dewey", "É subestimad{a}, mas é o primeiro a aparecer para ajudar."],
   ]),
-  q("telefone", "O telefone toca e é um número desconhecido. Você…", [
-    [TAR, "Atende e faz piada com quem estiver do outro lado."],
-    [SAM, "Atende já preparad{a} para tudo."],
-    [CHA, "Atende no viva-voz para a turma toda ouvir."],
-    [MIN, "Pesquisa o número antes de decidir se atende."],
+  q("elogio", "Qual elogio você mais gostaria de ouvir?", [
+    ["dewey", "Você tem o coração mais bonito do grupo."],
+    ["mindy", "Você é a pessoa mais esperta da sala, e sabe disso."],
+    ["randy", "Você sabe coisas que ninguém mais sabe."],
+    ["chad", "Você é leal como ninguém."],
   ]),
-  q("sexta", "Numa sexta à noite, você…", [
-    [SID, "Fica em casa com quem você confia."],
-    [GAL, "Vai a um evento onde pode conhecer gente importante."],
-    [TAR, "Vai a uma festa e dança até tarde."],
-    [SAM, "Fica de olho na sua irmã (ou amiga) na festa."],
+  q("telefone", "Seu celular toca às duas da manhã, número desconhecido. Você…", [
+    ["tara", "Atendo. Estou sozinh{a} e entediad{a}."],
+    ["mindy", "Atendo e já começo a fazer perguntas de volta."],
+    ["sam", "Não atendo. E confiro se as portas estão trancadas."],
+    ["chad", "Atendo e pergunto se a pessoa está bem."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [DEW, "Sou atrapalhad{a} nos momentos importantes."],
-    [RAN, "Falo demais, principalmente quando estou nervos{a}."],
-    [CHA, "Confio rápido demais nas pessoas."],
-    [MIN, "Acho que sempre sei mais que todo mundo."],
+  q("frase", "Qual destas frases é sua?", [
+    ["tara", "Eu sei me cuidar, obrigad{a}."],
+    ["mindy", "Eu avisei que isso ia acontecer."],
+    ["sam", "Faço qualquer coisa para proteger quem eu amo."],
+    ["chad", "Relaxa, vai dar tudo certo."],
   ]),
-  q("barulho", "Você ouve um barulho estranho em casa. Você…", [
-    [SID, "Pega o que estiver à mão e vai ver o que é."],
-    [DEW, "Liga para alguém e vai junto ver."],
-    [TAR, "Manda mensagem no grupo dos amigos."],
-    [CHA, "Grita \"quem está aí?\" e vai de peito aberto."],
+  q("sexta", "Sexta à noite. O que você faz?", [
+    ["sidney", "Fico em casa com quem eu confio, longe do agito."],
+    ["sam", "Fico de olho na minha família, sem conseguir relaxar."],
+    ["gale", "Trabalho. Uma boa história não espera."],
+    ["tara", "Saio com os amigos, mesmo que me peçam para ficar."],
   ]),
-  q("amigos", "No grupo de amigos, você é quem…", [
-    [GAL, "Sabe todas as fofocas antes de todo mundo."],
-    [RAN, "Indica os filmes e as séries."],
-    [SAM, "Cuida de todo mundo, mesmo sem ninguém pedir."],
-    [MIN, "Tem uma teoria sobre tudo que acontece."],
+  q("sonho", "Qual é o seu sonho?", [
+    ["gale", "Ser reconhecid{a} como [a melhor|o melhor|e melhor] no que eu faço."],
+    ["mindy", "Provar que eu tinha razão o tempo inteiro."],
+    ["randy", "Que alguém finalmente me leve a sério."],
+    ["sam", "Que minha família fique em paz."],
   ]),
-  q("filme", "Qual filme você escolhe para a noite?", [
-    [SID, "Um drama forte, que mexe com a gente."],
-    [GAL, "Um documentário sobre um crime real."],
-    [DEW, "Uma comédia leve."],
-    [RAN, "Um clássico do terror que eu já vi dez vezes."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["dewey", "Sou ingênu{a} e confio demais."],
+    ["mindy", "Às vezes falo o que não devia, só para ter razão."],
+    ["randy", "Falo demais quando estou nervos{a}."],
+    ["chad", "Me preocupo mais com os outros do que comigo."],
+  ]),
+  q("plano", "Algo estranho está acontecendo. Qual é o seu plano?", [
+    ["dewey", "Proteger todo mundo, mesmo sem saber direito como."],
+    ["mindy", "Listar todos os suspeitos e cortar um por um."],
+    ["randy", "Lembrar de todas as regras que já vi funcionar."],
+    ["chad", "Ficar perto de quem eu amo e não deixar ninguém para trás."],
+  ]),
+  q("barulho", "Você ouve um barulho estranho em casa. O que faz?", [
+    ["sidney", "Pego algo para me defender e vou ver."],
+    ["chad", "Chamo alguém e vou junto."],
+    ["dewey", "Vou ver com toda a coragem que consigo juntar."],
+    ["tara", "Mando mensagem para a minha irmã."],
+  ]),
+  q("confianca", "Em quem você confia?", [
+    ["sidney", "Em pouquíssimas pessoas. Aprendi do jeito difícil."],
+    ["chad", "Em quase todo mundo. Prefiro acreditar no melhor."],
+    ["dewey", "Em quem já provou que fica."],
+    ["tara", "Na minha família e nos meus amigos, e só."],
+  ]),
+  q("amigos", "Como você é como amig{a}?", [
+    ["gale", "Difícil, mas sempre volto quando importa."],
+    ["mindy", "Sincer{a} até demais."],
+    ["randy", "Engraçad{a}, meio sem jeito, totalmente leal."],
+    ["sam", "[Protetora|Protetor|Protetore] ao extremo."],
+  ]),
+  q("festa", "Numa festa, você…", [
+    ["sidney", "Fica perto dos amigos e vai embora cedo."],
+    ["randy", "Começa uma discussão sobre filmes."],
+    ["gale", "Fala com as pessoas certas."],
+    ["dewey", "Fica de olho em todo mundo, só por garantia."],
+  ]),
+  q("filme", "Que tipo de filme você escolhe?", [
+    ["sidney", "Um que não seja de terror, por favor."],
+    ["randy", "Um clássico que eu já vi dez vezes."],
+    ["gale", "Um documentário investigativo."],
+    ["dewey", "Uma comédia boba."],
+  ]),
+  q("presente", "Que presente você daria?", [
+    ["sidney", "Algo simples e com significado."],
+    ["sam", "Algo que proteja a pessoa."],
+    ["gale", "Algo caro e impressionante."],
+    ["tara", "Ingresso para um filme de terror."],
   ]),
   q("medo", "Qual é o seu maior medo?", [
-    [TAR, "Ser tratad{a} como frágil."],
-    [SAM, "Não conseguir proteger quem eu amo."],
-    [CHA, "Perder os meus amigos."],
-    [MIN, "Estar errad{a} na minha teoria."],
+    ["tara", "Ser tratad{a} como criança para sempre."],
+    ["mindy", "Ser [a primeira|o primeiro|e primeire] a cair, logo eu."],
+    ["sam", "Que descubram o que eu escondo."],
+    ["chad", "Perder alguém que eu amo."],
   ]),
-  q("problema", "Diante de um problema sério, você…", [
-    [SID, "Respira fundo e encara."],
-    [GAL, "Investiga até entender tudo."],
-    [TAR, "Pede ajuda aos amigos."],
-    [SAM, "Resolve sozinh{a}, do seu jeito."],
-  ]),
-  q("elogio", "O que as pessoas mais elogiam em você?", [
-    [DEW, "A bondade."],
-    [RAN, "O bom humor."],
-    [CHA, "A lealdade."],
-    [MIN, "A inteligência."],
-  ]),
-  q("confianca", "Como você decide em quem confiar?", [
-    [SID, "Desconfio de todo mundo até provarem o contrário."],
-    [DEW, "Confio em quem é gentil comigo."],
-    [TAR, "Confio fácil e vou vendo."],
-    [CHA, "Se é amigo do meu amigo, é meu amigo."],
-  ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [GAL, "Ser [reconhecida|reconhecido|reconhecide] pelo que eu faço."],
-    [RAN, "Saber tudo sobre o que eu amo."],
-    [SAM, "Uma vida em paz, longe do passado."],
-    [MIN, "Provar que eu estava cert{a} o tempo todo."],
-  ]),
-  q("festa", "Numa festa, você é quem…", [
-    [SID, "Fica num canto com os amigos de verdade."],
-    [GAL, "Conversa com todo mundo que interessa."],
-    [DEW, "Ajuda a arrumar tudo no fim."],
-    [RAN, "Escolhe o filme da sessão da madrugada."],
-  ]),
-  q("frase", "Qual frase combina com você?", [
-    [TAR, "Eu sou mais forte do que pareço."],
-    [SAM, "Ninguém mexe com a minha família."],
-    [CHA, "Relaxa, a gente vai sair dessa."],
-    [MIN, "Eu já sabia que ia acontecer."],
-  ]),
-  q("presente", "Qual presente você daria para um amigo?", [
-    [SID, "Algo simples, mas cheio de significado."],
-    [GAL, "Algo caro e impressionante."],
-    [TAR, "Ingressos para um show."],
-    [SAM, "Um canivete, só por precaução."],
-  ]),
-  q("plano", "A turma precisa de um plano. Você…", [
-    [DEW, "Garanto que ninguém fique sozinho."],
-    [RAN, "Lembro das regras de sobrevivência."],
-    [CHA, "Topo qualquer plano que a turma escolher."],
-    [MIN, "Monto um plano baseado nas minhas teorias."],
+  q("problema", "Quando tudo dá errado, você…", [
+    ["sidney", "Fica firme e enfrenta."],
+    ["sam", "Faz o que for preciso, mesmo que assuste."],
+    ["gale", "Pensa em como transformar isso numa vantagem."],
+    ["tara", "Mostra que é mais forte do que pensam."],
   ]),
 ];
 

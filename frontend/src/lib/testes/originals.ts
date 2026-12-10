@@ -95,101 +95,101 @@ export const ORIGINALS_CATEGORIAS: Categoria[] = [
 ];
 
 export const ORIGINALS_PERGUNTAS: Pergunta[] = [
-  q("familia", "Família, para você, é…", [
-    [KLA, "Tudo, mesmo quando me deixa louc{a}."],
-    [ELI, "Uma promessa que eu cumpro até o fim."],
-    [KOL, "Um bando de gente que adoro provocar."],
-    [HAY, "Quem eu escolhi proteger."],
+  q("familia", "O que família significa para você?", [
+    ["klaus", "Tudo. E ai de quem ameaçar a minha."],
+    ["hayley", "A que eu escolhi, mais do que a que eu herdei."],
+    ["elijah", "Um compromisso que eu mantenho, custe o que custar."],
+    ["kol", "Um bando de gente que esquece que eu existo."],
   ]),
-  q("magoa", "Alguém te magoa. Você…", [
-    [ELI, "Perdoa, mas nunca esquece."],
-    [REB, "Fica furios{a} e depois chora escondid{a}."],
-    [HAY, "Encara de frente na hora."],
-    [MAR, "Mostra que não precisa mais daquela pessoa."],
+  q("segredo", "Você descobre um segredo grande sobre alguém próximo. O que faz?", [
+    ["elijah", "Guardo, e cuido para que não machuque ninguém."],
+    ["freya", "Investigo mais a fundo antes de falar qualquer coisa."],
+    ["kol", "Uso como munição, mas só se me provocarem."],
+    ["davina", "Fico com medo e conto para a única pessoa em quem confio."],
   ]),
-  q("talento", "Seu maior talento é…", [
-    [REB, "Encontrar beleza na vida mesmo nos dias ruins."],
-    [KOL, "Deixar qualquer situação mais divertida."],
-    [MAR, "Juntar pessoas em volta de uma ideia."],
-    [DAV, "Aprender rápido qualquer coisa nova."],
+  q("magoa", "Como você reage quando alguém te magoa?", [
+    ["elijah", "Mantenho a compostura. Por dentro, é outra história."],
+    ["marcel", "Mostro que sou maior do que a mágoa, e construo algo em cima dela."],
+    ["rebekah", "Fico com o coração partido e conto para todo mundo."],
+    ["hayley", "Engulo, e sigo em frente pelos que dependem de mim."],
   ]),
-  q("noite", "Uma noite em Nova Orleans seria…", [
-    [KOL, "Num bar escondido, aprontando alguma."],
-    [HAY, "No meio do mato, sob a lua cheia."],
-    [DAV, "Num sótão cheio de velas e livros antigos."],
-    [FRE, "Estudando algo raro até o sol nascer."],
+  q("conselho", "Que tipo de conselho você costuma dar?", [
+    ["marcel", "Conquiste o seu lugar. Ninguém vai te dar de graça."],
+    ["kol", "Aproveite. A vida é curta, até para quem vive muito."],
+    ["freya", "Proteja quem você ama, mesmo que eles não saibam."],
+    ["elijah", "Mantenha a sua palavra. Ela é tudo o que você tem."],
   ]),
-  q("lider", "Num grupo, você…", [
-    [HAY, "Lidera quando ninguém mais quer."],
-    [MAR, "Já é quem comanda tudo."],
-    [FRE, "Aconselha quem está liderando."],
-    [KLA, "Só aceita se for do seu jeito."],
+  q("talento", "No que você é bo{a}?", [
+    ["rebekah", "Em fazer amizade rápido e defender quem eu amo com unhas e dentes."],
+    ["davina", "Em aprender coisas difíceis em pouquíssimo tempo."],
+    ["kol", "Em irritar as pessoas certas."],
+    ["marcel", "Em fazer as pessoas confiarem em mim."],
+  ]),
+  q("defeito", "Qual é o seu defeito?", [
+    ["kol", "Faço coisas imprudentes só para chamar atenção."],
+    ["rebekah", "Me apaixono pelas pessoas erradas."],
+    ["marcel", "Não sei dividir o que eu construí."],
+    ["klaus", "Desconfio de todo mundo, até de quem me ama."],
+  ]),
+  q("noite", "Uma noite livre. O que você faz?", [
+    ["kol", "Saio sem destino e volto com uma história escandalosa."],
+    ["freya", "Fico em casa estudando um assunto antigo."],
+    ["hayley", "Fico com quem eu amo, em casa, em silêncio."],
+    ["davina", "Saio escondid{a} para ver os amigos."],
+  ]),
+  q("frase", "Qual destas frases é sua?", [
+    ["freya", "Esperei muito tempo para ter uma família. Não vou perder."],
+    ["marcel", "Esta cidade é minha. Eu a construí."],
+    ["rebekah", "Eu só queria uma vida normal."],
+    ["hayley", "Faço o que for preciso pelos meus."],
+  ]),
+  q("lider", "Como você lidera?", [
+    ["hayley", "Pelo exemplo, na linha de frente."],
+    ["klaus", "Pelo medo, se for preciso. E pelo respeito, se der."],
+    ["marcel", "Pelo carisma. As pessoas me seguem porque querem."],
+    ["freya", "Nos bastidores, cuidando de tudo sem aparecer."],
+  ]),
+  q("liberdade", "O que liberdade significa para você?", [
+    ["rebekah", "Viver longe da família por um tempo e ser só eu."],
+    ["klaus", "Não depender de ninguém. Mas ter todos ao meu lado."],
+    ["hayley", "Correr sem destino, sem ninguém me prendendo."],
+    ["freya", "Não ter mais ninguém controlando a minha vida."],
   ]),
   q("medo", "Qual é o seu maior medo?", [
-    [MAR, "Perder tudo o que eu construí."],
-    [DAV, "Ser controlad{a} por outra pessoa."],
-    [KLA, "Ser abandonad{a} por quem eu amo."],
-    [ELI, "Perder o controle de quem eu sou."],
+    ["marcel", "Ser esquecid{a} por quem me criou."],
+    ["elijah", "Descobrir que eu sou o monstro da história."],
+    ["davina", "Ser usad{a} por quem diz que me protege."],
+    ["klaus", "Ser abandonad{a} por todos, de novo."],
   ]),
-  q("arte", "Qual forma de arte é mais você?", [
-    [DAV, "Música, de preferência um violino."],
-    [FRE, "Qualquer coisa antiga, com história."],
-    [ELI, "Um bom livro e um terno bem cortado."],
-    [REB, "Um vestido lindo para uma festa."],
+  q("presente", "Qual presente você daria a alguém especial?", [
+    ["hayley", "Um lugar seguro para ficar."],
+    ["elijah", "Um livro antigo, com uma dedicatória escrita à mão."],
+    ["davina", "Algo feito por mim, com um significado que só a gente entende."],
+    ["rebekah", "Uma noite inesquecível, com dança e vestido bonito."],
   ]),
-  q("briga", "Numa discussão, você…", [
-    [FRE, "Espera todo mundo se acalmar e propõe uma saída."],
-    [KLA, "Fala a coisa mais cruel e se arrepende depois."],
-    [REB, "Grita, bate a porta e volta meia hora depois."],
-    [KOL, "Faz piada até a outra pessoa desistir."],
+  q("arte", "Qual forma de arte mais combina com você?", [
+    ["davina", "Violino, ou qualquer coisa que dê para tocar sozinh{a}."],
+    ["rebekah", "Dança, numa festa cheia."],
+    ["freya", "Coisas antigas: símbolos, desenhos em pedra."],
+    ["elijah", "Piano clássico."],
   ]),
-  q("amor", "No amor, você…", [
-    [KLA, "Ama de um jeito que assusta."],
-    [ELI, "É paciente e espera o tempo que for."],
-    [MAR, "Gosta de conquistar."],
-    [DAV, "Se entrega de primeira, sem medo."],
+  q("protecao", "Alguém ameaça uma pessoa que você ama. Você…", [
+    ["davina", "Fico com raiva e faço algo que talvez me arrependa."],
+    ["hayley", "Me coloco entre a ameaça e a pessoa."],
+    ["klaus", "Faço essa ameaça desaparecer. De um jeito ou de outro."],
+    ["kol", "Revido em dobro, só por diversão."],
   ]),
-  q("segredo", "Você descobre um segredo da família. Você…", [
-    [ELI, "Guarda para proteger todo mundo."],
-    [KOL, "Usa na hora mais engraçada possível."],
-    [DAV, "Conta para a pessoa que tem direito de saber."],
-    [FRE, "Investiga a fundo antes de decidir."],
+  q("briga", "Numa briga de família, você é quem…", [
+    ["freya", "Tenta reunir todo mundo de novo."],
+    ["kol", "Joga lenha na fogueira."],
+    ["klaus", "Começou a briga."],
+    ["rebekah", "Ameaça ir embora, e às vezes vai."],
   ]),
-  q("liberdade", "Se pudesse sumir por um ano, você…", [
-    [REB, "Viveria uma vida normal em outra cidade."],
-    [HAY, "Iria atrás das suas origens."],
-    [FRE, "Estudaria com os melhores do mundo."],
-    [KLA, "Pintaria o tempo todo, longe de todo mundo."],
-  ]),
-  q("defeito", "Seu defeito, com toda a sinceridade:", [
-    [KOL, "Não levo nada a sério."],
-    [MAR, "Sou orgulhos{a} demais."],
-    [KLA, "Desconfio de todo mundo."],
-    [REB, "Me apaixono rápido demais."],
-  ]),
-  q("presente", "O presente perfeito para você:", [
-    [HAY, "Um colar com um símbolo da sua família."],
-    [DAV, "Um instrumento musical."],
-    [REB, "Uma viagem para Paris."],
-    [ELI, "Um relógio antigo e elegante."],
-  ]),
-  q("conselho", "Que conselho você daria?", [
-    [MAR, "Ninguém vai te dar nada: conquiste."],
-    [FRE, "Antes de agir, entenda."],
-    [ELI, "Cumpra o que prometeu."],
-    [KOL, "A vida é curta demais para ser séri{a}."],
-  ]),
-  q("protecao", "Alguém ameaça quem você ama. Você…", [
-    [DAV, "Usa tudo o que sabe para impedir."],
-    [KLA, "Faz a pessoa se arrepender de ter nascido."],
-    [KOL, "Arma uma vingança criativa."],
-    [HAY, "Se coloca na frente, sem pensar duas vezes."],
-  ]),
-  q("frase", "Qual frase combina mais com você?", [
-    [FRE, "Toda família precisa de alguém que pense."],
-    [REB, "Eu também mereço ser feliz."],
-    [HAY, "Ninguém mexe com a minha matilha."],
-    [MAR, "Esta cidade é minha."],
+  q("amor", "Como você ama?", [
+    ["klaus", "Intensamente, mas com dificuldade de confiar."],
+    ["davina", "Como alguém que ainda está aprendendo."],
+    ["elijah", "De longe, por anos, sem dizer nada."],
+    ["marcel", "Com lealdade e com muita história junto."],
   ]),
 ];
 

@@ -95,77 +95,77 @@ export const POKEMON_CATEGORIAS: Categoria[] = [
 
 // Cada pergunta usa 4 dos 8 tipos; os grupos se repetem duas vezes ao longo das 12 perguntas.
 export const POKEMON_PERGUNTAS: Pergunta[] = [
-  q("jornada", "Você vai começar a sua jornada Pokémon. Qual é o primeiro passo?", [
-    [FOG, "Desafiar o primeiro ginásio o quanto antes."],
-    [AGU, "Seguir o rio e ver aonde ele leva."],
-    [PLA, "Conhecer com calma cada rota e cada Pokémon selvagem."],
-    [ELE, "Sair correndo sem mapa, que o caminho a gente descobre."],
+  q("jornada", "Você vai começar algo totalmente novo amanhã. Como passa a noite anterior?", [
+    ["fogo", "Ansios{a} de um jeito bom. Quero que amanhã chegue logo."],
+    ["eletrico", "Sem conseguir parar quiet{a}, fazendo mil coisas ao mesmo tempo."],
+    ["agua", "Tranquil{a}. Seja o que for, eu me adapto."],
+    ["planta", "Preparando tudo com calma e indo dormir cedo."],
   ]),
-  q("lugar", "Onde você gostaria de treinar?", [
-    [PSI, "Numa biblioteca antiga cheia de mistérios."],
-    [FAN, "Numa torre abandonada, à meia-noite."],
-    [DRA, "No alto de uma montanha, perto das nuvens."],
-    [FAD, "Num jardim cheio de flores e luz."],
+  q("clima", "Qual destas situações te deixa de mau humor?", [
+    ["agua", "Gente que complica o que é simples."],
+    ["fada", "Grosseria gratuita com quem não fez nada."],
+    ["eletrico", "Ficar parad{a} esperando sem poder fazer nada."],
+    ["fantasma", "Gente que não entende uma piada mais ácida."],
   ]),
-  q("batalha", "Numa batalha, qual é a sua estratégia?", [
-    [FOG, "Atacar com tudo desde o primeiro turno."],
-    [AGU, "Me adaptar ao que o adversário fizer."],
-    [PSI, "Prever cada jogada antes que aconteça."],
-    [FAN, "Confundir o adversário até ele não saber o que fazer."],
+  q("lugar", "Onde você passaria uma tarde inteira sem ver o tempo passar?", [
+    ["psiquico", "Num lugar silencioso, com meus próprios pensamentos."],
+    ["fada", "Num lugar bonito, com alguém que eu gosto."],
+    ["fantasma", "Num lugar antigo, cheio de histórias que ninguém conta."],
+    ["dragao", "No alto de algum lugar, olhando tudo lá de cima."],
   ]),
-  q("time", "No seu time, você é quem…", [
-    [PLA, "Cura e cuida de todo mundo depois da luta."],
-    [ELE, "Anima o grupo e acelera tudo."],
-    [DRA, "Entra no final para decidir a batalha."],
-    [FAD, "Protege os mais fracos."],
+  q("sonho", "Qual destes sonhos parece mais seu?", [
+    ["psiquico", "Entender de verdade por que as pessoas são como são."],
+    ["fada", "Fazer quem está perto de mim se sentir especial."],
+    ["fantasma", "Ser uma lenda que ninguém conhece direito."],
+    ["dragao", "Chegar num nível que poucos chegam."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [FOG, "Pavio curto."],
-    [PLA, "Demoro demais para decidir."],
-    [PSI, "Penso demais e falo de menos."],
-    [DRA, "Orgulho."],
+  q("batalha", "Numa competição, qual é o seu estilo?", [
+    ["fogo", "Vou com tudo desde o começo."],
+    ["fantasma", "Faço o adversário errar sozinho."],
+    ["agua", "Me adapto ao que o outro faz."],
+    ["psiquico", "Já pensei três jogadas à frente."],
   ]),
-  q("hobby", "Qual hobby tem mais a ver com você?", [
-    [AGU, "Nadar, surfar ou só ficar perto do mar."],
-    [ELE, "Videogame e tecnologia."],
-    [FAN, "Filmes de terror e histórias de mistério."],
-    [FAD, "Artesanato, doces e coisas fofas."],
+  q("parceiro", "O que você procura numa pessoa para dividir a vida?", [
+    ["agua", "Alguém fácil de conviver, que não faz drama."],
+    ["fada", "Alguém carinhoso, que repara nos detalhes."],
+    ["planta", "Alguém que fica, que cria raiz junto comigo."],
+    ["dragao", "Alguém que me respeita e que está à minha altura."],
   ]),
-  q("perigo", "Uma equipe vilã está roubando Pokémon. Você…", [
-    [FOG, "Enfrento todos eles na hora."],
-    [AGU, "Sigo os vilões em silêncio até descobrir o plano."],
-    [PLA, "Cuido dos Pokémon feridos primeiro."],
-    [ELE, "Corro para avisar todo mundo e volto com reforços."],
-  ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [PSI, "Desvendar os maiores mistérios do mundo."],
-    [FAN, "Viver uma vida cheia de histórias estranhas para contar."],
-    [DRA, "Ser [a campeã|o campeão|e campeão] da Liga."],
-    [FAD, "Ver todo mundo, humanos e Pokémon, vivendo em paz."],
+  q("time", "Num trabalho em grupo, qual é a sua função?", [
+    ["planta", "Cuidar para que ninguém fique sobrecarregado."],
+    ["fada", "Manter o clima bom e o grupo unido."],
+    ["eletrico", "Fazer as coisas andarem rápido."],
+    ["dragao", "Assumir a parte mais difícil sozinh{a}."],
   ]),
   q("amigos", "Como os seus amigos te descrevem?", [
-    [FOG, "Intens{a} em tudo."],
-    [PLA, "Calm{a} e [acolhedora|acolhedor|acolhedore]."],
-    [PSI, "Misterios{a} e muito inteligente."],
-    [DRA, "Determinad{a} e um pouco teimos{a}."],
+    ["fogo", "Intens{a}: quando gosta, gosta muito."],
+    ["dragao", "Orgulhos{a}, mas leal até o fim."],
+    ["planta", "Calm{a} e [acolhedora|acolhedor|acolhedore], o porto seguro da turma."],
+    ["psiquico", "Na sua, mas parece ler a mente de todo mundo."],
   ]),
-  q("clima", "Qual clima você prefere?", [
-    [AGU, "Chuva caindo lá fora."],
-    [ELE, "Tempestade com raios."],
-    [FAN, "Neblina numa noite sem lua."],
-    [FAD, "Um dia de sol com arco-íris."],
+  q("defeito", "Qual é o seu ponto fraco?", [
+    ["fogo", "Esquento rápido demais."],
+    ["dragao", "Demoro a admitir que preciso de ajuda."],
+    ["planta", "Me apego demais e sofro para deixar ir."],
+    ["psiquico", "Penso tanto que esqueço de agir."],
   ]),
-  q("cidade", "Em que cidade você moraria?", [
-    [FOG, "Numa cidade perto de um vulcão."],
-    [ELE, "Numa cidade grande, cheia de luzes e tecnologia."],
-    [PSI, "Numa cidade tranquila, com um observatório."],
-    [FAN, "Numa cidade antiga, com um cemitério cheio de lendas."],
+  q("cidade", "Que tipo de cidade combina com você?", [
+    ["fogo", "Uma cidade quente, barulhenta e cheia de vida."],
+    ["fantasma", "Uma cidade velha, com neblina e ruas tortas."],
+    ["eletrico", "Uma cidade grande, que não dorme nunca."],
+    ["psiquico", "Uma cidade pequena e silenciosa, onde dá para pensar."],
   ]),
-  q("parceiro", "O que você mais quer do seu Pokémon parceiro?", [
-    [AGU, "Que a gente se entenda sem palavras."],
-    [PLA, "Que a gente cresça juntos, no nosso tempo."],
-    [DRA, "Que a gente fique cada vez mais forte."],
-    [FAD, "Que ele seja feliz e se sinta amado."],
+  q("hobby", "Qual destes passatempos tem mais a sua cara?", [
+    ["agua", "Qualquer coisa com os amigos, desde que seja tranquilo."],
+    ["fada", "Fazer presentes à mão para quem eu gosto."],
+    ["eletrico", "Jogos rápidos e competitivos."],
+    ["fantasma", "Ler e assistir coisas de mistério e terror."],
+  ]),
+  q("perigo", "Algo dá muito errado de repente. Qual é a sua reação?", [
+    ["fogo", "Enfrento de frente, sem pensar duas vezes."],
+    ["eletrico", "Reajo antes de todo mundo, no impulso."],
+    ["agua", "Mantenho a calma e procuro uma saída."],
+    ["planta", "Protejo primeiro quem está perto de mim."],
   ]),
 ];
 

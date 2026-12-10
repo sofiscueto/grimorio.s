@@ -117,101 +117,101 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
 ];
 
 export const GOTHAM_PERGUNTAS: Pergunta[] = [
-  q("grupo", "Num trabalho em grupo, você…", [
-    [COR, "Muda tudo na última hora, só para ver o que acontece."],
-    [ARL, "Deixa tudo mais divertido e faz a apresentação."],
-    [HER, "Faz só com quem você escolheu, o resto que se vire."],
-    [GAT, "Some, mas aparece com a parte mais difícil pronta."],
+  q("grupo", "Num trabalho em grupo, você é quem…", [
+    ["coringa", "Muda o tema do trabalho na véspera só para ver a reação."],
+    ["gata", "Faz a sua parte, pega o crédito e some."],
+    ["arlequina", "Anima todo mundo e segue o líder até o fim."],
+    ["hera", "Prefere fazer sozinh{a}. Gente atrapalha."],
   ]),
-  q("problema", "Seu jeito de resolver um problema é…", [
-    [CHA, "Transformar em um quebra-cabeça e resolver peça por peça."],
-    [PIN, "Negociar até sair no lucro."],
-    [DUA, "Pensar nos dois lados até cansar e, se precisar, tirar cara ou coroa."],
-    [ESP, "Entender o que as pessoas estão sentindo e usar isso."],
+  q("dia-livre", "Um dia livre. O que você faz?", [
+    ["hera", "Fico em casa cuidando das minhas coisas, longe de gente."],
+    ["espantalho", "Leio sobre psicologia e o comportamento das pessoas."],
+    ["gata", "Ando pela cidade e entro onde não deveria, só para ver."],
+    ["duas-caras", "Não consigo decidir. Jogo uma moeda."],
   ]),
-  q("sexta", "Numa sexta à noite livre, você…", [
-    [COR, "Inventa um plano absurdo e convence todo mundo."],
-    [ARL, "Vai para um parque de diversões ou para a pista de dança."],
-    [CHA, "Joga um jogo de enigmas ou de investigação."],
-    [PIN, "Vai a um jantar chique com gente importante."],
+  q("problema", "Um problema aparece. Como você resolve?", [
+    ["charada", "De um jeito tão engenhoso que todo mundo precisa saber que fui eu."],
+    ["espantalho", "Descubro do que as pessoas envolvidas têm medo."],
+    ["pinguim", "Faço um acordo com quem pode me ajudar, por um preço."],
+    ["duas-caras", "Penso nos dois lados por tanto tempo que o problema muda."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [HER, "Tenho pouca paciência com as pessoas."],
-    [GAT, "Não gosto de me prender a ninguém."],
-    [DUA, "Sou indecis{a} demais."],
-    [ESP, "Gosto um pouco demais de assustar os outros."],
+  q("frase", "Qual destas frases é a sua cara?", [
+    ["charada", "Se eu sou tão inteligente, por que ninguém percebe?"],
+    ["espantalho", "Todo mundo tem um ponto fraco. É só procurar."],
+    ["pinguim", "Me subestimaram a vida inteira. Erro deles."],
+    ["duas-caras", "Tem dias em que eu mesm{a} não sei quem sou."],
   ]),
-  q("amigo", "Um amigo está passando por um momento difícil. Você…", [
-    [COR, "Faço ele rir, nem que seja do jeito mais estranho."],
-    [HER, "Levo uma planta e uma conversa longa."],
-    [CHA, "Analiso o problema e entrego a solução."],
-    [DUA, "Fico do lado dele, mas falo a verdade dos dois lados."],
+  q("sexta", "Sexta à noite. Onde você está?", [
+    ["coringa", "Onde tem caos. Se não tem, eu levo."],
+    ["pinguim", "Num restaurante elegante, fechando negócio."],
+    ["arlequina", "Dançando em cima da mesa."],
+    ["charada", "Num jogo de perguntas, ganhando de todo mundo."],
   ]),
-  q("irrita", "O que mais te irrita?", [
-    [ARL, "Gente sem graça."],
-    [GAT, "Gente que quer mandar em mim."],
-    [PIN, "Ser subestimad{a}."],
-    [ESP, "Gente que finge não ter medo de nada."],
+  q("motiva", "O que te motiva?", [
+    ["arlequina", "Ser amad{a} e me divertir no caminho."],
+    ["espantalho", "Entender como a mente funciona."],
+    ["gata", "Liberdade. Ninguém manda em mim."],
+    ["pinguim", "Respeito, status, e um lugar à mesa."],
   ]),
-  q("critica", "Como você reage a uma crítica?", [
-    [COR, "Rio na cara da crítica."],
-    [ARL, "Fico chatead{a} cinco minutos e depois esqueço."],
-    [HER, "Ignoro: quem é você para falar de mim?"],
-    [GAT, "Respondo com um sorriso e sigo do meu jeito."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["hera", "Gosto mais de plantas e bichos do que de gente."],
+    ["espantalho", "Uso o que sei sobre as pessoas contra elas."],
+    ["gata", "Não consigo resistir a algo que não é meu."],
+    ["duas-caras", "Mudo de ideia de um minuto para o outro."],
   ]),
-  q("elogio", "O que as pessoas mais elogiam em você?", [
-    [CHA, "A inteligência."],
-    [PIN, "O jeito de negociar."],
-    [DUA, "O senso de justiça."],
-    [ESP, "A capacidade de ler as pessoas."],
+  q("sonho", "Qual seria a sua vida ideal?", [
+    ["hera", "Um lugar isolado e cheio de verde, sem ninguém para me incomodar."],
+    ["espantalho", "Ser reconhecid{a} como a maior autoridade no meu assunto."],
+    ["gata", "Viajar o mundo sem dever nada a ninguém."],
+    ["duas-caras", "Uma vida sem dilemas, finalmente em paz comigo."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    [COR, "Uma vida sem graça e previsível."],
-    [ARL, "Ficar sozinh{a}."],
-    [CHA, "Alguém mais inteligente que eu."],
-    [PIN, "Voltar para o lugar de onde eu saí."],
-  ]),
-  q("dia-livre", "Você ganhou um dia inteiro sem compromissos. O que faz?", [
-    [HER, "Cuido das minhas plantas e não falo com ninguém."],
-    [GAT, "Passeio pela cidade à noite, olhando vitrines."],
-    [DUA, "Não consigo decidir o que fazer, e o dia passa."],
-    [ESP, "Maratono filmes de terror."],
+  q("amigo", "Que tipo de amig{a} você é?", [
+    ["coringa", "Imprevisível. Ninguém sabe o que esperar."],
+    ["duas-caras", "Leal num dia, distante no outro."],
+    ["hera", "Poucas amizades, mas defendo cada uma com unhas e dentes."],
+    ["charada", "Quem sempre tem uma resposta, mesmo sem pergunta."],
   ]),
   q("discussao", "Numa discussão, você…", [
-    [COR, "Desvio o assunto até ninguém lembrar do que era."],
-    [HER, "Defendo o meu ponto sem ceder nem um milímetro."],
-    [CHA, "Provo que tenho razão com lógica."],
-    [DUA, "Concordo com os dois lados e não chego a lugar nenhum."],
+    ["coringa", "Rio na cara da pessoa, e isso a irrita mais ainda."],
+    ["duas-caras", "Concordo, discordo, e concordo de novo."],
+    ["hera", "Fico fri{a} e ataco com uma frase só."],
+    ["charada", "Provo que tenho razão com três argumentos e uma pegadinha."],
   ]),
-  q("motiva", "O que te motiva a levantar da cama?", [
-    [ARL, "A chance de fazer alguma loucura."],
-    [GAT, "A liberdade de fazer o que eu quiser."],
-    [PIN, "Os meus negócios."],
-    [ESP, "A curiosidade sobre o que as pessoas escondem."],
+  q("irrita", "O que mais te irrita?", [
+    ["arlequina", "Gente séria demais."],
+    ["espantalho", "Gente que acha que não tem medo de nada."],
+    ["gata", "Gente que tenta me prender."],
+    ["pinguim", "Gente que ri de mim."],
   ]),
-  q("regras", "Como você lida com regras?", [
-    [COR, "Regras? Que graça teria?"],
-    [ARL, "Esqueço que existem."],
-    [HER, "Só sigo as da natureza."],
-    [GAT, "Sigo as minhas."],
+  q("regras", "O que você pensa das regras?", [
+    ["coringa", "Regras? Que graça teria?"],
+    ["gata", "Existem para serem contornadas com estilo."],
+    ["arlequina", "Sigo as do meu grupo. As outras, não."],
+    ["hera", "A natureza não segue as regras de ninguém."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [CHA, "Se você é tão esperto, me responda isto."],
-    [PIN, "Ninguém me subestima duas vezes."],
-    [DUA, "Tudo tem dois lados."],
-    [ESP, "Do que você tem medo?"],
+  q("critica", "Alguém te critica. Você…", [
+    ["coringa", "Acho hilário."],
+    ["gata", "Dou um sorriso e esqueço em dois segundos."],
+    ["arlequina", "Fico triste, depois faço algo bem exagerado."],
+    ["hera", "Corto a pessoa da minha vida."],
   ]),
-  q("viagem", "Numa viagem com amigos, você é quem…", [
-    [COR, "Muda o roteiro sem avisar ninguém."],
-    [ARL, "Tira mil fotos e faz amizade com estranhos."],
-    [CHA, "Escolheu um escape room para todo mundo."],
-    [PIN, "Conseguiu o melhor hotel pelo menor preço."],
+  q("viagem", "Numa viagem, você…", [
+    ["coringa", "Não tem roteiro. A graça é o improviso."],
+    ["pinguim", "Fica no hotel mais caro, com serviço de quarto."],
+    ["arlequina", "Vai a todos os parques de diversão."],
+    ["charada", "Faz todos os jogos de escape da cidade."],
   ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [HER, "Um mundo onde a natureza venceu."],
-    [GAT, "Liberdade total, sem dever nada a ninguém."],
-    [DUA, "Um mundo justo, de verdade."],
-    [ESP, "Entender todos os medos do mundo."],
+  q("elogio", "Qual elogio você mais gostaria de ouvir?", [
+    ["charada", "Você é a pessoa mais inteligente que eu conheço."],
+    ["espantalho", "Você entende as pessoas como ninguém."],
+    ["pinguim", "Você chegou longe, contra todas as expectativas."],
+    ["duas-caras", "Você é just{a}, mesmo nos dias difíceis."],
+  ]),
+  q("medo", "Qual é o seu maior medo?", [
+    ["coringa", "Ficar entediad{a}."],
+    ["pinguim", "Voltar a não ser ninguém."],
+    ["arlequina", "Ser abandonad{a} por quem eu amo."],
+    ["charada", "Que alguém seja mais esperto que eu."],
   ]),
 ];
 

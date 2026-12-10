@@ -113,95 +113,95 @@ export const STRANGER_CATEGORIAS: Categoria[] = [
 ];
 
 export const STRANGER_PERGUNTAS: Pergunta[] = [
-  q("grupo", "No seu grupo de amigos, você é quem…", [
-    [ONZ, "Fala pouco, mas todo mundo sabe que pode contar com você."],
-    [DUS, "Traz as ideias mais doidas e as piadas."],
-    [LUC, "Avisa quando o plano não vai dar certo."],
-    [NAN, "Pesquisa tudo antes de qualquer decisão."],
+  q("grupo", "Num grupo de amigos, qual é o seu papel?", [
+    ["onze", "Falo pouco, mas quando agem contra os meus, sou a primeira pessoa a reagir."],
+    ["nancy", "Quem descobre a verdade quando todo mundo prefere não ver."],
+    ["dustin", "Quem tem as ideias mais malucas e explica cada uma por vinte minutos."],
+    ["lucas", "Quem pergunta se isso é mesmo uma boa ideia."],
   ]),
-  q("noite", "Uma noite perfeita para você é…", [
-    [MIK, "Jogar alguma coisa com os amigos até tarde."],
-    [LUC, "Sair de bicicleta pela cidade sem rumo."],
-    [WIL, "Ficar em casa desenhando com música baixinha."],
-    [ROB, "Ver um filme e comentar cada cena sem parar."],
+  q("frase", "Qual destas frases você diria?", [
+    ["eddie", "Os esquisitos são os mais interessantes."],
+    ["steve", "Eu não sou [a mais esperta|o mais esperto|e mais esperte], mas eu fico."],
+    ["mike", "Amigo não mente."],
+    ["dustin", "Calma, eu tenho uma teoria."],
   ]),
-  q("medo", "Quando sente medo, você…", [
-    [DUS, "Pensa em voz alta até achar uma solução."],
-    [WIL, "Fica em silêncio e tenta aguentar firme."],
-    [MAX, "Finge que não está com medo nenhum."],
-    [EDD, "Diz que vai fugir, mas acaba ficando."],
+  q("noite", "Sexta à noite em casa. O que você faz?", [
+    ["mike", "Chamo os amigos para jogar algo que dure a madrugada toda."],
+    ["robin", "Maratono filmes antigos e comento cada cena."],
+    ["lucas", "Jogo alguma coisa competitiva, de preferência ganhando."],
+    ["will", "Desenho, de fone, sem ver o tempo passar."],
   ]),
-  q("amizade", "O que mais importa numa amizade?", [
-    [LUC, "Sinceridade, mesmo quando dói."],
-    [MAX, "Respeito ao meu espaço."],
-    [STE, "Estar lá quando o outro precisa."],
-    [ONZ, "Nunca mentir para mim."],
+  q("apoio", "Um amigo está com medo de algo. Você…", [
+    ["steve", "Digo que vou junto e que nada vai acontecer com ele."],
+    ["dustin", "Explico com dados por que o medo não faz sentido."],
+    ["nancy", "Ajudo a descobrir o que está por trás desse medo."],
+    ["mike", "Lembro que a gente sempre deu um jeito, juntos."],
   ]),
-  q("escola", "Na escola, você era (ou é)…", [
-    [WIL, "Quiet{a}, sempre com um caderno de desenhos."],
-    [STE, "Conhecid{a} por todo mundo, nem sempre pelo motivo certo."],
-    [NAN, "Aplicad{a} e com tudo organizado."],
-    [MIK, "Do clube de alguma coisa que ninguém entendia."],
+  q("medo", "Qual é o seu maior medo?", [
+    ["dustin", "Que meus amigos sigam em frente e me deixem para trás."],
+    ["eddie", "Fugir quando deveria ter ficado."],
+    ["will", "Que ninguém entenda o que se passa dentro de mim."],
+    ["max", "Que eu mesm{a} me afunde e não consiga sair."],
   ]),
-  q("perigo", "Quando aparece um problema sério, seu primeiro passo é…", [
-    [MAX, "Resolver sozinh{a}, sem pedir ajuda."],
-    [NAN, "Investigar até entender o que está acontecendo."],
-    [ROB, "Juntar as pistas que ninguém viu."],
-    [DUS, "Chamar os amigos pelo rádio (ou pelo grupo)."],
+  q("critica", "Qual crítica você mais ouve?", [
+    ["dustin", "Você não para de falar."],
+    ["robin", "Você fala rápido demais quando fica nervos{a}."],
+    ["lucas", "Você é pé no chão demais."],
+    ["nancy", "Você não descansa até conseguir o que quer."],
   ]),
-  q("defeito", "Seu defeito, sendo bem sincer{a}:", [
-    [STE, "Às vezes sou meio desligad{a}."],
-    [ROB, "Falo demais quando fico nervos{a}."],
-    [EDD, "Exagero em tudo."],
-    [LUC, "Fico com o pé atrás com tudo que é novo."],
+  q("amizade", "O que você oferece numa amizade?", [
+    ["lucas", "Lealdade e bom senso, mesmo quando ninguém quer ouvir."],
+    ["onze", "Tudo. Quem me acolhe tem a minha vida."],
+    ["max", "Pouca gente entra. Quem entra, eu protejo."],
+    ["steve", "Carona, conselho ruim e muito cuidado."],
   ]),
-  q("presente", "O presente que mais te emocionaria:", [
-    [NAN, "Um caderno bonito para anotar tudo."],
-    [EDD, "Um disco raro da sua banda favorita."],
-    [ONZ, "Algo que alguém fez só para você."],
-    [WIL, "Um kit de lápis e tintas novos."],
+  q("festa", "Você está numa festa. Onde te encontram?", [
+    ["robin", "Fazendo um comentário irônico sobre a festa."],
+    ["max", "Perto da porta, pront{a} para ir embora quando quiser."],
+    ["onze", "Do lado de quem me trouxe, observando tudo."],
+    ["mike", "Discutindo com alguém sobre algo que importa."],
   ]),
-  q("festa", "Numa festa, você…", [
-    [ROB, "Fica num canto comentando tudo com um amigo."],
-    [ONZ, "Observa tudo, meio sem entender as regras."],
-    [MIK, "Só vai se a sua turma for junto."],
-    [MAX, "Some cedo, sem avisar ninguém."],
+  q("escola", "Na escola, como você era (ou é)?", [
+    ["will", "Na minha, no fundo da sala, desenhando no caderno."],
+    ["mike", "No clube mais nerd da escola, e com orgulho."],
+    ["steve", "Popular no começo. Depois, alguém melhor."],
+    ["nancy", "[Primeira|Primeiro|Primeire] da turma e escrevendo para o jornal."],
   ]),
-  q("frase", "Qual frase combina mais com você?", [
-    [EDD, "Ser diferente é o que me faz ser eu."],
-    [MIK, "Amigos não mentem."],
-    [DUS, "A ciência explica (quase) tudo."],
-    [STE, "Alguém tem que cuidar dessas crianças."],
+  q("ferias", "Férias de verão. O que você faz?", [
+    ["onze", "Tento viver coisas normais pela primeira vez."],
+    ["steve", "Arrumo um emprego qualquer e cuido da molecada."],
+    ["mike", "Passo o tempo com quem eu amo e brigo por pouca coisa."],
+    ["max", "Ando por aí sem rumo, de fone."],
   ]),
-  q("ferias", "Nas férias, você gostaria de…", [
-    [ONZ, "Conhecer um lugar novo com quem você ama."],
-    [MIK, "Passar o tempo todo com a sua turma."],
-    [MAX, "Andar de skate até o sol se pôr."],
-    [STE, "Trabalhar num lugar divertido com os amigos."],
+  q("perigo", "Algo estranho acontece na sua cidade. Você…", [
+    ["max", "Vou junto, mas sem promessa de ser simpátic{a}."],
+    ["dustin", "Monto um plano e acordo todo mundo pelo rádio."],
+    ["nancy", "Investigo até descobrir quem está escondendo o quê."],
+    ["robin", "Decifro o que ninguém consegue entender."],
   ]),
-  q("critica", "Alguém te critica na frente de todo mundo. Você…", [
-    [DUS, "Responde com uma piada e segue em frente."],
-    [LUC, "Rebate na hora, com calma e argumentos."],
-    [NAN, "Prova que a pessoa estava errada com resultados."],
-    [ROB, "Solta um comentário sarcástico que deixa todo mundo rindo."],
+  q("talento", "Qual é o seu talento?", [
+    ["will", "Perceber quando algo não está certo antes de todo mundo."],
+    ["onze", "Fazer o impossível quando alguém que amo está em perigo."],
+    ["max", "Aguentar muita coisa calad{a}."],
+    ["eddie", "Contar uma história que prende todo mundo."],
   ]),
-  q("talento", "Seu talento escondido é…", [
-    [WIL, "Perceber quando alguma coisa não está certa."],
-    [MAX, "Fugir de qualquer encrenca na velocidade da luz."],
-    [EDD, "Inventar histórias que prendem todo mundo."],
-    [ONZ, "Fazer muito com pouquíssimas palavras."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["steve", "Falo sem pensar e depois tento consertar."],
+    ["lucas", "Quero ser aceit{a} por todo mundo."],
+    ["robin", "Penso demais em voz alta."],
+    ["eddie", "Faço drama até das coisas pequenas."],
   ]),
-  q("apoio", "Um amigo está triste. Você…", [
-    [STE, "Leva para tomar um sorvete e conversar."],
-    [NAN, "Ajuda a resolver o problema, passo a passo."],
-    [MIK, "Fica do lado dele até ele melhorar."],
-    [DUS, "Faz de tudo para arrancar uma risada."],
+  q("musica", "Qual música toca enquanto você anda pela rua?", [
+    ["robin", "Algo que ninguém conhece e eu adoro explicar."],
+    ["will", "Algo triste e bonito."],
+    ["eddie", "Algo pesado e barulhento."],
+    ["lucas", "Algo que todo mundo canta junto."],
   ]),
-  q("musica", "Qual música tocaria no filme da sua vida?", [
-    [ROB, "Uma pop dos anos 80 para cantar junto."],
-    [EDD, "Um metal bem pesado com solo de guitarra."],
-    [LUC, "Algo animado para fazer cesta no último segundo."],
-    [WIL, "Uma balada calma que faz pensar na vida."],
+  q("presente", "Que presente você mais gostaria de ganhar?", [
+    ["nancy", "Uma pista para uma história que ninguém contou."],
+    ["will", "Um caderno novo e material de desenho."],
+    ["eddie", "Um ingresso para um show barulhento."],
+    ["onze", "Uma tarde inteira comendo besteira com quem eu amo."],
   ]),
 ];
 

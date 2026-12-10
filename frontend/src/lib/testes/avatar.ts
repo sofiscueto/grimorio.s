@@ -7,7 +7,12 @@
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const A = "agua", T = "terra", F = "fogo", R = "ar";
-const um = (k: string) => ({ [k]: 1 });
+
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
+  id,
+  text,
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
+});
 
 export const AVATAR_CATEGORIAS: Categoria[] = [
   {
@@ -59,126 +64,78 @@ export const AVATAR_ESPECIAL: Categoria = {
 };
 
 export const AVATAR_PERGUNTAS: Pergunta[] = [
-  {
-    id: "provocacao",
-    text: "Alguém te provoca na frente de todo mundo. Como você reage?",
-    options: [
-      { label: "Respondo na hora, com a mesma intensidade.", pesos: um(F) },
-      { label: "Deixo a onda passar e devolvo quando for a hora certa.", pesos: um(A) },
-      { label: "Não saio do lugar. Quem me conhece sabe quem eu sou.", pesos: um(T) },
-      { label: "Faço uma piada e saio leve da situação.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "viagem",
-    text: "Para onde seria a viagem perfeita?",
-    options: [
-      { label: "Um templo no alto das montanhas, com vento e silêncio.", pesos: um(R) },
-      { label: "Uma vila no gelo, à beira do oceano.", pesos: um(A) },
-      { label: "Uma cidade enorme cercada por muralhas antigas.", pesos: um(T) },
-      { label: "Uma ilha vulcânica, com sol forte e festivais.", pesos: um(F) },
-    ],
-  },
-  {
-    id: "aprender",
-    text: "Como você aprende algo difícil?",
-    options: [
-      { label: "Treinando com disciplina até dominar.", pesos: um(F) },
-      { label: "Repetindo com paciência, sem pular etapas.", pesos: um(T) },
-      { label: "Observando quem faz e adaptando ao meu jeito.", pesos: um(A) },
-      { label: "Brincando. Aprendo melhor quando é divertido.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "admira",
-    text: "Qual qualidade você mais admira em alguém?",
-    options: [
-      { label: "Saber se adaptar e cuidar dos outros.", pesos: um(A) },
-      { label: "Firmeza, honestidade e palavra cumprida.", pesos: um(T) },
-      { label: "Ter garra e paixão pelo que faz.", pesos: um(F) },
-      { label: "Viver em paz consigo, sem se prender a nada.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "serio",
-    text: "O que mais te tira do sério?",
-    options: [
-      { label: "Gente que muda de ideia a toda hora.", pesos: um(T) },
-      { label: "Ficar parado, esperando, sem poder agir.", pesos: um(F) },
-      { label: "Regras e rotinas que não me deixam respirar.", pesos: um(R) },
-      { label: "Ver alguém de quem eu gosto sofrendo sem poder ajudar.", pesos: um(A) },
-    ],
-  },
-  {
-    id: "companheiro",
-    text: "Qual companheiro de aventura você escolheria?",
-    options: [
-      { label: "Um bisão voador, calmo e gigante.", pesos: um(R) },
-      { label: "Uma lontra-do-mar que nada sempre ao seu lado.", pesos: um(A) },
-      { label: "Uma toupeira enorme que sente tudo pelo chão.", pesos: um(T) },
-      { label: "Um dragãozinho de olhos brilhantes.", pesos: um(F) },
-    ],
-  },
-  {
-    id: "missao",
-    text: "Num grupo de amigos em missão, você é quem…",
-    options: [
-      { label: "Cura os machucados e mantém todo mundo unido.", pesos: um(A) },
-      { label: "Segura a barra quando as coisas apertam.", pesos: um(T) },
-      { label: "Empurra o grupo para frente.", pesos: um(F) },
-      { label: "Lembra de parar, rir e respirar.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "estacao",
-    text: "Qual estação do ano é a sua?",
-    options: [
-      { label: "Inverno, com o mundo quieto e branco.", pesos: um(A) },
-      { label: "Primavera, com tudo brotando do chão.", pesos: um(T) },
-      { label: "Verão, com o sol mais forte do ano.", pesos: um(F) },
-      { label: "Outono, com folhas voando para todo lado.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "decisao",
-    text: "Diante de uma decisão difícil, você…",
-    options: [
-      { label: "Pesa os fatos e não volta atrás depois de decidir.", pesos: um(T) },
-      { label: "Segue o coração e encara as consequências.", pesos: um(F) },
-      { label: "Escuta todos os lados e procura um meio-termo.", pesos: um(A) },
-      { label: "Busca a saída que não machuque ninguém.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "lugar",
-    text: "Qual lugar da casa tem a sua cara?",
-    options: [
-      { label: "A cozinha, com o fogão aceso e cheiro de tempero.", pesos: um(F) },
-      { label: "A varanda num dia de chuva.", pesos: um(A) },
-      { label: "O quintal, com as mãos na terra.", pesos: um(T) },
-      { label: "O terraço, de onde dá para ver o céu inteiro.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "energia",
-    text: "De onde vem a sua energia?",
-    options: [
-      { label: "Da vontade de vencer e provar o meu valor.", pesos: um(F) },
-      { label: "Das pessoas que eu amo.", pesos: um(A) },
-      { label: "Da sensação de estar com os pés no chão.", pesos: um(T) },
-      { label: "Da liberdade de ir aonde eu quiser.", pesos: um(R) },
-    ],
-  },
-  {
-    id: "fraco",
-    text: "O seu ponto fraco é…",
-    options: [
-      { label: "O pavio curto.", pesos: um(F) },
-      { label: "A teimosia.", pesos: um(T) },
-      { label: "Guardar mágoa por tempo demais.", pesos: um(A) },
-      { label: "Fugir dos problemas em vez de encarar.", pesos: um(R) },
-    ],
-  },
+  q("provocacao", "Alguém te provoca na frente de todo mundo. O que você faz?", [
+    ["fogo", "Respondo na hora, e respondo à altura."],
+    ["ar", "Rio, faço uma piada e saio dali."],
+    ["agua", "Deixo passar agora e resolvo depois, do meu jeito."],
+    ["terra", "Não me mexo. A pessoa cansa antes de mim."],
+  ]),
+  q("lugar", "Onde você se sente mais você?", [
+    ["fogo", "Num lugar onde eu possa mostrar do que sou capaz."],
+    ["ar", "Num lugar aberto, sem horário e sem compromisso."],
+    ["agua", "Perto das pessoas que eu amo, cuidando delas."],
+    ["terra", "No meu canto, onde tudo é firme e conhecido."],
+  ]),
+  q("viagem", "Numa viagem em grupo, você é quem…", [
+    ["ar", "Muda o roteiro no meio do caminho porque viu algo interessante."],
+    ["fogo", "Quer chegar primeiro e fazer o máximo de coisas."],
+    ["agua", "Lembra de todo mundo: remédio, lanche, casaco."],
+    ["terra", "Montou o roteiro e não quer saber de mudança."],
+  ]),
+  q("estacao", "Como você lida com uma mudança que não escolheu?", [
+    ["agua", "Me adapto. Dou um jeito de seguir em frente."],
+    ["ar", "Encaro como recomeço. Às vezes é até bom."],
+    ["terra", "Resisto o quanto dá, depois aceito no meu tempo."],
+    ["fogo", "Fico com raiva primeiro, depois uso a raiva para reagir."],
+  ]),
+  q("aprender", "Como você aprende melhor?", [
+    ["fogo", "Com um desafio e alguém para superar."],
+    ["ar", "Brincando, sem pressão."],
+    ["terra", "Repetindo até virar parte de mim."],
+    ["agua", "Observando alguém que eu admiro."],
+  ]),
+  q("fraco", "Qual é o seu ponto fraco?", [
+    ["fogo", "Perco o controle quando sinto que me desrespeitaram."],
+    ["ar", "Fujo de responsabilidade quando ela pesa demais."],
+    ["terra", "Sou cabeça-dura e demoro a mudar de ideia."],
+    ["agua", "Sinto tudo muito, e as emoções às vezes me levam."],
+  ]),
+  q("admira", "O que você mais admira em alguém?", [
+    ["agua", "A capacidade de cuidar sem pedir nada em troca."],
+    ["ar", "A leveza de quem não carrega rancor."],
+    ["terra", "A firmeza de quem cumpre o que promete."],
+    ["fogo", "A garra de quem não desiste do que quer."],
+  ]),
+  q("decisao", "Uma decisão importante, sem tempo para pensar muito.", [
+    ["terra", "Vou no que já funcionou antes."],
+    ["ar", "Vou no que me deixa em paz."],
+    ["fogo", "Vou no que me dá mais chance de vencer."],
+    ["agua", "Vou no que for melhor para quem depende de mim."],
+  ]),
+  q("serio", "Um amigo está passando por um momento difícil. Você…", [
+    ["terra", "Fico do lado dele, firme, quantas semanas precisar."],
+    ["agua", "Converso, choro junto se precisar, e ajudo a pôr para fora."],
+    ["fogo", "Sinto revolta com quem fez isso e quero agir."],
+    ["ar", "Tento tirar ele de casa para espairecer um pouco."],
+  ]),
+  q("energia", "Depois de uma semana pesada, o que te recarrega?", [
+    ["fogo", "Treinar, suar, gastar a energia."],
+    ["ar", "Não fazer absolutamente nada e não ter culpa disso."],
+    ["agua", "Uma conversa longa com alguém querido."],
+    ["terra", "Arrumar a casa e deixar tudo no lugar."],
+  ]),
+  q("companheiro", "Qual companheiro de viagem você escolheria?", [
+    ["ar", "Alguém que topa tudo e ri de tudo."],
+    ["fogo", "Alguém que me desafia a ir mais longe."],
+    ["agua", "Alguém que conversa até tarde da noite."],
+    ["terra", "Alguém em quem eu confio de olhos fechados."],
+  ]),
+  q("missao", "Se você recebesse uma missão para a vida inteira, qual aceitaria?", [
+    ["agua", "Curar o que foi ferido."],
+    ["ar", "Manter a paz entre quem vive em guerra."],
+    ["terra", "Proteger um lugar e as pessoas que vivem nele."],
+    ["fogo", "Provar que quem duvidou de mim estava errado."],
+  ]),
 ];
 
 export const AVATAR: TesteDef = {

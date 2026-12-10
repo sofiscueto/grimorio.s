@@ -816,6 +816,18 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       diaADia: "Observa em silêncio, entende as relações entre as pessoas e guarda uma saudade antiga.",
       historia: "Marcus é um dos três líderes dos Volturi e enxerga a força dos laços entre as pessoas.",
     },
+    jane: {
+      fortes: ["Lealdade", "Determinação", "Presença"],
+      desafios: ["Crueldade quando contrariada", "Obedecer sem questionar"],
+      diaADia: "Fala pouco, observa tudo e não deixa ninguém passar dos limites perto de quem ela segue.",
+      historia: "Jane é uma das guardas mais poderosas dos Volturi, irmã gêmea de Alec, e consegue causar dor com um simples olhar.",
+    },
+    alec: {
+      fortes: ["Calma", "Eficiência", "Discrição"],
+      desafios: ["Frieza", "Viver à sombra dos outros"],
+      diaADia: "Faz o que precisa ser feito sem alarde, prefere os bastidores e quase nunca perde a compostura.",
+      historia: "Alec é o irmão gêmeo de Jane e guarda dos Volturi; consegue tirar os sentidos de quem estiver por perto.",
+    },
     james: {
       fortes: ["Foco", "Persistência", "Raciocínio rápido"],
       desafios: ["Obsessão", "Não saber parar"],

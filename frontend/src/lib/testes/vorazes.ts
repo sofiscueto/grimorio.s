@@ -7,7 +7,6 @@
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const D = (n: number) => `d${n}`;
-const um = (n: number) => ({ [D(n)]: 1 });
 
 const distrito = (n: number, sub: string, emoji: string, color: string, description: string): Categoria => ({
   key: D(n),
@@ -17,6 +16,12 @@ const distrito = (n: number, sub: string, emoji: string, color: string, descript
   emoji,
   color,
   description,
+});
+
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
+  id,
+  text,
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const VORAZES_CATEGORIAS: Categoria[] = [
@@ -35,126 +40,78 @@ export const VORAZES_CATEGORIAS: Categoria[] = [
 ];
 
 export const VORAZES_PERGUNTAS: Pergunta[] = [
-  {
-    id: "trabalho",
-    text: "Como seria o seu trabalho dos sonhos?",
-    options: [
-      { label: "Criar joias e objetos de luxo para gente importante.", pesos: um(1) },
-      { label: "Passar o dia no mar, entre redes e barcos.", pesos: um(4) },
-      { label: "Trabalhar ao ar livre, no meio da floresta.", pesos: um(7) },
-      { label: "Cuidar de um rebanho num pasto sem fim.", pesos: um(10) },
-    ],
-  },
-  {
-    id: "folga",
-    text: "Num dia de folga, você…",
-    options: [
-      { label: "Treina. Disciplina não tira folga.", pesos: um(2) },
-      { label: "Faz mil coisas ao mesmo tempo, com música alta.", pesos: um(5) },
-      { label: "Costura, desenha ou customiza alguma roupa.", pesos: um(8) },
-      { label: "Colhe frutas e divide com os vizinhos.", pesos: um(11) },
-    ],
-  },
-  {
-    id: "habilidade",
-    text: "Qual habilidade você acha mais útil numa arena?",
-    options: [
-      { label: "Montar armadilhas com fios e peças eletrônicas.", pesos: um(3) },
-      { label: "Conhecer todas as rotas e se deslocar rápido.", pesos: um(6) },
-      { label: "Saber o que dá para comer na natureza.", pesos: um(9) },
-      { label: "Aguentar frio, fome e escuro sem reclamar.", pesos: um(12) },
-    ],
-  },
-  {
-    id: "entrevista",
-    text: "Na entrevista antes dos jogos, você aparece…",
-    options: [
-      { label: "Brilhando, com a roupa mais cara que existe.", pesos: um(1) },
-      { label: "Com cara de quem veio para vencer.", pesos: um(2) },
-      { label: "Explicando com empolgação um plano engenhoso.", pesos: um(3) },
-      { label: "Sorrindo e encantando a plateia.", pesos: um(4) },
-    ],
-  },
-  {
-    id: "mochila",
-    text: "O que você leva na mochila?",
-    options: [
-      { label: "Uma lanterna e baterias de sobra.", pesos: um(5) },
-      { label: "Um mapa com todos os caminhos marcados.", pesos: um(6) },
-      { label: "Um machado pequeno.", pesos: um(7) },
-      { label: "Linha, agulha e tecido para remendar o que rasgar.", pesos: um(8) },
-    ],
-  },
-  {
-    id: "cheiro",
-    text: "Qual cheiro te lembra casa?",
-    options: [
-      { label: "Pão saindo do forno.", pesos: um(9) },
-      { label: "Leite fresco e feno.", pesos: um(10) },
-      { label: "Fruta madura no pomar.", pesos: um(11) },
-      { label: "Fumaça de lareira e ar gelado.", pesos: um(12) },
-    ],
-  },
-  {
-    id: "regras",
-    text: "Como você lida com regras?",
-    options: [
-      { label: "Sigo, porque elas costumam me favorecer.", pesos: um(1) },
-      { label: "Sigo os horários à risca; atraso me tira do sério.", pesos: um(6) },
-      { label: "Obedeço por fora e questiono por dentro.", pesos: um(11) },
-      { label: "Prefiro improvisar, como quem lê a maré.", pesos: um(4) },
-    ],
-  },
-  {
-    id: "estrategia",
-    text: "Na arena, a sua estratégia é…",
-    options: [
-      { label: "Atacar primeiro, com força.", pesos: um(2) },
-      { label: "Me esconder nas árvores e esperar.", pesos: um(7) },
-      { label: "Sobreviver um dia de cada vez, protegendo quem eu amo.", pesos: um(12) },
-      { label: "Garantir comida e água antes de qualquer coisa.", pesos: um(9) },
-    ],
-  },
-  {
-    id: "rebeliao",
-    text: "Como você ajudaria a rebelião?",
-    options: [
-      { label: "Invadindo as transmissões da Capital.", pesos: um(3) },
-      { label: "Escondendo mensagens secretas nas roupas.", pesos: um(8) },
-      { label: "Cortando a energia da cidade inteira.", pesos: um(5) },
-      { label: "Escondendo fugitivos no meio do rebanho.", pesos: um(10) },
-    ],
-  },
-  {
-    id: "palavra",
-    text: "Qual palavra te define?",
-    options: [
-      { label: "Elegância", pesos: um(1) },
-      { label: "Disciplina", pesos: um(2) },
-      { label: "Resistência", pesos: um(7) },
-      { label: "Criatividade", pesos: um(8) },
-    ],
-  },
-  {
-    id: "patrocinador",
-    text: "Qual seria o presente ideal de um patrocinador?",
-    options: [
-      { label: "Um aparelho que detecta movimento.", pesos: um(3) },
-      { label: "Um tridente leve e afiado.", pesos: um(4) },
-      { label: "Um saco de pães quentinhos.", pesos: um(9) },
-      { label: "Uma corda forte, das que se usam para laçar.", pesos: um(10) },
-    ],
-  },
-  {
-    id: "noite",
-    text: "Como você passa uma noite fria?",
-    options: [
-      { label: "Ligando todos os aquecedores possíveis.", pesos: um(5) },
-      { label: "Num trem noturno, viajando para longe.", pesos: um(6) },
-      { label: "Cantando com a família depois da colheita.", pesos: um(11) },
-      { label: "Em volta do fogo, contando histórias baixinho.", pesos: um(12) },
-    ],
-  },
+  q("trabalho", "Que tipo de trabalho combina com você?", [
+    ["d1", "Um em que a aparência e o charme abrem portas."],
+    ["d10", "Um que exige cuidar de algo vivo, todo dia, sem folga."],
+    ["d4", "Um que pede paciência e muitas horas esperando o momento certo."],
+    ["d7", "Um pesado, ao ar livre, que termina com a sensação de dever cumprido."],
+  ]),
+  q("palavra", "Qual palavra resume você?", [
+    ["d1", "Elegância."],
+    ["d8", "Capricho."],
+    ["d2", "Disciplina."],
+    ["d7", "Franqueza."],
+  ]),
+  q("folga", "O que você faz num raro dia de folga?", [
+    ["d2", "Treino. Folga demais me deixa mole."],
+    ["d11", "Junto os vizinhos e a gente cozinha e canta até tarde."],
+    ["d5", "Desmonto alguma coisa em casa só para entender como funciona."],
+    ["d8", "Conserto e ajusto roupas que estavam paradas no armário."],
+  ]),
+  q("estrategia", "Você está numa competição em que só um vence. Qual é a sua estratégia?", [
+    ["d2", "Me preparei a vida inteira para isso. Vou para cima."],
+    ["d9", "Garanto que nunca falte o básico: comida, água, descanso."],
+    ["d7", "Fico na minha, finjo não ser ameaça e surpreendo no fim."],
+    ["d12", "Sobreviver primeiro. Vencer é consequência."],
+  ]),
+  q("habilidade", "Qual destas habilidades você tem?", [
+    ["d3", "Resolver um problema técnico que ninguém entende."],
+    ["d12", "Me virar com quase nada."],
+    ["d6", "Saber o caminho mais rápido de qualquer lugar para qualquer lugar."],
+    ["d9", "Planejar para que nada falte daqui a seis meses."],
+  ]),
+  q("noite", "Uma noite em que você não consegue dormir. No que fica pensando?", [
+    ["d5", "Num jeito de fazer as coisas funcionarem melhor."],
+    ["d12", "Se as pessoas que eu amo vão ficar bem."],
+    ["d6", "Em todos os lugares onde eu ainda quero ir."],
+    ["d11", "Em quem está passando necessidade perto de mim."],
+  ]),
+  q("entrevista", "Você vai dar uma entrevista na TV para milhões de pessoas. Como se sai?", [
+    ["d1", "Perfeitamente. Nasci para isso."],
+    ["d4", "Bem. Uso o charme e conto uma história que emociona."],
+    ["d2", "Firme. Quero que me vejam como ameaça."],
+    ["d3", "Mal. Travo de nervoso e explico demais."],
+  ]),
+  q("rebeliao", "Se todo mundo ao seu redor decidisse se revoltar contra uma injustiça, qual seria a sua parte?", [
+    ["d3", "Cortar a comunicação do outro lado."],
+    ["d10", "Alimentar e cuidar de quem está na linha de frente."],
+    ["d8", "Fazer os símbolos que vão unir todo mundo."],
+    ["d5", "Desligar a energia na hora certa."],
+  ]),
+  q("mochila", "Você só pode levar uma coisa numa viagem longa. O que leva?", [
+    ["d5", "Uma lanterna com pilhas extras."],
+    ["d8", "Agulha e linha. Dá para consertar quase tudo."],
+    ["d6", "Um mapa bem detalhado."],
+    ["d7", "Uma ferramenta de cortar. Para lenha e para o que precisar."],
+  ]),
+  q("patrocinador", "Alguém poderoso quer te ajudar. O que você faria para conquistar essa pessoa?", [
+    ["d3", "Mostraria que sou mais inteligente do que pareço."],
+    ["d10", "Mostraria que sou confiável e trabalho duro."],
+    ["d4", "Usaria o charme e faria ela torcer por mim."],
+    ["d9", "Mostraria que sei planejar a longo prazo."],
+  ]),
+  q("cheiro", "Que lembrança te faz sentir em casa?", [
+    ["d9", "Pão quentinho saindo do forno."],
+    ["d12", "Uma refeição simples dividida com quem amo depois de um dia difícil."],
+    ["d10", "O cheiro do campo bem cedo."],
+    ["d11", "Uma música que todo mundo da família sabe cantar."],
+  ]),
+  q("regras", "O que você pensa das regras?", [
+    ["d1", "Regras existem, mas quem tem os contatos certos sempre dá um jeito."],
+    ["d4", "Sigo as que fazem sentido e aprendo a contornar as outras."],
+    ["d6", "Sigo, mas sinto falta de mais liberdade."],
+    ["d11", "Regra injusta se quebra em grupo, nunca por conta própria."],
+  ]),
 ];
 
 export const VORAZES: TesteDef = {

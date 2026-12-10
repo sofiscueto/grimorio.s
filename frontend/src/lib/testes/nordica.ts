@@ -35,95 +35,95 @@ export const NORDICA_CATEGORIAS: Categoria[] = [
 ];
 
 export const NORDICA_PERGUNTAS: Pergunta[] = [
-  q("lar", "Onde você se sente em casa?", [
-    [FRE, "Num jardim cheio de flores e magia."],
-    [FRI, "Na minha casa, cercad{a} da família."],
-    [HEI, "Num lugar alto, de onde vejo tudo."],
-    [SKA, "Nas montanhas cobertas de neve."],
+  q("lar", "Como é a sua casa ideal?", [
+    ["freya", "Bonita, cheia de coisas de que eu gosto, e com espaço para receber."],
+    ["skadi", "Isolada, no frio, longe de tudo."],
+    ["frigg", "Aconchegante, onde todo mundo da família se encontra."],
+    ["heimdall", "Num lugar alto, de onde eu vejo quem chega."],
   ]),
-  q("conhecimento", "O que você faria para saber um grande segredo?", [
-    [ODI, "Qualquer sacrifício: saber vale tudo."],
-    [TYR, "Só se fosse por uma causa justa."],
-    [BAL, "Nada: prefiro acreditar no melhor."],
-    [HEL, "Iria até o fim do mundo, mesmo que fosse escuro."],
+  q("conflito", "Numa briga, você…", [
+    ["odin", "Penso três jogadas à frente antes de responder."],
+    ["tyr", "Defendo o que é justo, mesmo que eu perca algo com isso."],
+    ["loki", "Mudo de lado no meio, só para ver o que acontece."],
+    ["freya", "Luto com paixão, e não perdoo fácil."],
   ]),
-  q("grupo", "No grupo de amigos, você é quem…", [
-    [THO, "Defende todo mundo e puxa a festa."],
-    [LOK, "Apronta e faz todo mundo rir."],
-    [FRI, "Cuida de todos sem ninguém perceber."],
-    [BAL, "Deixa o clima leve só de chegar."],
+  q("conhecimento", "O que você faria para aprender algo muito importante?", [
+    ["odin", "Abriria mão de algo valioso. Saber vale o preço."],
+    ["hel", "Iria até lugares de onde os outros fogem."],
+    ["tyr", "Tudo, desde que eu não precise quebrar a minha palavra."],
+    ["baldr", "Perguntaria com gentileza a quem sabe."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [THO, "Ajo antes de pensar."],
-    [FRE, "Sou intens{a} demais."],
-    [HEI, "Fico de olho em tudo e não relaxo nunca."],
-    [HEL, "Às vezes pareço fri{a} demais."],
+  q("amizade", "Como você é como amig{a}?", [
+    ["loki", "Divertid{a} e imprevisível. Nunca é chato do meu lado."],
+    ["hel", "Poucas pessoas chegam perto, mas quem chega fica."],
+    ["freya", "Generos{a} e intens{a}."],
+    ["baldr", "Quem todo mundo gosta, e ninguém sabe bem por quê."],
   ]),
-  q("problema", "Diante de um problema, você…", [
-    [ODI, "Estudo todos os lados antes de agir."],
-    [LOK, "Invento uma saída que ninguém esperava."],
-    [TYR, "Faço o que é certo, mesmo que custe caro."],
-    [SKA, "Resolvo sozinh{a}, com as minhas mãos."],
+  q("grupo", "No seu grupo, você é quem…", [
+    ["thor", "Resolve na força e protege todo mundo."],
+    ["baldr", "Mantém a paz e é querid{a} por todos."],
+    ["loki", "Causa os problemas e depois ajuda a resolver."],
+    ["frigg", "Sabe o que vai acontecer, mas nem sempre conta."],
   ]),
-  q("elogio", "O que mais elogiam em você?", [
-    [LOK, "A criatividade."],
-    [TYR, "A honestidade."],
-    [BAL, "A bondade."],
-    [HEL, "A profundidade."],
+  q("frase", "Qual destas frases é sua?", [
+    ["odin", "Sabedoria custa caro."],
+    ["heimdall", "Eu vejo tudo."],
+    ["freya", "Eu escolho quem fica do meu lado."],
+    ["tyr", "Minha palavra vale mais que qualquer coisa."],
   ]),
-  q("estacao", "Qual estação combina com você?", [
-    [THO, "Verão, com tempestades no fim da tarde."],
-    [FRI, "Outono, com a casa quentinha."],
-    [HEI, "Primavera, com o arco-íris depois da chuva."],
-    [SKA, "Inverno, sem dúvida."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["thor", "Esquento rápido e penso depois."],
+    ["hel", "Pareço fri{a} demais."],
+    ["freya", "Sou vaidos{a} e possessiv{a}."],
+    ["heimdall", "Desconfio de tudo e de todos."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    [ODI, "Não saber algo importante."],
-    [FRE, "Perder a minha liberdade."],
-    [HEI, "Ser [pega|pego|pegue] de surpresa."],
-    [HEL, "Que eu e os meus sejamos esquecidos."],
+  q("presente", "Que presente você daria?", [
+    ["thor", "Algo resistente, que dure para sempre."],
+    ["skadi", "Uma aventura ao ar livre."],
+    ["frigg", "Algo feito à mão, com amor."],
+    ["baldr", "Um abraço e um dia ensolarado juntos."],
   ]),
-  q("presente", "Qual presente você daria para um amigo?", [
-    [THO, "Um banquete inteiro."],
-    [FRI, "Algo feito à mão, pensado só para ele."],
-    [BAL, "Um dia inteiro de alegria."],
-    [SKA, "Uma aventura ao ar livre."],
+  q("problema", "Um problema grande aparece. Você…", [
+    ["odin", "Viajo, observo e pergunto até entender tudo."],
+    ["skadi", "Resolvo por conta própria, do meu jeito."],
+    ["loki", "Encontro um atalho que ninguém pensou."],
+    ["tyr", "Faço o sacrifício que ninguém mais quer fazer."],
   ]),
-  q("conflito", "Numa briga entre amigos, você…", [
-    [ODI, "Observo e depois dou o conselho certo."],
-    [LOK, "Jogo mais lenha na fogueira, só para ver."],
-    [FRE, "Defendo quem eu amo, com tudo."],
-    [TYR, "Escuto os dois lados e decido o que é justo."],
+  q("noite", "Uma noite livre. O que você faz?", [
+    ["thor", "Saio para comer e beber com os amigos."],
+    ["skadi", "Caminho sozinh{a} no frio."],
+    ["baldr", "Fico em casa, tranquil{a}, com quem eu amo."],
+    ["hel", "Leio algo sombrio à luz de vela."],
   ]),
-  q("noite", "Uma noite perfeita para você é…", [
-    [THO, "Festa com muita comida e música."],
-    [BAL, "Uma fogueira com os amigos, contando histórias."],
-    [HEL, "Uma noite silenciosa, sob as estrelas."],
-    [SKA, "Acampar no frio, longe de tudo."],
+  q("elogio", "Qual elogio te toca?", [
+    ["loki", "Você é a pessoa mais esperta que eu conheço."],
+    ["hel", "Você não tem medo do que os outros têm."],
+    ["tyr", "Você é a pessoa mais honrada que eu conheço."],
+    ["baldr", "Você ilumina qualquer lugar."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [ODI, "Conhecimento é poder."],
-    [FRE, "Eu sou [dona|dono|done] do meu destino."],
-    [TYR, "Palavra dada é palavra cumprida."],
-    [HEI, "Eu vejo tudo."],
+  q("sonho", "Qual é o seu sonho?", [
+    ["loki", "Que me aceitem como sou, com bagunça e tudo."],
+    ["skadi", "Viver longe, livre, sem ninguém me dizer o que fazer."],
+    ["frigg", "Proteger os meus de qualquer destino ruim."],
+    ["tyr", "Viver num mundo justo."],
   ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [LOK, "Ser lembrad{a} como a pessoa mais esperta de todas."],
-    [FRI, "Ver a minha família feliz e segura."],
-    [TYR, "Um mundo mais justo."],
-    [SKA, "Viver livre, do meu jeito."],
+  q("estacao", "Qual época do ano combina com você?", [
+    ["thor", "O verão com tempestade de fim de tarde."],
+    ["skadi", "O inverno mais rigoroso."],
+    ["frigg", "O outono, com cheiro de comida em casa."],
+    ["heimdall", "Qualquer uma. Estou sempre atent{a}."],
   ]),
-  q("amizade", "O que mais importa numa amizade?", [
-    [LOK, "Diversão, sempre."],
-    [FRE, "Paixão e intensidade."],
-    [BAL, "Carinho e alegria."],
-    [HEL, "Aceitar o outro por inteiro."],
+  q("papel", "Qual é o seu papel na família?", [
+    ["odin", "Quem decide os rumos, mesmo que ninguém concorde."],
+    ["heimdall", "Quem fica de guarda e avisa do perigo."],
+    ["thor", "Quem defende todo mundo."],
+    ["frigg", "Quem segura a família unida."],
   ]),
-  q("papel", "Numa grande batalha, você seria quem…", [
-    [ODI, "Comanda a estratégia."],
-    [THO, "Vai na linha de frente."],
-    [FRI, "Prevê o que vai acontecer."],
-    [HEI, "Avisa todo mundo quando o perigo chega."],
+  q("medo", "Qual é o seu medo?", [
+    ["odin", "Não conseguir impedir o fim, mesmo sabendo que ele vem."],
+    ["hel", "Ser julgad{a} pela minha aparência."],
+    ["freya", "Perder quem eu amo para sempre."],
+    ["heimdall", "Piscar e perder o momento mais importante."],
   ]),
 ];
 

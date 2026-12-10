@@ -33,89 +33,89 @@ export const PECADOS_CATEGORIAS: Categoria[] = [
 ];
 
 export const PECADOS_PERGUNTAS: Pergunta[] = [
-  q("domingo", "Como é o seu domingo ideal?", [
-    [ORG, "Recebendo elogios no almoço de família."],
-    [AVA, "Fazendo as contas do mês com um café de casa."],
-    [INV, "Vendo o que todo mundo fez no fim de semana."],
-    [PRE, "Na cama até as quatro da tarde."],
+  q("domingo", "Domingo de manhã. Onde você está?", [
+    ["orgulho", "Postando algo que fiz e que ficou muito bom."],
+    ["preguica", "Na cama. E vou continuar."],
+    ["avareza", "Fazendo as contas do mês com um café de casa."],
+    ["inveja", "Vendo as fotos do fim de semana dos outros."],
+  ]),
+  q("trabalho", "No trabalho, qual é o seu jeito?", [
+    ["orgulho", "Faço melhor que todo mundo, e não escondo isso."],
+    ["preguica", "Faço o necessário. Nem um minuto a mais."],
+    ["avareza", "Quero saber quanto eu ganho com cada coisa."],
+    ["luxuria", "Escolho o lugar mais confortável e capricho no visual."],
   ]),
   q("conta", "Chegou a conta do restaurante. Você…", [
-    [AVA, "Calcula exatamente o que cada um comeu."],
-    [LUX, "Pede mais um drink antes de pagar."],
-    [IRA, "Reclama da taxa de serviço."],
-    [GUL, "Pede a sobremesa antes de fechar a conta."],
+    ["avareza", "Confiro item por item e pago só o que eu comi."],
+    ["gula", "Peço a sobremesa antes de pagar."],
+    ["luxuria", "Pago tudo. O momento valeu."],
+    ["ira", "Reclamo da taxa de serviço."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [LUX, "Sou vaidos{a} demais."],
-    [IRA, "Perco a paciência fácil."],
-    [INV, "Comparo a minha vida com a dos outros."],
-    [PRE, "Deixo tudo para a última hora."],
+  q("elogio", "Qual elogio você mais gosta de ouvir?", [
+    ["orgulho", "Ninguém faz isso como você."],
+    ["ira", "Você não leva desaforo para casa."],
+    ["avareza", "Você sabe muito bem cuidar do seu dinheiro."],
+    ["luxuria", "Você tem um charme irresistível."],
+  ]),
+  q("defeito", "Qual é o seu defeito?", [
+    ["luxuria", "Não resisto a um prazer, mesmo que custe caro."],
+    ["preguica", "Adio tudo."],
+    ["ira", "Explodo rápido demais."],
+    ["inveja", "Me comparo com todo mundo."],
+  ]),
+  q("ferias", "Como seriam as suas férias?", [
+    ["orgulho", "Num lugar que eu possa mostrar para todo mundo depois."],
+    ["gula", "Uma viagem gastronômica, de restaurante em restaurante."],
+    ["avareza", "Na casa de alguém, para não gastar com hotel."],
+    ["ira", "Qualquer uma, contanto que ninguém me tire do sério."],
   ]),
   q("discussao", "Numa discussão, você…", [
-    [ORG, "Nunca admite que errou."],
-    [AVA, "Não abre mão do que é seu."],
-    [IRA, "Fala alto e depois se arrepende."],
-    [GUL, "Pede uma pizza para acalmar os ânimos."],
+    ["orgulho", "Não admito que errei. Nunca."],
+    ["gula", "Saio para comer alguma coisa e esqueço o assunto."],
+    ["avareza", "Lembro quem está devendo para quem."],
+    ["ira", "Levanto a voz sem perceber."],
   ]),
-  q("presente", "Qual presente te deixaria mais feliz?", [
-    [ORG, "Um troféu com o meu nome."],
-    [LUX, "Um perfume caríssimo."],
-    [GUL, "Uma cesta cheia de doces."],
-    [PRE, "Um travesseiro novo."],
+  q("transito", "Preso no trânsito, você…", [
+    ["luxuria", "Aumento o som e canto como se fosse um show."],
+    ["inveja", "Olho o carro do lado e penso que queria um igual."],
+    ["ira", "Buzino até a mão doer."],
+    ["gula", "Abro o pacote de biscoito que estava guardado."],
   ]),
-  q("selfie", "Quando alguém posta uma foto sua, você…", [
-    [ORG, "Só deixa postar se eu estiver perfeit{a}."],
-    [AVA, "Pergunta se vai ganhar alguma coisa com isso."],
-    [INV, "Repara quem ficou melhor na foto."],
-    [PRE, "Nem viu, estava dormindo."],
+  q("presente", "Que presente você mais gostaria de ganhar?", [
+    ["orgulho", "Um prêmio com o meu nome gravado."],
+    ["preguica", "Um dia inteiro sem compromisso nenhum."],
+    ["luxuria", "Um dia de spa, perfume e roupa nova."],
+    ["gula", "Uma cesta enorme de comidas especiais."],
   ]),
-  q("festa", "Numa festa, você é quem…", [
-    [LUX, "Está mais arrumad{a} de todos."],
-    [IRA, "Briga com o DJ pela música."],
-    [GUL, "Fica perto da mesa de salgadinhos."],
-    [INV, "Repara na roupa de todo mundo."],
+  q("frase", "Qual destas frases é sua?", [
+    ["ira", "Fala de novo para você ver."],
+    ["preguica", "Amanhã eu faço."],
+    ["gula", "Só mais um pedaço."],
+    ["inveja", "Por que comigo nunca é assim?"],
   ]),
-  q("dinheiro", "Você ganhou um dinheiro inesperado. Você…", [
-    [ORG, "Conta para todo mundo."],
-    [AVA, "Guarda tudo, sem gastar nada."],
-    [INV, "Compra aquilo que o seu amigo tem."],
-    [PRE, "Usa para pagar alguém para fazer as suas tarefas."],
+  q("selfie", "Você tira uma foto. Para quê?", [
+    ["orgulho", "Para postar e receber elogios."],
+    ["preguica", "Eu não tiro. Dá trabalho."],
+    ["avareza", "Para guardar. Lembrança é patrimônio."],
+    ["inveja", "Para competir com a foto de alguém."],
   ]),
-  q("transito", "O trânsito parou de vez. Você…", [
-    [LUX, "Aproveita para retocar o visual."],
-    [IRA, "Buzina sem parar."],
-    [GUL, "Come o lanche que guardou para depois."],
-    [INV, "Fica de olho no carro do lado."],
+  q("segunda", "Segunda-feira. Como começa?", [
+    ["luxuria", "Com um café caprichado e uma roupa que me deixa bem."],
+    ["preguica", "Com três sonecas no despertador."],
+    ["gula", "Com um café da manhã enorme."],
+    ["inveja", "Com alguém contando como foi o fim de semana incrível dele."],
   ]),
-  q("trabalho", "No trabalho em grupo, você…", [
-    [ORG, "Quer o crédito por tudo."],
-    [AVA, "Não empresta as suas canetas."],
-    [LUX, "Faz a apresentação ficar linda."],
-    [PRE, "Some e reaparece só para apresentar."],
+  q("festa", "Numa festa, você…", [
+    ["luxuria", "Dança com todo mundo e aproveita cada segundo."],
+    ["inveja", "Repara em quem está mais bem vestido."],
+    ["ira", "Briga com alguém que pisou no seu pé."],
+    ["gula", "Não sai de perto da mesa de comida."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [IRA, "Não me provoca."],
-    [GUL, "Saco vazio não para em pé."],
-    [INV, "Por que não eu?"],
-    [PRE, "Amanhã eu faço."],
-  ]),
-  q("ferias", "Nas férias, você…", [
-    [ORG, "Escolhe um destino para impressionar."],
-    [AVA, "Procura o pacote mais barato possível."],
-    [IRA, "Briga com a companhia aérea."],
-    [GUL, "Monta o roteiro pelos restaurantes."],
-  ]),
-  q("segunda", "Segunda-feira de manhã. Você…", [
-    [LUX, "Escolhe a roupa mais bonita para começar bem."],
-    [GUL, "Só funciona depois de um café da manhã reforçado."],
-    [INV, "Pensa em quem está de férias."],
-    [PRE, "Aperta o soneca cinco vezes."],
-  ]),
-  q("elogio", "Que elogio você mais gosta de ouvir?", [
-    [ORG, "\"Você é incrível.\""],
-    [AVA, "\"Como você é econômic{a}!\""],
-    [LUX, "\"Que charme!\""],
-    [IRA, "\"Ninguém mexe com você.\""],
+  q("dinheiro", "O que o dinheiro significa para você?", [
+    ["orgulho", "Uma prova do meu valor."],
+    ["preguica", "Um jeito de não precisar fazer as coisas."],
+    ["avareza", "Segurança. Quanto mais, melhor."],
+    ["inveja", "Algo que os outros sempre parecem ter mais."],
   ]),
 ];
 

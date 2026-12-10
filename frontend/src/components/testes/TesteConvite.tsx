@@ -34,7 +34,7 @@ export default function TesteConvite({ def }: { def: TesteDef }) {
           <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.05] text-ink text-balance sm:text-6xl">{def.pergunta}</h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-mute">{def.descricao}</p>
           <p className="mt-4 text-sm font-semibold text-ink/80">
-            {perguntas} perguntas · {FORMATOS[def.formato]}
+            {perguntas} perguntas · {def.id === "mbti" ? "Em cada par de frases, marque de que lado você fica" : FORMATOS[def.formato]}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link

@@ -1,12 +1,13 @@
 /**
  * Teste "Qual é o seu tipo de personalidade?", inspirado nos 4 eixos da tipologia MBTI. Formato "escala".
- * 40 afirmações originais em primeira pessoa: 10 por eixo, 5 para cada polo. Concordar com uma frase do
- * primeiro polo (E, S, T, J) soma pontos no eixo; concordar com uma do segundo polo (I, N, F, P) tira (sinal trocado).
+ * Perguntas: os 32 pares da OEJTS 1.2 (Open Extended Jungian Type Scales, de Eric Jorgenson, Open-Source Psychometrics
+ * Project, licença CC BY-NC-SA 4.0), traduzidos e adaptados. São 8 por eixo; cada par tem uma frase de cada polo e
+ * cinco pontos entre elas. As perguntas do MBTI® oficial são protegidas e não foram usadas.
  * Os apelidos e descrições dos 16 tipos foram escritos para o site.
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
-import { embaralhar, opcoesEscala, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
+import { embaralhar, ESCALA, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
 
 export const MBTI_EIXOS: [string, string][] = [
   ["E", "I"],
@@ -62,57 +63,51 @@ export const MBTI_TIPOS: Categoria[] = [
   tipo("ESFP", "Alegria da festa", "🎤", SP, "Você transforma qualquer dia comum num evento. Espontâne{a}, generos{a} e chei{a} de energia, adora fazer os outros rirem."),
 ];
 
-/** Frase que soma para o primeiro polo do eixo (sinal 1) ou para o segundo (sinal -1). */
-const frase = (id: string, text: string, polo: string): Pergunta => {
-  const eixo = MBTI_EIXOS.find((e) => e.includes(polo))!;
-  return { id, text, options: opcoesEscala(eixo[0], polo === eixo[0] ? 1 : -1) };
+/**
+ * Par da OEJTS: duas frases opostas e cinco pontos entre elas. Marcar perto da frase da direita soma para `poloDireita`.
+ * As opções do meio só aparecem como dica (title) nos pontos.
+ */
+const par = (id: string, esquerda: string, direita: string, poloDireita: string): Pergunta => {
+  const eixo = MBTI_EIXOS.find((e) => e.includes(poloDireita))!;
+  const sinal = poloDireita === eixo[0] ? 1 : -1;
+  const labels = [esquerda, "Mais a da esquerda", "Meio a meio", "Mais a da direita", direita];
+  return { id, text: "Qual das duas combina mais com você?", options: ESCALA.map((e, i) => ({ label: labels[i], pesos: { [eixo[0]]: e.value * sinal } })) };
 };
 
+/** Os 32 pares da OEJTS 1.2, traduzidos e adaptados: 8 por eixo. */
 export const MBTI_FRASES: Pergunta[] = [
-  // E × I
-  frase("e1", "Fico animad{a} depois de passar a tarde com muita gente.", "E"),
-  frase("e2", "Penso melhor falando em voz alta com alguém.", "E"),
-  frase("e3", "Puxo conversa com desconhecidos sem esforço.", "E"),
-  frase("e4", "Um fim de semana sem programa com outras pessoas me deixa entediad{a}.", "E"),
-  frase("e5", "Num grupo novo, costumo ser quem quebra o gelo.", "E"),
-  frase("i1", "Depois de uma festa, preciso de um tempo sozinh{a} para recarregar.", "I"),
-  frase("i2", "Prefiro uma conversa profunda com uma pessoa a um papo rápido com várias.", "I"),
-  frase("i3", "Numa reunião, penso bastante antes de falar.", "I"),
-  frase("i4", "Um dia inteiro em casa, sem ver ninguém, me parece ótimo.", "I"),
-  frase("i5", "Demoro um pouco para me abrir com gente nova.", "I"),
-  // S × N
-  frase("s1", "Confio mais no que já foi testado do que em ideias novas.", "S"),
-  frase("s2", "Presto atenção em detalhes que os outros deixam passar.", "S"),
-  frase("s3", "Prefiro instruções claras, passo a passo.", "S"),
-  frase("s4", "Gosto de falar de coisas concretas: o que aconteceu, com quem, quando.", "S"),
-  frase("s5", "Aprendo melhor fazendo do que lendo a teoria.", "S"),
-  frase("n1", "Vivo imaginando possibilidades e cenários para o futuro.", "N"),
-  frase("n2", "Me interesso mais pelo significado das coisas do que pelos fatos em si.", "N"),
-  frase("n3", "Às vezes me perco nos pensamentos e esqueço o que está à minha volta.", "N"),
-  frase("n4", "Gosto de achar ligações entre assuntos que parecem não ter nada a ver.", "N"),
-  frase("n5", "Fico entediad{a} quando preciso repetir uma tarefa sempre do mesmo jeito.", "N"),
-  // T × F
-  frase("t1", "Numa decisão difícil, a lógica pesa mais do que os sentimentos.", "T"),
-  frase("t2", "Prefiro ouvir uma verdade dura a um elogio vazio.", "T"),
-  frase("t3", "Consigo criticar uma ideia sem sentir que estou criticando a pessoa.", "T"),
-  frase("t4", "Gosto de discutir só pelo prazer de testar os argumentos.", "T"),
-  frase("t5", "Para mim, ser justo com todos importa mais do que agradar.", "T"),
-  frase("f1", "Antes de decidir, penso em como cada pessoa envolvida vai se sentir.", "F"),
-  frase("f2", "Fico mal por dias quando magoo alguém.", "F"),
-  frase("f3", "Percebo rápido quando o clima de um lugar muda.", "F"),
-  frase("f4", "Prefiro manter a paz a ganhar uma discussão.", "F"),
-  frase("f5", "Meus valores pessoais guiam a maior parte das minhas escolhas.", "F"),
-  // J × P
-  frase("j1", "Gosto de ter o dia planejado antes de começar.", "J"),
-  frase("j2", "Termino as tarefas bem antes do prazo.", "J"),
-  frase("j3", "Listas e agendas me deixam tranquil{a}.", "J"),
-  frase("j4", "Fico incomodad{a} quando os planos mudam em cima da hora.", "J"),
-  frase("j5", "Gosto de decidir logo e seguir em frente.", "J"),
-  frase("p1", "Prefiro deixar as opções em aberto até o último momento.", "P"),
-  frase("p2", "Trabalho melhor com o prazo chegando.", "P"),
-  frase("p3", "Gosto de viajar sem roteiro definido.", "P"),
-  frase("p4", "Mudo de planos com facilidade se aparece algo mais interessante.", "P"),
-  frase("p5", "Meu quarto ou minha mesa costumam viver numa bagunça organizada.", "P"),
+  par("jp1", "Faço listas", "Confio na memória", "P"),
+  par("tf1", "Sou cétic{a}", "Quero acreditar", "F"),
+  par("ei1", "Fico entediad{a} quando passo muito tempo sozinh{a}", "Preciso de tempo sozinh{a}", "I"),
+  par("sn1", "Aceito as coisas como elas são", "Fico insatisfeit{a} com o jeito como as coisas são", "N"),
+  par("jp2", "Mantenho o quarto arrumado", "Largo as coisas em qualquer lugar", "P"),
+  par("tf2", "Ser chamad{a} de robótic{a} é uma ofensa", "Me esforço para pensar de forma lógica, quase como uma máquina", "T"),
+  par("ei2", "Chei{a} de energia", "Tranquil{a}", "I"),
+  par("sn2", "Prefiro prova de múltipla escolha", "Prefiro prova dissertativa", "N"),
+  par("jp3", "Caótic{a}", "Organizad{a}", "J"),
+  par("tf3", "Me magoo fácil", "Tenho casca grossa", "T"),
+  par("ei3", "Rendo mais em grupo", "Rendo mais sozinh{a}", "I"),
+  par("sn3", "Foco no presente", "Foco no futuro", "N"),
+  par("jp4", "Planejo com muita antecedência", "Planejo em cima da hora", "P"),
+  par("tf4", "Quero o respeito das pessoas", "Quero o carinho das pessoas", "F"),
+  par("ei4", "Festas me cansam", "Festas me animam", "E"),
+  par("sn4", "Me misturo com todo mundo", "Me destaco", "N"),
+  par("jp5", "Deixo as opções em aberto", "Me comprometo logo", "J"),
+  par("tf5", "Quero ser bo{a} em consertar coisas", "Quero ser bo{a} em ajudar pessoas", "F"),
+  par("ei5", "Falo mais", "Escuto mais", "I"),
+  par("sn5", "Ao contar algo, digo o que aconteceu", "Ao contar algo, digo o que aquilo significou", "N"),
+  par("jp6", "Faço as tarefas na hora", "Deixo para depois", "P"),
+  par("tf6", "Sigo o coração", "Sigo a razão", "T"),
+  par("ei6", "Fico em casa", "Saio para a rua", "E"),
+  par("sn6", "Quero ver o quadro geral", "Quero ver os detalhes", "S"),
+  par("jp7", "Improviso", "Me preparo", "J"),
+  par("tf7", "Minha noção de certo e errado vem da justiça", "Minha noção de certo e errado vem da compaixão", "F"),
+  par("ei7", "Tenho dificuldade de gritar bem alto", "Gritar para alguém lá longe é natural para mim", "E"),
+  par("sn7", "Teóric{a}", "Confio no que já vi funcionar", "S"),
+  par("jp8", "Trabalho duro", "Me divirto muito", "P"),
+  par("tf8", "Fico desconfortável com emoções", "Valorizo as emoções", "F"),
+  par("ei8", "Gosto de me apresentar na frente das pessoas", "Evito falar em público", "I"),
+  par("sn8", "Quero saber quem, o quê e quando", "Quero saber o porquê", "N"),
 ];
 
 /** % do primeiro polo de cada eixo e a letra escolhida. Empate (50%): vale o sinal das últimas 3 respostas do eixo. */
@@ -132,7 +127,7 @@ export const MBTI: TesteDef = {
   id: "mbti",
   titulo: "MBTI",
   pergunta: "Qual é o seu tipo de personalidade?",
-  descricao: "40 frases em primeira pessoa, 4 eixos e 16 tipos possíveis. Marque o quanto cada frase tem a ver com você.",
+  descricao: "32 pares de frases opostas, 4 eixos e 16 tipos possíveis. Em cada par, marque de que lado você fica.",
   emoji: "🧠",
   cor: "#8e6cf0",
   formato: "escala",
@@ -141,7 +136,7 @@ export const MBTI: TesteDef = {
   categorias: MBTI_POLOS,
   especiais: MBTI_TIPOS,
   eixos: MBTI_EIXOS,
-  aviso: "Este não é o teste oficial MBTI®, marca da The Myers-Briggs Company; é uma versão feita para brincar, inspirada nos mesmos quatro eixos.",
+  aviso: "Este não é o teste oficial MBTI®, marca da The Myers-Briggs Company; é uma versão feita para brincar, inspirada nos mesmos quatro eixos. As perguntas vêm da OEJTS (Open Extended Jungian Type Scales, Open-Source Psychometrics Project, CC BY-NC-SA 4.0), traduzidas e adaptadas.",
   montar: (rand) => embaralhar(MBTI_FRASES, rand),
   calcular: (escolhas, gender) => {
     const eixos = eixosDe(escolhas);

@@ -77,77 +77,77 @@ export const BARBIE_CATEGORIAS: Categoria[] = [
 ];
 
 export const BARBIE_PERGUNTAS: Pergunta[] = [
-  q("manha", "Como é a sua manhã ideal?", [
-    [EST, "Acordar sorrindo, escolher um look lindo e cumprimentar todo mundo."],
-    [PRE, "Reunião às 8h e agenda cheia."],
-    [ESQ, "Acordar sem horário e fazer o que der vontade."],
-    [KEN, "Ir à praia e torcer para alguém me notar."],
+  q("manha", "Como começa o seu dia?", [
+    ["estereotipada", "Do mesmo jeito todo dia, e eu adoro essa rotina."],
+    ["ken", "Conferindo se alguém respondeu a minha mensagem."],
+    ["presidente", "Com a agenda aberta e três reuniões marcadas."],
+    ["estranha", "Cada dia de um jeito. Hoje acordei de ponta-cabeça."],
   ]),
-  q("grupo", "Num trabalho em grupo, você…", [
-    [PRE, "Lidero e divido as tarefas."],
-    [ESQ, "Dou a ideia mais diferente de todas."],
-    [ALL, "Faço a minha parte em silêncio e ajudo quem precisa."],
-    [GLO, "Falo o que todo mundo está pensando e ninguém tem coragem de dizer."],
+  q("elogio", "Qual elogio você mais gosta de ouvir?", [
+    ["estereotipada", "Você deixa o dia de todo mundo melhor."],
+    ["gloria", "Você fala o que todo mundo pensa e ninguém tem coragem de dizer."],
+    ["presidente", "Você nasceu para liderar."],
+    ["allan", "Você é a pessoa mais confiável do grupo."],
   ]),
-  q("crise", "Você está tendo um dia difícil. Você…", [
-    [EST, "Fico [confusa|confuso|confuse]: isso não estava nos planos."],
-    [KEN, "Procuro alguém para me dar atenção."],
-    [ALL, "Fico quiet{a} e espero passar."],
-    [GLO, "Desabafo tudo de uma vez."],
+  q("grupo", "Num grupo, você é quem…", [
+    ["presidente", "Toma as decisões e assume a responsabilidade."],
+    ["gloria", "Faz o discurso que muda a cabeça de todo mundo."],
+    ["estranha", "Dá o conselho estranho que funciona."],
+    ["allan", "Fica quiet{a}, mas resolve tudo nos bastidores."],
   ]),
-  q("roupa", "Qual roupa tem mais a sua cara?", [
-    [EST, "Rosa, da cabeça aos pés."],
-    [PRE, "Um terninho elegante."],
-    [ESQ, "Uma combinação que ninguém mais teria coragem de usar."],
-    [ALL, "Algo confortável e discreto."],
+  q("sonho", "Qual é o seu sonho?", [
+    ["estereotipada", "Que todo dia seja o melhor dia de todos."],
+    ["ken", "Ser notad{a} e valorizad{a} por quem eu gosto."],
+    ["presidente", "Chegar ao topo e mudar as coisas de lá."],
+    ["estranha", "Ser aceit{a} exatamente do jeito que sou."],
   ]),
-  q("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    [PRE, "Quero controlar tudo."],
-    [ESQ, "Sou estranh{a} demais para algumas pessoas."],
-    [KEN, "Preciso muito da aprovação dos outros."],
-    [GLO, "Me cobro demais."],
+  q("crise", "De repente você começa a se perguntar qual o sentido de tudo. O que faz?", [
+    ["estereotipada", "Me assusto, choro um pouco e saio para descobrir."],
+    ["gloria", "Converso com alguém que já passou por isso. Tipo eu mesm{a}."],
+    ["ken", "Procuro uma coisa nova para ser a minha identidade."],
+    ["allan", "Faço uma pausa e saio de fininho para pensar."],
   ]),
-  q("festa", "Numa festa, você é quem…", [
-    [EST, "Organizou tudo e quer que seja perfeito."],
-    [KEN, "Faz a coreografia no meio da pista."],
-    [ALL, "Ajuda a arrumar sem ninguém perceber."],
-    [GLO, "Faz o discurso emocionante."],
+  q("frase", "Qual destas frases é sua?", [
+    ["estranha", "Ser diferente é o meu superpoder."],
+    ["gloria", "É impossível agradar todo mundo, e tudo bem."],
+    ["ken", "Eu só queria que alguém me notasse."],
+    ["allan", "Ninguém repara em mim, e às vezes isso é bom."],
   ]),
-  q("conselho", "Uma amiga pede um conselho. Você…", [
-    [PRE, "Monto um plano de ação para ela."],
-    [KEN, "Digo que ela é incrível e pronto."],
-    [ALL, "Escuto mais do que falo."],
-    [GLO, "Falo a verdade, com carinho."],
+  q("roupa", "Como você se veste?", [
+    ["estereotipada", "Combinando cada detalhe."],
+    ["allan", "Igual todo dia. Funciona."],
+    ["presidente", "Para impressionar."],
+    ["estranha", "Com o que me deu vontade, sem regra."],
   ]),
-  q("sonho", "Qual é o seu maior sonho?", [
-    [EST, "Que todo dia seja o melhor dia."],
-    [PRE, "Mudar o mundo."],
-    [ESQ, "Ser aceit{a} exatamente como sou."],
-    [KEN, "Descobrir quem eu sou de verdade."],
+  q("lugar", "Onde você se sente em casa?", [
+    ["estereotipada", "Num lugar onde todo mundo é feliz."],
+    ["gloria", "Na minha cozinha, de madrugada, com um caderno."],
+    ["estranha", "Num lugar onde ninguém me julga."],
+    ["allan", "Num lugar silencioso, longe da confusão."],
   ]),
-  q("lugar", "Onde você moraria?", [
-    [EST, "Numa casa dos sonhos cor-de-rosa."],
-    [ESQ, "Numa casa torta e cheia de coisas estranhas."],
-    [ALL, "Num lugar tranquilo onde ninguém me cobra nada."],
-    [GLO, "Numa casa de verdade, bagunçada e cheia de amor."],
+  q("defeito", "Qual é o seu defeito?", [
+    ["presidente", "Acho que sempre tenho razão."],
+    ["gloria", "Me cobro demais e não descanso nunca."],
+    ["estranha", "Assusto as pessoas sem querer."],
+    ["ken", "Faço de tudo para ser aceit{a}, até o que não quero."],
   ]),
-  q("elogio", "O que as pessoas mais elogiam em você?", [
-    [EST, "O sorriso."],
-    [PRE, "A liderança."],
-    [ALL, "A ajuda."],
-    [GLO, "A sinceridade."],
+  q("medo", "Qual é o seu medo?", [
+    ["estereotipada", "Deixar de ser feliz."],
+    ["ken", "Não ser importante para ninguém."],
+    ["presidente", "Perder o controle da situação."],
+    ["estranha", "Ser esquecid{a} num canto."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    [EST, "Que nada seja perfeito."],
-    [PRE, "Perder o controle."],
-    [ESQ, "Ficar sozinh{a} para sempre."],
-    [KEN, "Ser ignorad{a}."],
+  q("festa", "Numa festa, você…", [
+    ["estereotipada", "Organizou tudo e está dançando no meio."],
+    ["gloria", "Conversa com uma pessoa só, por horas."],
+    ["ken", "Tenta chamar a atenção de alguém específico."],
+    ["allan", "Fica no canto, só olhando, e ninguém nota."],
   ]),
-  q("frase", "Qual frase combina com você?", [
-    [ESQ, "Ser diferente é o meu superpoder."],
-    [KEN, "Eu sou suficiente."],
-    [ALL, "Deixa comigo, eu resolvo."],
-    [GLO, "Ser gente de verdade é difícil, e tudo bem."],
+  q("conselho", "Qual conselho você daria?", [
+    ["presidente", "Acredite em você e assuma o comando."],
+    ["gloria", "Você não precisa ser perfeit{a} para ser incrível."],
+    ["ken", "Descubra quem você é sem precisar de ninguém."],
+    ["allan", "Às vezes é melhor só observar."],
   ]),
 ];
 

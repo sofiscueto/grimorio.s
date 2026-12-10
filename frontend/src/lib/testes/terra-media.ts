@@ -11,17 +11,10 @@ const HOB = "hobbit", ELF = "elfo", ANA = "anao", HOM = "homem", MAG = "mago";
 const IMAGENS = new Set<string>([]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/terra-media/${key}.png` : undefined);
 
-/** Uma opção para cada povo, na ordem: Hobbit, Elfo, Anão, Homem, Mago. */
-const cinco = (id: string, text: string, [hob, elf, ana, hom, mag]: [string, string, string, string, string]): Pergunta => ({
+const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
   text,
-  options: [
-    { label: hob, pesos: { [HOB]: 1 } },
-    { label: elf, pesos: { [ELF]: 1 } },
-    { label: ana, pesos: { [ANA]: 1 } },
-    { label: hom, pesos: { [HOM]: 1 } },
-    { label: mag, pesos: { [MAG]: 1 } },
-  ],
+  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const TERRA_MEDIA_CATEGORIAS: Categoria[] = [
@@ -73,89 +66,89 @@ export const TERRA_MEDIA_CATEGORIAS: Categoria[] = [
 ];
 
 export const TERRA_MEDIA_PERGUNTAS: Pergunta[] = [
-  cinco("manha", "Como seria a sua manhã perfeita?", [
-    "Café da manhã, depois o segundo café da manhã, e um cochilo no jardim.",
-    "Caminhar sozinh{a} pela floresta enquanto o sol nasce.",
-    "Acordar cedo para terminar uma peça que estou forjando.",
-    "Treinar e depois cavalgar até a cidade vizinha.",
-    "Ler um livro antigo e fumar cachimbo olhando o horizonte.",
+  q("manha", "Como é a sua manhã ideal de domingo?", [
+    ["hobbit", "Café da manhã demorado, depois outro café da manhã."],
+    ["homem", "Acordar cedo e já adiantar algo que vai me fazer bem a semana inteira."],
+    ["elfo", "Caminhar sozinh{a} enquanto o dia ainda está silencioso."],
+    ["mago", "Visitar alguém que não vejo há tempos, sem avisar."],
+    ["anao", "Consertar alguma coisa com as minhas próprias mãos."],
   ]),
-  cinco("viagem", "Alguém bate à sua porta e convida para uma aventura perigosa. Você…", [
-    "Recusa, depois passa a noite pensando e sai correndo atrás do grupo.",
-    "Aceita, se a causa for justa e antiga como as estrelas.",
-    "Pergunta se tem ouro, honra ou um lar a ser recuperado no fim.",
-    "Aceita na hora: se alguém precisa, eu vou.",
-    "Já sabia que iam bater. Fui eu que mandei.",
+  q("defeito", "Qual é o seu defeito mais honesto?", [
+    ["hobbit", "Resisto a qualquer mudança na minha rotina."],
+    ["homem", "Quero tanto vencer que às vezes me perco no caminho."],
+    ["elfo", "Pareço distante, como se estivesse acima de tudo."],
+    ["mago", "Dou conselhos que ninguém pediu, e meio enigmáticos."],
+    ["anao", "Não esqueço uma ofensa. Nunca."],
   ]),
-  cinco("presente", "Qual presente você gostaria de ganhar?", [
-    "Um pote de cogumelos fresquinhos.",
-    "Uma capa que me esconde entre as folhas.",
-    "Um machado feito pelos melhores ferreiros da montanha.",
-    "Uma espada que já pertenceu ao meu avô.",
-    "Fogos de artifício que eu mesm{a} possa soltar.",
+  q("viagem", "Te chamam para uma viagem longa, de última hora. Você…", [
+    ["hobbit", "Recuso na hora. Depois aceito, porque fiquei curios{a}."],
+    ["homem", "Aceito se a viagem tiver um propósito que valha a pena."],
+    ["elfo", "Aceito, desde que o caminho seja bonito."],
+    ["mago", "Já sabia que iam me chamar. A mala está pronta."],
+    ["anao", "Aceito se tiver algo para conquistar ou recuperar no fim."],
   ]),
-  cinco("medo", "Qual é o seu maior medo?", [
-    "Nunca mais voltar para casa.",
-    "Ver o mundo perder a beleza que eu conheci.",
-    "Perder o que meus antepassados construíram.",
-    "Fraquejar na hora em que mais precisam de mim.",
-    "Ver alguém escolher o caminho errado sem que eu possa ajudar.",
+  q("talento", "No que você é bo{a} de verdade?", [
+    ["hobbit", "Em fazer as pessoas se sentirem em casa."],
+    ["homem", "Em liderar quando a coisa aperta."],
+    ["elfo", "Em perceber detalhes e beleza que os outros não veem."],
+    ["mago", "Em ver o quadro inteiro antes de todo mundo."],
+    ["anao", "Em fazer coisas que duram a vida toda."],
   ]),
-  cinco("lugar", "Onde você moraria?", [
-    "Numa toca redondinha com despensa cheia.",
-    "Numa cidade entre as árvores, cheia de luz e música.",
-    "Em salões de pedra escavados dentro de uma montanha.",
-    "Numa cidade de pedra branca, com muralhas e torres.",
-    "Em lugar nenhum por muito tempo. Viver na estrada é meu lar.",
+  q("presente", "Que presente você mais gostaria de receber?", [
+    ["hobbit", "Uma cesta de coisas gostosas e uma tarde livre para comer tudo."],
+    ["homem", "Uma oportunidade de mostrar do que sou capaz."],
+    ["elfo", "Algo antigo e bonito, que já passou por muitas mãos."],
+    ["mago", "Uma conversa longa com alguém mais sábio que eu."],
+    ["anao", "Uma ferramenta de qualidade que dure para sempre."],
   ]),
-  cinco("conflito", "Dois amigos estão brigando feio. O que você faz?", [
-    "Ofereço comida. Barriga cheia acalma qualquer um.",
-    "Espero o calor passar e depois falo com calma e sabedoria.",
-    "Digo na cara quem está errado, sem rodeio.",
-    "Me coloco no meio e assumo a responsabilidade de resolver.",
-    "Conto uma história que faz os dois perceberem o próprio erro.",
+  q("fim", "Depois de uma grande conquista, o que você faz?", [
+    ["hobbit", "Volto para casa e conto a história para quem quiser ouvir."],
+    ["homem", "Comemoro, e já começo a pensar no próximo passo."],
+    ["elfo", "Fico em silêncio, pensando em tudo que mudou."],
+    ["mago", "Vou embora discretamente. Meu trabalho ali acabou."],
+    ["anao", "Faço uma festa barulhenta para quem lutou comigo."],
   ]),
-  cinco("tesouro", "Você encontra um anel misterioso que dá poder. O que faz?", [
-    "Guardo no bolso e prometo nunca usar. (Mas talvez uma vez…)",
-    "Não toco. Conheço bem o que o poder faz com quem o carrega.",
-    "Desconfio. Joias assim sempre trazem maldição.",
-    "Penso em como ele poderia proteger meu povo, e isso me assusta.",
-    "Estudo a história dele antes de qualquer coisa.",
+  q("medo", "O que mais te dá medo?", [
+    ["hobbit", "Que o mundo lá fora estrague o meu cantinho."],
+    ["homem", "Ser frac{a} no momento em que mais precisarem de mim."],
+    ["elfo", "Ver tudo que é bonito desaparecer com o tempo."],
+    ["mago", "Errar no conselho e alguém pagar pelo meu erro."],
+    ["anao", "Perder o que a minha família levou gerações para construir."],
   ]),
-  cinco("talento", "Qual é o seu talento?", [
-    "Passar despercebido e ser mais resistente do que pareço.",
-    "Ver e ouvir coisas que os outros não percebem.",
-    "Construir coisas que duram séculos.",
-    "Liderar pessoas quando tudo parece perdido.",
-    "Dar o conselho certo, na hora certa.",
+  q("festa", "Numa festa, qual é a sua?", [
+    ["hobbit", "Perto da comida, conversando com todo mundo."],
+    ["homem", "Brindando e fazendo discurso."],
+    ["elfo", "Dançando ou cantando, quando ninguém está prestando atenção."],
+    ["mago", "Surpreendendo todo mundo com algo que ninguém esperava."],
+    ["anao", "Cantando alto e desafiando alguém a beber mais que eu."],
   ]),
-  cinco("festa", "Numa festa, você é quem…", [
-    "Come de tudo, dança em cima da mesa e conta piada.",
-    "Canta uma canção tão bonita que todo mundo fica em silêncio.",
-    "Desafia todo mundo numa competição de quem come e bebe mais.",
-    "Faz um brinde emocionado a quem não está mais aqui.",
-    "Chega atrasado, mas com fogos de artifício.",
+  q("lugar", "Onde você se sente mais em paz?", [
+    ["hobbit", "Na minha casa, com tudo do jeito que eu gosto."],
+    ["homem", "Num lugar onde eu possa ser útil."],
+    ["elfo", "No meio do verde, longe de cidade."],
+    ["mago", "Na estrada, sem lugar fixo."],
+    ["anao", "Num lugar que eu mesm{a} construí."],
   ]),
-  cinco("defeito", "Qual é o seu defeito, com toda a sinceridade?", [
-    "Sou meio preguiços{a} e muito apegad{a} ao conforto.",
-    "Posso parecer distante e um pouco orgulhos{a}.",
-    "Tenho a cabeça dura e guardo rancor.",
-    "Às vezes o orgulho fala mais alto que a razão.",
-    "Guardo segredos demais, até de quem confia em mim.",
+  q("arma", "Numa briga de verdade, você confia em…", [
+    ["hobbit", "Ser subestimad{a}. Ninguém espera nada de mim."],
+    ["homem", "Coragem e vontade de proteger alguém."],
+    ["elfo", "Precisão. Um golpe só, no lugar certo."],
+    ["mago", "Evitar a briga. Se não der, ela acaba rápido."],
+    ["anao", "Força bruta e teimosia."],
   ]),
-  cinco("arma", "Se tivesse que lutar, qual seria a sua arma?", [
-    "Uma pequena espada que brilha quando o perigo chega.",
-    "Um arco, com flechas que nunca erram o alvo.",
-    "Um machado de guerra pesado.",
-    "Uma espada e um escudo com o brasão da minha família.",
-    "Um cajado e algumas palavras antigas.",
+  q("conflito", "Duas pessoas importantes para você estão brigando. Você…", [
+    ["hobbit", "Chamo as duas para comer e torço para a comida resolver."],
+    ["homem", "Tomo partido. Não sou de ficar em cima do muro."],
+    ["elfo", "Me afasto. Já vi muitas brigas e sei que passam."],
+    ["mago", "Falo uma frase que faz as duas pararem e pensarem."],
+    ["anao", "Fico do lado de quem é do meu sangue, mesmo errado."],
   ]),
-  cinco("fim", "No fim da jornada, o que você quer?", [
-    "Voltar para casa e contar a história à beira da lareira.",
-    "Navegar para o oeste, rumo a um lugar de paz.",
-    "Ver meu povo de volta ao seu reino, com orgulho.",
-    "Que a minha família viva num mundo mais seguro.",
-    "Saber que a nova geração está pronta para seguir sozinha.",
+  q("tesouro", "Qual destas coisas você nunca venderia?", [
+    ["hobbit", "A casa onde cresci."],
+    ["homem", "Algo que meu pai ou minha mãe me deixou."],
+    ["elfo", "Uma lembrança de alguém que já se foi."],
+    ["mago", "Os meus cadernos de anotações."],
+    ["anao", "Algo que eu mesm{a} fiz com as minhas mãos."],
   ]),
 ];
 
