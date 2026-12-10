@@ -559,6 +559,12 @@ const PATRONUS_IMAGES = new Set<string>([
   "flamingo", "foca", "fox-terrier", "galgo",
   "abraxano", "abutre", "albatroz", "andorinha", "baleia", "basset-hound", "beagle", "bloodhound", "bode", "borzoi", "bufalo", "bufo-real",
   "camundongo", "cascavel", "castor", "chow-chow", "cobra-real", "coelho", "corca", "coruja-cinzenta", "coruja-das-neves", "corujinha-de-orelhas", "corvo",
+  "garanhao", "garca", "gato-de-pelo-longo", "gato-manx", "gato-selvagem", "gato-sphynx", "gaviao", "gralha", "graniano", "guepardo", "hiena",
+  "hipogrifo", "husky", "impala", "jack-russell-terrier", "javali", "lebrel-irlandes", "leoa", "leopardo", "libelula", "lince", "macaco-prego",
+  "mamute", "marta", "martim-pescador", "mastim", "melro", "mocho-galego", "occami", "ocicat", "orangotango", "orca", "orix", "ourico", "pardal",
+  "pavao", "pega", "pinguim", "piton", "pisco-de-peito-ruivo", "podengo-ibicenco", "porco-da-terra", "porco-espinho", "rato", "rinoceronte",
+  "rottweiler", "runespoor", "salamandra", "salamandra-de-fogo", "salmao", "sao-bernardo", "tartaruga", "terra-nova", "testralio", "texugo",
+  "tigre", "toirao", "toupeira", "tubarao", "unicornio", "urso-polar", "westie",
 ]);
 const WAND_IMAGES = new Set<string>([
   "acacia", "azevinho", "carvalho", "castanheiro", "cedro", "cerejeira", "ebano", "espinheiro", "faia", "freixo", "macieira", "nogueira", "pinheiro",
