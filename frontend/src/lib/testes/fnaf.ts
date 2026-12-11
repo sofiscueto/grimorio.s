@@ -9,9 +9,12 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const FRE = "freddy", BON = "bonnie", CHI = "chica", FOX = "foxy", GOL = "golden", SPR = "springtrap", MAR = "marionete", BAB = "baby";
 
-/** Ilustrações já salvas em public/images/testes/fnaf/<key>.webp (desenhos próprios, não os oficiais). Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+/** Medalhões em public/images/testes/fnaf/<key>.webp. Ao salvar um novo, acrescente aqui. */
+const IMAGENS = new Set<string>(["baby", "bonnie", "chica", "foxy", "freddy", "golden", "marionete", "springtrap"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/fnaf/${key}.webp` : undefined);
+/** Recortes dos personagens (sem fundo) em public/images/testes/fnaf/personagens/<key>.webp. */
+const PERSONAGENS = new Set<string>(["baby", "bonnie", "chica", "foxy", "freddy", "golden", "marionete", "springtrap"]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/fnaf/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -23,72 +26,80 @@ export const FNAF_CATEGORIAS: Categoria[] = [
   {
     key: FRE,
     imagem: imagem(FRE),
+    personagem: personagem(FRE),
     name: "Freddy",
     sub: "O astro do palco que comanda o show",
-    emoji: "🎤",
+    emoji: "",
     color: "#8b5a2b",
     description: "Você é a estrela do show: carismátic{a}, confiante e nascid{a} para liderar a banda. Todo mundo olha para você quando entra, e você sabe usar isso muito bem (de dia e de noite).",
   },
   {
     key: BON,
     imagem: imagem(BON),
+    personagem: personagem(BON),
     name: "Bonnie",
     sub: "O guitarrista quieto e imprevisível",
-    emoji: "🎸",
+    emoji: "",
     color: "#6a4fc8",
     description: "Você é criativ{a}, musical e meio misterios{a}. Fica na sua, tocando e observando, mas é sempre a primeira pessoa a sair do lugar quando ninguém está olhando.",
   },
   {
     key: CHI,
     imagem: imagem(CHI),
+    personagem: personagem(CHI),
     name: "Chica",
     sub: "A anfitriã que só pensa em comer",
-    emoji: "🍕",
+    emoji: "",
     color: "#e0b020",
     description: "Você é alegria, apetite e hospitalidade. Adora cozinhar, convidar todo mundo para comer e cuidar da festa, e é impossível ficar de mau humor perto de você (ou da sua pizza).",
   },
   {
     key: FOX,
     imagem: imagem(FOX),
+    personagem: personagem(FOX),
     name: "Foxy",
     sub: "O pirata rápido que vive à parte",
-    emoji: "🏴‍☠️",
+    emoji: "",
     color: "#c0392b",
     description: "Você é aventura, velocidade e um pouco de rebeldia. Gosta de fazer as coisas do seu jeito, longe do grupo principal, e quando decide agir, ninguém te alcança.",
   },
   {
     key: GOL,
     imagem: imagem(GOL),
+    personagem: personagem(GOL),
     name: "Golden Freddy",
     sub: "O mistério que aparece quando quer",
-    emoji: "✨",
+    emoji: "",
     color: "#c9a227",
     description: "Você é enigma puro: aparece do nada, some do nada e ninguém entende bem como você funciona. Fala pouco, observa muito e deixa uma impressão que ninguém esquece.",
   },
   {
     key: SPR,
     imagem: imagem(SPR),
+    personagem: personagem(SPR),
     name: "Springtrap",
     sub: "O sobrevivente que sempre volta",
-    emoji: "🐰",
+    emoji: "",
     color: "#7a8a3a",
     description: "Você é persistência: cai, levanta e volta mais forte, sempre. Tem um humor sombrio, gosta de coisas antigas e meio quebradas, e não existe porta trancada que te segure por muito tempo.",
   },
   {
     key: MAR,
     imagem: imagem(MAR),
+    personagem: personagem(MAR),
     name: "Marionete",
     sub: "O protetor silencioso de quem precisa",
-    emoji: "🎁",
+    emoji: "",
     color: "#3a3a4a",
     description: "Você é proteção silenciosa: cuida de quem precisa, dá presentes do nada e está sempre de olho em tudo. Precisa de um pouco de atenção (e de música) para ficar em paz, mas o seu coração é enorme.",
   },
   {
     key: BAB,
     imagem: imagem(BAB),
+    personagem: personagem(BAB),
     name: "Circus Baby",
     sub: "A estrategista que sempre tem um plano",
-    emoji: "🎪",
+    emoji: "",
     color: "#e05a7a",
     description: "Você é inteligência, charme e ambição. Sempre tem um plano, sabe convencer qualquer pessoa e quer muito mais do que o lugar onde te colocaram. Doce por fora, estrategista por dentro.",
   },
