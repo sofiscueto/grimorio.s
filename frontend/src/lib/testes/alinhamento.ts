@@ -28,7 +28,7 @@ export const ALINHAMENTO_POLOS: Categoria[] = [
 ];
 
 /** Ilustrações já salvas em public/images/testes/alinhamento/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["leal-bom", "neutro-bom", "caotico-bom", "leal-neutro", "neutro", "caotico-neutro", "leal-mau", "neutro-mau", "caotico-mau"]);
 
 const tipo = (key: string, sigla: string, name: string, sub: string, emoji: string, color: string, description: string): Categoria => ({
   key,
