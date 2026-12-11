@@ -10,7 +10,7 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const KIT = "kitty", MEL = "melody", KUR = "kuromi", CIN = "cinnamoroll", POM = "pompompurin", KER = "keroppi", POC = "pochacco", BAD = "badtz";
 
 /** Ilustrações já salvas em public/images/testes/sanrio/<key>.webp (desenhos próprios, não os oficiais). Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([KIT, MEL, KUR, CIN, POM, KER, POC, BAD]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/sanrio/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
