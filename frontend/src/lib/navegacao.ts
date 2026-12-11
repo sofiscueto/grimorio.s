@@ -92,7 +92,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
   },
   {
     titulo: "Estética",
-    itens: [{ titulo: "Qual sua estética", href: "/testes/estetica", sub: "Dark Academia, Coquette, Y2K…", cor: "#c98aa8" }],
+    itens: [{ titulo: "Qual sua estética", href: "/testes/estetica", sub: "30 estéticas: Dark Academia, Coquette, Y2K…", cor: "#c98aa8" }],
   },
 ];
 

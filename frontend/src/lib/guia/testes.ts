@@ -1779,6 +1779,106 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       desafios: ["Ser mal compreendido", "Rejeitar o que é popular só por ser"],
       diaADia: "Preto, correntes e cabelo colorido: transforma o diferente em identidade.",
     },
+    gothic: {
+      fortes: ["Profundidade", "Intensidade", "Senso estético"],
+      desafios: ["Melancolia", "Parecer inacessível"],
+      diaADia: "Rosas escuras, velas e veludo: encontra beleza onde os outros só veem sombra.",
+    },
+    vintage: {
+      fortes: ["Nostalgia", "Bom olho para achados", "Cuidado com as memórias"],
+      desafios: ["Viver no passado", "Resistir ao novo"],
+      diaADia: "Garimpa brechós, guarda fotos antigas e ouve discos de outras décadas.",
+    },
+    princesscore: {
+      fortes: ["Gentileza", "Otimismo", "Imaginação"],
+      desafios: ["Idealizar demais", "Esperar um final perfeito"],
+      diaADia: "Tiaras, pérolas e vestidos rodados: vive cada dia como um conto de fadas.",
+    },
+    angelcore: {
+      fortes: ["Doçura", "Calma", "Cuidado com os outros"],
+      desafios: ["Esquecer de si mesmo", "Evitar conflitos"],
+      diaADia: "Tons claros, pérolas e nuvens: deixa todo mundo em volta mais em paz.",
+    },
+    mermaidcore: {
+      fortes: ["Liberdade", "Encanto", "Leveza"],
+      desafios: ["Fugir dos problemas", "Mudar de humor como a maré"],
+      diaADia: "Conchas, pérolas e tons de turquesa: sempre dá um jeito de estar perto da água.",
+    },
+    balletcore: {
+      fortes: ["Disciplina", "Graça", "Persistência"],
+      desafios: ["Perfeccionismo", "Cobrar demais de si"],
+      diaADia: "Sapatilhas, tule e coque bem feito: transforma esforço em leveza.",
+    },
+    cybercore: {
+      fortes: ["Criatividade", "Curiosidade", "Visão de futuro"],
+      desafios: ["Se desligar do mundo real", "Impaciência com o que é antigo"],
+      diaADia: "Cromo, neon e tecnologia: está sempre por dentro do que é novo.",
+    },
+    dreamcore: {
+      fortes: ["Imaginação", "Sensibilidade", "Originalidade"],
+      desafios: ["Viver no mundo da lua", "Dificuldade com a rotina"],
+      diaADia: "Luas, nuvens e céus cor-de-rosa: vive entre o sono e a vigília.",
+    },
+    cowgirl: {
+      fortes: ["Coragem", "Independência", "Lealdade"],
+      desafios: ["Teimosia", "Impaciência com a cidade grande"],
+      diaADia: "Botas, chapéu e country no carro: prefere o céu aberto do campo.",
+    },
+    kawaii: {
+      fortes: ["Alegria", "Carinho", "Criatividade"],
+      desafios: ["Não ser levado a sério", "Evitar assuntos difíceis"],
+      diaADia: "Tons pastel, bichinhos e adesivos: deixa qualquer lugar mais doce.",
+    },
+    "dark-fairycore": {
+      fortes: ["Mistério", "Imaginação", "Conexão com a natureza"],
+      desafios: ["Se isolar", "Parecer difícil de entender"],
+      diaADia: "Cogumelos, mariposas e roxo escuro: a magia da floresta depois que anoitece.",
+    },
+    "mob-wife": {
+      fortes: ["Lealdade", "Confiança", "Presença"],
+      desafios: ["Orgulho", "Ser dramático demais"],
+      diaADia: "Casaco de pelúcia, correntes douradas e batom vermelho: protege quem ama.",
+    },
+    "indie-sleaze": {
+      fortes: ["Espontaneidade", "Diversão", "Estilo próprio"],
+      desafios: ["Exagerar nas noites", "Falta de rotina"],
+      diaADia: "Câmera digital com flash e festa até o sol nascer: toda noite vira história.",
+    },
+    streetwear: {
+      fortes: ["Estilo", "Autoconfiança", "Faro para tendências"],
+      desafios: ["Gastar demais", "Ligar muito para a opinião dos outros"],
+      diaADia: "Tênis raro, boné e moletom largo: faz da rua a sua passarela.",
+    },
+    blokecore: {
+      fortes: ["Parceria", "Paixão", "Espírito de equipe"],
+      desafios: ["Levar o jogo a sério demais", "Teimosia"],
+      diaADia: "Camisa de time retrô e jogo com os amigos: o estilo vem da arquibancada.",
+    },
+    "office-siren": {
+      fortes: ["Determinação", "Elegância", "Liderança"],
+      desafios: ["Trabalhar demais", "Ser exigente demais"],
+      diaADia: "Bolsa estruturada, óculos finos e caneta bonita: comanda qualquer reunião.",
+    },
+    romancore: {
+      fortes: ["Romantismo", "Intensidade", "Lealdade"],
+      desafios: ["Idealizar o amor", "Sofrer demais"],
+      diaADia: "Cartas de amor, rosas vermelhas e medalhões com fotos guardadas.",
+    },
+    normcore: {
+      fortes: ["Praticidade", "Tranquilidade", "Simplicidade"],
+      desafios: ["Acomodação", "Medo de arriscar"],
+      diaADia: "Camiseta branca, tênis limpo e relógio simples: o básico nunca erra.",
+    },
+    gorpcore: {
+      fortes: ["Espírito aventureiro", "Praticidade", "Resistência"],
+      desafios: ["Inquietação", "Não parar quieto"],
+      diaADia: "Mochila, bússola e bota de trilha: se sente vivo no meio da natureza.",
+    },
+    "fairy-grunge": {
+      fortes: ["Sensibilidade", "Autenticidade", "Criatividade"],
+      desafios: ["Rebeldia", "Esconder a sensibilidade"],
+      diaADia: "Asas rasgadas, choker e cristais: mistura magia com atitude.",
+    },
   },
   tarot: {
     louco: {
