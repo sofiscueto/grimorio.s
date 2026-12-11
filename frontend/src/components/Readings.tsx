@@ -1,5 +1,6 @@
 "use client";
 
+import { LUNA_DISPONIVEL } from "@/lib/luna";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, ChevronDown, Trash2 } from "lucide-react";
@@ -42,9 +43,11 @@ export default function Readings({ person, people, readings, onDelete }: Props) 
           <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-line p-10 text-center">
             <BookOpen className="h-7 w-7 text-mute" />
             <p className="text-mute">Nenhuma leitura salva com essa pessoa ainda.</p>
-            <a href="#perguntar" className="text-sm font-semibold text-coral hover:underline">
-              Fazer a primeira pergunta
-            </a>
+            {LUNA_DISPONIVEL && (
+              <a href="#perguntar" className="text-sm font-semibold text-coral hover:underline">
+                Fazer a primeira pergunta
+              </a>
+            )}
           </div>
         ) : (
           <ul className="grid gap-3">

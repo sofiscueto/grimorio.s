@@ -4,18 +4,14 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Form
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
-import HeroBackground from "@/components/HeroBackground";
+import Starfield from "@/components/Starfield";
 import Wordmark from "@/components/Wordmark";
+import GrimoireMark from "@/components/GrimoireMark";
+import WaveText from "@/components/WaveText";
 import { SITE_TAGLINE } from "@/lib/brand";
 import { loginAction, registerAction, type AuthState } from "../actions";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-/**
- * Fundo da tela de entrar: o grimório ainda fechado, prestes a abrir (na página inicial ele aparece aberto).
- * No computador o livro fica à esquerda e o lado direito é vazio para o formulário; no celular, o livro fica em cima.
- */
-const LOGIN_BG = { desktop: "/images/login-bg.webp", mobile: "/images/login-bg-mobile.webp" };
 
 type Mode = "entrar" | "criar";
 
@@ -62,38 +58,33 @@ export default function AuthView({ initialMode, voltar }: { initialMode: Mode; v
   const [mode, setMode] = useState<Mode>(initialMode);
 
   return (
-    <main className="dark relative min-h-svh overflow-hidden bg-[#08070f] text-white">
-      {/* Fundo preso à tela (fixed): não muda de tamanho quando o formulário cresce, então nada "pula" */}
+    <main className="dark sky relative min-h-svh overflow-hidden text-white">
+      {/* Mesmo céu estrelado da página inicial, preso à tela (fixed): não muda quando o formulário cresce */}
       <div aria-hidden className="fixed inset-0">
-        {/* a imagem já deixa o lado do formulário vazio: ocupa a tela toda, presa à esquerda (o livro nunca é cortado) */}
-        <div className="absolute inset-0">
-          <HeroBackground desktop={LOGIN_BG.desktop} mobile={LOGIN_BG.mobile} desktopPosition="object-left" mobilePosition="object-top" />
-        </div>
-        {/* no computador, um leve escurecimento atrás do formulário */}
-        <div className="absolute inset-0 hidden bg-linear-to-l from-[#07040f]/70 via-transparent via-45% to-transparent lg:block" />
-        {/* no celular/tablet escurece embaixo, onde fica o formulário */}
-        <div className="absolute inset-0 bg-linear-to-t from-[#07040f] via-[#07040f]/70 via-35% to-transparent lg:hidden" />
+        <Starfield />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-svh max-w-7xl flex-col px-5 py-6 md:px-10">
-        <Link href={voltar ?? "/"} className="inline-flex w-fit items-center gap-1.5 rounded-full bg-black/30 px-4 py-2 text-sm font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur hover:bg-black/45 hover:text-white">
+        <Link href={voltar ?? "/"} className="inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-white/65 transition-colors hover:text-white">
           <ArrowLeft className="h-4 w-4" />
           Voltar ao site
         </Link>
-        <div className="flex flex-1 items-end justify-end py-10 lg:items-start lg:pt-[14vh]">
+        <div className="flex flex-1 items-center justify-center py-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE }}
-            className="w-full max-w-md"
+            className="w-full max-w-sm"
           >
-            <Wordmark className="text-[26px] text-[#c9b2ff]" />
-            <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.02] sm:text-6xl">
-              {SITE_TAGLINE.replace(/ mundo$/, "")} <em className="text-[#b79bff]">mundo</em>
-            </h1>
-            <p className="mt-4 text-white/75">Descubra quem você e seus amigos são em cada universo, guarde tudo num lugar só e compare quando quiser.</p>
+            <div className="flex flex-col items-center text-center">
+              <GrimoireMark className="h-32 w-32 sm:h-36 sm:w-36" girar glow={11} />
+              <Wordmark className="mt-3 text-[44px] text-[#e2cbff] sm:text-[52px]" />
+              <h1 className="mt-3 font-serif text-2xl font-medium leading-[1.1] text-white/80">
+                <WaveText trechos={[{ texto: SITE_TAGLINE.replace(/ mundo$/, "") }, { texto: "mundo", className: "italic text-[#b79bff]" }]} />
+              </h1>
+            </div>
 
-            <div className="relative mt-7 rounded-[28px] bg-[#120a24]/80 p-6 ring-1 ring-white/12 backdrop-blur-2xl shadow-[0_40px_90px_-40px_rgb(0_0_0/0.9)] sm:p-7">
+            <div className="relative mt-8 rounded-[28px] bg-white/[0.03] p-6 ring-1 ring-white/10 backdrop-blur-xl sm:p-7">
               {/* Abas Entrar / Criar conta */}
               <div role="tablist" className="mb-6 grid grid-cols-2 rounded-full bg-white/[0.06] p-1 ring-1 ring-white/10">
                 {(["entrar", "criar"] as const).map((m) => (

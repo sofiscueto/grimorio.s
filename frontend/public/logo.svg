@@ -1,0 +1,89 @@
+<!--
+  Logo do Grimório: estrela de quatro pontas dentro de um anel de constelação, em linhas finas.
+  viewBox 512×512, centro (256, 256), fundo transparente.
+
+  Camadas, de baixo para cima:
+    1. filtro "glow"        brilho suave que acompanha os traços
+    2. anel de constelação  quatro arcos, com espaço para as estrelinhas cardeais
+    3. nós diagonais        quatro bolinhas nas diagonais do anel
+    4. estrela central      contorno externo, contorno do meio e estrela vazada no centro
+    5. filigrana dourada    as "nervuras" de cada ponta
+    6. pontos de luz        estrelinhas cardeais no anel e brilhos nos espaços internos
+
+  Para ajustar o brilho: mude stdDeviation do feGaussianBlur (0 = sem brilho, 6 = padrão, 12 = forte).
+  Para mudar as cores: os <stop> dos degradês "roxo" e "ouro".
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- 1. degradês: roxo protagonista, dourado nos detalhes -->
+    <linearGradient id="roxo" x1="76" y1="436" x2="436" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="0.55" stop-color="#a979f0"/>
+      <stop offset="1" stop-color="#e2cbff"/>
+    </linearGradient>
+    <linearGradient id="ouro" x1="160" y1="160" x2="352" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f5d08a"/>
+    </linearGradient>
+
+    <!-- brilho: borra uma cópia dos traços e põe o traço nítido por cima -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="borrado"/>
+      <feMerge>
+        <feMergeNode in="borrado"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#glow)">
+    <!-- 2. anel de constelação (raio 196), aberto nos pontos cardeais -->
+    <g stroke="url(#roxo)" stroke-width="5" opacity="0.85">
+      <path d="M283.3 61.9 A196 196 0 0 1 450.1 228.7"/>
+      <path d="M450.1 283.3 A196 196 0 0 1 283.3 450.1"/>
+      <path d="M228.7 450.1 A196 196 0 0 1 61.9 283.3"/>
+      <path d="M61.9 228.7 A196 196 0 0 1 228.7 61.9"/>
+    </g>
+
+    <!-- 3. nós nas diagonais do anel -->
+    <g fill="#e2cbff">
+      <circle cx="394.6" cy="117.4" r="6"/>
+      <circle cx="394.6" cy="394.6" r="6"/>
+      <circle cx="117.4" cy="394.6" r="6"/>
+      <circle cx="117.4" cy="117.4" r="6"/>
+    </g>
+
+    <!-- 4. estrela central: contorno externo (pontas a 172), do meio (138) e estrela vazada (74) -->
+    <path d="M256 84 Q286 226 428 256 Q286 286 256 428 Q226 286 84 256 Q226 226 256 84Z" stroke="url(#roxo)" stroke-width="9"/>
+    <path d="M256 118 Q296 216 394 256 Q296 296 256 394 Q216 296 118 256 Q216 216 256 118Z" stroke="url(#roxo)" stroke-width="4" opacity="0.7"/>
+    <path d="M256 182 Q280 232 330 256 Q280 280 256 330 Q232 280 182 256 Q232 232 256 182Z" stroke="url(#ouro)" stroke-width="5"/>
+
+    <!-- 5. filigrana dourada: nervura de cada ponta, da estrela vazada até o contorno do meio -->
+    <g stroke="url(#ouro)" stroke-width="3" opacity="0.9">
+      <path d="M256 182 V128"/>
+      <path d="M330 256 H384"/>
+      <path d="M256 330 V384"/>
+      <path d="M182 256 H128"/>
+    </g>
+
+    <!-- 6a. estrelinhas cardeais no anel -->
+    <g fill="#f4ecff">
+      <path d="M256 45 Q258.4 57.6 271 60 Q258.4 62.4 256 75 Q253.6 62.4 241 60 Q253.6 57.6 256 45Z"/>
+      <path d="M452 241 Q454.4 253.6 467 256 Q454.4 258.4 452 271 Q449.6 258.4 437 256 Q449.6 253.6 452 241Z"/>
+      <path d="M256 437 Q258.4 449.6 271 452 Q258.4 454.4 256 467 Q253.6 454.4 241 452 Q253.6 449.6 256 437Z"/>
+      <path d="M60 241 Q62.4 253.6 75 256 Q62.4 258.4 60 271 Q57.6 258.4 45 256 Q57.6 253.6 60 241Z"/>
+    </g>
+
+    <!-- 6b. brilhos internos: dourados em cima à esquerda e embaixo à direita, lilases nos outros cantos -->
+    <g fill="url(#ouro)">
+      <path d="M166 165 Q168.1 175.9 179 178 Q168.1 180.1 166 191 Q163.9 180.1 153 178 Q163.9 175.9 166 165Z"/>
+      <path d="M194 139 Q195.1 144.9 201 146 Q195.1 147.1 194 153 Q192.9 147.1 187 146 Q192.9 144.9 194 139Z"/>
+      <path d="M346 321 Q348.1 331.9 359 334 Q348.1 336.1 346 347 Q343.9 336.1 333 334 Q343.9 331.9 346 321Z"/>
+      <path d="M318 359 Q319.1 364.9 325 366 Q319.1 367.1 318 373 Q316.9 367.1 311 366 Q316.9 364.9 318 359Z"/>
+    </g>
+    <g fill="#c4b3ff">
+      <path d="M348 162 Q349.3 168.7 356 170 Q349.3 171.3 348 178 Q346.7 171.3 340 170 Q346.7 168.7 348 162Z"/>
+      <path d="M164 336 Q165.3 342.7 172 344 Q165.3 345.3 164 352 Q162.7 345.3 156 344 Q162.7 342.7 164 336Z"/>
+    </g>
+  </g>
+</svg>

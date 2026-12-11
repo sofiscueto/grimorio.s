@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BookmarkPlus, Check, Copy, Loader2, Sparkles, Square } from "lucide-react";
 import type { Person } from "@/types";
 import { askClaude } from "@/lib/api";
+import { LUNA_DISPONIVEL, LUNA_NOME } from "@/lib/luna";
 import { errorText, useFeedback } from "./Feedback";
 import SectionHeading from "./SectionHeading";
 
@@ -101,7 +102,7 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
           <Image src="/images/ilustracoes/bola-de-cristal.webp" alt="" fill sizes="176px" className="object-cover" />
         </div>
         <SectionHeading
-          eyebrow="Pergunte ao Claude"
+          eyebrow={LUNA_DISPONIVEL ? `Pergunte à ${LUNA_NOME}` : `Pergunte à ${LUNA_NOME} · em breve`}
           title={
             <>
               O que os astros <span className="text-gradient">dizem?</span>
@@ -110,7 +111,15 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
           subtitle="Escolha quem entra na conversa, faça sua pergunta e receba uma leitura carinhosa baseada nos mapas."
         />
 
-        <div className="relative rounded-[28px] bg-glass p-5 sm:p-8 ring-1 ring-glass-line backdrop-blur-xl shadow-[0_40px_90px_-50px_rgb(90_59_194/0.7)]">
+        {!LUNA_DISPONIVEL && (
+          <p className="mb-4 text-center text-sm font-semibold text-mute">A {LUNA_NOME} ainda está aprendendo a ler os mapas. Logo ela responde por aqui.</p>
+        )}
+        {/* indisponível: apagado e sem resposta a cliques nem ao teclado (inert) */}
+        <div
+          inert={!LUNA_DISPONIVEL}
+          aria-disabled={!LUNA_DISPONIVEL || undefined}
+          className={`relative rounded-[28px] bg-glass p-5 sm:p-8 ring-1 ring-glass-line backdrop-blur-xl shadow-[0_40px_90px_-50px_rgb(90_59_194/0.7)] ${LUNA_DISPONIVEL ? "" : "select-none opacity-40 grayscale-[60%]"}`}
+        >
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] bg-[radial-gradient(ellipse_at_top_right,rgb(212_69_42/0.10),transparent_55%)]" />
 
           <div className="relative">

@@ -21,6 +21,13 @@
   --agua: #2373b8;
   --glass: rgb(255 255 255 / 0.72);
   --glass-line: rgb(255 255 255 / 0.9);
+  /* cores do logo (GrimoireMark): no claro, tons mais fortes para aparecer no fundo lilás */
+  --mark-a: #6d3fe0;
+  --mark-b: #8b5cf6;
+  --mark-c: #a979f0;
+  --mark-ouro-a: #d9a441;
+  --mark-ouro-b: #c18a2c;
+  --mark-luz: #7c4ddf;
 }
 
 .dark {
@@ -40,6 +47,12 @@
   --agua: #72b8ff;
   --glass: rgb(26 16 44 / 0.6);
   --glass-line: rgb(255 255 255 / 0.07);
+  --mark-a: #8b5cf6;
+  --mark-b: #a979f0;
+  --mark-c: #e2cbff;
+  --mark-ouro-a: #fde68a;
+  --mark-ouro-b: #f5d08a;
+  --mark-luz: #f4ecff;
 }
 
 @theme inline {
@@ -78,6 +91,8 @@
   --animate-float-slow: float 16s ease-in-out infinite;
   --animate-spin-slower: spin 140s linear infinite;
   --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-sparkle: sparkle 3.5s ease-in-out infinite;
 
   @keyframes float {
     0%,
@@ -89,6 +104,36 @@
     }
     66% {
       transform: translate(-30px, 60px) scale(0.95);
+    }
+  }
+
+  /* estrelinhas do Starfield: passeiam devagar num laço pequeno */
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(14px, -20px);
+    }
+    50% {
+      transform: translate(-6px, -34px);
+    }
+    75% {
+      transform: translate(-16px, -12px);
+    }
+  }
+
+  /* e piscam girando um pouco */
+  @keyframes sparkle {
+    0%,
+    100% {
+      opacity: 0.15;
+      transform: scale(0.55) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1) rotate(45deg);
     }
   }
 
@@ -170,26 +215,66 @@ body {
 }
 
 /* Ramo do símbolo do Grimório balançando (GrimoireMark animated) */
-@keyframes grimoire-vine {
+/* Estrela do logo: cintila devagar, crescendo e girando um pouquinho */
+@keyframes grimoire-star {
   0%,
   100% {
-    transform: rotate(0deg);
+    transform: scale(1) rotate(0deg);
   }
   50% {
-    transform: rotate(-5deg);
+    transform: scale(0.92) rotate(8deg);
   }
 }
-.grimoire-vine {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: grimoire-vine 4.5s ease-in-out infinite;
+.grimoire-star {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: grimoire-star 4.5s ease-in-out infinite;
+}
+
+/* Reveal: blocos que surgem ao entrar na tela e somem ao sair (descendo ou subindo) */
+.reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal[data-estado="abaixo"] {
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+}
+.reveal[data-estado="acima"] {
+  opacity: 0;
+  transform: translateY(-36px) scale(0.98);
+}
+.reveal[data-estado="visivel"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Anel do logo dando voltas inteiras em torno da estrela (login) */
+@keyframes grimoire-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.grimoire-spin {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: grimoire-spin 30s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .grimoire-vine {
+  .grimoire-spin {
+    animation: none;
+  }
+  .reveal[data-estado] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .grimoire-star {
     animation: none;
   }
 }

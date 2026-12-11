@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Simbolo, { SOBRA_PERSONAGEM, temPersonagem } from "@/components/testes/Simbolo";
+import TesteEmBreve from "@/components/testes/TesteEmBreve";
 import GuiaPagina, { Bloco, Lado, Lista, NaTurma } from "@/components/guia/GuiaPagina";
 import { GUIA_TESTES } from "@/lib/guia/testes";
 import { turmaDoGuia } from "@/lib/guia/turma";
 import { genderizeAmbos } from "@/lib/semideuses";
-import { TESTES, categoriaDe, isTesteId, polosDoResultado, resultadosDe, type TesteResult } from "@/lib/testes";
+import { INDISPONIVEIS, TESTES, categoriaDe, isTesteId, polosDoResultado, resultadosDe, type TesteResult } from "@/lib/testes";
 
 interface Props {
   params: Promise<{ id: string; resultado: string }>;
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ResultadoPage({ params }: Props) {
   const { id, resultado } = await params;
   if (!isTesteId(id)) notFound();
+  if (INDISPONIVEIS.has(id)) return <TesteEmBreve titulo={TESTES[id].titulo} />;
   const def = TESTES[id];
   const lista = resultadosDe(def);
   const c = lista.find((r) => r.key === resultado);

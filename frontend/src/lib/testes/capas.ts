@@ -6,6 +6,28 @@ import type { TesteId } from "./comum";
  * Capa de cada teste (public/images/testes): aparece no cartão do catálogo e no topo da página do teste.
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
+/**
+ * Testes ainda não prontos (sem imagens nos resultados, sem capa ou com nomes a revisar): aparecem
+ * apagados com "Em breve" no catálogo e no menu, e a página deles não abre. Quando um ficar pronto, tire daqui.
+ */
+export const INDISPONIVEIS = new Set<TesteId>([
+  "tvd", "originals", "bridgerton", "disney",
+  "scream", "barbie", "mitologia", "nordica",
+  "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados",
+  "futebol", "basquete",
+]);
+
+/** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */
+export const MISTICOS_INDISPONIVEIS = new Set<string>(["arcano", "numerologia", "chines", "horas"]);
+
+/** Endereço de um teste ou cálculo místico indisponível (/testes/<id>, /mistico/<id> ou uma página dentro deles)? */
+export function hrefIndisponivel(href: string): boolean {
+  const t = href.match(/^\/testes\/([^/?#]+)/);
+  if (t) return INDISPONIVEIS.has(t[1] as TesteId);
+  const m = href.match(/^\/mistico\/([^/?#]+)/);
+  return !!m && MISTICOS_INDISPONIVEIS.has(m[1]);
+}
+
 export type Capa = { desktop: string; mobile?: string } | { desktop?: string; mobile: string };
 
 export const CAPAS: Partial<Record<TesteId, Capa>> = {

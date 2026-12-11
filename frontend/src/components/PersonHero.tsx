@@ -1,5 +1,6 @@
 "use client";
 
+import { LUNA_DISPONIVEL } from "@/lib/luna";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, MessageCircleHeart, PencilLine, Plus } from "lucide-react";
@@ -71,7 +72,7 @@ export default function PersonHero({ people, current, onSelect, onAdd, onEdit, o
                 Explorar o mapa
                 <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               </a>
-              {current && (
+              {current && LUNA_DISPONIVEL && (
                 <button
                   type="button"
                   onClick={onAsk}

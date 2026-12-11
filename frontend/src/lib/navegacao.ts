@@ -5,7 +5,7 @@
  * A capa dos testes vem de CAPAS (lib/testes/capas.ts); aqui só vai imagem do que não é teste.
  */
 
-import { CAPAS } from "./testes/capas";
+import { CAPAS, hrefIndisponivel } from "./testes/capas";
 import type { TesteId } from "./testes/comum";
 
 export interface ItemMundo {
@@ -16,6 +16,8 @@ export interface ItemMundo {
   cor: string;
   /** Capa; nos testes vem de CAPAS. Sem ela o menu mostra a cor do mundo. */
   imagem?: string;
+  /** Teste ainda não pronto: aparece apagado, com "Em breve", sem link. */
+  indisponivel?: boolean;
 }
 
 const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
@@ -96,16 +98,25 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
   },
 ];
 
-/** Os grupos do menu, com a capa de cada teste tirada de CAPAS. */
-export const MUNDOS_NAV = GRUPOS.map((g) => ({
+/** Todos os grupos, com a capa de cada teste tirada de CAPAS (inclui os "Em breve"). */
+const COMPLETO = GRUPOS.map((g) => ({
   ...g,
   itens: g.itens.map((m) => {
     const capa = m.href.startsWith("/testes/") ? CAPAS[m.href.slice("/testes/".length) as TesteId] : undefined;
-    return { ...m, imagem: m.imagem ?? capa?.desktop ?? capa?.mobile };
+    return { ...m, imagem: m.imagem ?? capa?.desktop ?? capa?.mobile, indisponivel: hrefIndisponivel(m.href) };
   }),
 }));
 
-export const TODOS_MUNDOS: ItemMundo[] = MUNDOS_NAV.flatMap((g) => g.itens);
+/**
+ * O que o menu mostra: só o que já está pronto, em ordem alfabética (nenhum universo vem na frente dos outros).
+ * Os "Em breve" continuam no catálogo da página inicial; grupos sem nada pronto somem.
+ */
+export const MUNDOS_NAV = COMPLETO.map((g) => ({
+  ...g,
+  itens: g.itens.filter((m) => !m.indisponivel).sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR")),
+})).filter((g) => g.itens.length > 0);
+
+export const TODOS_MUNDOS: ItemMundo[] = COMPLETO.flatMap((g) => g.itens);
 
 export interface SecaoGuia {
   titulo: string;
@@ -113,50 +124,33 @@ export interface SecaoGuia {
   links: { texto: string; href: string }[];
 }
 
+/** Guia no menu: o que cada resultado quer dizer, em seções por tipo (nenhum universo tem seção própria). */
 export const GUIA_NAV: SecaoGuia[] = [
   {
-    titulo: "Astros",
-    cor: "#a68cff",
+    titulo: "Universos",
+    cor: "#b79bff",
+    links: [
+      { texto: "Casas de Hogwarts", href: "/hogwarts/casas" },
+      { texto: "Deuses do Olimpo", href: "/meio-sangue/deuses" },
+      { texto: "Distritos de Panem", href: "/guia#vorazes" },
+      { texto: "Facções de Divergente", href: "/guia#divergente" },
+      { texto: "Patronos", href: "/hogwarts/patronos" },
+      { texto: "Varinhas", href: "/hogwarts/varinhas" },
+    ],
+  },
+  {
+    titulo: "Personalidade",
+    cor: "#b79bff",
     links: [
       { texto: "Os 12 signos", href: "/astros/signos" },
       { texto: "Posições do mapa", href: "/astros/posicoes" },
-      { texto: "Lilith", href: "/astros/posicoes/lilith" },
-      { texto: "Meio do Céu", href: "/astros/posicoes/mc" },
-    ],
-  },
-  {
-    titulo: "Hogwarts",
-    cor: "#d9b24a",
-    links: [
-      { texto: "As quatro casas", href: "/hogwarts/casas" },
-      { texto: "Madeiras e núcleos", href: "/hogwarts/varinhas" },
-      { texto: "Patronos", href: "/hogwarts/patronos" },
-    ],
-  },
-  {
-    titulo: "Meio-Sangue",
-    cor: "#e0ab4a",
-    links: [{ texto: "Os deuses", href: "/meio-sangue/deuses" }],
-  },
-  {
-    titulo: "Testes",
-    cor: "#e879b9",
-    links: [
       { texto: "Os 16 tipos do MBTI", href: "/guia#mbti" },
-      { texto: "Distritos de Panem", href: "/guia#vorazes" },
-      { texto: "Facções de Divergente", href: "/guia#divergente" },
-      { texto: "Todos os resultados", href: "/guia#testes" },
     ],
   },
   {
     titulo: "Místico",
-    cor: "#9a6cf0",
-    links: [
-      { texto: "Os 22 Arcanos Maiores", href: "/guia#tarot" },
-      { texto: "Os números da numerologia", href: "/mistico/numerologia#significados" },
-      { texto: "Os 12 animais chineses", href: "/mistico/chines#significados" },
-      { texto: "Horas e datas iguais", href: "/mistico/horas#significados" },
-    ],
+    cor: "#b79bff",
+    links: [{ texto: "Os 22 Arcanos do Tarot", href: "/guia#tarot" }],
   },
 ];
 

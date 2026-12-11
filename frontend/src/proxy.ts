@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { FLASH_COOKIE, SESSION_COOKIE, safeReturnPath } from "@/lib/constants";
+import { BACKEND_URL, FLASH_COOKIE, SESSION_COOKIE, safeReturnPath } from "@/lib/constants";
 
 const EXPIRED_NOTICE = { tone: "info", title: "Sua sessão expirou", message: "Entre de novo para continuar de onde parou." };
 
@@ -25,7 +25,7 @@ function looksValid(token: string | undefined): boolean {
  * O login é pedido só para usar o caderno (cada página decide o que mostrar, ver lib/session.ts).
  * Aqui só cuidamos da tela de entrar e de apagar cookies vencidos.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const valid = looksValid(token);
   const { pathname, searchParams } = request.nextUrl;
@@ -41,8 +41,17 @@ export function proxy(request: NextRequest) {
       response.cookies.set(FLASH_COOKIE, JSON.stringify(EXPIRED_NOTICE), { path: "/", maxAge: 60, sameSite: "lax" });
       return response;
     }
-    // Já tem sessão: segue para onde ia
-    if (valid) return NextResponse.redirect(new URL(safeReturnPath(searchParams.get("voltar")) ?? "/", request.url));
+    // Já tem sessão: segue para onde ia. Antes confere no backend, porque um token dentro da validade
+    // pode ter sido recusado (ex.: JWT_SECRET trocado). Sem essa conferência, a home mostrava "Entrar"
+    // e esta tela devolvia para a home, num vai e volta sem fim.
+    if (valid) {
+      const res = await fetch(`${BACKEND_URL}/auth/me`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }).catch(() => null);
+      if (res?.ok) return NextResponse.redirect(new URL(safeReturnPath(searchParams.get("voltar")) ?? "/", request.url));
+      // recusado: apaga o cookie e mostra a tela de entrar (backend fora do ar: só mostra a tela)
+      const response = NextResponse.next();
+      if (res && (res.status === 401 || res.status === 403)) response.cookies.delete(SESSION_COOKIE);
+      return response;
+    }
   }
 
   const response = NextResponse.next();

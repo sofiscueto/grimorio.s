@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Person } from "@/types";
 import { MISTICOS_LISTA } from "@/lib/mistico";
+import { MISTICOS_INDISPONIVEIS } from "@/lib/testes/capas";
 import { dataDeNascimento, horaDeNascimento } from "@/lib/mistico/data";
 import { destaquesDoNascimento } from "@/lib/mistico/horas";
 import { SectionTitle } from "../Ornament";
@@ -12,7 +13,10 @@ export default function PerfilMistico({ person }: { person: Person }) {
   const data = dataDeNascimento(person.birth_info);
   const hora = horaDeNascimento(person.birth_info);
   const temDestaque = !!data && destaquesDoNascimento(data, hora).length > 0;
-  const itens = MISTICOS_LISTA.filter((m) => m.id !== "horas" || temDestaque);
+  // só os cálculos prontos; com todos em "Em breve" a seção some
+  const prontos = MISTICOS_LISTA.filter((m) => !MISTICOS_INDISPONIVEIS.has(m.id));
+  if (prontos.length === 0) return null;
+  const itens = prontos.filter((m) => m.id !== "horas" || temDestaque);
 
   return (
     <section id="mistico" className="relative px-5 pb-16 md:px-8">

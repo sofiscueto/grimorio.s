@@ -6,7 +6,7 @@
 import type { QuizKind } from "@/types";
 import { MUNDO_BY_KEY } from "./mundos";
 import { MISTICOS_LISTA } from "./mistico";
-import { CAPAS, TESTES_LISTA, type Grupo } from "./testes";
+import { CAPAS, INDISPONIVEIS, MISTICOS_INDISPONIVEIS, TESTES_LISTA, type Grupo } from "./testes";
 
 export interface ItemCatalogo {
   key: string;
@@ -23,6 +23,8 @@ export interface ItemCatalogo {
   quiz?: QuizKind;
   /** Texto do rodapé do cartão, quando não é "Fazer o teste" nem "Entrar em…". */
   acao?: string;
+  /** Ainda não pronto (INDISPONIVEIS): cartão apagado, com "Em breve", sem link. */
+  indisponivel?: boolean;
 }
 
 const mundo = (key: "astros" | "hogwarts" | "meio", grupo: Grupo, emoji: string, quiz?: QuizKind): ItemCatalogo => {
@@ -30,7 +32,7 @@ const mundo = (key: "astros" | "hogwarts" | "meio", grupo: Grupo, emoji: string,
   return { key, href: m.href, titulo: m.nome, pergunta: m.titulo, descricao: m.descricao, emoji, cor: m.accent, grupo, imagem: m.bg.desktop, quiz };
 };
 
-export const CATALOGO: ItemCatalogo[] = [
+const TODOS: ItemCatalogo[] = [
   mundo("hogwarts", "universo", "🏰", "hogwarts"),
   mundo("meio", "universo", "⚡", "semideus"),
   mundo("astros", "personalidade", "🌙"),
@@ -45,6 +47,7 @@ export const CATALOGO: ItemCatalogo[] = [
     grupo: t.grupo,
     imagem: CAPAS[t.id]?.desktop ?? CAPAS[t.id]?.mobile,
     quiz: t.id,
+    indisponivel: INDISPONIVEIS.has(t.id),
   })),
   ...MISTICOS_LISTA.map((m) => ({
     key: m.id,
@@ -56,6 +59,7 @@ export const CATALOGO: ItemCatalogo[] = [
     cor: m.cor,
     grupo: "mistico" as Grupo,
     acao: m.acao,
+    indisponivel: MISTICOS_INDISPONIVEIS.has(m.id),
   })),
 ];
 
@@ -67,3 +71,11 @@ export const GRUPOS: { key: Grupo; titulo: string; subtitulo: string }[] = [
   { key: "estetica", titulo: "Estética", subtitulo: "O estilo, as cores e o clima que combinam com você." },
   { key: "mistico", titulo: "Místico", subtitulo: "Tarot, numerologia, horóscopo chinês e horas iguais: o que a sua data de nascimento (e o seu jeito) diz." },
 ];
+
+/**
+ * Em cada grupo, ordem alfabética: nenhum universo vem na frente dos outros (Hogwarts e Meio-Sangue
+ * entram no meio, como qualquer teste). Os "Em breve" vão para o fim.
+ */
+export const CATALOGO: ItemCatalogo[] = [...TODOS].sort(
+  (a, b) => Number(!!a.indisponivel) - Number(!!b.indisponivel) || a.titulo.localeCompare(b.titulo, "pt-BR")
+);

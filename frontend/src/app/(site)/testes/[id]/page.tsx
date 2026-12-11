@@ -3,11 +3,12 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import TesteApp from "@/components/testes/TesteApp";
 import TesteConvite from "@/components/testes/TesteConvite";
+import TesteEmBreve from "@/components/testes/TesteEmBreve";
 import OfflineNotice from "@/components/OfflineNotice";
 import { CURRENT_COOKIE } from "@/lib/constants";
 import { readSession } from "@/lib/session";
 import { getPeople, getQuizResults } from "@/lib/serverApi";
-import { TESTES, isTesteId, type TesteResult } from "@/lib/testes";
+import { INDISPONIVEIS, TESTES, isTesteId, type TesteResult } from "@/lib/testes";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TestePage({ params }: Props) {
   const { id } = await params;
   if (!isTesteId(id)) notFound();
+  if (INDISPONIVEIS.has(id)) return <TesteEmBreve titulo={TESTES[id].titulo} />;
 
   const session = await readSession();
   if (session === "offline") return <OfflineNotice />;

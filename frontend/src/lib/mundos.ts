@@ -30,14 +30,14 @@ export const MUNDOS: Mundo[] = [
     nome: "Astros",
     eyebrow: "Mapa astral",
     titulo: "O céu de cada um",
-    descricao: "O mapa astral de cada pessoa da turma, com a roda do mapa, o Big Three, o equilíbrio dos elementos e perguntas ao Claude sobre os mapas.",
+    descricao: "O mapa astral de cada pessoa da turma, com a roda do mapa, o Big Three, o equilíbrio dos elementos e, em breve, perguntas à Luna sobre os mapas.",
     accent: "#a68cff",
     fonte: "font-serif",
     bg: { desktop: "/images/astros-bg.webp", mobile: "/images/astros-bg-mobile.webp" },
     destaques: [
       { icone: Moon, titulo: "Big Three", texto: "Sol, Lua e Ascendente de cada pessoa, lado a lado." },
       { icone: Flame, titulo: "Elementos", texto: "Quanto de fogo, terra, ar e água tem em cada mapa." },
-      { icone: Sparkles, titulo: "Pergunte ao Claude", texto: "\"A gente combina?\" e outras perguntas sobre os mapas." },
+      { icone: Sparkles, titulo: "Pergunte à Luna", texto: "Em breve: \"a gente combina?\" e outras perguntas sobre os mapas." },
     ],
   },
   {
