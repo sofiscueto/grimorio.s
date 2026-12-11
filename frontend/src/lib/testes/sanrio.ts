@@ -1,19 +1,21 @@
 /**
  * Teste "Qual personagem da Sanrio você seria?". Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa conhecer os personagens): 16 perguntas × 4 opções.
- * São 8 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * Perguntas originais sobre o jeito de ser (não precisa conhecer os personagens): 24 perguntas × 4 opções.
+ * São 12 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const KIT = "kitty", MEL = "melody", KUR = "kuromi", CIN = "cinnamoroll", POM = "pompompurin", KER = "keroppi", POC = "pochacco", BAD = "badtz";
+const GUD = "gudetama", CHO = "chococat", LAL = "lala", KIK = "kiki";
+const TODOS = [KIT, MEL, KUR, CIN, POM, KER, POC, BAD, GUD, CHO, LAL, KIK];
 
-/** Ilustrações já salvas em public/images/testes/sanrio/<key>.webp (desenhos próprios, não os oficiais). Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([KIT, MEL, KUR, CIN, POM, KER, POC, BAD]);
+/** Medalhões em public/images/testes/sanrio/<key>.webp. Ao salvar um novo, acrescente aqui. */
+const IMAGENS = new Set<string>(TODOS);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/sanrio/${key}.webp` : undefined);
 /** Recortes dos personagens (sem fundo) em public/images/testes/sanrio/personagens/<key>.webp. */
-const PERSONAGENS = new Set<string>([KIT, MEL, KUR, CIN, POM, KER, POC, BAD]);
+const PERSONAGENS = new Set<string>(TODOS);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/sanrio/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
@@ -103,23 +105,63 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
     color: "#2a2a3a",
     description: "Você é travess{a}, sarcástic{a} e tem um jeito meio marrento que todo mundo adora. Sonha grande, quer ser o chefe de tudo e, por trás da cara fechada, é um amor de pessoa.",
   },
+  {
+    key: GUD,
+    imagem: imagem(GUD),
+    personagem: personagem(GUD),
+    name: "Gudetama",
+    sub: "Preguiçoso, sincero e sem pressa de nada",
+    emoji: "",
+    color: "#f2a93b",
+    description: "Você é a preguiça em pessoa, e não tem vergonha disso. Fala o que pensa sem rodeios, não liga para a pressa do mundo e acha que quase tudo pode esperar. No fundo, é sincer{a} como ninguém e diverte todo mundo sem nem tentar.",
+  },
+  {
+    key: CHO,
+    imagem: imagem(CHO),
+    personagem: personagem(CHO),
+    name: "Chococat",
+    sub: "Esperto, observador e sempre bem informado",
+    emoji: "",
+    color: "#6b4f3a",
+    description: "Você é inteligência e curiosidade: fica sabendo de tudo antes de todo mundo, adora aprender e tem resposta para quase qualquer pergunta. Às vezes se perde nas próprias ideias, mas está sempre pront{a} para ajudar com o que sabe.",
+  },
+  {
+    key: LAL,
+    imagem: imagem(LAL),
+    personagem: personagem(LAL),
+    name: "Lala",
+    sub: "Sonhadora, delicada e cheia de arte",
+    emoji: "",
+    color: "#e58fc4",
+    description: "Você é sensibilidade e imaginação: desenha, escreve, enfeita tudo e faz pedidos para as estrelas. Sente tudo com intensidade, se emociona fácil e enxerga beleza onde ninguém mais vê.",
+  },
+  {
+    key: KIK,
+    imagem: imagem(KIK),
+    personagem: personagem(KIK),
+    name: "Kiki",
+    sub: "Curioso, inventivo e de olho nas estrelas",
+    emoji: "",
+    color: "#6f9be0",
+    description: "Você é curiosidade e invenção: quer entender como tudo funciona, tem ideias o tempo todo e sonha em ir cada vez mais longe. Espontâne{a} e um pouco impulsiv{a}, transforma qualquer dúvida numa aventura.",
+  },
 ];
 
 export const SANRIO_PERGUNTAS: Pergunta[] = [
   q("tarde", "Uma tarde livre. O que você faz?", [
     ["kitty", "Chamo amigos para casa e preparo um lanche para todo mundo."],
-    ["pompompurin", "Durmo. Depois como. Depois durmo de novo."],
+    ["gudetama", "Nada. Fico deitad{a} olhando para o teto, e está ótimo."],
     ["melody", "Ajudo alguém da família com alguma coisa e depois tomo um chá."],
     ["cinnamoroll", "Fico olhando pela janela, imaginando coisas."],
   ]),
   q("amizade", "Que tipo de amig{a} você é?", [
-    ["melody", "Quem sempre é educad{a}, mesmo quando está chatead{a}."],
+    ["chococat", "Quem fica sabendo de tudo primeiro e te conta."],
     ["badtz", "Ranzinza, mas apareço quando importa."],
     ["kuromi", "Implicante por fora, fiel por dentro."],
     ["pochacco", "Quem chama para fazer alguma coisa toda hora."],
   ]),
   q("roupa", "Como você se veste num dia comum?", [
-    ["melody", "Com algo delicado, sempre arrumadinh{a}."],
+    ["lala", "Com tons pastel e algum detalhe de estrela."],
     ["keroppi", "Com roupa confortável para sair andando por aí."],
     ["kuromi", "De preto, mas com um detalhe fofo escondido."],
     ["pompompurin", "Com a primeira coisa que achei. Confortável é o que importa."],
@@ -128,22 +170,22 @@ export const SANRIO_PERGUNTAS: Pergunta[] = [
     ["keroppi", "Você deixa tudo mais divertido."],
     ["cinnamoroll", "Você é tão gentil que nem parece real."],
     ["pochacco", "Você tem uma energia contagiante."],
-    ["kuromi", "Você tem personalidade."],
+    ["kiki", "Você tem as ideias mais criativas."],
   ]),
   q("grupo", "No seu grupo de amigos, você é quem…", [
     ["kuromi", "Implica com todo mundo, mas não deixa ninguém de fora."],
-    ["pochacco", "Topa qualquer programa, a qualquer hora."],
+    ["chococat", "Sabe responder qualquer pergunta."],
     ["cinnamoroll", "Fala pouco, mas todo mundo adora ter por perto."],
     ["keroppi", "Puxa o grupo para as aventuras."],
   ]),
   q("talento", "Qual é o seu talento?", [
     ["cinnamoroll", "Acalmar qualquer pessoa só de estar perto."],
     ["melody", "Dar bons conselhos, de um jeito doce."],
-    ["pompompurin", "Achar o lugar mais confortável de qualquer ambiente."],
+    ["lala", "Transformar qualquer coisa em arte."],
     ["kitty", "Fazer amizade com todo mundo."],
   ]),
   q("defeito", "Qual é o seu defeito?", [
-    ["cinnamoroll", "Sou tímid{a} demais."],
+    ["gudetama", "Desanimo antes mesmo de começar."],
     ["badtz", "Sou do contra e reclamo de tudo."],
     ["pompompurin", "Sou preguiços{a} demais."],
     ["pochacco", "Sou desastrad{a} e não paro quiet{a}."],
@@ -151,47 +193,47 @@ export const SANRIO_PERGUNTAS: Pergunta[] = [
   q("frase", "Qual destas frases é sua?", [
     ["badtz", "Não pedi a opinião de ninguém."],
     ["keroppi", "Bora ver o que tem ali?"],
-    ["kitty", "Mais gente, mais alegria."],
+    ["kiki", "Tive uma ideia!"],
     ["pompompurin", "Pode ser amanhã?"],
   ]),
   q("comida", "Qual comida tem a sua cara?", [
     ["pompompurin", "Uma sobremesa cremosa, comida bem devagar."],
     ["kitty", "Uma torta feita em casa, para dividir."],
-    ["keroppi", "Um lanche rápido no meio do passeio."],
+    ["gudetama", "Ovo. Simples e sem esforço."],
     ["badtz", "Qualquer coisa que os outros acham estranha."],
   ]),
   q("sonho", "Qual é o seu sonho?", [
     ["kuromi", "Ser [a líder|o líder|e líder] da minha própria turma."],
     ["kitty", "Ter amigos no mundo inteiro."],
-    ["cinnamoroll", "Uma vida tranquila, sem pressa nenhuma."],
+    ["lala", "Que o pedido que fiz para uma estrela se realize."],
     ["badtz", "Mandar em tudo, nem que seja por um dia."],
   ]),
   q("chuva", "Dia de chuva. O que você faz?", [
     ["keroppi", "Saio para pular nas poças."],
     ["melody", "Faço bolo com a minha mãe e ouço música calma."],
     ["pochacco", "Fico agitad{a} porque não posso sair."],
-    ["kitty", "Chamo os amigos para uma tarde de jogos em casa."],
+    ["chococat", "Leio sobre algum assunto aleatório até virar especialista."],
   ]),
   q("festa", "Numa festa, você está…", [
     ["pompompurin", "Na mesa de doces, há meia hora."],
-    ["kuromi", "Pregando uma peça em alguém."],
+    ["kiki", "Fazendo mil perguntas para alguém que acabei de conhecer."],
     ["keroppi", "Organizando uma brincadeira."],
     ["melody", "Ajudando a servir e conversando com os mais velhos."],
   ]),
   q("presente", "Qual presente você daria?", [
     ["pochacco", "Uma bola, ou algo para brincar junto."],
     ["kuromi", "Algo meio sombrio, mas fofo."],
-    ["badtz", "Uma piada embrulhada para presente."],
+    ["gudetama", "Um travesseiro. Todo mundo precisa de um."],
     ["melody", "Algo que eu fiz à mão, com um bilhete carinhoso."],
   ]),
   q("viagem", "Numa viagem, você…", [
-    ["pochacco", "Quer fazer todas as atividades de uma vez."],
+    ["kiki", "Quer ir até o lugar mais longe possível."],
     ["pompompurin", "Quer um hotel com cama boa e café da manhã."],
     ["badtz", "Reclama da viagem inteira, mas adora."],
     ["cinnamoroll", "Fica encantad{a} com o céu e as nuvens."],
   ]),
   q("raiva", "Quando você fica com raiva, você…", [
-    ["badtz", "Fico emburrad{a} e faço uma travessura."],
+    ["lala", "Choro um pouquinho e depois passa."],
     ["cinnamoroll", "Fico em silêncio e vou embora."],
     ["kitty", "Respiro fundo e tento conversar."],
     ["kuromi", "Escrevo o nome da pessoa no meu caderno."],
@@ -200,7 +242,55 @@ export const SANRIO_PERGUNTAS: Pergunta[] = [
     ["kitty", "Com muitos amigos e muita gente em volta."],
     ["pochacco", "Correndo, jogando, praticando esporte."],
     ["melody", "Em família, com tudo tranquilo e gostoso."],
-    ["keroppi", "Explorando um lugar novo perto de casa."],
+    ["chococat", "Numa livraria ou num museu, descobrindo coisas."],
+  ]),
+  q("manha", "Como é a sua manhã?", [
+    ["kitty", "Acordo cedo e já mando bom-dia para todo mundo."],
+    ["keroppi", "Pulo da cama pront{a} para sair."],
+    ["gudetama", "Desligo o despertador cinco vezes. Levantar para quê?"],
+    ["lala", "Fico um tempinho na cama lembrando do sonho que tive."],
+  ]),
+  q("celular", "O que mais tem no seu celular?", [
+    ["melody", "Fotos da família e mensagens carinhosas."],
+    ["pompompurin", "Vídeos de comida e um alarme de soneca."],
+    ["chococat", "Notícias, curiosidades e mil abas abertas."],
+    ["kiki", "Ideias anotadas que um dia vou colocar em prática."],
+  ]),
+  q("insonia", "Uma noite sem sono. O que você faz?", [
+    ["kuromi", "Escrevo no diário tudo o que me irritou no dia."],
+    ["cinnamoroll", "Faço um chocolate quente e fico olhando as nuvens passarem na frente da lua."],
+    ["gudetama", "Fico deitad{a} no escuro, sem vontade de nada."],
+    ["kiki", "Olho as estrelas e imagino como seria viajar até elas."],
+  ]),
+  q("escola", "Na escola, você era quem…", [
+    ["badtz", "Fazia piada na hora errada e ia parar na diretoria."],
+    ["pochacco", "Só pensava no recreio e na aula de educação física."],
+    ["chococat", "Sabia a resposta antes de o professor terminar a pergunta."],
+    ["lala", "Desenhava nas margens do caderno a aula inteira."],
+  ]),
+  q("problema", "Um amigo está com um problema. Você…", [
+    ["kitty", "Levo um docinho e fico do lado até melhorar."],
+    ["cinnamoroll", "Escuto em silêncio, com toda a paciência."],
+    ["gudetama", "Deito do lado e a gente fica desanimad{a} junto."],
+    ["chococat", "Pesquiso tudo sobre o assunto e trago uma solução."],
+  ]),
+  q("domingo", "Domingo à tarde, você está…", [
+    ["pompompurin", "No sofá, com um pudim e uma manta."],
+    ["badtz", "Bolando um plano para dominar a segunda-feira."],
+    ["lala", "Escrevendo um poema ou pintando alguma coisa."],
+    ["kiki", "Desmontando alguma coisa para entender como funciona."],
+  ]),
+  q("medo", "Qual é o seu maior medo?", [
+    ["kuromi", "Que descubram o quanto eu sou fof{a}."],
+    ["pochacco", "Ficar parad{a} sem nada para fazer."],
+    ["gudetama", "Ter que me esforçar."],
+    ["lala", "Ver as pessoas que eu amo tristes."],
+  ]),
+  q("misterio", "Aparece um mistério para resolver. Você…", [
+    ["melody", "Pergunto com educação até alguém contar."],
+    ["keroppi", "Chamo a turma e saímos investigando."],
+    ["chococat", "Já sei a resposta, só estava esperando alguém perguntar."],
+    ["kiki", "Invento uma teoria maluca e saio testando."],
   ]),
 ];
 
@@ -208,7 +298,7 @@ export const SANRIO: TesteDef = {
   id: "sanrio",
   titulo: "Sanrio",
   pergunta: "Qual personagem da Sanrio você seria?",
-  descricao: "Hello Kitty, My Melody, Kuromi, Cinnamoroll, Pompompurin, Keroppi, Pochacco ou Badtz-Maru: descubra qual tem o seu jeito.",
+  descricao: "Hello Kitty, Kuromi, Cinnamoroll, Gudetama, Chococat, Kiki, Lala e mais: descubra qual personagem da Sanrio tem o seu jeito.",
   emoji: "🎀",
   cor: "#f06292",
   formato: "categorias",

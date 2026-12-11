@@ -1606,6 +1606,30 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       diaADia: "Faz cara feia, solta um comentário sarcástico e é um amor de pessoa por trás disso tudo.",
       historia: "Badtz-Maru é um pinguim travesso e marrento que sonha em ser o chefe de tudo.",
     },
+    gudetama: {
+      fortes: ["Sinceridade", "Calma", "Humor sem esforço"],
+      desafios: ["Desânimo", "Preguiça de começar qualquer coisa"],
+      diaADia: "Adia o que dá para adiar, fala o que pensa sem filtro e acha graça em não ter pressa.",
+      historia: "Gudetama é uma gema de ovo preguiçosa que só quer ficar deitada e não ser incomodada.",
+    },
+    chococat: {
+      fortes: ["Inteligência", "Curiosidade", "Observação"],
+      desafios: ["Distração", "Se perder nas próprias ideias"],
+      diaADia: "Fica sabendo das novidades antes de todo mundo, pesquisa tudo e sempre tem uma resposta.",
+      historia: "Chococat é um gatinho preto de olhos grandes que usa os bigodes para captar as notícias primeiro.",
+    },
+    lala: {
+      fortes: ["Sensibilidade", "Criatividade", "Doçura"],
+      desafios: ["Se emocionar fácil", "Levar tudo muito a sério"],
+      diaADia: "Desenha, escreve poemas, enfeita tudo e faz pedidos para as estrelas.",
+      historia: "Lala é uma das Little Twin Stars, a irmã de cabelo rosa, sonhadora e cheia de arte.",
+    },
+    kiki: {
+      fortes: ["Curiosidade", "Criatividade", "Coragem"],
+      desafios: ["Impulsividade", "Começar mil coisas ao mesmo tempo"],
+      diaADia: "Desmonta coisas para ver como funcionam, inventa teorias e quer ir sempre mais longe.",
+      historia: "Kiki é um dos Little Twin Stars, o irmão de cabelo azul, curioso e inventivo.",
+    },
   },
   fnaf: {
     freddy: {
