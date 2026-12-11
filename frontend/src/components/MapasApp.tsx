@@ -1,5 +1,6 @@
 "use client";
 
+import { pessoaInicial } from "@/lib/pessoas";
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import type { Person, PersonInput, Reading } from "@/types";
@@ -7,6 +8,7 @@ import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import PersonHero from "./PersonHero";
 import AskClaude, { type AskResult } from "./AskClaude";
+import { LUNA_DISPONIVEL } from "@/lib/luna";
 import Positions from "./Positions";
 import Readings from "./Readings";
 import PersonEditor from "./PersonEditor";
@@ -25,7 +27,7 @@ interface Props {
 }
 
 export default function MapasApp({ initialPeople, initialReadings, initialCurrentId }: Props) {
-  const firstId = initialPeople.some((p) => p.id === initialCurrentId) ? initialCurrentId : (initialPeople[0]?.id ?? null);
+  const firstId = pessoaInicial(initialPeople, initialCurrentId);
   const [people, setPeople] = useState(initialPeople);
   const [readings, setReadings] = useState(initialReadings);
   const [currentId, setCurrentId] = useState<number | null>(firstId);
@@ -137,7 +139,8 @@ export default function MapasApp({ initialPeople, initialReadings, initialCurren
             onEdit={() => current && setEditor(current.id)}
             onAsk={askAboutCurrent}
           />
-          {people.length > 0 && (
+          {/* A Lunar vai ficar no botão do canto, em todas as páginas; aqui só volta quando estiver pronta */}
+          {LUNA_DISPONIVEL && people.length > 0 && (
             <AskClaude ref={askInput} people={people} selected={selected} onToggle={toggleSelected} onSave={saveReading} />
           )}
           <Positions person={current} />

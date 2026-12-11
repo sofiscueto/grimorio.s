@@ -1,5 +1,7 @@
 "use client";
 
+import AindaNaoFez from "../AindaNaoFez";
+import { ehAmigo, pessoaInicial } from "@/lib/pessoas";
 import { useState } from "react";
 import Image from "next/image";
 import HeroBackground from "../HeroBackground";
@@ -34,14 +36,13 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
   const [results, setResults] = useState<Record<number, HogwartsResult>>(() =>
     Object.fromEntries(initialResults.map((r) => [r.person_id, r.result]))
   );
-  const [currentId, setCurrentId] = useState<number | null>(
-    people.some((p) => p.id === initialCurrentId) ? initialCurrentId : (people[0]?.id ?? null)
-  );
+  const [currentId, setCurrentId] = useState<number | null>(() => pessoaInicial(people, initialCurrentId));
   const [mode, setMode] = useState<Mode>("ver");
   const { toast, confirm } = useFeedback();
 
   const current = people.find((p) => p.id === currentId) ?? null;
   const result = current ? results[current.id] : undefined;
+  const amigo = ehAmigo(current);
 
   function select(id: number) {
     setCurrentId(id);
@@ -142,7 +143,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
           </div>
           {/* depois de escolher a pessoa, o próximo passo */}
           <div className="mt-6 flex justify-center">
-            {current && !result && mode === "ver" && (
+            {current && !amigo && !result && mode === "ver" && (
               <button
                 type="button"
                 onClick={() => setMode("selecao")}
@@ -196,7 +197,10 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
                   onOfficial={() => setMode("oficial")}
                   onPet={savePet}
                   onRemove={remove}
+                  somenteLeitura={amigo}
                 />
+              ) : amigo ? (
+                <AindaNaoFez person={current} oQue="a Seleção" />
               ) : (
                 <motion.div
                   key={`vazio-${current.id}`}
@@ -253,7 +257,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
         <div className="mx-auto max-w-6xl">
           <SectionTitle
             title="As quatro casas"
-            subtitle="Quem da turma está em cada casa, e o cartão de cada um."
+            subtitle="Em que casa está cada um, você e seus amigos, e o cartão de cada um."
             titleClass="font-serif text-4xl font-medium sm:text-5xl"
             accentClass="text-gold"
           />

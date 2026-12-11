@@ -61,7 +61,7 @@ export default function MundoConvite({ mundo, children }: { mundo: Mundo; childr
           ))}
         </div>
         <p className="mx-auto mt-8 max-w-xl text-center text-sm text-mute">
-          Com a conta, você monta o seu caderno: adiciona a turma, faz os testes de cada um e compara os resultados lado a lado.
+          Com a conta, você cria o seu perfil, faz os seus testes e adiciona os amigos para comparar os resultados.
         </p>
       </section>
       {children}

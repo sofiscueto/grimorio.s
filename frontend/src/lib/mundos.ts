@@ -30,14 +30,14 @@ export const MUNDOS: Mundo[] = [
     nome: "Astros",
     eyebrow: "Mapa astral",
     titulo: "O céu de cada um",
-    descricao: "O mapa astral de cada pessoa da turma, com a roda do mapa, o Big Three, o equilíbrio dos elementos e, em breve, perguntas à Luna sobre os mapas.",
+    descricao: "O seu mapa astral e o dos seus amigos, com a roda do mapa, o Big Three, o equilíbrio dos elementos e, em breve, perguntas à Lunar sobre os mapas.",
     accent: "#a68cff",
     fonte: "font-serif",
     bg: { desktop: "/images/astros-bg.webp", mobile: "/images/astros-bg-mobile.webp" },
     destaques: [
       { icone: Moon, titulo: "Big Three", texto: "Sol, Lua e Ascendente de cada pessoa, lado a lado." },
       { icone: Flame, titulo: "Elementos", texto: "Quanto de fogo, terra, ar e água tem em cada mapa." },
-      { icone: Sparkles, titulo: "Pergunte à Luna", texto: "Em breve: \"a gente combina?\" e outras perguntas sobre os mapas." },
+      { icone: Sparkles, titulo: "Pergunte à Lunar", texto: "Em breve: \"a gente combina?\" e outras perguntas sobre os mapas." },
     ],
   },
   {
@@ -69,7 +69,7 @@ export const MUNDOS: Mundo[] = [
     destaques: [
       { icone: Zap, titulo: "26 deuses", texto: "Dos Olimpianos aos deuses menores, cada um com suas características." },
       { icone: Target, titulo: "Dois modos", texto: "Rápido (sim, não, mais ou menos) ou o método dos três pontos." },
-      { icone: Landmark, titulo: "Os chalés", texto: "A turma dividida nos chalés do acampamento." },
+      { icone: Landmark, titulo: "Os chalés", texto: "Você e seus amigos divididos nos chalés do acampamento." },
     ],
   },
 ];

@@ -33,7 +33,7 @@ export default function PerfilMistico({ person }: { person: Person }) {
                   <ResultadoMistico id={m.id} data={data} hora={hora} nome={person.birth_name} compacto />
                 </div>
                 <Link href={`/mistico/${m.id}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: m.cor }}>
-                  Ver o significado e a turma
+                  Ver o significado
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -41,7 +41,7 @@ export default function PerfilMistico({ person }: { person: Person }) {
           </div>
         ) : (
           <p className="mx-auto max-w-xl rounded-3xl bg-glass p-6 text-center text-mute ring-1 ring-glass-line backdrop-blur-xl">
-            Escreva a data de nascimento no formato dd/mm/aaaa em &quot;Editar mapa&quot; para ver o Arcano de nascimento, a Numerologia e o signo chinês.
+            Escreva a data de nascimento no formato dd/mm/aaaa em &quot;Editar pessoa&quot; para ver o Arcano de nascimento, a Numerologia e o signo chinês.
           </p>
         )}
       </div>

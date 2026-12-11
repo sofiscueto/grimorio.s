@@ -96,9 +96,9 @@ export default async function DeusPage({ params }: Props) {
       )}
 
       <NaTurma
-        titulo={`Filhos de ${god.name} na sua turma`}
+        titulo={`Filhos de ${god.name}: você e seus amigos`}
         pessoas={filhos}
-        vazio={god.traits.length ? "Ninguém da sua turma foi reconhecido por essa divindade ainda." : "Essa divindade não reconhece semideuses no teste."}
+        vazio={god.traits.length ? "Ninguém entre você e seus amigos foi reconhecido por essa divindade ainda." : "Essa divindade não reconhece semideuses no teste."}
         voltarPara={href}
         cor={god.color}
       />

@@ -12,6 +12,12 @@ export type Placements = Partial<Record<PointKey, Placement>>;
 
 export interface Person {
   id: number;
+  /** A pessoa que é a dona da conta ("você"). */
+  is_self: boolean;
+  /** "me": da minha conta (edito e faço os testes); "friend": a pessoa de uma conta amiga (só ver). */
+  owner: "me" | "friend";
+  /** Nome da conta dona, quando é de um amigo. */
+  owner_name: string | null;
   name: string;
   relation: string | null;
   birth_info: string | null;
@@ -51,8 +57,28 @@ export interface QuizResult<T = unknown> {
   updated_at: string;
 }
 
+/** Outra conta, na lista de amigos ou num pedido de amizade. */
+export interface Contato {
+  /** id da amizade (para aceitar, recusar, cancelar ou desfazer). */
+  id: number;
+  user_id: number;
+  name: string;
+  /** Nome de usuário (o e-mail não aparece para os outros). */
+  username: string | null;
+  /** A pessoa "você" dessa conta (é ela que aparece nos testes), se já foi marcada. */
+  person_id: number | null;
+}
+
+export interface Amizades {
+  friends: Contato[];
+  incoming: Contato[];
+  outgoing: Contato[];
+}
+
 export interface User {
   id: number;
   name: string;
   email: string;
+  /** Nome de usuário único (sem o @). Contas antigas podem ainda não ter. */
+  username: string | null;
 }

@@ -12,7 +12,7 @@ const OURO = "#d9b24a";
 export function GradeCasas({ comTitulo = true }: { comTitulo?: boolean }) {
   return (
     <div>
-      {comTitulo && <CabecalhoSecao titulo="As quatro casas" texto="Quem é de cada uma, fundador, fantasma, sala comunal e quem da turma foi selecionado." tamanho="pequeno" />}
+      {comTitulo && <CabecalhoSecao titulo="As quatro casas" texto="Quem é de cada uma, fundador, fantasma, sala comunal e quem, entre você e seus amigos, foi selecionado." tamanho="pequeno" />}
       <GradeLadrilhos>
         {HOUSE_ORDER.map((h) => (
           <Ladrilho

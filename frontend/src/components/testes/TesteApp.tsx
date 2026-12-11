@@ -1,5 +1,7 @@
 "use client";
 
+import AindaNaoFez from "../AindaNaoFez";
+import { ehAmigo, pessoaInicial } from "@/lib/pessoas";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -35,7 +37,7 @@ interface Props {
 export default function TesteApp({ testeId, people, initialResults, initialCurrentId }: Props) {
   const def = TESTES[testeId];
   const [results, setResults] = useState<Record<number, TesteResult>>(() => Object.fromEntries(initialResults.map((r) => [r.person_id, r.result])));
-  const [currentId, setCurrentId] = useState<number | null>(people.some((p) => p.id === initialCurrentId) ? initialCurrentId : (people[0]?.id ?? null));
+  const [currentId, setCurrentId] = useState<number | null>(() => pessoaInicial(people, initialCurrentId));
   const [testing, setTesting] = useState(false);
   /** Resultado que terminou mas não foi salvo (erro de rede): fica na tela para tentar de novo. */
   const [pending, setPending] = useState<{ personId: number; result: TesteResult } | null>(null);
@@ -45,6 +47,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
   const current = people.find((p) => p.id === currentId) ?? null;
   const unsaved = current && pending?.personId === current.id ? pending.result : undefined;
   const result = unsaved ?? (current ? results[current.id] : undefined);
+  const amigo = ehAmigo(current);
 
   function select(id: number) {
     setCurrentId(id);
@@ -156,10 +159,12 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
                   def={def}
                   person={current}
                   result={result}
-                  onRetake={() => setTesting(true)}
-                  onRemove={unsaved ? undefined : remove}
+                  onRetake={amigo ? undefined : () => setTesting(true)}
+                  onRemove={unsaved || amigo ? undefined : remove}
                   unsaved={unsaved ? { saving, retry: () => save(current.id, unsaved) } : undefined}
                 />
+              ) : amigo ? (
+                <AindaNaoFez person={current} />
               ) : (
                 <motion.div
                   key={`vazio-${current.id}`}
@@ -191,7 +196,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
 
       <section className="relative px-5 md:px-8 pb-12">
         <div className="mx-auto max-w-6xl">
-          <SectionTitle title="A turma" subtitle={`O resultado de cada um em "${def.titulo}".`} accentClass="text-(--tc)" />
+          <SectionTitle title="Você e seus amigos" subtitle={`O resultado de cada um em "${def.titulo}".`} accentClass="text-(--tc)" />
           <TesteTurma
             def={def}
             people={people}
@@ -207,7 +212,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
       {!def.escolha && (
       <section className="relative px-5 md:px-8 pb-12">
         <div className="mx-auto max-w-5xl">
-          <SectionTitle title="Todos os resultados" subtitle="Clique em um para ver o que ele quer dizer e quem da turma tirou." accentClass="text-(--tc)" />
+          <SectionTitle title="Todos os resultados" subtitle="Clique em um para ver o que ele quer dizer e quem, entre você e seus amigos, tirou." accentClass="text-(--tc)" />
           <ResultadosGuia def={def} />
         </div>
       </section>

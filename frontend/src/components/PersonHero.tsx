@@ -59,7 +59,7 @@ export default function PersonHero({ people, current, onSelect, onAdd, onEdit, o
           >
             <Ornament className="text-[#d9c2ff] xl:!mx-0" width={70} />
             <h1 className="mt-5 font-serif text-[3.4rem] font-medium leading-[0.95] tracking-tight drop-shadow-[0_4px_24px_rgb(0_0_0/0.6)] sm:text-7xl xl:text-[4rem] 2xl:text-[4.4rem]">
-              O céu da <em className="font-medium text-[#b79bff]">turma</em>
+              O céu de <em className="font-medium text-[#b79bff]">cada um</em>
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-white/70">
               O céu de cada amigo, num caderno só. Explore o mapa, compare as posições e pergunte o que os astros dizem.
@@ -198,10 +198,15 @@ function ProfileCard({ person, onEdit }: { person: Person; onEdit: () => void })
           </p>
         </div>
       )}
-      <button type="button" onClick={onEdit} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#b79bff] hover:text-[#cbb6ff] cursor-pointer">
-        <PencilLine className="h-4 w-4" />
-        Editar mapa
-      </button>
+      {person.owner === "friend" ? (
+        // perfil de um amigo: só ver
+        <p className="mt-5 text-sm text-white/55">Perfil de {person.owner_name ?? person.name}. Só a própria pessoa edita.</p>
+      ) : (
+        <button type="button" onClick={onEdit} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#b79bff] hover:text-[#cbb6ff] cursor-pointer">
+          <PencilLine className="h-4 w-4" />
+          Editar pessoa
+        </button>
+      )}
     </motion.div>
   );
 }

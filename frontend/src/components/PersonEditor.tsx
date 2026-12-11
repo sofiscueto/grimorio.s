@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ImageUp, Loader2, Trash2, X } from "lucide-react";
+import { ChevronDown, ImageUp, Loader2, Trash2, X } from "lucide-react";
 import type { Person, PersonInput, Placements } from "@/types";
 import { POINTS, SIGNS, type PointKey } from "@/lib/astro";
 import { importChart } from "@/lib/api";
+import { LUNA_DISPONIVEL } from "@/lib/luna";
 import { errorText, useFeedback } from "./Feedback";
 
 type Row = { sign: string; degree: string; retrograde: boolean };
@@ -36,17 +37,21 @@ interface Props {
   onClose: () => void;
   onSave: (input: PersonInput) => Promise<void>;
   onDelete: () => Promise<void>;
+  /** Pessoa nova: nome já preenchido e título do formulário (ex.: criar a pessoa "você"). */
+  novo?: { nome?: string; titulo?: string };
 }
 
 const field =
   "w-full rounded-xl border border-line bg-bg/70 px-3.5 py-2.5 text-base text-ink outline-none transition-shadow focus:border-violet focus:shadow-[0_0_0_4px_rgb(90_59_194/0.15)]";
 
-export default function PersonEditor({ person, onClose, onSave, onDelete }: Props) {
-  const [name, setName] = useState(person?.name ?? "");
+export default function PersonEditor({ person, onClose, onSave, onDelete, novo }: Props) {
+  const [name, setName] = useState(person?.name ?? novo?.nome ?? "");
   const [relation, setRelation] = useState(person?.relation ?? "");
   const [birth, setBirth] = useState(person?.birth_info ?? "");
   const [birthName, setBirthName] = useState(person?.birth_name ?? "");
   const [rows, setRows] = useState<Rows>(() => toRows(person?.placements ?? {}));
+  // o mapa astral é opcional: fica recolhido, e já aberto se a pessoa tiver alguma posição salva
+  const [mapaAberto, setMapaAberto] = useState(() => Object.keys(person?.placements ?? {}).length > 0);
   const [busy, setBusy] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importMsg, setImportMsg] = useState("Mande os prints da lista de posições do Astrolink. Confira antes de salvar.");
@@ -118,7 +123,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
           <h2 id="editor-title" className="font-serif text-2xl text-ink">
-            {person ? "Editar mapa" : "Nova pessoa"}
+            {person ? "Editar pessoa" : (novo?.titulo ?? "Nova pessoa")}
           </h2>
           <button type="button" onClick={onClose} aria-label="Fechar" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-2 cursor-pointer">
             <X className="h-5 w-5" />
@@ -136,7 +141,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
               <input value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={60} autoComplete="off" className={field} />
             </label>
             <label className="grid gap-1.5">
-              <span className="text-[13px] text-mute">Nascimento (data, hora e cidade)</span>
+              <span className="text-[13px] text-mute">Nascimento (opcional: data, hora e cidade)</span>
               <input value={birth} onChange={(e) => setBirth(e.target.value)} maxLength={160} autoComplete="off" placeholder="12/03/1998, 14:30, São Paulo" className={field} />
             </label>
             <label className="grid gap-1.5 sm:col-span-2">
@@ -145,6 +150,24 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
             </label>
           </div>
 
+          {/* Mapa astral: opcional e recolhido, para o cadastro não depender de signo */}
+          <button
+            type="button"
+            onClick={() => setMapaAberto((a) => !a)}
+            aria-expanded={mapaAberto}
+            className="mt-6 flex w-full items-center justify-between gap-3 rounded-2xl bg-surface-2/70 px-4 py-3 text-left transition-colors hover:bg-surface-2 cursor-pointer"
+          >
+            <span>
+              <span className="block text-sm font-semibold text-ink">Mapa astral (opcional)</span>
+              <span className="block text-[13px] text-mute">Signo, ascendente, lua e as outras posições. Dá para preencher depois.</span>
+            </span>
+            <ChevronDown className={`h-5 w-5 flex-none text-mute transition-transform ${mapaAberto ? "rotate-180" : ""}`} />
+          </button>
+
+          {mapaAberto && (
+            <>
+              {/* ler o print usa a Lunar (IA), que está indisponível por enquanto */}
+              {LUNA_DISPONIVEL && (
           <div className="mt-5 rounded-2xl border border-dashed border-violet/40 bg-violet/5 p-4">
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-violet px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet/30 has-[:disabled]:opacity-60">
               {importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImageUp className="h-4 w-4" />}
@@ -164,6 +187,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
             </label>
             <p className="mt-2 text-[13px] text-mute">{importMsg}</p>
           </div>
+              )}
 
           <div className="mt-5">
             <div className="mb-2 hidden grid-cols-[8.5rem_minmax(0,1fr)_5rem_3rem] gap-2 px-1 text-[12px] font-semibold uppercase tracking-wider text-mute sm:grid">
@@ -217,6 +241,8 @@ export default function PersonEditor({ person, onClose, onSave, onDelete }: Prop
               })}
             </div>
           </div>
+            </>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-line px-5 py-4 sm:px-7">

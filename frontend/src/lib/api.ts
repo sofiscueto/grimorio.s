@@ -1,4 +1,4 @@
-import type { ApiResponse, Person, PersonInput, Placements, QuizKind, QuizResult, Reading } from "@/types";
+import type { Amizades, ApiResponse, Person, PersonInput, Placements, QuizKind, QuizResult, Reading, User } from "@/types";
 
 /**
  * Chamadas feitas pelo navegador. Vão para /api (rota do próprio site), que acrescenta o token da sessão
@@ -43,6 +43,18 @@ export const createPerson = (input: PersonInput) => request<Person>("/people", j
 export const updatePerson = (id: number, input: PersonInput) =>
   request<Person>(`/people/${id}`, jsonInit("PUT", toPayload(input)));
 export const deletePerson = (id: number) => request<void>(`/people/${id}`, { method: "DELETE" });
+/** Marca a pessoa como "você" (a dona da conta). */
+export const markSelf = (id: number) => request<Person>(`/people/${id}/self`, { method: "PUT" });
+
+export const getFriends = () => request<Amizades>("/friends");
+/** Pede amizade pelo nome de usuário. "accepted" quando a outra pessoa já tinha pedido (vira amizade na hora). */
+export const requestFriend = (username: string) => request<{ status: "pending" | "accepted" }>("/friends", jsonInit("POST", { username }));
+export const usernameDisponivel = (username: string) =>
+  request<{ disponivel: boolean; motivo: string | null }>(`/auth/username/${encodeURIComponent(username)}`);
+export const setUsername = (username: string) => request<User>("/auth/username", jsonInit("PUT", { username }));
+export const acceptFriend = (id: number) => request<void>(`/friends/${id}/accept`, { method: "POST" });
+/** Recusa um pedido, cancela um pedido enviado ou desfaz a amizade. */
+export const removeFriend = (id: number) => request<void>(`/friends/${id}`, { method: "DELETE" });
 
 export const createReading = (body: { question: string; answer: string; person_ids: number[] }) =>
   request<Reading>("/readings", jsonInit("POST", body));

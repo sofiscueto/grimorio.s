@@ -11,8 +11,8 @@ import WaveText from "@/components/WaveText";
 import Reveal from "@/components/Reveal";
 
 const PASSOS = [
-  { icon: UserPlus, titulo: "Crie sua conta", texto: "O seu grimório é só seu: o que você guarda não aparece para outras contas." },
-  { icon: Users, titulo: "Adicione a turma", texto: "Você, os amigos, a família. Cada pessoa ganha uma página no caderno." },
+  { icon: UserPlus, titulo: "Crie o seu perfil", texto: "Cada um tem a sua conta e faz os próprios testes." },
+  { icon: Users, titulo: "Adicione os amigos", texto: "Peça amizade pelo nome de usuário. Quando aceitarem, vocês veem os resultados um do outro." },
   { icon: Sparkles, titulo: "Descubram juntos", texto: "Façam os testes de cada mundo e comparem os resultados lado a lado." },
 ];
 
@@ -20,7 +20,6 @@ const PASSOS = [
 export default async function Home() {
   const session = await readSession();
   const user = session && session !== "offline" ? session.user : null;
-  const firstName = user?.name.trim().split(/\s+/)[0];
 
   return (
     <main className="sky relative flex-grow overflow-hidden text-ink">
@@ -38,13 +37,19 @@ export default async function Home() {
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             {user ? (
-              <a
-                href="#catalogo"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[15px] font-semibold text-[#160b2c] transition-transform hover:-translate-y-0.5"
-              >
-                {firstName ? `Que bom te ver, ${firstName}` : "Escolha um teste"}
-                <ArrowRight className="h-4 w-4" />
-              </a>
+              <>
+                <a
+                  href="#catalogo"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[15px] font-semibold text-[#160b2c] transition-transform hover:-translate-y-0.5"
+                >
+                  Escolher um teste
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+                <Link href="/amigos" className="inline-flex h-12 items-center gap-2 rounded-full bg-glass px-6 text-[15px] font-semibold text-ink ring-1 ring-glass-line backdrop-blur-xl hover:ring-violet-soft">
+                  <Users className="h-4 w-4" />
+                  Você e seus amigos
+                </Link>
+              </>
             ) : (
               <>
                 <Link

@@ -11,8 +11,28 @@ export const passwordRule = z
   .refine((s) => /[a-z]/.test(s), { message: "precisa de uma letra minúscula" })
   .refine((s) => /[^A-Za-z]/.test(s), { message: "precisa de um número ou símbolo" });
 
+/**
+ * Nome de usuário: 3 a 20 caracteres, só letras minúsculas sem acento, números, ponto e sublinhado,
+ * começando por letra ou número. O "@" do começo e as maiúsculas são ignorados.
+ */
+export const username = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .transform((s) => s.replace(/^@/, ""))
+  .pipe(
+    z
+      .string()
+      .min(3, "precisa ter pelo menos 3 caracteres")
+      .max(20, "pode ter no máximo 20 caracteres")
+      .regex(/^[a-z0-9][a-z0-9._]*$/, "use só letras sem acento, números, ponto e sublinhado, começando por letra ou número")
+  );
+
+export const usernameSchema = z.object({ username });
+
 export const registerSchema = z.object({
   name: z.string().trim().min(1).max(80),
+  username,
   email,
   password: passwordRule,
 });
@@ -22,4 +42,4 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 
-export const authLabels = { name: "Nome", email: "E-mail", password: "Senha" };
+export const authLabels = { name: "Nome", username: "Nome de usuário", email: "E-mail", password: "Senha" };

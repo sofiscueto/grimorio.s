@@ -155,7 +155,7 @@ export function NaTurma({
   vazio,
   voltarPara,
   cor,
-  titulo = "Na sua turma",
+  titulo = "Você e seus amigos",
 }: {
   pessoas: { nome: string; detalhe?: string; href?: string }[] | null;
   vazio: string;
@@ -167,7 +167,7 @@ export function NaTurma({
     <Bloco titulo={titulo} cor={cor}>
       {pessoas === null ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-mute">Entre na sua conta para ver quem da sua turma tem isso no caderno.</p>
+          <p className="text-mute">Entre na sua conta para ver quem, entre você e seus amigos, tem isso.</p>
           <Link
             href={loginHref(voltarPara)}
             className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold text-[#14100a]"

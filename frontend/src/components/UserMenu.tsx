@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LogOut } from "lucide-react";
+import Link from "next/link";
+import { LogOut, Users } from "lucide-react";
 import type { User } from "@/types";
 import { logoutAction } from "@/app/(auth)/actions";
 
@@ -54,9 +55,23 @@ export default function UserMenu({ user, accent }: { user: User; accent: string 
           >
             <div className="px-3 py-2.5">
               <p className="font-serif text-xl leading-tight">{user.name}</p>
-              <p className="truncate text-xs text-white/50">{user.email}</p>
+              <p className="truncate text-xs text-white/50">{user.username ? `@${user.username}` : user.email}</p>
+              {!user.username && (
+                <Link href="/amigos" onClick={() => setOpen(false)} className="mt-2 inline-block text-xs font-semibold text-[#c9b2ff] hover:underline">
+                  Escolher meu nome de usuário
+                </Link>
+              )}
             </div>
             <div className="my-1 h-px bg-white/10" />
+            <Link
+              href="/amigos"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <Users className="h-4 w-4" />
+              Amigos e pessoas
+            </Link>
             <form action={logoutAction}>
             <button
               type="submit"

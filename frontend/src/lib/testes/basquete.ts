@@ -61,7 +61,7 @@ export const BASQUETE: TesteDef = {
   id: "basquete",
   titulo: "Time da NBA",
   pergunta: "Qual é o seu time da NBA?",
-  descricao: "Escolha o seu time e veja para quem torce cada pessoa da turma.",
+  descricao: "Escolha o seu time e veja para quem seus amigos torcem.",
   emoji: "",
   cor: "#d9581f",
   formato: "categorias",

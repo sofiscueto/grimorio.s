@@ -66,14 +66,15 @@ export async function registerAction(_prev: AuthState, formData: FormData): Prom
   }
   const result = await authenticate("register", {
     name: String(formData.get("name") ?? ""),
+    username: String(formData.get("username") ?? ""),
     email: String(formData.get("email") ?? ""),
     password,
   });
   if ("error" in result) return result;
   const name = firstName((result as { name?: string }).name);
-  await flash("magic", name ? `Boas-vindas, ${name}!` : "Boas-vindas!", "Sua conta foi criada. Comece adicionando alguém ao caderno.");
-  // Conta nova ainda não tem ninguém no caderno: sem página de volta, começa pelo Astros, onde se adicionam as pessoas
-  redirect(safeReturnPath(formData.get("voltar")) ?? "/astros");
+  await flash("magic", name ? `Boas-vindas, ${name}!` : "Boas-vindas!", "Sua conta foi criada. Agora é só escolher um teste e chamar os amigos.");
+  // A pessoa "você" já nasce com a conta: sem página de volta, começa pela página inicial
+  redirect(safeReturnPath(formData.get("voltar")) ?? "/");
 }
 
 export async function logoutAction() {

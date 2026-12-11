@@ -37,7 +37,7 @@ export default async function TestesPage() {
       <section className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8 md:pt-32">
         <SectionTitle
           title="Todos os testes"
-          subtitle="Universos e testes de personalidade para fazer com a turma e comparar os resultados lado a lado."
+          subtitle="Universos e testes de personalidade para fazer e comparar com os amigos."
           titleClass="font-serif text-5xl font-medium sm:text-6xl"
           accentClass="text-[#e879b9]"
         />

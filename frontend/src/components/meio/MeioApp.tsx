@@ -1,5 +1,7 @@
 "use client";
 
+import AindaNaoFez from "../AindaNaoFez";
+import { ehAmigo, pessoaInicial } from "@/lib/pessoas";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -39,14 +41,13 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
   const [results, setResults] = useState<Record<number, SemideusResult>>(() =>
     Object.fromEntries(initialResults.map((r) => [r.person_id, r.result]))
   );
-  const [currentId, setCurrentId] = useState<number | null>(
-    people.some((p) => p.id === initialCurrentId) ? initialCurrentId : (people[0]?.id ?? null)
-  );
+  const [currentId, setCurrentId] = useState<number | null>(() => pessoaInicial(people, initialCurrentId));
   const [testing, setTesting] = useState(false);
   const { toast, confirm } = useFeedback();
 
   const current = people.find((p) => p.id === currentId) ?? null;
   const result = current ? results[current.id] : undefined;
+  const amigo = ehAmigo(current);
   const godOf = (id: number) => (results[id] ? GOD_BY_KEY[results[id].parent as GodKey] : undefined);
   const residents = (key: GodKey) => people.filter((p) => results[p.id]?.parent === key);
   const hunters = people.filter((p) => results[p.id]?.hunter);
@@ -111,7 +112,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
               <span className="block text-[#e0ab4a]">parente divino?</span>
             </h1>
             <p className="mx-auto mt-6 max-w-lg text-lg text-white/75">
-              Um teste com as características dos filhos de {SCORED_GODS.length} deuses. Não é oficial: é para brincar e comparar com a turma.
+              Um teste com as características dos filhos de {SCORED_GODS.length} deuses. Não é oficial: é para brincar e comparar com os amigos.
             </p>
           </motion.div>
 
@@ -147,7 +148,15 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
                   <SemideusTest key={current.id} person={current} onCancel={() => setTesting(false)} onDone={finish} />
                 </motion.div>
               ) : result ? (
-                <ClaimCard key={`c-${current.id}`} person={current} result={result} onRetake={() => setTesting(true)} onRemove={remove} />
+                <ClaimCard
+                  key={`c-${current.id}`}
+                  person={current}
+                  result={result}
+                  onRetake={amigo ? undefined : () => setTesting(true)}
+                  onRemove={amigo ? undefined : remove}
+                />
+              ) : amigo ? (
+                <AindaNaoFez person={current} oQue="o teste" />
               ) : (
                 <motion.div
                   key={`vazio-${current.id}`}
@@ -190,7 +199,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
           <div className="mb-10 text-center">
             <Eyebrow>Os chalés</Eyebrow>
             <h2 className="mt-3 font-greek text-4xl text-ink sm:text-5xl">Um chalé para cada deus</h2>
-            <p className="mx-auto mt-3 max-w-xl text-mute">Os chalés com moradores da turma ficam acesos.</p>
+            <p className="mx-auto mt-3 max-w-xl text-mute">Os chalés onde você ou seus amigos moram ficam acesos.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
             {GODS.map((g, i) => {
@@ -240,7 +249,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
       <section className="relative px-5 md:px-8 pb-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 text-center">
-            <Eyebrow>A turma</Eyebrow>
+            <Eyebrow>Você e seus amigos</Eyebrow>
             <h2 className="mt-3 font-greek text-3xl text-ink sm:text-4xl">Quem já foi reconhecido</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

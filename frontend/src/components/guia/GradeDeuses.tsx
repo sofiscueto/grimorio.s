@@ -11,7 +11,7 @@ export default function GradeDeuses({ titulo = "Conheça os deuses", comTitulo =
         {comTitulo && (
           <SectionTitle
             title={titulo}
-            subtitle="Clique em um deus para ver quem é, como costumam ser os filhos, os dons e quem da turma foi reconhecido por ele."
+            subtitle="Clique em um deus para ver quem é, como costumam ser os filhos, os dons e quem, entre você e seus amigos, foi reconhecido por ele."
             titleClass="font-greek text-3xl sm:text-4xl"
             accentClass="text-bronze"
           />

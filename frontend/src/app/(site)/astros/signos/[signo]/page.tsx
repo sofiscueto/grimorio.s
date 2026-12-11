@@ -146,9 +146,9 @@ export default async function SignoPage({ params }: Props) {
       </Lado>
 
       <NaTurma
-        titulo={`${s.nome} na sua turma`}
+        titulo={`${s.nome}: você e seus amigos`}
         pessoas={pessoas}
-        vazio={`Ninguém da sua turma tem planetas cadastrados em ${s.nome} ainda.`}
+        vazio={`Ninguém entre você e seus amigos tem planetas em ${s.nome} ainda.`}
         voltarPara={href}
         cor={cor}
       />

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Users } from "lucide-react";
 import type { Person } from "@/types";
 
 interface Props {
@@ -43,6 +44,8 @@ export default function PeoplePicker({ people, currentId, onSelect, layoutId, ac
             )}
             {badge && <span className="relative flex items-center">{badge(p, active)}</span>}
             <span className="relative">{p.name}</span>
+            {/* amigo: aparece para ver, com um ícone discreto */}
+            {p.owner === "friend" && <Users aria-label="amigo" className="relative h-3.5 w-3.5 opacity-60" />}
           </button>
         );
       })}

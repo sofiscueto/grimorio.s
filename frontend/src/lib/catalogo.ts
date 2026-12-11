@@ -65,7 +65,7 @@ const TODOS: ItemCatalogo[] = [
 
 export const GRUPOS: { key: Grupo; titulo: string; subtitulo: string }[] = [
   { key: "universo", titulo: "Universos", subtitulo: "Quem você seria nos seus fandoms favoritos: casas, facções, distritos, elementos e muito mais." },
-  { key: "personalidade", titulo: "Personalidade", subtitulo: "Mapa astral e testes para se conhecer melhor e entender a turma." },
+  { key: "personalidade", titulo: "Personalidade", subtitulo: "Mapa astral e testes para se conhecer melhor e entender os amigos." },
   { key: "esportes", titulo: "Esportes", subtitulo: "Qual time combina com o seu jeito (sem precisar trocar de torcida)." },
   { key: "emocoes", titulo: "Emoções e relações", subtitulo: "Testes só para diversão sobre como você sente, ama e convive. Não são diagnóstico." },
   { key: "estetica", titulo: "Estética", subtitulo: "O estilo, as cores e o clima que combinam com você." },

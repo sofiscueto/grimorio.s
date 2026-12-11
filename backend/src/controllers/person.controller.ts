@@ -22,6 +22,11 @@ export async function update(req: Request, res: Response) {
   res.json({ success: true, data: person });
 }
 
+export async function markSelf(req: Request, res: Response) {
+  const person = await personService.markSelf(parseId(req.params.id), userId(req));
+  res.json({ success: true, data: person });
+}
+
 export async function remove(req: Request, res: Response) {
   await personService.deletePerson(parseId(req.params.id), userId(req));
   res.status(204).send();

@@ -13,8 +13,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 interface Props {
   person: Person;
   result: SemideusResult;
-  onRetake: () => void;
-  onRemove: () => Promise<void>;
+  /** Sem os dois (perfil de um amigo), o cartão fica só para ver. */
+  onRetake?: () => void;
+  onRemove?: () => Promise<void>;
 }
 
 export default function ClaimCard({ person, result, onRetake, onRemove }: Props) {
@@ -132,6 +133,7 @@ export default function ClaimCard({ person, result, onRetake, onRemove }: Props)
           Modo {result.method === "rapido" ? "rápido" : "dos três pontos"}. Teste de fã, não oficial: vale pesquisar mais sobre a personalidade dos deuses.
         </p>
 
+        {onRetake && onRemove && (
         <div className="mt-6 flex flex-wrap gap-2">
           <button
             type="button"
@@ -152,6 +154,7 @@ export default function ClaimCard({ person, result, onRetake, onRemove }: Props)
             Apagar
           </button>
         </div>
+        )}
       </div>
     </motion.div>
   );

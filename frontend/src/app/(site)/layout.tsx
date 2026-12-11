@@ -1,5 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import LunarBotao from "@/components/LunarBotao";
+import LunarSecao from "@/components/LunarSecao";
 import { readSession } from "@/lib/session";
 
 /**
@@ -12,7 +14,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <Header user={session && session !== "offline" ? session.user : null} />
       {children}
+      <LunarSecao />
       <Footer />
+      <LunarBotao />
     </>
   );
 }

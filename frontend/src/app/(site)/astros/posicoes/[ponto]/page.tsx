@@ -65,9 +65,9 @@ export default async function PontoPage({ params }: Props) {
       </Lado>
 
       <NaTurma
-        titulo={`${p.label} da sua turma`}
+        titulo={`${p.label}: você e seus amigos`}
         pessoas={pessoas}
-        vazio={`Ninguém da sua turma tem ${p.label} cadastrado ainda. Dá para adicionar no caderno, em Astros.`}
+        vazio={`Ninguém entre você e seus amigos tem ${p.label} cadastrado ainda. Dá para preencher em Astros, em "Editar pessoa".`}
         voltarPara={href}
         cor={cor}
       />

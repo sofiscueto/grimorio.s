@@ -3,12 +3,14 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, AtSign, Check, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import Wordmark from "@/components/Wordmark";
 import GrimoireMark from "@/components/GrimoireMark";
 import WaveText from "@/components/WaveText";
 import { SITE_TAGLINE } from "@/lib/brand";
+import { usernameDisponivel } from "@/lib/api";
+import { limparUsername, regraUsername } from "@/lib/username";
 import { loginAction, registerAction, type AuthState } from "../actions";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -151,6 +153,7 @@ function RegisterForm({ onSwitch, voltar }: { onSwitch: () => void; voltar?: str
     <form ref={formRef} onSubmit={onSubmit} className="grid gap-4" noValidate>
       {voltar && <input type="hidden" name="voltar" value={voltar} />}
       <Field label="Nome" icon={<User className="h-4 w-4" />} name="name" autoComplete="name" required maxLength={80} error={state.errors?.name} />
+      <UsernameField error={state.errors?.username} />
       <Field label="E-mail" icon={<Mail className="h-4 w-4" />} name="email" type="email" autoComplete="email" required error={state.errors?.email} />
       <PasswordField
         label="Senha"
@@ -184,6 +187,59 @@ function RegisterForm({ onSwitch, voltar }: { onSwitch: () => void; voltar?: str
         </button>
       </p>
     </form>
+  );
+}
+
+/** Nome de usuário com "@" na frente e aviso ao vivo se já tem alguém com ele. */
+function UsernameField({ error }: { error?: string }) {
+  const [valor, setValor] = useState("");
+  const [status, setStatus] = useState<{ para: string; ok: boolean; texto: string } | null>(null);
+  const u = limparUsername(valor);
+  const regra = u ? regraUsername(u) : null;
+
+  useEffect(() => {
+    if (!u || regra) return;
+    let vivo = true;
+    const t = setTimeout(async () => {
+      try {
+        const r = await usernameDisponivel(u);
+        if (vivo) setStatus({ para: u, ok: r.disponivel, texto: r.disponivel ? `@${u} está livre` : (r.motivo ?? `Já tem alguém com @${u}`) });
+      } catch {
+        if (vivo) setStatus(null);
+      }
+    }, 350);
+    return () => {
+      vivo = false;
+      clearTimeout(t);
+    };
+  }, [u, regra]);
+
+  const aviso = error ?? regra ?? (status?.para === u ? status.texto : null);
+  const ok = !error && !regra && status?.para === u && status.ok;
+  return (
+    <label className="grid gap-1.5">
+      <span className="text-sm font-medium text-white/85">Nome de usuário</span>
+      <span className="relative">
+        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/50">
+          <AtSign className="h-4 w-4" />
+        </span>
+        <input
+          name="username"
+          id="username"
+          value={valor}
+          onChange={(e) => setValor(e.target.value.replace(/\s/g, ""))}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          maxLength={21}
+          required
+          placeholder="como seus amigos vão te achar"
+          aria-invalid={error || regra || (status?.para === u && !status.ok) ? true : undefined}
+          className={`${FIELD} ${error ? "border-[#ff8a6b]" : ""}`}
+        />
+      </span>
+      {u && aviso && <span className={`text-xs ${ok ? "text-[#9fe0a8]" : "text-[#ffb59f]"}`}>{aviso}</span>}
+    </label>
   );
 }
 

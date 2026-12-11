@@ -27,7 +27,7 @@ export const MISTICOS: Record<MisticoId, MisticoDef> = {
     pergunta: "Qual é o seu Arcano de nascimento?",
     descricao: "Somando os números da sua data de nascimento, sai uma das 22 cartas dos Arcanos Maiores do Tarot.",
     cor: "#9a6cf0",
-    acao: "Ver o arcano da turma",
+    acao: "Ver o seu arcano",
   },
   numerologia: {
     id: "numerologia",
@@ -35,7 +35,7 @@ export const MISTICOS: Record<MisticoId, MisticoDef> = {
     pergunta: "Quais são os seus números?",
     descricao: "Caminho de vida pela data de nascimento; Expressão, Alma e Personalidade pelo nome completo de nascimento.",
     cor: "#c9a227",
-    acao: "Ver os números da turma",
+    acao: "Ver os seus números",
   },
   chines: {
     id: "chines",
@@ -43,13 +43,13 @@ export const MISTICOS: Record<MisticoId, MisticoDef> = {
     pergunta: "Qual é o seu signo no horóscopo chinês?",
     descricao: "O animal e o elemento do ano lunar em que você nasceu, contando a partir do Ano Novo Chinês.",
     cor: "#d9482b",
-    acao: "Ver o signo da turma",
+    acao: "Ver o seu signo chinês",
   },
   horas: {
     id: "horas",
     titulo: "Horas e datas iguais",
     pergunta: "O que quer dizer 11:11?",
-    descricao: "Horas iguais, horas espelhadas e datas repetidas: digite uma e veja o recado. E quem da turma nasceu num número especial.",
+    descricao: "Horas iguais, horas espelhadas e datas repetidas: digite uma e veja o recado. E quem, entre você e seus amigos, nasceu num número especial.",
     cor: "#5a9ae0",
     acao: "Consultar uma hora",
   },

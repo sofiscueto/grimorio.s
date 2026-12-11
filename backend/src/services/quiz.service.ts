@@ -1,6 +1,6 @@
 import { db } from "../config/database";
 import { ApiError } from "../utils/ApiError";
-import { assertOwner } from "./person.service";
+import { assertOwner, visiblePersonIds } from "./person.service";
 import type { Quiz } from "../schemas/quiz.schema";
 
 export interface QuizResult {
@@ -24,13 +24,14 @@ const toResult = (row: QuizRow): QuizResult => ({
   updated_at: new Date(row.updated_at).toISOString(),
 });
 
-/** Resultados das pessoas da conta. */
+/** Resultados das pessoas da conta e da pessoa "você" de cada amigo (só leitura: salvar e apagar continuam só para o dono). */
 export async function listResults(userId: number, quiz?: Quiz): Promise<QuizResult[]> {
+  const ids = await visiblePersonIds(userId);
+  if (!ids.length) return [];
   const query = db<QuizRow>("quiz_results")
-    .join("people", "people.id", "quiz_results.person_id")
-    .where("people.user_id", userId)
-    .select("quiz_results.person_id", "quiz_results.quiz", "quiz_results.result", "quiz_results.updated_at");
-  if (quiz) query.andWhere("quiz_results.quiz", quiz);
+    .whereIn("person_id", ids)
+    .select("person_id", "quiz", "result", "updated_at");
+  if (quiz) query.andWhere("quiz", quiz);
   return (await query).map(toResult);
 }
 

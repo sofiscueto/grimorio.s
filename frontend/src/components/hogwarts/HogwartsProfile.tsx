@@ -39,9 +39,11 @@ interface Props {
   onOfficial: () => void;
   onPet: (pet: string) => Promise<void>;
   onRemove: () => Promise<void>;
+  /** Perfil de um amigo: só ver (sem refazer, editar, apagar nem trocar o mascote). */
+  somenteLeitura?: boolean;
 }
 
-export default function HogwartsProfile({ person, result, onSorting, onWand, onPatronus, onOfficial, onPet, onRemove }: Props) {
+export default function HogwartsProfile({ person, result, onSorting, onWand, onPatronus, onOfficial, onPet, onRemove, somenteLeitura = false }: Props) {
   const house = HOUSES[result.house];
   const wand = result.wand ?? {};
   const hasWand = !!(wand.wood || wand.core);
@@ -67,6 +69,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
         <motion.div initial={{ scale: 0.85, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 140, damping: 12 }}>
           <HouseCrest house={result.house} className="mt-6 h-56 w-48 drop-shadow-[0_18px_30px_rgb(0_0_0/0.45)]" />
         </motion.div>
+        {!somenteLeitura && (
         <div className="mt-6 flex w-full flex-col gap-2">
           <button
             type="button"
@@ -95,6 +98,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
             Apagar
           </button>
         </div>
+        )}
       </div>
 
       <div className="grid content-start gap-6">
@@ -115,8 +119,10 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
                 <Title href={patronoForma(result.patronus) ? `/hogwarts/patronos/${slug(patronoForma(result.patronus)!.name)}` : undefined}>{result.patronus}</Title>
                 {patronusHint(result.patronus) && <p className="mt-3 text-sm text-mute first-letter:uppercase">{patronusHint(result.patronus)}</p>}
                 {patronoDe(result.patronus) && <p className="mt-1 text-xs text-mute/80">Mesmo patrono de {patronoDe(result.patronus)}</p>}
-                <CardLink onClick={onPatronus}>Conjurar de novo</CardLink>
+                {!somenteLeitura && <CardLink onClick={onPatronus}>Conjurar de novo</CardLink>}
               </>
+            ) : somenteLeitura ? (
+              <p className="text-sm text-mute">Ainda não conjurou o patrono.</p>
             ) : (
               <CardButton onClick={onPatronus} icon={<Sparkles className="h-4 w-4" />}>
                 Conjurar meu patrono
@@ -148,8 +154,10 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
                   ))}
                 </p>
                 {(woodHint(wand.wood) || coreHint(wand.core)) && <p className="mt-2 text-xs text-mute/80">{woodHint(wand.wood) ?? coreHint(wand.core)}</p>}
-                <CardLink onClick={onWand}>Visitar o artesão de novo</CardLink>
+                {!somenteLeitura && <CardLink onClick={onWand}>Visitar o artesão de novo</CardLink>}
               </>
+            ) : somenteLeitura ? (
+              <p className="text-sm text-mute">Ainda não escolheu a varinha.</p>
             ) : (
               <CardButton onClick={onWand} icon={<Wand2 className="h-4 w-4" />}>
                 Visitar o artesão
@@ -166,10 +174,14 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
             {result.pet ? (
               <>
                 <p className="font-serif text-3xl text-ink">{result.pet}</p>
-                <button type="button" onClick={() => onPet("")} className="text-xs font-semibold text-gold hover:underline cursor-pointer">
-                  trocar mascote
-                </button>
+                {!somenteLeitura && (
+                  <button type="button" onClick={() => onPet("")} className="text-xs font-semibold text-gold hover:underline cursor-pointer">
+                    trocar mascote
+                  </button>
+                )}
               </>
+            ) : somenteLeitura ? (
+              <p className="font-serif text-2xl text-ink">Ainda sem mascote.</p>
             ) : (
               <>
                 <p className="font-serif text-2xl text-ink">Quem vai com você para a escola?</p>

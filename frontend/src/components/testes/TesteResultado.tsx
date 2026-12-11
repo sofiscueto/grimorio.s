@@ -14,7 +14,8 @@ interface Props {
   def: TesteDef;
   person: Person;
   result: TesteResult;
-  onRetake: () => void;
+  /** Sem isso (perfil de um amigo), não aparece o botão de refazer. */
+  onRetake?: () => void;
   onRemove?: () => void;
   /** Resultado ainda não salvo (o salvamento falhou): mostra o aviso e o botão de tentar de novo. */
   unsaved?: { saving: boolean; retry: () => void };
@@ -118,7 +119,9 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
           </div>
         )}
 
+        {(onRetake || onRemove) && (
         <div className="relative mt-7 flex flex-wrap justify-center gap-2">
+          {onRetake && (
           <button
             type="button"
             onClick={onRetake}
@@ -128,6 +131,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
             <RotateCcw className="h-4 w-4" />
             {def.escolha?.refazer ?? "Refazer o teste"}
           </button>
+          )}
           {onRemove && (
             <button
               type="button"
@@ -139,6 +143,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
             </button>
           )}
         </div>
+        )}
       </div>
 
       {/* Porcentagens */}

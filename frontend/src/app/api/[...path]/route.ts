@@ -8,13 +8,15 @@ import { BACKEND_URL, SESSION_COOKIE } from "@/lib/constants";
  */
 async function forward(req: Request, ctx: { params: Promise<{ path: string[] }> }) {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return Response.json({ success: false, message: "Faça login para continuar." }, { status: 401 });
-
   const { path } = await ctx.params;
+  // Única rota aberta sem conta: ver se um nome de usuário está livre (usada no cadastro)
+  const publica = req.method === "GET" && path.length === 3 && path[0] === "auth" && path[1] === "username";
+  if (!token && !publica) return Response.json({ success: false, message: "Faça login para continuar." }, { status: 401 });
+
   const search = new URL(req.url).search;
   const target = `${BACKEND_URL}/${path.map(encodeURIComponent).join("/")}${search}`;
 
-  const headers = new Headers({ Authorization: `Bearer ${token}` });
+  const headers = new Headers(token ? { Authorization: `Bearer ${token}` } : {});
   const contentType = req.headers.get("content-type");
   if (contentType) headers.set("Content-Type", contentType);
   const clientIp = req.headers.get("x-forwarded-for");

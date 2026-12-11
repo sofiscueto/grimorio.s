@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BookOpen, ChevronDown, Compass, LogIn, Menu, X } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Compass, House, LogIn, Menu, Users, X } from "lucide-react";
 import type { User } from "@/types";
 import { loginHref } from "@/lib/constants";
 import { GUIA_NAV, MUNDOS_NAV, mundoAtual } from "@/lib/navegacao";
@@ -77,14 +77,13 @@ export default function Header({ user }: { user: User | null }) {
     fechar.current = setTimeout(() => setPainel(null), 180);
   };
 
-  const solid = scrolled || open || !!painel;
-  // A home começa sem imagem e segue o tema (claro ou escuro). As outras páginas começam com uma imagem
-  // escura, então ali o cabeçalho fica sempre escuro (classe dark).
-  const segueTema = pathname === "/";
+  // O cabeçalho segue o tema (claro ou escuro) em todas as páginas. Fora da home ele já começa com fundo,
+  // para o texto não sumir em cima do que estiver atrás.
+  const solid = scrolled || open || !!painel || pathname !== "/";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-ink transition-colors duration-500 ${segueTema ? "" : "dark"} ${
+      className={`fixed inset-x-0 top-0 z-50 text-ink transition-colors duration-500 ${
         solid ? "bg-bg/85 dark:bg-[#070815]/85 backdrop-blur-xl border-b border-ink/10" : "border-b border-ink/[0.06]"
       }`}
       style={{ "--accent": accent } as React.CSSProperties}
@@ -99,10 +98,14 @@ export default function Header({ user }: { user: User | null }) {
 
         <div ref={navRef} className="hidden md:block" onMouseLeave={sair}>
           <nav aria-label="Principal" className="flex items-center gap-1">
+            <LinkTopo href="/" ativo={pathname === "/"} icone={<House className="h-4 w-4" />} onMouseEnter={sair}>
+              Início
+            </LinkTopo>
             <Gatilho
               aberto={painel === "mundos"}
               ativo={!!active}
-              onClick={() => setPainel((p) => (p === "mundos" ? null : "mundos"))}
+              href="/#catalogo"
+              onClick={() => setPainel(null)}
               onMouseEnter={() => entrar("mundos")}
               icone={<Compass className="h-4 w-4" />}
             >
@@ -117,12 +120,18 @@ export default function Header({ user }: { user: User | null }) {
             <Gatilho
               aberto={painel === "guia"}
               ativo={noGuia}
-              onClick={() => setPainel((p) => (p === "guia" ? null : "guia"))}
+              href="/guia"
+              onClick={() => setPainel(null)}
               onMouseEnter={() => entrar("guia")}
               icone={<BookOpen className="h-4 w-4" />}
             >
               Guia
             </Gatilho>
+            {user && (
+              <LinkTopo href="/amigos" ativo={pathname === "/amigos"} icone={<Users className="h-4 w-4" />} onMouseEnter={sair}>
+                Amigos
+              </LinkTopo>
+            )}
           </nav>
 
           <AnimatePresence>
@@ -134,7 +143,7 @@ export default function Header({ user }: { user: User | null }) {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={() => entrar(painel)}
-                className="absolute left-1/2 top-[calc(100%+1px)] w-[min(94vw,820px)] -translate-x-1/2 rounded-b-3xl border border-t-0 border-ink/10 bg-surface dark:bg-[#0a0b1c] p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
+                className="absolute left-1/2 top-[calc(100%+1px)] w-[min(94vw,820px)] -translate-x-1/2 rounded-b-3xl border border-t-0 border-ink/10 bg-surface dark:bg-[#0a0b1c] p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.25)] dark:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
               >
                 {painel === "mundos" ? <PainelMundos atual={active?.href} /> : <PainelGuia />}
               </motion.div>
@@ -178,6 +187,18 @@ export default function Header({ user }: { user: User | null }) {
             className="md:hidden max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-ink/10"
           >
             <div className="px-5 py-4">
+              <div className="mb-5 grid grid-cols-2 gap-2">
+                <Link href="/" className="flex items-center justify-center gap-2 rounded-full bg-ink/10 py-2.5 text-sm font-semibold text-ink">
+                  <House className="h-4 w-4" />
+                  Início
+                </Link>
+                {user && (
+                  <Link href="/amigos" className="flex items-center justify-center gap-2 rounded-full bg-ink/10 py-2.5 text-sm font-semibold text-ink">
+                    <Users className="h-4 w-4" />
+                    Amigos
+                  </Link>
+                )}
+              </div>
               {MUNDOS_NAV.map((g) => (
                 <div key={g.titulo} className="mb-5">
                   <Rotulo>{g.titulo}</Rotulo>
@@ -214,9 +235,27 @@ export default function Header({ user }: { user: User | null }) {
   );
 }
 
+/** Link simples do topo (Início, Amigos), no mesmo formato dos botões que abrem os painéis. */
+function LinkTopo({ href, ativo, icone, onMouseEnter, children }: { href: string; ativo: boolean; icone: React.ReactNode; onMouseEnter: () => void; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      onMouseEnter={onMouseEnter}
+      aria-current={ativo ? "page" : undefined}
+      className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-serif text-[15px] transition-colors ${ativo ? "text-ink" : "text-ink/65 hover:text-ink"}`}
+    >
+      {ativo && <span aria-hidden className="absolute inset-0 rounded-full bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]/60" />}
+      <span className="relative opacity-70">{icone}</span>
+      <span className="relative">{children}</span>
+    </Link>
+  );
+}
+
+/** Mundos e Guia: o clique leva à página completa; passar o mouse abre o painel com os atalhos. */
 function Gatilho({
   aberto,
   ativo,
+  href,
   onClick,
   onMouseEnter,
   icone,
@@ -224,17 +263,17 @@ function Gatilho({
 }: {
   aberto: boolean;
   ativo: boolean;
+  href: string;
   onClick: () => void;
   onMouseEnter: () => void;
   icone: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
+    <Link
+      href={href}
       onClick={onClick}
       onMouseEnter={onMouseEnter}
-      aria-expanded={aberto}
       className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-serif text-[15px] transition-colors cursor-pointer ${
         aberto || ativo ? "text-ink" : "text-ink/65 hover:text-ink"
       }`}
@@ -243,7 +282,7 @@ function Gatilho({
       <span className="relative opacity-70">{icone}</span>
       <span className="relative">{children}</span>
       <ChevronDown className={`relative h-3.5 w-3.5 opacity-60 transition-transform ${aberto ? "rotate-180" : ""}`} />
-    </button>
+    </Link>
   );
 }
 

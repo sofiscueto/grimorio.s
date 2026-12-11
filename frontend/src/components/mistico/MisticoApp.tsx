@@ -1,5 +1,6 @@
 "use client";
 
+import { pessoaInicial } from "@/lib/pessoas";
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -34,7 +35,7 @@ interface Props {
 /** Página de um cálculo do grupo Místico: o resultado de cada pessoa, uma calculadora para qualquer data e a turma lado a lado. */
 export default function MisticoApp({ id, people, initialCurrentId, children }: Props) {
   const def = MISTICOS[id];
-  const [currentId, setCurrentId] = useState<number | null>(() => (people?.some((p) => p.id === initialCurrentId) ? initialCurrentId : (people?.[0]?.id ?? null)));
+  const [currentId, setCurrentId] = useState<number | null>(() => (people ? pessoaInicial(people, initialCurrentId) : null));
   const current = people?.find((p) => p.id === currentId) ?? null;
 
   function select(pid: number) {
@@ -76,7 +77,7 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
             )
           ) : (
             <div className="rounded-[28px] bg-glass p-6 text-center ring-1 ring-glass-line backdrop-blur-xl">
-              <p className="text-mute">Entre para ver o resultado de cada pessoa do seu caderno e da turma lado a lado.</p>
+              <p className="text-mute">Entre para ver o resultado de cada pessoa e dos seus amigos lado a lado.</p>
               <Link href={loginHref(`/mistico/${id}`)} className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-(--tc) px-6 text-sm font-semibold text-white">
                 <LogIn className="h-4 w-4" />
                 Entrar
@@ -90,7 +91,7 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
       {people && people.length > 0 && (
         <section className="relative px-5 pb-12 md:px-8">
           <div className="mx-auto max-w-6xl">
-            <SectionTitle title="A turma" subtitle={id === "horas" ? "Quem nasceu numa data ou hora com números repetidos ou espelhados." : `"${def.titulo}" de cada um, lado a lado.`} accentClass="text-(--tc)" />
+            <SectionTitle title="Você e seus amigos" subtitle={id === "horas" ? "Quem nasceu numa data ou hora com números repetidos ou espelhados." : `"${def.titulo}" de cada um, lado a lado.`} accentClass="text-(--tc)" />
             <Turma id={id} people={people} onSelect={(pid) => {
               select(pid);
               window.scrollTo({ top: 0, behavior: "smooth" });
@@ -143,7 +144,7 @@ function SemData({ person }: { person: Person }) {
       Não achei a data de nascimento de {person.name}
       {person.birth_info ? ` em "${person.birth_info}"` : ""}. Escreva no formato dd/mm/aaaa em{" "}
       <Link href="/astros" className="font-semibold text-(--tc) hover:underline">
-        Astros › Editar mapa
+        Astros › Editar pessoa
       </Link>
       .
     </p>

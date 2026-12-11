@@ -8,9 +8,8 @@ export default function Footer() {
         <p className="flex items-center gap-1.5">
           <Wordmark className="text-lg text-ink" /> · feito com
           <Heart className="h-3.5 w-3.5 fill-coral text-coral" aria-label="amor" />
-          para os amigos
         </p>
-        <p>Astros, casas e deuses: tudo diversão, nada de destino ✦</p>
+        <p>Feito por fã para fãs de livros, filmes e mundos de fantasia  ✦</p>
       </div>
     </footer>
   );
