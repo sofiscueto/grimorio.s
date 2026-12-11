@@ -12,6 +12,9 @@ const KIT = "kitty", MEL = "melody", KUR = "kuromi", CIN = "cinnamoroll", POM = 
 /** Ilustrações já salvas em public/images/testes/sanrio/<key>.webp (desenhos próprios, não os oficiais). Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([KIT, MEL, KUR, CIN, POM, KER, POC, BAD]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/sanrio/${key}.webp` : undefined);
+/** Recortes dos personagens (sem fundo) em public/images/testes/sanrio/personagens/<key>.webp. */
+const PERSONAGENS = new Set<string>([KIT, MEL, KUR, CIN, POM, KER, POC, BAD]);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/sanrio/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -23,6 +26,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: KIT,
     imagem: imagem(KIT),
+    personagem: personagem(KIT),
     name: "Hello Kitty",
     sub: "A amiga gentil de todo mundo",
     emoji: "🎀",
@@ -32,6 +36,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: MEL,
     imagem: imagem(MEL),
+    personagem: personagem(MEL),
     name: "My Melody",
     sub: "Doce, sincera e um pouquinho distraída",
     emoji: "🌸",
@@ -41,6 +46,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: KUR,
     imagem: imagem(KUR),
+    personagem: personagem(KUR),
     name: "Kuromi",
     sub: "Rebelde por fora, fofa por dentro",
     emoji: "💀",
@@ -50,6 +56,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: CIN,
     imagem: imagem(CIN),
+    personagem: personagem(CIN),
     name: "Cinnamoroll",
     sub: "Tímido, fofo e voando nas nuvens",
     emoji: "☁️",
@@ -59,6 +66,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: POM,
     imagem: imagem(POM),
+    personagem: personagem(POM),
     name: "Pompompurin",
     sub: "Calmo, preguiçoso e sempre de bom humor",
     emoji: "🍮",
@@ -68,6 +76,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: KER,
     imagem: imagem(KER),
+    personagem: personagem(KER),
     name: "Keroppi",
     sub: "Animado, aventureiro e cheio de amigos",
     emoji: "🐸",
@@ -77,6 +86,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: POC,
     imagem: imagem(POC),
+    personagem: personagem(POC),
     name: "Pochacco",
     sub: "Esportista, curioso e sem parar quieto",
     emoji: "🏀",
@@ -86,6 +96,7 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   {
     key: BAD,
     imagem: imagem(BAD),
+    personagem: personagem(BAD),
     name: "Badtz-Maru",
     sub: "O travesso que quer mandar em tudo",
     emoji: "🐧",
