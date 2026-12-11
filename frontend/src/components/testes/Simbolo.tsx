@@ -11,7 +11,7 @@ export const SOBRA_PERSONAGEM = 0.2;
  * Versão dos recortes, somada ao endereço: ao trocar arquivos de recorte, aumente aqui e em images.localPatterns (next.config.ts),
  * senão o navegador continua mostrando a cópia antiga que guardou.
  */
-const VERSAO_RECORTES = "?v=2";
+const VERSAO_RECORTES = "?v=3";
 
 /** O personagem aparece neste tamanho? */
 export const temPersonagem = (c: Categoria, px: number) => !!(c.imagem && c.personagem && px >= PX_PERSONAGEM);

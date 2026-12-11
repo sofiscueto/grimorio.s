@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     // Trocar a versão lá e aqui muda o endereço, e o navegador baixa de novo em vez de usar a cópia guardada.
     localPatterns: [
       { pathname: "/images/**", search: "" },
-      { pathname: "/images/**", search: "?v=2" },
+      { pathname: "/images/**", search: "?v=3" },
     ],
   },
 };
