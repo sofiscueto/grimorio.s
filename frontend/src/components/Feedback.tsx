@@ -118,7 +118,7 @@ function ToastCard({ toast, onClose }: { toast: ToastItem; onClose: () => void }
           <Icon className="h-[18px] w-[18px]" />
         </span>
         <div className="min-w-0 pt-0.5">
-          <p className="text-[15px] font-semibold leading-snug">{toast.title}</p>
+          <p className="text-[0.9375rem] font-semibold leading-snug">{toast.title}</p>
           {toast.message && <p className="mt-0.5 text-sm leading-snug text-white/60">{toast.message}</p>}
         </div>
       </div>
@@ -234,7 +234,7 @@ export default function FeedbackProvider({ children }: { children: ReactNode }) 
               >
                 <DialogIcon className="h-7 w-7" />
               </motion.span>
-              <h2 id="confirm-title" className="relative font-serif text-[28px] font-medium leading-tight">
+              <h2 id="confirm-title" className="relative font-serif text-[1.75rem] font-medium leading-tight">
                 {dialog.title}
               </h2>
               {dialog.description && <p className="relative mt-2 text-sm leading-relaxed text-white/60">{dialog.description}</p>}

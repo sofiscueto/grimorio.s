@@ -11,7 +11,10 @@ export const SOBRA_PERSONAGEM = 0.2;
  * Versão dos recortes, somada ao endereço: ao trocar arquivos de recorte, aumente aqui e em images.localPatterns (next.config.ts),
  * senão o navegador continua mostrando a cópia antiga que guardou.
  */
-const VERSAO_RECORTES = "?v=3";
+const VERSAO_RECORTES = "?v=4";
+
+/** px em rem: em telas grandes a fonte da raiz cresce (globals.css) e os medalhões crescem junto com o resto. */
+const rem = (n: number) => `${n / 16}rem`;
 
 /** O personagem aparece neste tamanho? */
 export const temPersonagem = (c: Categoria, px: number) => !!(c.imagem && c.personagem && px >= PX_PERSONAGEM);
@@ -32,20 +35,20 @@ export default function Simbolo({ c, px, className = "", semImagem = "inicial" }
     const sombra = className.split(" ").filter((k) => k.startsWith("shadow-")).join(" ");
     const resto = className.split(" ").filter((k) => !k.startsWith("shadow-")).join(" ");
     return (
-      <span className={`relative inline-block flex-none ${resto}`} style={{ width: inicio + largo, height: px }}>
-        <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${sombra}`} style={{ width: px, height: px }} />
-        <span className="pointer-events-none absolute" style={{ width: largo, height: alto, left: inicio, bottom: -Math.round(px * 0.06) }}>
+      <span className={`relative inline-block flex-none ${resto}`} style={{ width: rem(inicio + largo), height: rem(px) }}>
+        <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${sombra}`} style={{ width: rem(px), height: rem(px) }} />
+        <span className="pointer-events-none absolute" style={{ width: rem(largo), height: rem(alto), left: rem(inicio), bottom: rem(-Math.round(px * 0.06)) }}>
           <Image src={c.personagem + VERSAO_RECORTES} alt="" fill sizes={`${largo}px`} className="object-contain object-left-bottom drop-shadow-[0_10px_14px_rgb(0_0_0/0.7)]" />
         </span>
       </span>
     );
   }
   if (c.imagem) {
-    return <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${className}`} style={{ width: px, height: px }} />;
+    return <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${className}`} style={{ width: rem(px), height: rem(px) }} />;
   }
   if (semImagem === "nada") return null;
   return (
-    <span aria-hidden className={`font-serif font-semibold leading-none ${className}`} style={{ color: c.color, fontSize: Math.round(px * (c.sigla && c.sigla.length > 2 ? 0.34 : 0.5)) }}>
+    <span aria-hidden className={`font-serif font-semibold leading-none ${className}`} style={{ color: c.color, fontSize: rem(Math.round(px * (c.sigla && c.sigla.length > 2 ? 0.34 : 0.5))) }}>
       {c.sigla ?? c.name.match(/\d+$/)?.[0] ?? c.name.charAt(0)}
     </span>
   );

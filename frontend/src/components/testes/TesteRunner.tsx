@@ -194,7 +194,7 @@ function Lista({ text, options, selected, onChoose }: ViewProps) {
               >
                 {LETTERS[i]}
               </span>
-              <span className="text-[15px] sm:text-base text-ink">{label}</span>
+              <span className="text-[0.9375rem] sm:text-base text-ink">{label}</span>
             </button>
           );
         })}

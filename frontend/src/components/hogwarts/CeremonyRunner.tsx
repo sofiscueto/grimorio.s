@@ -156,7 +156,7 @@ export default function CeremonyRunner({ title, storageKey, makeQuestions, onCan
                       >
                         {LETTERS[i]}
                       </span>
-                      <span className="text-[15px] sm:text-base text-ink">{opt.label}</span>
+                      <span className="text-[0.9375rem] sm:text-base text-ink">{opt.label}</span>
                     </button>
                   );
                 })}

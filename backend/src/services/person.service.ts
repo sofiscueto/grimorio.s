@@ -131,6 +131,8 @@ export async function updatePerson(id: number, userId: number, input: PersonInpu
 export async function deletePerson(id: number, userId: number): Promise<void> {
   await db.transaction(async (trx) => {
     await assertOwner(id, userId, trx);
+    // a pessoa que é a própria dona da conta não se exclui: é ela que os amigos veem
+    if (await trx("people").where({ id, is_self: true }).first()) throw ApiError.badRequest("Você não pode excluir a si mesma da sua conta.");
     const readingIds = await trx("reading_people").where({ person_id: id }).pluck("reading_id");
     if (readingIds.length) await trx("readings").whereIn("id", readingIds).andWhere({ user_id: userId }).delete();
     await trx("people").where({ id }).delete();

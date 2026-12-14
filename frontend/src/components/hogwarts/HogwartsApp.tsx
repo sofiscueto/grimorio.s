@@ -147,7 +147,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
               <button
                 type="button"
                 onClick={() => setMode("selecao")}
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#e2c27a] px-7 text-[15px] font-semibold text-[#1b1208] shadow-[0_10px_40px_-10px_rgb(226_194_122/0.6)] transition-colors hover:bg-[#f0d38a] cursor-pointer"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#e2c27a] px-7 text-[0.9375rem] font-semibold text-[#1b1208] shadow-[0_10px_40px_-10px_rgb(226_194_122/0.6)] transition-colors hover:bg-[#f0d38a] cursor-pointer"
               >
                 Começar a Seleção
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

@@ -28,7 +28,7 @@ export default async function CasaPage({ params }: Props) {
   const proximo = HOUSES[HOUSE_ORDER[(i + 1) % 4]];
   const cor = "var(--gc)";
 
-  const pessoas = await turmaHogwarts((r) => r.house === casa && (r.source === "oficial" ? "pelo site oficial" : ""));
+  const pessoas = await turmaHogwarts((r) => r.house === casa && "");
 
   return (
     <GuiaPagina

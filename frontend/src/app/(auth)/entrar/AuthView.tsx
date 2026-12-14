@@ -18,7 +18,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 type Mode = "entrar" | "criar";
 
 const FIELD =
-  "h-12 w-full rounded-2xl border border-white/15 bg-white/[0.05] pl-11 pr-4 text-[15px] text-white placeholder:text-white/40 outline-none transition-[border-color,box-shadow] hover:border-white/25 focus:border-[#a98bff] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgb(169_139_255/0.25)]";
+  "h-12 w-full rounded-2xl border border-white/15 bg-white/[0.05] pl-11 pr-4 text-[0.9375rem] text-white placeholder:text-white/40 outline-none transition-[border-color,box-shadow] hover:border-white/25 focus:border-[#a98bff] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgb(169_139_255/0.25)]";
 
 /** Regras de senha mostradas ao vivo (mesmo padrão do FAS; o backend confere as mesmas). */
 const PASSWORD_RULES = [
@@ -80,7 +80,7 @@ export default function AuthView({ initialMode, voltar }: { initialMode: Mode; v
           >
             <div className="flex flex-col items-center text-center">
               <GrimoireMark className="h-32 w-32 sm:h-36 sm:w-36" girar glow={11} />
-              <Wordmark className="mt-3 text-[44px] text-[#e2cbff] sm:text-[52px]" />
+              <Wordmark className="mt-3 text-[2.75rem] text-[#e2cbff] sm:text-[3.25rem]" />
               <h1 className="mt-3 font-serif text-2xl font-medium leading-[1.1] text-white/80">
                 <WaveText trechos={[{ texto: SITE_TAGLINE.replace(/ mundo$/, "") }, { texto: "mundo", className: "italic text-[#b79bff]" }]} />
               </h1>
@@ -323,7 +323,7 @@ function Submit({ pending, disabled, label, pendingLabel }: { pending: boolean; 
     <button
       type="submit"
       disabled={pending || disabled}
-      className="group mt-1 flex h-12 items-center justify-center gap-2 rounded-full bg-[#b79bff] text-[15px] font-semibold text-[#160b2c] transition-colors hover:bg-[#cbb6ff] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+      className="group mt-1 flex h-12 items-center justify-center gap-2 rounded-full bg-[#b79bff] text-[0.9375rem] font-semibold text-[#160b2c] transition-colors hover:bg-[#cbb6ff] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
     >
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
       <span>{pending ? pendingLabel : label}</span>

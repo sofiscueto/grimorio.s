@@ -149,6 +149,9 @@
 }
 
 html {
+  /* Telas grandes (monitor 2K/4K, TV): a partir de 1920px tudo cresce na proporção da tela, como se ela tivesse 1920px.
+     Abaixo disso vale a fonte que a pessoa escolheu no navegador (100%). Limite de 2x, para uma TV 8K não exagerar. */
+  font-size: min(max(100%, 0.8333vw), 200%);
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   color-scheme: light;

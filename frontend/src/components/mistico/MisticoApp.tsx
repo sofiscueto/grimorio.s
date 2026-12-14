@@ -161,12 +161,12 @@ function Calculadora({ id }: { id: MisticoId }) {
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">Calcular para outra data</p>
       <div className={`mt-4 grid gap-3 ${id === "numerologia" ? "sm:grid-cols-[12rem_minmax(0,1fr)]" : "sm:max-w-xs"}`}>
         <label className="grid gap-1.5">
-          <span className="text-[13px] text-mute">Data de nascimento</span>
+          <span className="text-[0.8125rem] text-mute">Data de nascimento</span>
           <input type="date" min="1900-01-01" max="2100-12-31" value={valor} onChange={(e) => setValor(e.target.value)} className={field} />
         </label>
         {id === "numerologia" && (
           <label className="grid gap-1.5">
-            <span className="text-[13px] text-mute">Nome completo de nascimento (opcional)</span>
+            <span className="text-[0.8125rem] text-mute">Nome completo de nascimento (opcional)</span>
             <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={160} autoComplete="off" className={field} />
           </label>
         )}
@@ -187,7 +187,7 @@ function ConsultaHora() {
   return (
     <div className="rounded-[28px] bg-glass p-6 text-center ring-1 ring-glass-line backdrop-blur-xl sm:p-8">
       <label className="mx-auto grid max-w-xs gap-1.5 text-left">
-        <span className="text-[13px] text-mute">Digite uma hora (11:11) ou data (12/12)</span>
+        <span className="text-[0.8125rem] text-mute">Digite uma hora (11:11) ou data (12/12)</span>
         <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={8} inputMode="numeric" placeholder="11:11" autoComplete="off" className={`${field} text-center font-serif text-2xl`} />
       </label>
       {texto.trim() &&

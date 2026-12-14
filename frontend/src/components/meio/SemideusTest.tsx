@@ -271,7 +271,7 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
                 const value = draft.answers[key];
                 return (
                   <li key={key} className={`rounded-2xl p-4 ring-1 transition-colors ${value != null ? "bg-surface/60 ring-line" : "bg-surface ring-bronze/30"}`}>
-                    <p className="text-[15px] text-ink">
+                    <p className="text-[0.9375rem] text-ink">
                       <span className="mr-2 font-greek text-bronze">{i + 1}.</span>
                       {genderize(trait, draft.gender ?? "f")}
                     </p>
@@ -358,7 +358,7 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
                   const key = `tb:${k}:${i}`;
                   return (
                     <li key={key} className="rounded-2xl bg-surface/60 p-4 ring-1 ring-line">
-                      <p className="text-[15px] text-ink">{genderize(t, draft.gender ?? "f")}</p>
+                      <p className="text-[0.9375rem] text-ink">{genderize(t, draft.gender ?? "f")}</p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {DETAILED_SCALE.map((opt) => (
                           <button
@@ -449,7 +449,7 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
           type="button"
           disabled={!g || busy}
           onClick={confirm}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-linear-to-r from-camp to-bronze px-8 text-[15px] font-semibold text-white shadow-lg shadow-camp/30 disabled:opacity-50 cursor-pointer"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-linear-to-r from-camp to-bronze px-8 text-[0.9375rem] font-semibold text-white shadow-lg shadow-camp/30 disabled:opacity-50 cursor-pointer"
         >
           <Sparkles className="h-4.5 w-4.5" />
           Revelar meu parente divino

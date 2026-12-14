@@ -123,7 +123,7 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
           <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] bg-[radial-gradient(ellipse_at_top_right,rgb(212_69_42/0.10),transparent_55%)]" />
 
           <div className="relative">
-            <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-mute">Quem entra na pergunta</p>
+            <p className="mb-3 text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-mute">Quem entra na pergunta</p>
             <div className="flex flex-wrap gap-2">
               {people.map((p) => {
                 const on = selected.has(p.id);
@@ -151,7 +151,7 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
               })}
             </div>
 
-            <p className="mb-3 mt-7 text-[13px] font-semibold uppercase tracking-[0.16em] text-mute">Ideias de pergunta</p>
+            <p className="mb-3 mt-7 text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-mute">Ideias de pergunta</p>
             <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
               {PRESETS.map((text) => (
                 <button
@@ -168,7 +168,7 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
               ))}
             </div>
 
-            <label htmlFor="pergunta" className="mb-2 mt-7 block text-[13px] font-semibold uppercase tracking-[0.16em] text-mute">
+            <label htmlFor="pergunta" className="mb-2 mt-7 block text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-mute">
               Sua pergunta
             </label>
             <textarea
@@ -190,7 +190,7 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
                 <button
                   type="button"
                   onClick={stop}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-bg cursor-pointer"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[0.9375rem] font-semibold text-bg cursor-pointer"
                 >
                   <Square className="h-3.5 w-3.5 fill-current" />
                   Parar
@@ -199,7 +199,7 @@ const AskClaude = forwardRef<HTMLTextAreaElement, Props>(function AskClaude({ pe
                 <button
                   type="button"
                   onClick={ask}
-                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-linear-to-r from-violet to-coral px-7 text-[15px] font-semibold text-white shadow-lg shadow-violet/30 transition-transform hover:-translate-y-0.5 cursor-pointer"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-linear-to-r from-violet to-coral px-7 text-[0.9375rem] font-semibold text-white shadow-lg shadow-violet/30 transition-transform hover:-translate-y-0.5 cursor-pointer"
                 >
                   <Sparkles className="h-4.5 w-4.5 transition-transform group-hover:rotate-12" />
                   Perguntar

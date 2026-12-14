@@ -69,7 +69,7 @@ export default function PatronusCeremony({ person, onClose, onSave }: Props) {
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#cfe9ff] px-8 text-[15px] font-semibold text-[#0b1430] shadow-[0_0_40px_rgb(160_215_255/0.5)] cursor-pointer"
+            className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#cfe9ff] px-8 text-[0.9375rem] font-semibold text-[#0b1430] shadow-[0_0_40px_rgb(160_215_255/0.5)] cursor-pointer"
           >
             <Sparkles className="h-4.5 w-4.5" />
             Estou pronta(o)

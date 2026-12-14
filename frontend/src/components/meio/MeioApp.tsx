@@ -179,7 +179,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
                     <button
                       type="button"
                       onClick={() => setTesting(true)}
-                      className="mt-7 inline-flex h-12 items-center gap-2 rounded-[4px] bg-linear-to-b from-[#f0c36a] to-[#c98a2e] px-8 font-greek text-[15px] font-semibold text-[#1d1206] shadow-[0_10px_30px_-10px_rgb(224_171_74/0.6)] ring-1 ring-[#ffe3a6]/50 transition-transform hover:-translate-y-0.5 cursor-pointer"
+                      className="mt-7 inline-flex h-12 items-center gap-2 rounded-[4px] bg-linear-to-b from-[#f0c36a] to-[#c98a2e] px-8 font-greek text-[0.9375rem] font-semibold text-[#1d1206] shadow-[0_10px_30px_-10px_rgb(224_171_74/0.6)] ring-1 ring-[#ffe3a6]/50 transition-transform hover:-translate-y-0.5 cursor-pointer"
                     >
                       Consultar o Oráculo
                     </button>
@@ -218,7 +218,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
                   {lit && (
                     <span aria-hidden className="absolute inset-x-0 top-0 h-16 opacity-25" style={{ background: `radial-gradient(circle at 50% 0%, ${g.color}, transparent 70%)` }} />
                   )}
-                  <p className="relative font-greek text-[11px] uppercase tracking-[0.2em] text-mute">{g.cabin ? `Chalé ${g.cabin}` : "Sem chalé"}</p>
+                  <p className="relative font-greek text-[0.6875rem] uppercase tracking-[0.2em] text-mute">{g.cabin ? `Chalé ${g.cabin}` : "Sem chalé"}</p>
                   {godImage(g.key) ? (
                     <GodMedalhao godKey={g.key} px={56} className={`relative mx-auto mt-2 transition-[filter,opacity] ${lit ? "" : "opacity-60 grayscale-[60%]"}`} />
                   ) : (
@@ -229,7 +229,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
                       <GodIcon name={g.icon} className="h-5 w-5" />
                     </span>
                   )}
-                  <Link href={`/meio-sangue/deuses/${g.key}`} className="relative mt-2 block font-greek text-[15px] text-ink after:absolute after:inset-0 after:content-[''] hover:underline">
+                  <Link href={`/meio-sangue/deuses/${g.key}`} className="relative mt-2 block font-greek text-[0.9375rem] text-ink after:absolute after:inset-0 after:content-[''] hover:underline">
                     {g.name}
                   </Link>
                 </motion.div>

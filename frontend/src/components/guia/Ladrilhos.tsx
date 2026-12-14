@@ -25,12 +25,12 @@ export function CabecalhoSecao({
   return (
     <div className="mx-auto mb-6 max-w-2xl text-center">
       {eyebrow && (
-        <p className="text-[11px] font-semibold uppercase tracking-[0.3em]" style={cor ? { color: cor } : undefined}>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.3em]" style={cor ? { color: cor } : undefined}>
           {eyebrow}
         </p>
       )}
       <h2 className={`${fonte} ${tamanho === "grande" ? "mt-2 text-3xl sm:text-4xl" : "mt-1 text-2xl"} font-semibold text-ink`}>{titulo}</h2>
-      {texto && <p className="mt-2 text-sm text-mute text-pretty sm:text-[15px]">{texto}</p>}
+      {texto && <p className="mt-2 text-sm text-mute text-pretty sm:text-[0.9375rem]">{texto}</p>}
     </div>
   );
 }
@@ -104,8 +104,8 @@ export function Ladrilho({
             ))}
           </span>
         )}
-        <span className={`mt-2.5 block ${fonteNome} text-[15px] font-semibold leading-tight text-ink sm:text-base`}>{nome}</span>
-        {sub && <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-mute sm:text-xs">{sub}</span>}
+        <span className={`mt-2.5 block ${fonteNome} text-[0.9375rem] font-semibold leading-tight text-ink sm:text-base`}>{nome}</span>
+        {sub && <span className="mt-0.5 line-clamp-2 block text-[0.6875rem] leading-snug text-mute sm:text-xs">{sub}</span>}
       </Link>
     </li>
   );

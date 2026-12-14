@@ -40,12 +40,12 @@ export default async function Home() {
               <>
                 <a
                   href="#catalogo"
-                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[15px] font-semibold text-[#160b2c] transition-transform hover:-translate-y-0.5"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[0.9375rem] font-semibold text-[#160b2c] transition-transform hover:-translate-y-0.5"
                 >
                   Escolher um teste
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
-                <Link href="/amigos" className="inline-flex h-12 items-center gap-2 rounded-full bg-glass px-6 text-[15px] font-semibold text-ink ring-1 ring-glass-line backdrop-blur-xl hover:ring-violet-soft">
+                <Link href="/amigos" className="inline-flex h-12 items-center gap-2 rounded-full bg-glass px-6 text-[0.9375rem] font-semibold text-ink ring-1 ring-glass-line backdrop-blur-xl hover:ring-violet-soft">
                   <Users className="h-4 w-4" />
                   Você e seus amigos
                 </Link>
@@ -54,12 +54,12 @@ export default async function Home() {
               <>
                 <Link
                   href={loginHref("/", "criar")}
-                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[15px] font-semibold text-[#160b2c] shadow-[0_10px_40px_-10px_rgb(183_155_255/0.7)] transition-transform hover:-translate-y-0.5"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[0.9375rem] font-semibold text-[#160b2c] shadow-[0_10px_40px_-10px_rgb(183_155_255/0.7)] transition-transform hover:-translate-y-0.5"
                 >
                   Criar meu grimório
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <a href="#catalogo" className="inline-flex h-12 items-center gap-2 rounded-full bg-glass px-6 text-[15px] font-semibold text-ink ring-1 ring-glass-line backdrop-blur-xl hover:ring-violet-soft">
+                <a href="#catalogo" className="inline-flex h-12 items-center gap-2 rounded-full bg-glass px-6 text-[0.9375rem] font-semibold text-ink ring-1 ring-glass-line backdrop-blur-xl hover:ring-violet-soft">
                   <BookOpen className="h-4 w-4" />
                   Ver tudo o que tem aqui
                 </a>
@@ -101,7 +101,7 @@ export default async function Home() {
             <Reveal className="mt-8 flex justify-center">
               <Link
                 href={loginHref("/", "criar")}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-violet px-7 text-[15px] font-semibold text-white transition-transform hover:-translate-y-0.5"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-violet px-7 text-[0.9375rem] font-semibold text-white transition-transform hover:-translate-y-0.5"
               >
                 Criar meu grimório
                 <ArrowRight className="h-4 w-4" />

@@ -31,7 +31,7 @@ export default function MundoConvite({ mundo, children }: { mundo: Mundo; childr
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               href={loginHref(mundo.href, "criar")}
-              className="group inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-semibold text-[#14100a] shadow-[0_10px_40px_-10px_var(--a)] transition-transform hover:-translate-y-0.5"
+              className="group inline-flex h-12 items-center gap-2 rounded-full px-7 text-[0.9375rem] font-semibold text-[#14100a] shadow-[0_10px_40px_-10px_var(--a)] transition-transform hover:-translate-y-0.5"
               style={{ background: mundo.accent, "--a": mundo.accent } as React.CSSProperties}
             >
               Criar conta e começar
@@ -39,7 +39,7 @@ export default function MundoConvite({ mundo, children }: { mundo: Mundo; childr
             </Link>
             <Link
               href={loginHref(mundo.href)}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-black/30 px-6 text-[15px] font-semibold text-white ring-1 ring-white/25 backdrop-blur hover:bg-black/45"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-black/30 px-6 text-[0.9375rem] font-semibold text-white ring-1 ring-white/25 backdrop-blur hover:bg-black/45"
             >
               <LogIn className="h-4 w-4" />
               Já tenho conta

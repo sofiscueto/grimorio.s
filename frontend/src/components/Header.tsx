@@ -93,7 +93,8 @@ export default function Header({ user }: { user: User | null }) {
           <span className="flex items-center transition-transform duration-500 group-hover:-translate-y-0.5">
             <GrimoireMark className="h-9 w-9 sm:h-10 sm:w-10" animated glow={8} />
           </span>
-          <Wordmark className="text-[22px] sm:text-[24px]" />
+          {/* em celular minúsculo (menos de 300px) fica só o símbolo, para o nome não passar por baixo dos botões */}
+          <Wordmark className="text-[1.375rem] max-[299px]:hidden sm:text-[1.5rem]" />
         </Link>
 
         <div ref={navRef} className="hidden md:block" onMouseLeave={sair}>
@@ -247,7 +248,7 @@ function LinkTopo({ href, ativo, icone, onMouseEnter, children }: { href: string
       href={href}
       onMouseEnter={onMouseEnter}
       aria-current={ativo ? "page" : undefined}
-      className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-serif text-[15px] transition-colors ${ativo ? "text-ink" : "text-ink/65 hover:text-ink"}`}
+      className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-serif text-[0.9375rem] transition-colors ${ativo ? "text-ink" : "text-ink/65 hover:text-ink"}`}
     >
       {ativo && <span aria-hidden className="absolute inset-0 rounded-full bg-[var(--accent)]/10 ring-1 ring-[var(--accent)]/60" />}
       <span className="relative opacity-70">{icone}</span>
@@ -279,7 +280,7 @@ function Gatilho({
       href={href}
       onClick={onClick}
       onMouseEnter={onMouseEnter}
-      className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-serif text-[15px] transition-colors cursor-pointer ${
+      className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-serif text-[0.9375rem] transition-colors cursor-pointer ${
         aberto || ativo ? "text-ink" : "text-ink/65 hover:text-ink"
       }`}
     >
@@ -293,7 +294,7 @@ function Gatilho({
 
 /** Título pequeno de cada grupo do menu. */
 function Rotulo({ children }: { children: React.ReactNode }) {
-  return <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-ink/40">{children}</p>;
+  return <p className="mb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.25em] text-ink/40">{children}</p>;
 }
 
 /** Link de texto do painel, com um pontinho na cor do mundo quando é a página atual. */

@@ -86,7 +86,7 @@ export default function Readings({ person, people, readings, onDelete }: Props) 
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-ink">{r.question}</p>
-                        <p className="mt-0.5 text-[13px] text-mute">
+                        <p className="mt-0.5 text-[0.8125rem] text-mute">
                           {r.person_ids.map(nameOf).filter(Boolean).join(", ")} · {formatDate(r.created_at)}
                         </p>
                       </div>

@@ -36,7 +36,7 @@ export default function PeoplePicker({ people, currentId, onSelect, layoutId, ac
             type="button"
             aria-pressed={active}
             onClick={() => onSelect(p.id)}
-            className={`relative flex h-11 flex-none items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors cursor-pointer ${
+            className={`relative flex h-11 flex-none items-center gap-2 rounded-full px-4 text-[0.9375rem] font-semibold transition-colors cursor-pointer ${
               active ? "text-white" : "bg-surface/70 text-ink ring-1 ring-line hover:ring-ink/30 backdrop-blur"
             }`}
           >

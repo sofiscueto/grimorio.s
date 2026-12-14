@@ -67,7 +67,7 @@ export default function PersonHero({ people, current, onSelect, onAdd, onEdit, o
             <div className="mt-8 flex flex-wrap justify-center gap-3 xl:justify-start">
               <a
                 href="#posicoes"
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[15px] font-semibold text-[#160b2c] transition-colors hover:bg-[#cbb6ff]"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#b79bff] px-7 text-[0.9375rem] font-semibold text-[#160b2c] transition-colors hover:bg-[#cbb6ff]"
               >
                 Explorar o mapa
                 <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -76,7 +76,7 @@ export default function PersonHero({ people, current, onSelect, onAdd, onEdit, o
                 <button
                   type="button"
                   onClick={onAsk}
-                  className="inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold text-white ring-1 ring-white/25 transition-colors hover:bg-white/10 cursor-pointer"
+                  className="inline-flex h-12 items-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold text-white ring-1 ring-white/25 transition-colors hover:bg-white/10 cursor-pointer"
                 >
                   <MessageCircleHeart className="h-4 w-4" />
                   Perguntar sobre {current.name}
@@ -129,7 +129,7 @@ export default function PersonHero({ people, current, onSelect, onAdd, onEdit, o
               <button
               type="button"
               onClick={onAdd}
-              className="flex h-11 flex-none items-center gap-1.5 rounded-full border border-dashed border-white/30 px-4 text-[15px] font-semibold text-white/60 transition-colors hover:border-[#b79bff] hover:text-[#b79bff] cursor-pointer"
+              className="flex h-11 flex-none items-center gap-1.5 rounded-full border border-dashed border-white/30 px-4 text-[0.9375rem] font-semibold text-white/60 transition-colors hover:border-[#b79bff] hover:text-[#b79bff] cursor-pointer"
             >
                 <Plus className="h-4 w-4" />
                 Pessoa
@@ -166,11 +166,11 @@ function ProfileCard({ person, onEdit }: { person: Person; onEdit: () => void })
                   <Image src={pointImage(key)!} alt="" fill sizes="40px" className="object-contain" />
                 </span>
               ) : (
-                <span className={`sym flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/5 text-[15px] ring-1 ring-white/10 ${hasPlacement(p) ? ELEMENT_TEXT[elementOf(p.sign)] : "text-white/40"}`}>
+                <span className={`sym flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/5 text-[0.9375rem] ring-1 ring-white/10 ${hasPlacement(p) ? ELEMENT_TEXT[elementOf(p.sign)] : "text-white/40"}`}>
                   {point.glyph}
                 </span>
               )}
-              <span className="text-[15px] text-white/90">
+              <span className="text-[0.9375rem] text-white/90">
                 {point.label}{" "}
                 {hasPlacement(p) ? (
                   <>

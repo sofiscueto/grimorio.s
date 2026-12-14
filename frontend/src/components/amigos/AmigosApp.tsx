@@ -330,7 +330,7 @@ function EscolherUsername({ onSalvo }: { onSalvo: (u: string) => void }) {
             autoCapitalize="none"
             spellCheck={false}
             maxLength={21}
-            className="h-11 w-full rounded-full border border-line bg-bg/70 pl-10 pr-4 text-[15px] text-ink outline-none transition-shadow focus:border-violet focus:shadow-[0_0_0_4px_rgb(90_59_194/0.15)]"
+            className="h-11 w-full rounded-full border border-line bg-bg/70 pl-10 pr-4 text-[0.9375rem] text-ink outline-none transition-shadow focus:border-violet focus:shadow-[0_0_0_4px_rgb(90_59_194/0.15)]"
           />
         </span>
         <button
@@ -389,7 +389,7 @@ function PedirAmizade({ onEnviado }: { onEnviado: (status: "pending" | "accepted
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            className="h-11 w-full rounded-full border border-line bg-bg/70 pl-10 pr-4 text-[15px] text-ink outline-none transition-shadow focus:border-violet focus:shadow-[0_0_0_4px_rgb(90_59_194/0.15)]"
+            className="h-11 w-full rounded-full border border-line bg-bg/70 pl-10 pr-4 text-[0.9375rem] text-ink outline-none transition-shadow focus:border-violet focus:shadow-[0_0_0_4px_rgb(90_59_194/0.15)]"
           />
         </span>
         <button
@@ -417,7 +417,7 @@ function Cartao({ children }: { children: ReactNode }) {
 function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <div className="mt-6 border-t border-line pt-5">
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-mute">{titulo}</p>
+      <p className="mb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.25em] text-mute">{titulo}</p>
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">{children}</ul>
     </div>
   );

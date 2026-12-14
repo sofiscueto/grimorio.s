@@ -39,13 +39,13 @@ export default function TesteConvite({ def }: { def: TesteDef }) {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href={loginHref(href, "criar")}
-              className="group inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="group inline-flex h-12 items-center gap-2 rounded-full px-7 text-[0.9375rem] font-semibold text-white transition-transform hover:-translate-y-0.5"
               style={{ background: def.cor, boxShadow: `0 10px 30px -10px ${def.cor}` }}
             >
               Criar conta e fazer o teste
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href={loginHref(href)} className="inline-flex h-12 items-center gap-2 rounded-full px-6 text-[15px] font-semibold text-ink ring-1 ring-line hover:bg-surface/60">
+            <Link href={loginHref(href)} className="inline-flex h-12 items-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold text-ink ring-1 ring-line hover:bg-surface/60">
               <LogIn className="h-4 w-4" />
               Já tenho conta
             </Link>

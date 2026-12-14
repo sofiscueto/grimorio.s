@@ -37,7 +37,7 @@ function Cartao({ item, className, style, children }: { item: ItemCatalogo; clas
   if (item.indisponivel) {
     return (
       <div aria-disabled className={`${className} cursor-not-allowed opacity-45 grayscale-[70%] select-none`} style={style}>
-        <span className="absolute right-4 top-4 z-10 rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white ring-1 ring-white/20 backdrop-blur">
+        <span className="absolute right-4 top-4 z-10 rounded-full bg-black/55 px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white ring-1 ring-white/20 backdrop-blur">
           Em breve
         </span>
         {children}

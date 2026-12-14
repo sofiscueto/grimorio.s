@@ -133,19 +133,19 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
         <div className="overflow-y-auto px-5 py-5 sm:px-7">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5 sm:col-span-2">
-              <span className="text-[13px] text-mute">Nome</span>
+              <span className="text-[0.8125rem] text-mute">Nome</span>
               <input ref={nameRef} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="off" className={field} />
             </label>
             <label className="grid gap-1.5">
-              <span className="text-[13px] text-mute">Quem é (ex.: amiga, namorado, mãe)</span>
+              <span className="text-[0.8125rem] text-mute">Quem é (ex.: amiga, namorado, mãe)</span>
               <input value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={60} autoComplete="off" className={field} />
             </label>
             <label className="grid gap-1.5">
-              <span className="text-[13px] text-mute">Nascimento (opcional: data, hora e cidade)</span>
+              <span className="text-[0.8125rem] text-mute">Nascimento (opcional: data, hora e cidade)</span>
               <input value={birth} onChange={(e) => setBirth(e.target.value)} maxLength={160} autoComplete="off" placeholder="12/03/1998, 14:30, São Paulo" className={field} />
             </label>
             <label className="grid gap-1.5 sm:col-span-2">
-              <span className="text-[13px] text-mute">Nome completo de nascimento (opcional, para a Numerologia)</span>
+              <span className="text-[0.8125rem] text-mute">Nome completo de nascimento (opcional, para a Numerologia)</span>
               <input value={birthName} onChange={(e) => setBirthName(e.target.value)} maxLength={160} autoComplete="off" className={field} />
             </label>
           </div>
@@ -159,7 +159,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
           >
             <span>
               <span className="block text-sm font-semibold text-ink">Mapa astral (opcional)</span>
-              <span className="block text-[13px] text-mute">Signo, ascendente, lua e as outras posições. Dá para preencher depois.</span>
+              <span className="block text-[0.8125rem] text-mute">Signo, ascendente, lua e as outras posições. Dá para preencher depois.</span>
             </span>
             <ChevronDown className={`h-5 w-5 flex-none text-mute transition-transform ${mapaAberto ? "rotate-180" : ""}`} />
           </button>
@@ -185,12 +185,12 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
                 }}
               />
             </label>
-            <p className="mt-2 text-[13px] text-mute">{importMsg}</p>
+            <p className="mt-2 text-[0.8125rem] text-mute">{importMsg}</p>
           </div>
               )}
 
           <div className="mt-5">
-            <div className="mb-2 hidden grid-cols-[8.5rem_minmax(0,1fr)_5rem_3rem] gap-2 px-1 text-[12px] font-semibold uppercase tracking-wider text-mute sm:grid">
+            <div className="mb-2 hidden grid-cols-[8.5rem_minmax(0,1fr)_5rem_3rem] gap-2 px-1 text-[0.75rem] font-semibold uppercase tracking-wider text-mute sm:grid">
               <span>Ponto</span>
               <span>Signo</span>
               <span>Grau</span>
@@ -250,15 +250,15 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
             type="button"
             onClick={save}
             disabled={busy}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-linear-to-r from-violet to-coral px-6 text-[15px] font-semibold text-white shadow-lg shadow-violet/30 disabled:opacity-60 cursor-pointer"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-linear-to-r from-violet to-coral px-6 text-[0.9375rem] font-semibold text-white shadow-lg shadow-violet/30 disabled:opacity-60 cursor-pointer"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
             Salvar
           </button>
-          <button type="button" onClick={onClose} className="h-11 rounded-full px-5 text-[15px] font-semibold text-mute hover:bg-surface-2 cursor-pointer">
+          <button type="button" onClick={onClose} className="h-11 rounded-full px-5 text-[0.9375rem] font-semibold text-mute hover:bg-surface-2 cursor-pointer">
             Cancelar
           </button>
-          {person && (
+          {person && !person.is_self && (
             <button
               type="button"
               onClick={onDelete}

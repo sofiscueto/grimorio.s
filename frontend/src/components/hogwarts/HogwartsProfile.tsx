@@ -57,14 +57,10 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
       className="grid grid-cols-1 gap-10 rounded-[28px] bg-surface/80 p-6 ring-1 ring-gold/25 backdrop-blur-xl shadow-[0_40px_90px_-50px_rgb(0_0_0/0.8)] sm:p-10 lg:grid-cols-[260px_minmax(0,1fr)]"
     >
       {/* Identidade */}
-      <div className="flex flex-col items-center text-center">
+      <div className="flex flex-col items-center justify-center text-center">
         <p className="font-serif text-3xl font-semibold uppercase tracking-wide text-ink">{person.name}</p>
         <p className="house-text mt-1 text-sm font-semibold uppercase tracking-[0.2em]" style={houseText(result.house)}>
           {house.name}
-        </p>
-        <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-mute">
-          <ScrollText className="h-3.5 w-3.5" />
-          {result.source === "oficial" ? "Resultado do site oficial" : "Cerimônias do site"}
         </p>
         <motion.div initial={{ scale: 0.85, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 140, damping: 12 }}>
           <HouseCrest house={result.house} className="mt-6 h-56 w-48 drop-shadow-[0_18px_30px_rgb(0_0_0/0.45)]" />
@@ -226,7 +222,7 @@ function Card({ label, medallion, children }: { label: string; medallion: React.
 
 /** Título do cartão; com `href`, leva à página do guia (casa, varinha, patrono). */
 function Title({ children, href }: { children: React.ReactNode; href?: string }) {
-  const classe = "font-serif text-[28px] font-semibold leading-tight text-ink";
+  const classe = "font-serif text-[1.75rem] font-semibold leading-tight text-ink";
   if (!href) return <p className={classe}>{children}</p>;
   return (
     <Link href={href} className={`${classe} underline decoration-gold/40 decoration-1 underline-offset-[6px] transition-colors hover:decoration-gold`} title="Ver no guia">

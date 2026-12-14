@@ -122,7 +122,7 @@ export function Bloco({ titulo, children, cor, className = "" }: { titulo: strin
       <h2 className="text-xs font-semibold uppercase tracking-[0.22em]" style={cor ? { color: cor } : undefined}>
         {titulo}
       </h2>
-      <div className="mt-3 text-[15px] leading-relaxed text-ink/90">{children}</div>
+      <div className="mt-3 text-[0.9375rem] leading-relaxed text-ink/90">{children}</div>
     </section>
   );
 }

@@ -63,7 +63,7 @@ export default function HogwartsOfficialForm({ person, initial, onCancel, onSave
         </button>
       </div>
 
-      <p className="mt-6 text-[13px] text-mute">Casa</p>
+      <p className="mt-6 text-[0.8125rem] text-mute">Casa</p>
       <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {HOUSE_ORDER.map((h) => {
           const on = house === h;
@@ -124,7 +124,7 @@ export default function HogwartsOfficialForm({ person, initial, onCancel, onSave
 function Field({ label, value, onChange, list, placeholder }: { label: string; value: string; onChange: (v: string) => void; list?: string; placeholder?: string }) {
   return (
     <label className="grid gap-1.5">
-      <span className="text-[13px] text-mute">{label}</span>
+      <span className="text-[0.8125rem] text-mute">{label}</span>
       <input value={value} onChange={(e) => onChange(e.target.value)} list={list} placeholder={placeholder} maxLength={80} autoComplete="off" className={field} />
     </label>
   );

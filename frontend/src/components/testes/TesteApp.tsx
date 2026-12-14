@@ -180,7 +180,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
                   <button
                     type="button"
                     onClick={() => setTesting(true)}
-                    className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-(--tc) px-8 text-[15px] font-semibold text-white shadow-[0_10px_30px_-10px_var(--tc)] transition-transform hover:-translate-y-0.5 cursor-pointer"
+                    className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-(--tc) px-8 text-[0.9375rem] font-semibold text-white shadow-[0_10px_30px_-10px_var(--tc)] transition-transform hover:-translate-y-0.5 cursor-pointer"
                   >
                     {def.escolha?.botao ?? "Começar o teste"}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
