@@ -13,7 +13,7 @@ const SUP = "superman", BAT = "batman", MAR = "maravilha", FLA = "flash", LAN = 
 const IMAGENS = new Set<string>(["superman", "batman", "maravilha", "flash", "lanterna", "aquaman", "ciborgue", "cacador"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/liga/${key}.webp` : undefined);
 /** Recortes dos personagens em public/images/testes/liga/personagens/<key>.webp. */
-const PERSONAGENS = new Set<string>(["superman", "batman", "maravilha", "flash", "lanterna", "aquaman", "ciborgue"]);
+const PERSONAGENS = new Set<string>(["superman", "batman", "maravilha", "flash", "lanterna", "aquaman", "ciborgue", "cacador"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/liga/personagens/${key}.webp` : undefined);
 /** Agachados ou de lado ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { flash: 1.4, maravilha: 1.3 };

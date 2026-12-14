@@ -20,7 +20,7 @@ const TODOS = [
 const IMAGENS = new Set<string>(TODOS.filter((k) => k !== "nancy"));
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/disney/${key}.webp` : undefined);
 /** Recortes dos personagens (sem fundo) em public/images/testes/disney/personagens/<key>.webp. */
-const PERSONAGENS = new Set<string>(TODOS.filter((k) => k !== "kristoff"));
+const PERSONAGENS = new Set<string>(TODOS);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/disney/personagens/${key}.webp` : undefined);
 
 const cat = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({
