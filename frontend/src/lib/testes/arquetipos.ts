@@ -11,7 +11,7 @@ const INO = "inocente", COM = "comum", HER = "heroi", CUI = "cuidador", EXP = "e
 const AMA = "amante", CRI = "criador", BOB = "bobo", SAB = "sabio", MAG = "mago", GOV = "governante";
 
 /** Ilustrações já salvas em public/images/testes/arquetipos/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([INO, COM, HER, CUI, EXP, REB, AMA, CRI, BOB, SAB, MAG, GOV]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/arquetipos/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({

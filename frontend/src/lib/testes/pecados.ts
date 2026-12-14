@@ -11,7 +11,7 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const ORG = "orgulho", AVA = "avareza", LUX = "luxuria", IRA = "ira", GUL = "gula", INV = "inveja", PRE = "preguica";
 
 /** Ilustrações já salvas em public/images/testes/pecados/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([ORG, AVA, LUX, IRA, GUL, INV, PRE]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/pecados/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({

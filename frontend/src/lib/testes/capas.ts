@@ -13,7 +13,6 @@ import type { TesteId } from "./comum";
 export const INDISPONIVEIS = new Set<TesteId>([
   "bridgerton",
   "scream", "mitologia", "nordica",
-  "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados",
   "futebol", "basquete",
 ]);
 

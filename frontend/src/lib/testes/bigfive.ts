@@ -13,7 +13,7 @@ const ABE = "abertura", CON = "conscienciosidade", EXT = "extroversao", AMA = "a
 const KEYS = [ABE, CON, EXT, AMA, NEU];
 
 /** Ilustrações já salvas em public/images/testes/bigfive/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(KEYS);
 
 const traco = (key: string, sigla: string, name: string, sub: string, color: string, description: string): Categoria => ({
   key,

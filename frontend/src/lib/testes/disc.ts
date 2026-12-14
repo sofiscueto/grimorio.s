@@ -28,7 +28,7 @@ export const DISC_POLOS: Categoria[] = [
 ];
 
 /** Ilustrações já salvas em public/images/testes/disc/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([D, I, S, C]);
 
 const estilo = (key: string, sigla: string, name: string, sub: string, color: string, description: string): Categoria => ({
   key,

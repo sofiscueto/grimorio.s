@@ -12,7 +12,7 @@ const LIN = "linguistica", LOG = "logica", ESP = "espacial", MUS = "musical", CO
 const KEYS = [LIN, LOG, ESP, MUS, COR, INT, INA, NAT];
 
 /** Ilustrações já salvas em public/images/testes/inteligencias/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(KEYS);
 
 const tipo = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({
   key,
