@@ -47,7 +47,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "The Vampire Diaries", href: "/testes/tvd", sub: "Quem você seria em Mystic Falls?", cor: "#8b1a2b" },
       { titulo: "The Originals", href: "/testes/originals", sub: "Quem você seria em Nova Orleans?", cor: "#7a1c2e" },
       { titulo: "Bridgerton", href: "/testes/bridgerton", sub: "Quem você seria em Bridgerton?", cor: "#5b7fc7" },
-      { titulo: "Princesas Disney", href: "/testes/disney", sub: "Qual princesa Disney você seria?", cor: "#d65fa0" },
+      { titulo: "Disney", href: "/testes/disney", sub: "Qual personagem Disney você seria?", cor: "#d65fa0" },
       { titulo: "Sanrio", href: "/testes/sanrio", sub: "Qual personagem da Sanrio você seria?", cor: "#f06292" },
       { titulo: "FNAF", href: "/testes/fnaf", sub: "Qual animatrônico você seria?", cor: "#8b5a2b" },
       { titulo: "Pânico", href: "/testes/scream", sub: "Quem você seria em Pânico?", cor: "#b3121b" },
