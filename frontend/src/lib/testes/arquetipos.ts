@@ -1,7 +1,7 @@
 /**
- * Teste "Qual é o seu arquétipo?", inspirado nos 12 arquétipos de Jung. Formato "categorias".
- * Perguntas originais sobre o jeito de ser: 18 perguntas × 4 opções.
- * São 12 arquétipos, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 6 vezes.
+ * Teste "Qual é o seu arquétipo?", inspirado nos 12 arquétipos de Jung e em outros arquétipos clássicos. Formato "categorias".
+ * Perguntas originais sobre o jeito de ser: 24 perguntas × 4 opções.
+ * São 16 arquétipos, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 6 vezes.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
@@ -9,9 +9,10 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 
 const INO = "inocente", COM = "comum", HER = "heroi", CUI = "cuidador", EXP = "explorador", REB = "rebelde";
 const AMA = "amante", CRI = "criador", BOB = "bobo", SAB = "sabio", MAG = "mago", GOV = "governante";
+const ALQ = "alquimista", GUA = "guardiao", VIS = "visionario", MEN = "mentor";
 
 /** Ilustrações já salvas em public/images/testes/arquetipos/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([INO, COM, HER, CUI, EXP, REB, AMA, CRI, BOB, SAB, MAG, GOV]);
+const IMAGENS = new Set<string>([INO, COM, HER, CUI, EXP, REB, AMA, CRI, BOB, SAB, MAG, GOV, ALQ, GUA, VIS, MEN]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/arquetipos/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
@@ -35,6 +36,10 @@ export const ARQUETIPOS_CATEGORIAS: Categoria[] = [
   arquetipo(SAB, "Sábio", "A busca pela verdade", "#2f6fc0", "Você quer entender o mundo. Curios{a} e reflexiv{a}, pensa antes de falar, estuda tudo e é a pessoa de quem todo mundo quer ouvir um conselho."),
   arquetipo(MAG, "Mago", "Transformar o impossível", "#5a3fa0", "Você acredita em transformação. Visionári{a} e intuitiv{a}, enxerga possibilidades onde ninguém vê e faz as coisas acontecerem como se fosse mágica."),
   arquetipo(GOV, "Governante", "Ordem, poder e responsabilidade", "#c9a227", "Você nasceu para organizar e liderar. Responsável e firme, gosta de ter tudo sob controle e cria estabilidade para quem está ao seu redor."),
+  arquetipo(ALQ, "Alquimista", "Transformar o comum em ouro", "#e0b040", "Você transforma tudo o que toca. Curios{a} e experimental, mistura ideias, testa caminhos novos e encontra valor onde ninguém mais estava procurando."),
+  arquetipo(GUA, "Guardião", "A chama que nunca se apaga", "#d9b878", "Você é constância e proteção. Mantém viva a chama do que importa, cuida das tradições e das pessoas e é o porto seguro que nunca falha."),
+  arquetipo(VIS, "Visionário", "Os olhos no futuro", "#6a7ad0", "Você enxerga longe. Imagina o futuro antes de todo mundo, sonha com mundos possíveis e não descansa enquanto não vê as suas ideias saírem do papel."),
+  arquetipo(MEN, "Mentor", "A luz que guia os outros", "#a07040", "Você ilumina o caminho dos outros. Paciente e generos{a} com o que sabe, ensina, orienta e se realiza vendo crescer quem você ajudou."),
 ];
 
 export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
@@ -146,13 +151,49 @@ export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
     ["comum", "Você é gente boa demais."],
     ["amante", "Você é apaixonante."],
   ]),
+  q("descoberta", "Você descobre algo novo e incrível. O que faz?", [
+    [ALQ, "Testo em mil combinações para ver no que dá."],
+    [GUA, "Guardo com cuidado para não se perder."],
+    [VIS, "Imagino como isso vai mudar o futuro."],
+    [MEN, "Corro para ensinar para alguém."],
+  ]),
+  q("noite", "Uma noite tranquila em casa. O que você faz?", [
+    [ALQ, "Invento uma receita nova na cozinha."],
+    [GUA, "Acendo uma vela e deixo tudo em ordem."],
+    [VIS, "Fico olhando as estrelas e planejando o amanhã."],
+    [MEN, "Ajudo alguém com uma dúvida por mensagem."],
+  ]),
+  q("papel", "Num projeto em grupo, qual é o seu papel?", [
+    [ALQ, "Transformar uma ideia comum em algo especial."],
+    [GUA, "Garantir que nada importante se perca no caminho."],
+    [VIS, "Definir aonde o grupo quer chegar."],
+    [MEN, "Ajudar cada um a dar o seu melhor."],
+  ]),
+  q("ilha", "Que objeto você levaria para uma ilha deserta?", [
+    [ALQ, "Um kit de experimentos improvisado."],
+    [GUA, "Uma lamparina que nunca apaga."],
+    [VIS, "Uma luneta."],
+    [MEN, "Uma pilha de livros para ensinar quem aparecer."],
+  ]),
+  q("orgulho", "Do que você mais se orgulharia?", [
+    [ALQ, "De ter transformado algo sem valor em algo precioso."],
+    [GUA, "De ter protegido o que importa por anos."],
+    [VIS, "De ter previsto o que ninguém via."],
+    [MEN, "De ver alguém que eu ajudei me superar."],
+  ]),
+  q("conversa", "Qual conversa te prende por horas?", [
+    [ALQ, "Sobre como as coisas são feitas e como poderiam ser diferentes."],
+    [GUA, "Sobre família, memórias e tradições."],
+    [VIS, "Sobre o futuro e tudo que ainda vai existir."],
+    [MEN, "Sobre o que cada pessoa pode se tornar."],
+  ]),
 ];
 
 export const ARQUETIPOS: TesteDef = {
   id: "arquetipos",
   titulo: "Arquétipos de Jung",
   pergunta: "Qual é o seu arquétipo?",
-  descricao: "Inocente, Pessoa Comum, Herói, Cuidador, Explorador, Rebelde, Amante, Criador, Bobo da Corte, Sábio, Mago ou Governante: descubra qual dos 12 arquétipos conta a sua história.",
+  descricao: "Inocente, Pessoa Comum, Herói, Cuidador, Explorador, Rebelde, Amante, Criador, Bobo da Corte, Sábio, Mago, Governante, Alquimista, Guardião, Visionário ou Mentor: descubra qual dos 16 arquétipos conta a sua história.",
   emoji: "",
   cor: "#8a6cb0",
   formato: "categorias",

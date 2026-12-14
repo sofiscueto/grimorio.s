@@ -1,16 +1,17 @@
 /**
  * Teste "Qual é a sua maior virtude?" Formato "categorias".
- * Perguntas originais sobre o jeito de ser: 14 perguntas × 4 opções.
- * São 7 virtudes, e as combinações de cada pergunta foram montadas para que cada uma apareça exatamente 8 vezes.
+ * Perguntas originais sobre o jeito de ser: 24 perguntas × 4 opções.
+ * São 12 virtudes, e as combinações de cada pergunta foram montadas para que cada uma apareça exatamente 8 vezes.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const PRU = "prudencia", JUS = "justica", COR = "coragem", TEM = "temperanca", FE = "fe", ESP = "esperanca", BON = "bondade";
+const GEN = "generosidade", HUM = "humildade", DIL = "diligencia", GRA = "gratidao", PAC = "paciencia";
 
 /** Ilustrações já salvas em public/images/testes/virtudes/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([PRU, JUS, COR, TEM, FE, ESP, BON]);
+const IMAGENS = new Set<string>([PRU, JUS, COR, TEM, FE, ESP, BON, GEN, HUM, DIL, GRA, PAC]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/virtudes/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
@@ -29,6 +30,11 @@ export const VIRTUDES_CATEGORIAS: Categoria[] = [
   virtude(FE, "Fé", "Acreditar no que ainda não se vê", "#7a5cc8", "A sua maior virtude é a fé. Você acredita em algo maior, seja em Deus, no universo ou nas pessoas, e essa confiança te dá força para seguir quando o caminho fica difícil."),
   virtude(ESP, "Esperança", "A luz no fim do túnel", "#e0a526", "A sua maior virtude é a esperança. Você sempre acredita que o amanhã pode ser melhor, e esse otimismo contagia quem está ao seu redor nos momentos mais escuros."),
   virtude(BON, "Bondade", "O coração que cuida", "#d4689a", "A sua maior virtude é a bondade. Você é gentil sem esperar nada em troca, percebe quando alguém não está bem e faz o mundo ficar um pouco mais leve por onde passa."),
+  virtude(GEN, "Generosidade", "Dar sem esperar nada em troca", "#e0b830", "A sua maior virtude é a generosidade. Você divide o que tem, seja tempo, atenção ou o último pedaço do bolo, e se sente mais feliz dando do que recebendo."),
+  virtude(HUM, "Humildade", "A grandeza de ser simples", "#a8b0b8", "A sua maior virtude é a humildade. Você não precisa de holofote: reconhece os próprios erros, aprende com qualquer pessoa e trata todo mundo com o mesmo respeito."),
+  virtude(DIL, "Diligência", "A luz acesa até o trabalho ficar pronto", "#b8860b", "A sua maior virtude é a diligência. Você se dedica de verdade, termina o que começa e é a pessoa com quem todo mundo pode contar quando algo precisa ser bem feito."),
+  virtude(GRA, "Gratidão", "Reconhecer o que há de bom", "#e88aa8", "A sua maior virtude é a gratidão. Você repara nas coisas boas, agradece de coração e faz as pessoas se sentirem valorizadas por cada pequeno gesto."),
+  virtude(PAC, "Paciência", "Cada coisa no seu tempo", "#8a7a5a", "A sua maior virtude é a paciência. Você sabe esperar, não perde a calma por pouco e entende que as melhores coisas da vida levam tempo para acontecer."),
 ];
 
 export const VIRTUDES_PERGUNTAS: Pergunta[] = [
@@ -116,13 +122,73 @@ export const VIRTUDES_PERGUNTAS: Pergunta[] = [
     ["fe", "Quem não abandona o que acredita, mesmo sob pressão."],
     ["esperanca", "Quem recomeça depois de perder tudo."],
   ]),
+  q("segunda", "Como você encara uma segunda-feira?", [
+    [HUM, "Sem reclamar, um passo de cada vez."],
+    [DIL, "Com a lista de tarefas pronta desde domingo."],
+    [GRA, "Agradecendo por mais uma semana."],
+    [PAC, "Devagar, sem pressa: a semana é longa."],
+  ]),
+  q("aniversario", "No seu aniversário, o que mais importa?", [
+    [GEN, "Que a festa seja boa para todo mundo, não só para mim."],
+    [DIL, "Ter cumprido as metas que eu tinha para o ano."],
+    [GRA, "Agradecer a cada pessoa que veio."],
+    [PAC, "Tanto faz a data: as coisas boas chegam no tempo delas."],
+  ]),
+  q("fila", "Uma fila enorme e lenta. Você…", [
+    [GEN, "Deixo quem está com pressa passar na minha frente."],
+    [HUM, "Espero a minha vez, como todo mundo."],
+    [GRA, "Agradeço por pelo menos ter chegado até aqui."],
+    [PAC, "Respiro fundo e espero sem reclamar."],
+  ]),
+  q("sucesso", "Você conquistou algo importante. Como reage?", [
+    [GEN, "Divido o que ganhei com quem me ajudou."],
+    [HUM, "Fico feliz, mas não saio contando para todo mundo."],
+    [DIL, "Já começo a pensar no próximo objetivo."],
+    [PAC, "Lembro de tudo que esperei para chegar aqui."],
+  ]),
+  q("erro", "Você erra na frente de todo mundo. E agora?", [
+    [GEN, "Rio de mim e ajudo quem também errou."],
+    [HUM, "Admito o erro, sem desculpas."],
+    [DIL, "Treino até não errar mais."],
+    [GRA, "Agradeço a quem me corrigiu."],
+  ]),
+  q("tarde-livre", "Você ganhou uma tarde livre. O que faz?", [
+    [HUM, "Algo simples, sem precisar mostrar para ninguém."],
+    [DIL, "Adianto aquele projeto que estava parado."],
+    [GRA, "Ligo para alguém só para dizer obrigad{a}."],
+    [PAC, "Começo um quebra-cabeça de mil peças."],
+  ]),
+  q("vizinho", "Alguém novo chega para morar no seu prédio. Você…", [
+    [GEN, "Levo um bolo de boas-vindas."],
+    [DIL, "Ajudo a carregar as caixas até a última."],
+    [GRA, "Fico feliz por ter alguém novo por perto e digo isso."],
+    [PAC, "Deixo a pessoa se adaptar no tempo dela."],
+  ]),
+  q("presente", "Você ganha um presente de que não gostou. O que faz?", [
+    [GEN, "Passo adiante para alguém que vai amar."],
+    [HUM, "Não reclamo: quem sou eu para julgar um presente?"],
+    [GRA, "Valorizo o gesto, que é o que importa de verdade."],
+    [PAC, "Guardo: um dia ele vai ter utilidade."],
+  ]),
+  q("projeto", "Um projeto longo e difícil começa. Você…", [
+    [GEN, "Ofereço ajuda a quem está com mais dificuldade."],
+    [HUM, "Aceito qualquer função, mesmo a menos importante."],
+    [DIL, "Monto um cronograma e cumpro cada etapa."],
+    [PAC, "Sei que vai demorar, e tudo bem."],
+  ]),
+  q("dia-bom", "O que deixa o seu dia melhor?", [
+    [GEN, "Ter ajudado alguém sem esperar nada."],
+    [HUM, "Coisas simples: um café, uma conversa."],
+    [DIL, "Ter riscado tudo da lista."],
+    [GRA, "Lembrar de tudo de bom que eu tenho."],
+  ]),
 ];
 
 export const VIRTUDES: TesteDef = {
   id: "virtudes",
   titulo: "Sua maior virtude",
   pergunta: "Qual é a sua maior virtude?",
-  descricao: "Prudência, Justiça, Coragem, Temperança, Fé, Esperança ou Bondade: descubra qual virtude brilha mais em você.",
+  descricao: "Prudência, Justiça, Coragem, Fé, Bondade, Paciência, Gratidão e mais cinco: descubra qual virtude brilha mais em você.",
   emoji: "",
   cor: "#c9a227",
   formato: "categorias",

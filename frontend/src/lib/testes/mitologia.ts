@@ -1,16 +1,17 @@
 /**
  * Teste "Qual criatura mitológica você seria?". Formato "categorias".
- * Perguntas originais sobre o jeito de ser: 15 perguntas × 4 opções.
- * São 10 criaturas, e as combinações de cada pergunta foram montadas para que cada uma apareça exatamente 6 vezes.
+ * Perguntas originais sobre o jeito de ser: 30 perguntas × 4 opções.
+ * São 20 criaturas, e as combinações de cada pergunta foram montadas para que cada uma apareça exatamente 6 vezes.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const FEN = "fenix", DRA = "dragao", GRI = "grifo", PEG = "pegaso", SER = "sereia", UNI = "unicornio", MIN = "minotauro", ESF = "esfinge", KIT = "kitsune", HID = "hidra";
+const CEN = "centauro", VAL = "valquiria", KEL = "kelpie", HIP = "hipogrifo", CER = "cerbero", SAL = "serpente", QUI = "quimera", LEV = "leviata", ROC = "roc", BAN = "banshee";
 
 /** Ilustrações já salvas em public/images/testes/mitologia/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([FEN, DRA, GRI, PEG, SER, UNI, MIN, ESF, KIT, HID]);
+const IMAGENS = new Set<string>([FEN, DRA, GRI, PEG, SER, UNI, MIN, ESF, KIT, HID, CEN, VAL, KEL, HIP, CER, SAL, QUI, LEV, ROC, BAN]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/mitologia/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
@@ -32,6 +33,16 @@ export const MITOLOGIA_CATEGORIAS: Categoria[] = [
   criatura(ESF, "Esfinge", "A guardiã dos enigmas", "#d4a017", "Você é sabedoria e mistério. Pensa antes de falar, adora uma boa pergunta e não deixa ninguém passar sem provar que merece a sua confiança."),
   criatura(KIT, "Kitsune", "A raposa esperta de muitas caudas", "#e08a30", "Você é espert{a}, travess{a} e muito adaptável. Muda de estratégia num piscar de olhos, adora uma brincadeira e é ferozmente leal a quem conquista o seu coração."),
   criatura(HID, "Hidra", "Corta uma cabeça, nascem duas", "#3a8f5a", "Você não desiste nunca. Cada problema te deixa mais forte, você dá conta de mil coisas ao mesmo tempo e quanto mais tentam te derrubar, mais você cresce."),
+  criatura(CEN, "Centauro", "Metade instinto, metade sabedoria", "#a0703a", "Você junta o selvagem e o sábio. Livre e [observadora|observador|observadore], aprende com a natureza, ensina com paciência e é a pessoa que todo mundo procura quando precisa de um bom conselho."),
+  criatura(VAL, "Valquíria", "A guerreira que escolhe os bravos", "#8fa3b8", "Você é coragem com honra. Luta pelo que é justo, não foge de uma batalha e reconhece de longe quem tem valor de verdade. Quem tem você ao lado nunca luta sozinho."),
+  criatura(KEL, "Kelpie", "O cavalo d'água encantador e indomável", "#2f6f7f", "Você é charme e perigo na mesma medida. Encanta quem chega perto, ninguém consegue te domar e por trás da calma da superfície existe uma correnteza que pouca gente aguenta."),
+  criatura(HIP, "Hipogrifo", "O orgulho que exige respeito", "#b08a5a", "Você é nobre e orgulhos{a}. Trata todo mundo com educação e espera o mesmo de volta: quem te respeita ganha uma lealdade enorme, quem te desrespeita dificilmente tem segunda chance."),
+  criatura(CER, "Cérbero", "O guardião dos portões", "#7a3a2a", "Você é proteção em estado puro. Desconfiad{a} com quem não conhece e feroz com quem ameaça os seus, fica de guarda mesmo quando ninguém agradece, e ninguém passa sem a sua permissão."),
+  criatura(SAL, "Serpente Alada", "A paciência que observa tudo", "#4caf7a", "Você é paciência e estratégia. Observa em silêncio, guarda segredos como ninguém e espera o momento certo para agir. Quando age, é sempre no ponto exato."),
+  criatura(QUI, "Quimera", "Tudo ao mesmo tempo", "#d9822b", "Você é um pouco de tudo: leão, cabra e serpente na mesma pessoa. Intens{a}, imprevisível e chei{a} de facetas, muda de humor e de interesse sem aviso, e é exatamente isso que te faz únic{a}."),
+  criatura(LEV, "Leviatã", "A força imensa das profundezas", "#1f4f8f", "Você é calma por fora e tempestade por dentro. Tem uma força enorme que quase nunca precisa mostrar, gosta da própria companhia e é profund{a} como o fundo do oceano."),
+  criatura(ROC, "Roc", "A ave gigante que vê tudo do alto", "#b07a3a", "Você pensa grande. Enxerga o todo enquanto os outros olham o detalhe, sonha alto e vai longe, e a sua ambição faz qualquer horizonte parecer pequeno."),
+  criatura(BAN, "Banshee", "A alma que pressente", "#9ab0c8", "Você é sensível e intuitiv{a}. Sente as coisas antes de elas acontecerem, carrega as memórias de quem já passou pela sua vida e tem uma melancolia bonita que poucos entendem."),
 ];
 
 export const MITOLOGIA_PERGUNTAS: Pergunta[] = [
@@ -125,13 +136,103 @@ export const MITOLOGIA_PERGUNTAS: Pergunta[] = [
     ["grifo", "Leal até o fim."],
     ["kitsune", "Divertid{a}, chei{a} de surpresas."],
   ]),
+  q("manha", "Como é a sua manhã ideal?", [
+    [CEN, "Uma caminhada no mato, pensando na vida."],
+    [VAL, "Treino puxado antes de todo mundo acordar."],
+    [KEL, "Um mergulho gelado, sem avisar ninguém."],
+    [HIP, "Tudo no meu ritmo, e ai de quem me apressar."],
+  ]),
+  q("porta", "Alguém bate na sua porta tarde da noite. Você…", [
+    [CER, "Só abro depois de saber exatamente quem é."],
+    [SAL, "Observo pela janela, em silêncio, antes de decidir."],
+    [QUI, "Abro de uma vez, pront{a} para o que vier."],
+    [LEV, "Nem me mexo: quem precisa de mim sabe o caminho."],
+  ]),
+  q("viagem", "Numa viagem, o que você mais gosta de fazer?", [
+    [ROC, "Subir no ponto mais alto para ver tudo lá de cima."],
+    [BAN, "Visitar lugares antigos, cheios de histórias."],
+    [CEN, "Me perder na natureza e aprender com quem mora ali."],
+    [CER, "Cuidar para que ninguém do grupo se perca."],
+  ]),
+  q("objetivo", "Quando você quer muito uma coisa, você…", [
+    [VAL, "Luto por ela com honra, sem atalho."],
+    [SAL, "Espero o momento certo, por mais que demore."],
+    [ROC, "Miro alto, bem mais alto do que pediram."],
+    [KEL, "Encanto quem estiver no caminho até conseguir."],
+  ]),
+  q("ofensa", "Alguém te tratou com grosseria. O que acontece?", [
+    [HIP, "Acabou: respeito perdido não volta fácil."],
+    [QUI, "Depende do dia: posso rir, chorar ou explodir."],
+    [BAN, "Não falo nada, mas sinto por dias."],
+    [LEV, "Fico calm{a} por fora, com uma tempestade por dentro."],
+  ]),
+  q("conselho", "Alguém pede um conselho seu. Você…", [
+    [CEN, "Conto o que aprendi e deixo a pessoa decidir."],
+    [SAL, "Faço as perguntas certas até ela achar a resposta sozinha."],
+    [BAN, "Digo o que sinto que vai acontecer, e quase sempre acerto."],
+    [HIP, "Falo com franqueza, mesmo que doa."],
+  ]),
+  q("lideranca", "Se você liderasse um grupo, estaria…", [
+    [VAL, "Na linha de frente, sempre."],
+    [CER, "Vigiando a entrada para nada de ruim chegar."],
+    [LEV, "No fundo, calm{a}, e ninguém ousaria me desafiar."],
+    [ROC, "Lá na frente, enxergando o caminho antes de todo mundo."],
+  ]),
+  q("esconderijo", "Qual seria o seu esconderijo?", [
+    [KEL, "Um lago escuro e fundo, que ninguém tem coragem de atravessar."],
+    [QUI, "Uma caverna no alto de um vulcão."],
+    [CEN, "Uma clareira na floresta, debaixo das estrelas."],
+    [SAL, "Ruínas antigas cobertas de musgo."],
+  ]),
+  q("lealdade", "O que é lealdade para você?", [
+    [HIP, "Respeito dos dois lados, sempre."],
+    [CER, "Ficar de guarda, mesmo quando ninguém agradece."],
+    [BAN, "Lembrar de quem já foi, mesmo depois que se vai."],
+    [VAL, "Lutar ao lado de alguém até o fim."],
+  ]),
+  q("clima", "Qual clima é a sua cara?", [
+    [LEV, "Mar revolto em dia de tempestade."],
+    [ROC, "Céu aberto, com vento forte lá em cima."],
+    [KEL, "Neblina na beira d'água."],
+    [QUI, "Calor de rachar e, de repente, um temporal."],
+  ]),
+  q("raiva", "Quando você fica com raiva…", [
+    [CEN, "Respiro fundo e tento entender antes de agir."],
+    [KEL, "Sorrio, e é aí que deviam ter medo."],
+    [CER, "Rosno primeiro, para avisar."],
+    [QUI, "Viro outra pessoa, e cada vez uma diferente."],
+  ]),
+  q("admirar", "O que você mais admira em alguém?", [
+    [VAL, "Coragem de fazer o certo."],
+    [HIP, "Educação e respeito."],
+    [SAL, "Paciência e inteligência."],
+    [LEV, "Força tranquila, sem precisar provar nada."],
+  ]),
+  q("historia", "Que tipo de história você gostaria de viver?", [
+    [ROC, "Uma jornada até o lugar mais longe do mapa."],
+    [BAN, "Um mistério antigo, cheio de segredos e assombrações."],
+    [CEN, "Uma vida simples, ensinando o que sei a quem chega."],
+    [VAL, "Uma lenda de batalha que vão contar por séculos."],
+  ]),
+  q("desconhecido", "Como você trata quem acabou de conhecer?", [
+    [KEL, "Encanto logo de cara, mas ninguém me conhece de verdade."],
+    [HIP, "Com educação, e espero o mesmo de volta."],
+    [CER, "Com desconfiança, até provar que é de confiança."],
+    [SAL, "Observo bastante antes de mostrar qualquer coisa."],
+  ]),
+  q("emocao", "O que mais te emociona?", [
+    [QUI, "Sentir tudo ao mesmo tempo, sem ordem nenhuma."],
+    [LEV, "O silêncio do fundo do mar."],
+    [ROC, "A vista do alto de uma montanha."],
+    [BAN, "Uma música antiga que me lembra alguém."],
+  ]),
 ];
 
 export const MITOLOGIA: TesteDef = {
   id: "mitologia",
   titulo: "Criatura mitológica",
   pergunta: "Qual criatura mitológica você seria?",
-  descricao: "Fênix, Dragão, Grifo, Pégaso, Sereia, Unicórnio, Minotauro, Esfinge, Kitsune ou Hidra: descubra qual criatura das lendas tem a sua alma.",
+  descricao: "Fênix, Dragão, Valquíria, Kitsune, Cérbero, Leviatã e mais 14 criaturas: descubra qual das lendas tem a sua alma.",
   emoji: "",
   cor: "#c9702b",
   formato: "categorias",

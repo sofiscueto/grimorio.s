@@ -1,17 +1,17 @@
 /**
  * Teste "Quem você seria no mundo da Barbie?" (universo do filme Barbie). Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa ter visto o filme): 18 perguntas × 4 opções.
- * São 9 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * Perguntas originais sobre o jeito de ser (não precisa ter visto o filme): 22 perguntas × 4 opções.
+ * São 11 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const EST = "estereotipada", PRE = "presidente", ESQ = "estranha", KEN = "ken", ALL = "allan", GLO = "gloria";
-const SAS = "sasha", RUT = "ruth", ADV = "advogada";
+const SAS = "sasha", RUT = "ruth", ADV = "advogada", RIV = "rival", PAT = "patinadora";
 
 /** Ilustrações já salvas em public/images/testes/barbie/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([EST, PRE, ESQ, KEN, ALL, GLO, SAS, RUT, ADV]);
+const IMAGENS = new Set<string>([EST, PRE, ESQ, KEN, ALL, GLO, SAS, RUT, ADV, RIV, PAT]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/barbie/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
@@ -102,6 +102,24 @@ export const BARBIE_CATEGORIAS: Categoria[] = [
     color: "#8c2f4f",
     description: "Você é preparo, senso de justiça e argumento afiado. Estuda o caso, defende quem precisa e não deixa uma injustiça passar sem uma boa resposta.",
   },
+  {
+    key: RIV,
+    imagem: imagem(RIV),
+    name: "Outro Ken",
+    sub: "O rival que adora uma disputa",
+    emoji: "",
+    color: "#2fa3a0",
+    description: "Você é competitiv{a}, confiante e adora um desafio. Gosta de praia, de esporte e de provar quem manda na areia, mas por trás de toda disputa existe alguém que só quer ter o seu lugar no grupo.",
+  },
+  {
+    key: PAT,
+    imagem: imagem(PAT),
+    name: "Barbie Patinadora",
+    sub: "Liberdade sobre rodinhas",
+    emoji: "",
+    color: "#ff69b4",
+    description: "Você é energia, aventura e coragem de sair da rotina. Ama movimento, ar livre e novidade, e não tem medo de cair, porque sabe que levantar faz parte da diversão.",
+  },
 ];
 
 export const BARBIE_PERGUNTAS: Pergunta[] = [
@@ -137,18 +155,18 @@ export const BARBIE_PERGUNTAS: Pergunta[] = [
   ]),
   q("frase", "Qual destas frases é sua?", [
     [ESQ, "Ser diferente é o meu superpoder."],
-    [SAS, "Não vou fingir que está tudo bem só para agradar."],
+    [RIV, "Eu sou melhor nisso, e posso provar."],
     [KEN, "Eu só queria que alguém me notasse."],
     [ALL, "Ninguém repara em mim, e às vezes isso é bom."],
   ]),
   q("roupa", "Como você se veste?", [
     [EST, "Combinando cada detalhe."],
     [ALL, "Igual todo dia. Funciona."],
-    [ADV, "Arrumad{a}, pront{a} para uma reunião séria a qualquer hora."],
+    [RIV, "Roupa de praia, sempre pront{a} para o surfe."],
     [SAS, "De preto, com o fone pendurado no pescoço."],
   ]),
   q("lugar", "Onde você se sente em casa?", [
-    [EST, "Num lugar onde todo mundo é feliz."],
+    [PAT, "Na pista de patinação, com música alta."],
     [GLO, "Na minha cozinha, de madrugada, com um caderno."],
     [ESQ, "Num lugar onde ninguém me julga."],
     [RUT, "Numa sala tranquila, com uma xícara de chá e tempo para conversar."],
@@ -162,18 +180,18 @@ export const BARBIE_PERGUNTAS: Pergunta[] = [
   q("medo", "Qual é o seu medo?", [
     [EST, "Deixar de ser feliz."],
     [ADV, "Perder uma causa por falta de preparo."],
-    [PRE, "Perder o controle da situação."],
+    [PAT, "Ficar pres{a} numa rotina sem nenhuma novidade."],
     [ESQ, "Ser esquecid{a} num canto."],
   ]),
   q("festa", "Numa festa, você…", [
     [EST, "Organizou tudo e está dançando no meio."],
     [RUT, "Observa tudo com carinho e vai conversar com quem ficou de fora."],
-    [KEN, "Tenta chamar a atenção de alguém específico."],
+    [RIV, "Desafia alguém para uma disputa de dança."],
     [ALL, "Fica no canto, só olhando, e ninguém nota."],
   ]),
   q("conselho", "Qual conselho você daria?", [
     [PRE, "Acredite em você e assuma o comando."],
-    [GLO, "Você não precisa ser perfeit{a} para ser incrível."],
+    [RIV, "Nunca deixe ninguém passar na sua frente."],
     [RUT, "Não tenha pressa de saber quem você é. Você vai descobrindo."],
     [ALL, "Às vezes é melhor só observar."],
   ]),
@@ -193,12 +211,12 @@ export const BARBIE_PERGUNTAS: Pergunta[] = [
     [SAS, "Playlist triste, memes e conversas que ninguém pode ver."],
     [PRE, "Agenda cheia e grupos de trabalho que não param."],
     [ADV, "Anotações, prazos e print de tudo, como prova."],
-    [ALL, "Quase nada. Eu mal uso."],
+    [PAT, "Vídeos de manobras e fotos ao ar livre."],
   ]),
   q("viagem", "Você vai viajar para o mundo real. O que leva?", [
     [RUT, "Só o essencial e muita curiosidade."],
     [SAS, "Fone de ouvido e zero paciência."],
-    [ESQ, "Coisas aleatórias que podem ser úteis (ou não)."],
+    [PAT, "Os patins, claro. Dá para conhecer o mundo sobre rodinhas."],
     [ALL, "Uma mala pronta desde ontem."],
   ]),
   q("injustica", "Você vê uma injustiça. O que faz?", [
@@ -213,13 +231,37 @@ export const BARBIE_PERGUNTAS: Pergunta[] = [
     [ESQ, "Faço uma pergunta estranha que muda tudo."],
     [KEN, "Topo na hora, mesmo sem saber como ajudar."],
   ]),
+  q("esporte", "Qual esporte é a sua cara?", [
+    [RIV, "Surfe, de preferência com plateia."],
+    [PAT, "Patins, com música no último volume."],
+    [EST, "Qualquer um, desde que a roupa combine."],
+    [KEN, "O que a pessoa que eu gosto estiver praticando."],
+  ]),
+  q("fim-de-semana", "O que você faz no fim de semana?", [
+    [RIV, "Desafio alguém para uma competição na praia."],
+    [PAT, "Saio para patinar pela orla, sem destino."],
+    [ALL, "Fico em casa, quiet{a}, e adoro."],
+    [SAS, "Durmo até tarde e não respondo ninguém."],
+  ]),
+  q("competicao", "Numa competição, você…", [
+    [RIV, "Quero ganhar de qualquer jeito, e aviso antes."],
+    [PAT, "Me divirto tanto que esqueço de contar os pontos."],
+    [PRE, "Monto a estratégia do time inteiro."],
+    [ADV, "Confiro se as regras estão sendo respeitadas."],
+  ]),
+  q("aventura", "Aparece uma aventura inesperada. Você…", [
+    [RIV, "Topo, desde que eu chegue primeiro."],
+    [PAT, "Já estou de patins na porta."],
+    [ESQ, "Vou, e levo um mapa que eu mesm{a} desenhei."],
+    [GLO, "Vou junto e transformo tudo numa história para contar depois."],
+  ]),
 ];
 
 export const BARBIE: TesteDef = {
   id: "barbie",
   titulo: "Barbie",
   pergunta: "Quem você seria no mundo da Barbie?",
-  descricao: "Barbie Estereotipada, Barbie Presidente, Barbie Estranha, Barbie Advogada, Ken, Allan, Gloria, Sasha ou Ruth: descubra quem você seria na Barbielândia (e no mundo real).",
+  descricao: "Barbie Estereotipada, Barbie Presidente, Barbie Estranha, Barbie Advogada, Barbie Patinadora, Ken, Outro Ken, Allan, Gloria, Sasha ou Ruth: descubra quem você seria na Barbielândia (e no mundo real).",
   emoji: "",
   cor: "#e0218a",
   formato: "categorias",
