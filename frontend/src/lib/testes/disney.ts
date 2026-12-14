@@ -17,7 +17,7 @@ const TODOS = [
 ];
 
 /** Medalhões em public/images/testes/disney/<key>.webp. Ao salvar um novo, acrescente aqui. */
-const IMAGENS = new Set<string>(TODOS.filter((k) => k !== "nancy"));
+const IMAGENS = new Set<string>(TODOS);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/disney/${key}.webp` : undefined);
 /** Recortes dos personagens (sem fundo) em public/images/testes/disney/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(TODOS);
