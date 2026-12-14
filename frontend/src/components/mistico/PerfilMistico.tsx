@@ -23,7 +23,7 @@ export default function PerfilMistico({ person }: { person: Person }) {
       <div className="mx-auto max-w-6xl">
         <SectionTitle title="Místico" subtitle={`O que a data de nascimento de ${person.name} diz além do mapa.`} accentClass="text-[#9a6cf0]" />
         {data ? (
-          <div className={`grid gap-4 sm:grid-cols-2 ${itens.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${itens.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {itens.map((m) => (
               <div key={m.id} className="flex flex-col rounded-3xl bg-glass p-5 ring-1 ring-glass-line backdrop-blur-xl" style={{ boxShadow: `inset 0 3px 0 ${m.cor}` }}>
                 <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em]" style={{ color: m.cor }}>

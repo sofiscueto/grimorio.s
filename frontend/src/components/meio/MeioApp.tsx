@@ -116,7 +116,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
             </p>
           </motion.div>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex w-full justify-center">
             <PeoplePicker
               people={people}
               currentId={currentId}
@@ -252,7 +252,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
             <Eyebrow>Você e seus amigos</Eyebrow>
             <h2 className="mt-3 font-greek text-3xl text-ink sm:text-4xl">Quem já foi reconhecido</h2>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {people.map((p) => {
               const g = godOf(p.id);
               const r = results[p.id];

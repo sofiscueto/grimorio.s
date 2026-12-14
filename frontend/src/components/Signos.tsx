@@ -18,7 +18,7 @@ export default function Signos() {
 
         <div className="grid gap-8">
           {SIGNOS_POR_ELEMENTO.map(({ elemento, signos }) => (
-            <div key={elemento.key} className="grid items-center gap-5 lg:grid-cols-[17rem_1fr]">
+            <div key={elemento.key} className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[17rem_1fr]">
               <div className="flex items-center gap-4 lg:flex-col lg:items-start">
                 <div className="relative h-24 w-24 flex-none lg:h-32 lg:w-32">
                   <Image src={elemento.imagem} alt="" fill sizes="128px" className="object-contain drop-shadow-[0_8px_24px_rgb(0_0_0/0.35)]" />
@@ -29,7 +29,7 @@ export default function Signos() {
                   <p className="mt-2 hidden text-sm text-mute sm:block">{elemento.texto}</p>
                 </div>
               </div>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {signos.map((s) => (
                   <CartaoSigno key={s.key} s={s} />
                 ))}

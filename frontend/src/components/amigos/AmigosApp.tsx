@@ -418,7 +418,7 @@ function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <div className="mt-6 border-t border-line pt-5">
       <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-mute">{titulo}</p>
-      <ul className="grid gap-2">{children}</ul>
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">{children}</ul>
     </div>
   );
 }
@@ -446,7 +446,7 @@ function PessoaLinha({ p, detalhe, children }: { p: Person; detalhe?: string | n
 
 function ContatoLinha({ c, aviso, children }: { c: Contato; aviso?: string; children?: ReactNode }) {
   return (
-    <li className="flex items-center gap-3">
+    <li className="flex min-w-0 items-center gap-3">
       <Inicial nome={c.name} />
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-ink">{c.name}</p>

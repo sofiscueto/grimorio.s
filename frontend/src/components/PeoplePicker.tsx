@@ -22,7 +22,12 @@ interface Props {
 
 export default function PeoplePicker({ people, currentId, onSelect, layoutId, activeClass, badge, className = "", children }: Props) {
   return (
-    <nav aria-label="Pessoas" className={`-mx-5 flex gap-2 overflow-x-auto px-5 py-1.5 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-1 ${className}`}>
+    // No celular a fileira rola de lado (flex-1 e min-w-0 deixam ela do tamanho da tela, mesmo dentro de um bloco centralizado).
+    // Centraliza pelas margens automáticas: quando sobra espaço fica no meio; quando não cabe, começa da primeira pessoa.
+    <nav
+      aria-label="Pessoas"
+      className={`-mx-5 flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain px-5 py-1.5 [scrollbar-width:none] max-md:*:first:ml-auto max-md:*:last:mr-auto md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-1 ${className}`}
+    >
       {people.map((p) => {
         const active = p.id === currentId;
         return (

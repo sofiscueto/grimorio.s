@@ -162,7 +162,21 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
+  /* Nada passa da largura da tela no celular. "hidden" é o plano B para iPhones antigos, que não conhecem "clip" */
+  overflow-x: hidden;
   overflow-x: clip;
+}
+
+/* Palavras e endereços muito longos (nomes de usuário, links) quebram em vez de empurrar a tela.
+   Na camada base, para qualquer classe do Tailwind poder mudar. */
+@layer base {
+  p,
+  h1,
+  h2,
+  h3,
+  li {
+    overflow-wrap: break-word;
+  }
 }
 
 /* Fundo contínuo da página: nebulosas suaves em violeta e coral */

@@ -143,7 +143,7 @@ export function Lista({ itens, cor }: { itens: string[]; cor: string }) {
 
 /** Grade de dois blocos lado a lado (empilha no celular). */
 export function Lado({ children }: { children: ReactNode }) {
-  return <div className="grid gap-4 md:grid-cols-2">{children}</div>;
+  return <div className="grid grid-cols-1 gap-4 md:grid-cols-2">{children}</div>;
 }
 
 /**

@@ -117,7 +117,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
             <p className="mx-auto mt-5 max-w-xl text-lg text-mute">{def.descricao}</p>
           </motion.div>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex w-full justify-center">
             <PeoplePicker
               people={people}
               currentId={currentId}

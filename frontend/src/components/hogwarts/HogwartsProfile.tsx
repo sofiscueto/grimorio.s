@@ -54,7 +54,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: EASE }}
-      className="grid gap-10 rounded-[28px] bg-surface/80 p-6 ring-1 ring-gold/25 backdrop-blur-xl shadow-[0_40px_90px_-50px_rgb(0_0_0/0.8)] sm:p-10 lg:grid-cols-[260px_minmax(0,1fr)]"
+      className="grid grid-cols-1 gap-10 rounded-[28px] bg-surface/80 p-6 ring-1 ring-gold/25 backdrop-blur-xl shadow-[0_40px_90px_-50px_rgb(0_0_0/0.8)] sm:p-10 lg:grid-cols-[260px_minmax(0,1fr)]"
     >
       {/* Identidade */}
       <div className="flex flex-col items-center text-center">
@@ -102,7 +102,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
       </div>
 
       <div className="grid content-start gap-6">
-        <div className="grid gap-6 pt-12 sm:grid-cols-3 sm:gap-4">
+        <div className="grid grid-cols-1 gap-6 pt-12 sm:grid-cols-3 sm:gap-4">
           {/* Casa */}
           <Card label="Casa" medallion={<HouseCrest house={result.house} className="h-28 w-24 drop-shadow-[0_10px_18px_rgb(0_0_0/0.45)]" />}>
             <Title href={`/hogwarts/casas/${result.house}`}>{house.name}</Title>

@@ -129,7 +129,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
             </p>
           </motion.div>
 
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex w-full justify-center">
             <PeoplePicker
               people={people}
               currentId={currentId}
@@ -207,7 +207,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="mx-auto grid max-w-4xl items-center gap-8 rounded-[28px] bg-surface/85 p-8 ring-1 ring-gold/35 backdrop-blur-xl shadow-[0_40px_90px_-50px_rgb(0_0_0/0.8)] sm:grid-cols-[auto_1px_1fr] sm:p-10"
+                  className="mx-auto grid grid-cols-1 max-w-4xl items-center gap-8 rounded-[28px] bg-surface/85 p-8 ring-1 ring-gold/35 backdrop-blur-xl shadow-[0_40px_90px_-50px_rgb(0_0_0/0.8)] sm:grid-cols-[auto_1px_1fr] sm:p-10"
                 >
                   <SchoolEmblem className="mx-auto h-48 w-32 drop-shadow-[0_10px_30px_rgb(0_0_0/0.4)]" />
                   <span aria-hidden className="hidden h-full w-px bg-linear-to-b from-transparent via-gold/60 to-transparent sm:block" />

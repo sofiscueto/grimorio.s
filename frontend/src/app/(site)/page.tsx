@@ -82,7 +82,7 @@ export default async function Home() {
           <Reveal>
             <SectionTitle title="Como funciona" />
           </Reveal>
-          <ol className="grid gap-4 sm:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {PASSOS.map((p, i) => (
               <li key={p.titulo}>
                 <Reveal atraso={i * 90} className="h-full rounded-3xl bg-glass p-6 ring-1 ring-glass-line backdrop-blur-xl">

@@ -87,7 +87,7 @@ export default function HogwartsOfficialForm({ person, initial, onCancel, onSave
         })}
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Madeira da varinha" value={wood} onChange={setWood} list="hw-woods" placeholder="Ex.: Carvalho" />
         <Field label="Núcleo" value={core} onChange={setCore} list="hw-cores" placeholder="Ex.: Pelo de unicórnio" />
         <Field label="Comprimento" value={length} onChange={setLength} placeholder="Ex.: 11 polegadas" />

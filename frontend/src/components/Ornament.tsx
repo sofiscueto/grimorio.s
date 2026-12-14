@@ -25,10 +25,10 @@ export function SectionTitle({
 }) {
   return (
     <div className="mb-10 text-center">
-      <div className="flex items-center justify-center gap-4">
-        <span className={`h-px w-16 sm:w-28 bg-linear-to-r from-transparent to-current opacity-60 ${accentClass}`} />
-        <h2 className={`${titleClass} text-ink`}>{title}</h2>
-        <span className={`h-px w-16 sm:w-28 bg-linear-to-l from-transparent to-current opacity-60 ${accentClass}`} />
+      <div className="flex items-center justify-center gap-3 sm:gap-4">
+        <span className={`h-px w-8 flex-none sm:w-16 md:w-28 bg-linear-to-r from-transparent to-current opacity-60 ${accentClass}`} />
+        <h2 className={`${titleClass} min-w-0 text-ink`}>{title}</h2>
+        <span className={`h-px w-8 flex-none sm:w-16 md:w-28 bg-linear-to-l from-transparent to-current opacity-60 ${accentClass}`} />
       </div>
       {subtitle && <p className="mx-auto mt-3 max-w-xl text-mute">{subtitle}</p>}
     </div>

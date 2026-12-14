@@ -90,7 +90,7 @@ export default function PatronusCeremony({ person, onClose, onSave }: Props) {
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, scale: 1.05, filter: "blur(8px)" }}
               transition={{ duration: 0.35 }}
-              className="mt-14 grid gap-4 sm:grid-cols-3"
+              className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3"
             >
               {PATRONUS_ROUNDS[Math.min(round, PATRONUS_ROUNDS.length - 1)].map((w) => (
                 <button

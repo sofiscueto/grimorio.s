@@ -74,7 +74,7 @@ export default async function PontoPage({ params }: Props) {
 
       <Bloco titulo={`${p.label} em cada signo`} cor={cor}>
         <p className="mb-4 text-mute">{g.comoLer} Algumas pistas:</p>
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {SIGNOS.map((s) => (
             <li key={s.key}>
               <Link href={`/astros/signos/${s.key}`} className="flex items-baseline gap-2 rounded-xl px-3 py-2 transition-colors hover:bg-surface/70">

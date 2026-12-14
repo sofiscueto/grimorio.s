@@ -11,7 +11,7 @@ export default function Significados({ id }: { id: MisticoId }) {
 
   if (id === "numerologia")
     return (
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {NUMEROS.map((n) => (
           <div key={n.numero} className="rounded-2xl bg-glass p-5 ring-1 ring-glass-line backdrop-blur-xl" style={{ boxShadow: `inset 0 3px 0 ${n.cor}` }}>
             <p className="flex items-baseline gap-3">
@@ -30,7 +30,7 @@ export default function Significados({ id }: { id: MisticoId }) {
   if (id === "chines")
     return (
       <div className="grid gap-8">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {ANIMAIS.map((a) => (
             <div key={a.key} className="rounded-2xl bg-glass p-5 ring-1 ring-glass-line backdrop-blur-xl" style={{ boxShadow: `inset 0 3px 0 ${a.color}` }}>
               <p className="font-serif text-2xl font-semibold" style={{ color: a.color }}>
@@ -41,7 +41,7 @@ export default function Significados({ id }: { id: MisticoId }) {
             </div>
           ))}
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {ELEMENTOS.map((e) => (
             <div key={e.key} className="rounded-2xl bg-glass p-4 ring-1 ring-glass-line backdrop-blur-xl" style={{ boxShadow: `inset 0 3px 0 ${e.color}` }}>
               <p className="font-serif text-xl font-semibold" style={{ color: e.color }}>
@@ -59,7 +59,7 @@ export default function Significados({ id }: { id: MisticoId }) {
       {TIPOS_HORA.map((t) => (
         <div key={t.tipo}>
           <h3 className="mb-3 font-serif text-2xl text-ink">{t.titulo}</h3>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {HORAS_ESPECIAIS.filter((h) => h.tipo === t.tipo).map((h) => (
               <li key={h.valor} className="flex items-baseline gap-3 rounded-2xl bg-glass px-4 py-3 ring-1 ring-glass-line backdrop-blur-xl">
                 <span className="flex-none font-serif text-xl font-semibold tabular-nums text-[#5a9ae0]">{h.valor}</span>

@@ -131,7 +131,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
         </div>
 
         <div className="overflow-y-auto px-5 py-5 sm:px-7">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5 sm:col-span-2">
               <span className="text-[13px] text-mute">Nome</span>
               <input ref={nameRef} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="off" className={field} />

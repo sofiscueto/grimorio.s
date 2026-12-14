@@ -49,7 +49,7 @@ export default function MundoConvite({ mundo, children }: { mundo: Mundo; childr
       </section>
 
       <section className="relative -mt-28 px-5 pb-20 md:px-8">
-        <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-3">
+        <div className="mx-auto grid grid-cols-1 max-w-5xl gap-4 sm:grid-cols-3">
           {mundo.destaques.map((d) => (
             <div key={d.titulo} className="rounded-3xl bg-glass p-6 ring-1 ring-glass-line backdrop-blur-xl shadow-[0_30px_60px_-40px_rgb(0_0_0/0.7)]">
               <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ color: mundo.accent, background: `${mundo.accent}1f`, boxShadow: `inset 0 0 0 1px ${mundo.accent}55` }}>

@@ -53,7 +53,7 @@ export default function TesteTurma({ def, people, results, onSelect }: Props) {
         </GradeResultados>
       )}
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {done.map((p, i) => {
           const r = results[p.id];
           const main = categoriaDe(def, r.result);

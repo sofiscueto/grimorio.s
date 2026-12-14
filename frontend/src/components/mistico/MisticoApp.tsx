@@ -58,7 +58,7 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
             <p className="mx-auto mt-5 max-w-xl text-lg text-mute">{def.descricao}</p>
           </motion.div>
           {people && people.length > 0 && id !== "horas" && (
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex w-full justify-center">
               <PeoplePicker people={people} currentId={currentId} onSelect={select} layoutId={`mistico-${id}-person`} activeClass="bg-(--tc) ring-1 ring-(--tc)" />
             </div>
           )}
@@ -230,7 +230,7 @@ function Turma({ id, people, onSelect }: { id: MisticoId; people: Person[]; onSe
   return (
     <div>
       {com.length > 0 && (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {com.map(({ p, r }) => (
             <button
               key={p.id}

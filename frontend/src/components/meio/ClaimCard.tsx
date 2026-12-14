@@ -29,7 +29,7 @@ export default function ClaimCard({ person, result, onRetake, onRemove }: Props)
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: EASE }}
-      className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+      className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
     >
       {/* Reconhecimento */}
       <div

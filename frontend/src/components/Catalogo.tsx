@@ -12,16 +12,16 @@ import Reveal from "./Reveal";
  */
 export default function Catalogo({ rodape }: { rodape?: (item: ItemCatalogo) => string | undefined }) {
   return (
-    <div className="grid gap-16">
+    <div className="grid grid-cols-1 gap-16">
       {GRUPOS.filter((g) => CATALOGO.some((item) => item.grupo === g.key)).map((g) => (
         <section key={g.key} id={g.key}>
           <Reveal>
             <SectionTitle title={g.titulo} subtitle={g.subtitulo} />
           </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {/* cada cartão surge ao entrar na tela; os de uma mesma linha, um pouquinho depois do outro */}
             {CATALOGO.filter((item) => item.grupo === g.key).map((item, i) => (
-              <Reveal key={item.key} atraso={(i % 3) * 90} className="grid">
+              <Reveal key={item.key} atraso={(i % 3) * 90} className="grid min-w-0 grid-cols-1">
                 <CatalogoCard item={item} rodape={rodape?.(item)} />
               </Reveal>
             ))}

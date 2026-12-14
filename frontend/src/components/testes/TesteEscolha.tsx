@@ -48,7 +48,7 @@ export default function TesteEscolha({ def, person, onCancel, onComplete }: Prop
         {person.name}, {q.text.charAt(0).toLowerCase() + q.text.slice(1)}
       </h3>
 
-      <div className="mt-7 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-7 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {q.options.map((o) => {
           const c = def.categorias.find((cat) => o.pesos[cat.key])!;
           const ativo = outro !== null && c.key === OUTRO;

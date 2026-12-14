@@ -88,12 +88,12 @@ export default function Header({ user }: { user: User | null }) {
       }`}
       style={{ "--accent": accent } as React.CSSProperties}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-        <Link href="/" className="group flex items-center gap-2 text-ink">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 md:px-8">
+        <Link href="/" className="group flex min-w-0 items-center gap-2 text-ink">
           <span className="flex items-center transition-transform duration-500 group-hover:-translate-y-0.5">
-            <GrimoireMark className="h-10 w-10" animated glow={8} />
+            <GrimoireMark className="h-9 w-9 sm:h-10 sm:w-10" animated glow={8} />
           </span>
-          <Wordmark />
+          <Wordmark className="text-[22px] sm:text-[24px]" />
         </Link>
 
         <div ref={navRef} className="hidden md:block" onMouseLeave={sair}>
@@ -151,16 +151,17 @@ export default function Header({ user }: { user: User | null }) {
           </AnimatePresence>
         </div>
 
-        <div className="flex items-center gap-1">
-          <ThemeToggle className="text-ink ring-1 ring-ink/15 hover:bg-ink/10" />
+        <div className="flex flex-none items-center gap-1">
+          {/* Em telas bem estreitas o tema vai para dentro do menu, para o cabeçalho caber */}
+          <ThemeToggle className="text-ink ring-1 ring-ink/15 hover:bg-ink/10 max-[359px]:hidden" />
           {user ? (
             <UserMenu user={user} accent={accent} />
           ) : (
             <Link
               href={loginHref(pathname)}
-              className="ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-semibold text-[#120a24] transition-transform hover:-translate-y-0.5"
+              className="ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-[var(--accent)] px-3.5 text-sm font-semibold sm:px-4 text-[#120a24] transition-transform hover:-translate-y-0.5"
             >
-              <LogIn className="h-4 w-4" />
+              <LogIn className="h-4 w-4 max-[359px]:hidden" />
               Entrar
             </Link>
           )}
@@ -198,6 +199,10 @@ export default function Header({ user }: { user: User | null }) {
                     Amigos
                   </Link>
                 )}
+              </div>
+              <div className="mb-5 flex items-center justify-between rounded-full bg-ink/10 py-1 pl-4 pr-1 min-[360px]:hidden">
+                <span className="text-sm font-semibold text-ink">Tema</span>
+                <ThemeToggle className="text-ink hover:bg-ink/10" />
               </div>
               {MUNDOS_NAV.map((g) => (
                 <div key={g.titulo} className="mb-5">
@@ -314,10 +319,10 @@ function PainelMundos({ atual }: { atual?: string }) {
   const [universos, ...outros] = MUNDOS_NAV;
   return (
     <div>
-      <div className="grid gap-8 sm:grid-cols-[3fr_1fr]">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-[3fr_1fr]">
         <div>
           <Rotulo>{universos.titulo}</Rotulo>
-          <ul className="grid gap-x-6 sm:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-3">
             {universos.itens.map((m) => (
               <ItemPainel key={m.href} href={m.href} ativo={m.href === atual} cor={m.cor}>
                 {m.titulo}
@@ -354,7 +359,7 @@ function PainelMundos({ atual }: { atual?: string }) {
 function PainelGuia() {
   return (
     <div>
-      <div className="grid gap-8 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
         {GUIA_NAV.map((sec) => (
           <div key={sec.titulo}>
             <Rotulo>{sec.titulo}</Rotulo>

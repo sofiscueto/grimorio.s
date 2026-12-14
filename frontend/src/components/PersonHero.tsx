@@ -50,7 +50,7 @@ export default function PersonHero({ people, current, onSelect, onAdd, onEdit, o
 
       <div className="dark relative mx-auto max-w-[1500px] px-5 pb-36 pt-28 text-ink md:px-8 md:pt-36">
         {/* no computador: cartão da pessoa | roda do mapa no centro | texto (lado direito, céu mais escuro e fácil de ler) */}
-        <div className="grid items-center justify-items-center gap-10 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-12">
+        <div className="grid grid-cols-1 items-center justify-items-center gap-10 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

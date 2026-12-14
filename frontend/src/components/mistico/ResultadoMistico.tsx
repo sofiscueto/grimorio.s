@@ -110,7 +110,7 @@ function Chines({ data, compacto }: { data: DataNascimento; compacto?: boolean }
         </span>
       </div>
       {!compacto && (
-        <div className="mx-auto mt-4 grid max-w-xl gap-3 text-left sm:grid-cols-2">
+        <div className="mx-auto mt-4 grid grid-cols-1 max-w-xl gap-3 text-left sm:grid-cols-2">
           <p className="text-sm text-ink/85">
             <strong className="text-ink">{animal.name}: </strong>
             {animal.description}

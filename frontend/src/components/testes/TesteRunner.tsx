@@ -208,7 +208,7 @@ function Pares({ text, options, selected, onChoose }: ViewProps) {
   return (
     <>
       <h3 className="mt-8 text-center font-serif text-2xl sm:text-3xl leading-snug text-ink text-balance">{text}</h3>
-      <div className="mt-7 grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
+      <div className="mt-7 grid grid-cols-1 items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
         {options.map((label, i) => (
           <div key={label} className="contents">
             {i === 1 && <span className="self-center text-center font-serif text-lg italic text-mute">ou</span>}

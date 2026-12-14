@@ -187,7 +187,7 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
         </div>
 
         <p className={`mt-6 text-sm font-semibold ${gender ? "text-ink" : "text-mute"}`}>2. Escolha o modo</p>
-        <div className={`mt-3 grid gap-4 sm:grid-cols-2 transition-opacity ${gender ? "" : "pointer-events-none opacity-40"}`} aria-disabled={!gender}>
+        <div className={`mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 transition-opacity ${gender ? "" : "pointer-events-none opacity-40"}`} aria-disabled={!gender}>
           <ModeCard
             title="Modo rápido"
             text={"Sim, mais ou menos ou não. Cada “sim” vale 1 ponto e “mais ou menos” vale meio."}
@@ -404,7 +404,7 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
         <p className="font-greek text-xs font-semibold uppercase tracking-[0.25em] text-bronze">Empate no Olimpo!</p>
         <h3 className="mt-2 font-greek text-3xl text-ink">Qual combina mais com você?</h3>
         <p className="mt-3 text-mute">Esses deuses empataram e não têm perguntas de desempate. Pesquise sobre eles e escolha com o coração.</p>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {tied.map((k) => {
             const g = GOD_BY_KEY[k];
             return (
