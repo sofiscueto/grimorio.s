@@ -14,6 +14,9 @@ const TODOS = [ELE, STE, DAM, CAR, BON, KAT, ALA, MAT, TYL, JER, SIL, VIC, JEN, 
 /** Medalhões em public/images/testes/tvd/<key>.webp. Ao salvar um novo, acrescente aqui. */
 const IMAGENS = new Set<string>(TODOS);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/tvd/${key}.webp` : undefined);
+/** Recortes dos personagens (sem fundo) em public/images/testes/tvd/personagens/<key>.webp. */
+const PERSONAGENS = new Set<string>(TODOS);
+const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/tvd/personagens/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
   id,
@@ -25,6 +28,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: ELE,
     imagem: imagem(ELE),
+    personagem: personagem(ELE),
     name: "Elena",
     sub: "O coração que coloca todo mundo antes de si",
     emoji: "",
@@ -34,6 +38,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: STE,
     imagem: imagem(STE),
+    personagem: personagem(STE),
     name: "Stefan",
     sub: "Gentil, leal e em guerra com o próprio lado sombrio",
     emoji: "",
@@ -43,6 +48,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: DAM,
     imagem: imagem(DAM),
+    personagem: personagem(DAM),
     name: "Damon",
     sub: "Sarcástico por fora, apaixonado por dentro",
     emoji: "",
@@ -52,6 +58,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: CAR,
     imagem: imagem(CAR),
+    personagem: personagem(CAR),
     name: "Caroline",
     sub: "A organizadora que virou a mais forte",
     emoji: "",
@@ -61,6 +68,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: BON,
     imagem: imagem(BON),
+    personagem: personagem(BON),
     name: "Bonnie",
     sub: "A amiga que se sacrifica em silêncio",
     emoji: "",
@@ -70,6 +78,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: KAT,
     imagem: imagem(KAT),
+    personagem: personagem(KAT),
     name: "Katherine",
     sub: "Sobrevivente, esperta e sempre um passo à frente",
     emoji: "",
@@ -79,6 +88,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: ALA,
     imagem: imagem(ALA),
+    personagem: personagem(ALA),
     name: "Alaric",
     sub: "O professor que vira família",
     emoji: "",
@@ -88,6 +98,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: MAT,
     imagem: imagem(MAT),
+    personagem: personagem(MAT),
     name: "Matt",
     sub: "O humano leal no meio do sobrenatural",
     emoji: "",
@@ -97,6 +108,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: TYL,
     imagem: imagem(TYL),
+    personagem: personagem(TYL),
     name: "Tyler",
     sub: "Esquentado, e aprendendo a domar a própria fera",
     emoji: "",
@@ -106,6 +118,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: JER,
     imagem: imagem(JER),
+    personagem: personagem(JER),
     name: "Jeremy",
     sub: "O caçador que transformou a dor em coragem",
     emoji: "",
@@ -115,6 +128,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: SIL,
     imagem: imagem(SIL),
+    personagem: personagem(SIL),
     name: "Silas",
     sub: "Dois mil anos de paciência e um único objetivo",
     emoji: "",
@@ -124,6 +138,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: VIC,
     imagem: imagem(VIC),
+    personagem: personagem(VIC),
     name: "Vicki",
     sub: "Rebelde, intensa e cansada de ser ignorada",
     emoji: "",
@@ -133,6 +148,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: JEN,
     imagem: imagem(JEN),
+    personagem: personagem(JEN),
     name: "Jenna",
     sub: "A responsável que aprendeu tudo na marra",
     emoji: "",
@@ -142,6 +158,7 @@ export const TVD_CATEGORIAS: Categoria[] = [
   {
     key: ENZ,
     imagem: imagem(ENZ),
+    personagem: personagem(ENZ),
     name: "Enzo",
     sub: "Charme, ironia e lealdade a quem merece",
     emoji: "",
