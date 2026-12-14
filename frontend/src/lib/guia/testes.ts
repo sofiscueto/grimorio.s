@@ -1382,6 +1382,42 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       diaADia: "É o amigo confiável de sempre, que trabalha, ajuda e aparece em dez minutos quando alguém liga.",
       historia: "Matt Donovan é o humano do grupo, ex-namorado de Elena, que enfrenta o sobrenatural só com coragem.",
     },
+    tyler: {
+      fortes: ["Lealdade", "Força", "Capacidade de mudar"],
+      desafios: ["Pavio curto", "Orgulho"],
+      diaADia: "É competitivo, fala alto e se arrepende rápido, mas defende os amigos sem pensar duas vezes.",
+      historia: "Tyler Lockwood é o filho da família fundadora que descobre a maldição de lobisomem e aprende a controlar a própria fúria.",
+    },
+    jeremy: {
+      fortes: ["Coragem", "Sensibilidade", "Proteção"],
+      desafios: ["Se fechar na dor", "Não querer ser protegido"],
+      diaADia: "Desenha, treina, fala pouco e está sempre pronto para defender a família.",
+      historia: "Jeremy Gilbert é o irmão mais novo de Elena, que passa por muitas perdas e se torna um caçador de vampiros.",
+    },
+    silas: {
+      fortes: ["Determinação", "Paciência", "Persuasão"],
+      desafios: ["Usar as pessoas", "Obsessão por um objetivo"],
+      diaADia: "Tem um plano de longo prazo, sabe exatamente o que dizer e não desiste nunca.",
+      historia: "Silas é o primeiro imortal, um feiticeiro de dois mil anos que volta disposto a tudo para conseguir o que quer.",
+    },
+    vicki: {
+      fortes: ["Autenticidade", "Intensidade", "Liberdade"],
+      desafios: ["Rebeldia que machuca a si mesma", "Escolher o caminho mais difícil"],
+      diaADia: "Vive o agora, fala o que pensa e só quer ser vista de verdade.",
+      historia: "Vicki Donovan é a irmã de Matt, rebelde e cheia de problemas, que acaba arrastada para o mundo dos vampiros.",
+    },
+    jenna: {
+      fortes: ["Humor", "Sinceridade", "Cuidado"],
+      desafios: ["Insegurança como responsável", "Ser atrapalhada"],
+      diaADia: "Improvisa o jantar, erra, ri de si mesma e não desiste de cuidar da família.",
+      historia: "Jenna Sommers é a tia de Elena e Jeremy, que vira responsável pelos sobrinhos sem estar preparada para isso.",
+    },
+    enzo: {
+      fortes: ["Charme", "Lealdade", "Intensidade"],
+      desafios: ["Desconfiança", "Guardar mágoas"],
+      diaADia: "Tem uma história para cada ocasião, um humor irônico e é amigo para a vida inteira.",
+      historia: "Lorenzo, o Enzo, é um vampiro que passou décadas preso e que dá valor a cada amizade como ninguém.",
+    },
   },
   originals: {
     klaus: {
