@@ -2339,6 +2339,9 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     ken: { fortes: ["Entusiasmo", "Lealdade", "Coração aberto"], desafios: ["Buscar aprovação demais", "Não saber quem é sem o grupo"], diaADia: "Se joga em tudo com energia e está aprendendo que ser suficiente começa por dentro." },
     allan: { fortes: ["Discrição", "Bondade", "Coragem silenciosa"], desafios: ["Passar despercebido", "Guardar o que sente"], diaADia: "Fica nos bastidores, ajuda sem alarde e aparece na hora certa para salvar o dia." },
     gloria: { fortes: ["Empatia", "Criatividade", "Coragem de dizer a verdade"], desafios: ["Cansaço de equilibrar tudo", "Autocobrança"], diaADia: "Equilibra mil papéis, desenha os próprios sonhos e fala o que todo mundo precisava ouvir." },
+    sasha: { fortes: ["Sinceridade", "Senso crítico", "Lealdade escondida"], desafios: ["Parecer dura demais", "Desconfiar de tudo"], diaADia: "Fala o que pensa sem rodeio, percebe o que está errado antes de todo mundo e defende quem ama quando ninguém está olhando." },
+    ruth: { fortes: ["Visão", "Ternura", "Sabedoria"], desafios: ["Olhar tanto para o futuro que esquece o agora", "Guardar as próprias dores"], diaADia: "Cria com propósito, escuta com calma e ajuda cada pessoa a descobrir quem quer ser." },
+    advogada: { fortes: ["Argumentação", "Senso de justiça", "Preparo"], desafios: ["Transformar toda conversa em debate", "Dificuldade em deixar um assunto para lá"], diaADia: "Estuda cada caso, defende quem precisa e sempre tem um bom argumento na manga." },
   },
   mitologia: {
     fenix: { fortes: ["Recomeço", "Resiliência", "Brilho próprio"], desafios: ["Ciclos intensos demais", "Queimar tudo para recomeçar"], diaADia: "Transforma cada queda em renascimento e inspira quem está perto a tentar de novo." },

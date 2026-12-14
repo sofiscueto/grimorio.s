@@ -1,16 +1,17 @@
 /**
  * Teste "Quem você seria no mundo da Barbie?" (universo do filme Barbie). Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa ter visto o filme): 12 perguntas × 4 opções.
- * São 6 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * Perguntas originais sobre o jeito de ser (não precisa ter visto o filme): 18 perguntas × 4 opções.
+ * São 9 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const EST = "estereotipada", PRE = "presidente", ESQ = "estranha", KEN = "ken", ALL = "allan", GLO = "gloria";
+const SAS = "sasha", RUT = "ruth", ADV = "advogada";
 
 /** Ilustrações já salvas em public/images/testes/barbie/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([EST, PRE, ESQ, KEN, ALL, GLO, SAS, RUT, ADV]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/barbie/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
@@ -74,80 +75,143 @@ export const BARBIE_CATEGORIAS: Categoria[] = [
     color: "#d9581f",
     description: "Você é criatividade, sensibilidade e coragem de falar o que sente. Cansad{a} de expectativas impossíveis, diz verdades que todo mundo precisava ouvir e transforma o cansaço em inspiração.",
   },
+  {
+    key: SAS,
+    imagem: imagem(SAS),
+    name: "Sasha",
+    sub: "A sinceridade sem filtro",
+    emoji: "",
+    color: "#5b4a78",
+    description: "Você é sinceridade, senso crítico e um coração mais mole do que deixa parecer. Não finge que está tudo bem só para agradar, enxerga o que está errado antes de todo mundo e, quando se importa, se importa de verdade.",
+  },
+  {
+    key: RUT,
+    imagem: imagem(RUT),
+    name: "Ruth",
+    sub: "A criadora que vê longe",
+    emoji: "",
+    color: "#b07a8c",
+    description: "Você é ternura, sabedoria e visão. Cria coisas que duram, olha para as pessoas com carinho e lembra a todo mundo que ninguém precisa ter todas as respostas para começar.",
+  },
+  {
+    key: ADV,
+    imagem: imagem(ADV),
+    name: "Barbie Advogada",
+    sub: "Argumento pronto para tudo",
+    emoji: "",
+    color: "#8c2f4f",
+    description: "Você é preparo, senso de justiça e argumento afiado. Estuda o caso, defende quem precisa e não deixa uma injustiça passar sem uma boa resposta.",
+  },
 ];
 
 export const BARBIE_PERGUNTAS: Pergunta[] = [
   q("manha", "Como começa o seu dia?", [
-    ["estereotipada", "Do mesmo jeito todo dia, e eu adoro essa rotina."],
-    ["ken", "Conferindo se alguém respondeu a minha mensagem."],
-    ["presidente", "Com a agenda aberta e três reuniões marcadas."],
-    ["estranha", "Cada dia de um jeito. Hoje acordei de ponta-cabeça."],
+    [EST, "Do mesmo jeito todo dia, e eu adoro essa rotina."],
+    [KEN, "Conferindo se alguém respondeu a minha mensagem."],
+    [PRE, "Com a agenda aberta e três reuniões marcadas."],
+    [SAS, "Ignorando o despertador, com o fone já no ouvido."],
   ]),
   q("elogio", "Qual elogio você mais gosta de ouvir?", [
-    ["estereotipada", "Você deixa o dia de todo mundo melhor."],
-    ["gloria", "Você fala o que todo mundo pensa e ninguém tem coragem de dizer."],
-    ["presidente", "Você nasceu para liderar."],
-    ["allan", "Você é a pessoa mais confiável do grupo."],
+    [EST, "Você deixa o dia de todo mundo melhor."],
+    [GLO, "Você fala o que todo mundo pensa e ninguém tem coragem de dizer."],
+    [ADV, "É impossível ganhar uma discussão de você."],
+    [ALL, "Você é a pessoa mais confiável do grupo."],
   ]),
   q("grupo", "Num grupo, você é quem…", [
-    ["presidente", "Toma as decisões e assume a responsabilidade."],
-    ["gloria", "Faz o discurso que muda a cabeça de todo mundo."],
-    ["estranha", "Dá o conselho estranho que funciona."],
-    ["allan", "Fica quiet{a}, mas resolve tudo nos bastidores."],
+    [PRE, "Toma as decisões e assume a responsabilidade."],
+    [GLO, "Faz o discurso que muda a cabeça de todo mundo."],
+    [ESQ, "Dá o conselho estranho que funciona."],
+    [ALL, "Fica quiet{a}, mas resolve tudo nos bastidores."],
   ]),
   q("sonho", "Qual é o seu sonho?", [
-    ["estereotipada", "Que todo dia seja o melhor dia de todos."],
-    ["ken", "Ser notad{a} e valorizad{a} por quem eu gosto."],
-    ["presidente", "Chegar ao topo e mudar as coisas de lá."],
-    ["estranha", "Ser aceit{a} exatamente do jeito que sou."],
+    [EST, "Que todo dia seja o melhor dia de todos."],
+    [KEN, "Ser notad{a} e valorizad{a} por quem eu gosto."],
+    [RUT, "Criar algo que continue existindo depois de mim."],
+    [ESQ, "Ser aceit{a} exatamente do jeito que sou."],
   ]),
   q("crise", "De repente você começa a se perguntar qual o sentido de tudo. O que faz?", [
-    ["estereotipada", "Me assusto, choro um pouco e saio para descobrir."],
-    ["gloria", "Converso com alguém que já passou por isso. Tipo eu mesm{a}."],
-    ["ken", "Procuro uma coisa nova para ser a minha identidade."],
-    ["allan", "Faço uma pausa e saio de fininho para pensar."],
+    [EST, "Me assusto, choro um pouco e saio para descobrir."],
+    [GLO, "Converso com alguém que já passou por isso. Tipo eu mesm{a}."],
+    [KEN, "Procuro uma coisa nova para ser a minha identidade."],
+    [RUT, "Faço um chá e lembro que as perguntas também fazem parte."],
   ]),
   q("frase", "Qual destas frases é sua?", [
-    ["estranha", "Ser diferente é o meu superpoder."],
-    ["gloria", "É impossível agradar todo mundo, e tudo bem."],
-    ["ken", "Eu só queria que alguém me notasse."],
-    ["allan", "Ninguém repara em mim, e às vezes isso é bom."],
+    [ESQ, "Ser diferente é o meu superpoder."],
+    [SAS, "Não vou fingir que está tudo bem só para agradar."],
+    [KEN, "Eu só queria que alguém me notasse."],
+    [ALL, "Ninguém repara em mim, e às vezes isso é bom."],
   ]),
   q("roupa", "Como você se veste?", [
-    ["estereotipada", "Combinando cada detalhe."],
-    ["allan", "Igual todo dia. Funciona."],
-    ["presidente", "Para impressionar."],
-    ["estranha", "Com o que me deu vontade, sem regra."],
+    [EST, "Combinando cada detalhe."],
+    [ALL, "Igual todo dia. Funciona."],
+    [ADV, "Arrumad{a}, pront{a} para uma reunião séria a qualquer hora."],
+    [SAS, "De preto, com o fone pendurado no pescoço."],
   ]),
   q("lugar", "Onde você se sente em casa?", [
-    ["estereotipada", "Num lugar onde todo mundo é feliz."],
-    ["gloria", "Na minha cozinha, de madrugada, com um caderno."],
-    ["estranha", "Num lugar onde ninguém me julga."],
-    ["allan", "Num lugar silencioso, longe da confusão."],
+    [EST, "Num lugar onde todo mundo é feliz."],
+    [GLO, "Na minha cozinha, de madrugada, com um caderno."],
+    [ESQ, "Num lugar onde ninguém me julga."],
+    [RUT, "Numa sala tranquila, com uma xícara de chá e tempo para conversar."],
   ]),
   q("defeito", "Qual é o seu defeito?", [
-    ["presidente", "Acho que sempre tenho razão."],
-    ["gloria", "Me cobro demais e não descanso nunca."],
-    ["estranha", "Assusto as pessoas sem querer."],
-    ["ken", "Faço de tudo para ser aceit{a}, até o que não quero."],
+    [PRE, "Acho que sempre tenho razão."],
+    [GLO, "Me cobro demais e não descanso nunca."],
+    [SAS, "Sou sincer{a} demais, às vezes sem dó."],
+    [KEN, "Faço de tudo para ser aceit{a}, até o que não quero."],
   ]),
   q("medo", "Qual é o seu medo?", [
-    ["estereotipada", "Deixar de ser feliz."],
-    ["ken", "Não ser importante para ninguém."],
-    ["presidente", "Perder o controle da situação."],
-    ["estranha", "Ser esquecid{a} num canto."],
+    [EST, "Deixar de ser feliz."],
+    [ADV, "Perder uma causa por falta de preparo."],
+    [PRE, "Perder o controle da situação."],
+    [ESQ, "Ser esquecid{a} num canto."],
   ]),
   q("festa", "Numa festa, você…", [
-    ["estereotipada", "Organizou tudo e está dançando no meio."],
-    ["gloria", "Conversa com uma pessoa só, por horas."],
-    ["ken", "Tenta chamar a atenção de alguém específico."],
-    ["allan", "Fica no canto, só olhando, e ninguém nota."],
+    [EST, "Organizou tudo e está dançando no meio."],
+    [RUT, "Observa tudo com carinho e vai conversar com quem ficou de fora."],
+    [KEN, "Tenta chamar a atenção de alguém específico."],
+    [ALL, "Fica no canto, só olhando, e ninguém nota."],
   ]),
   q("conselho", "Qual conselho você daria?", [
-    ["presidente", "Acredite em você e assuma o comando."],
-    ["gloria", "Você não precisa ser perfeit{a} para ser incrível."],
-    ["ken", "Descubra quem você é sem precisar de ninguém."],
-    ["allan", "Às vezes é melhor só observar."],
+    [PRE, "Acredite em você e assuma o comando."],
+    [GLO, "Você não precisa ser perfeit{a} para ser incrível."],
+    [RUT, "Não tenha pressa de saber quem você é. Você vai descobrindo."],
+    [ALL, "Às vezes é melhor só observar."],
+  ]),
+  q("debate", "Num debate, você…", [
+    [ADV, "Chega com exemplos e uma resposta para cada objeção."],
+    [SAS, "Fala a verdade na cara, mesmo que doa."],
+    [PRE, "Escuta todo mundo e dá a palavra final."],
+    [ESQ, "Solta um comentário que ninguém esperava e muda o rumo da conversa."],
+  ]),
+  q("legado", "O que você quer deixar para o mundo?", [
+    [RUT, "Uma ideia que ajude as pessoas a se enxergarem."],
+    [ADV, "Regras mais justas para todo mundo."],
+    [GLO, "Coragem para as pessoas dizerem o que sentem."],
+    [KEN, "Uma lembrança de que eu fiz diferença."],
+  ]),
+  q("celular", "O que mais tem no seu celular?", [
+    [SAS, "Playlist triste, memes e conversas que ninguém pode ver."],
+    [PRE, "Agenda cheia e grupos de trabalho que não param."],
+    [ADV, "Anotações, prazos e print de tudo, como prova."],
+    [ALL, "Quase nada. Eu mal uso."],
+  ]),
+  q("viagem", "Você vai viajar para o mundo real. O que leva?", [
+    [RUT, "Só o essencial e muita curiosidade."],
+    [SAS, "Fone de ouvido e zero paciência."],
+    [ESQ, "Coisas aleatórias que podem ser úteis (ou não)."],
+    [ALL, "Uma mala pronta desde ontem."],
+  ]),
+  q("injustica", "Você vê uma injustiça. O que faz?", [
+    [ADV, "Explico exatamente por que aquilo é errado, com argumentos."],
+    [PRE, "Uso a minha posição para mudar as regras."],
+    [GLO, "Faço um discurso que ninguém vai esquecer."],
+    [SAS, "Reviro os olhos e falo o que todo mundo está pensando."],
+  ]),
+  q("ajuda", "Alguém vem pedir a sua ajuda. Você…", [
+    [RUT, "Escuto com calma e ajudo a pessoa a enxergar o que ela já sabe."],
+    [ADV, "Analiso o caso e monto um plano."],
+    [ESQ, "Faço uma pergunta estranha que muda tudo."],
+    [KEN, "Topo na hora, mesmo sem saber como ajudar."],
   ]),
 ];
 
@@ -155,7 +219,7 @@ export const BARBIE: TesteDef = {
   id: "barbie",
   titulo: "Barbie",
   pergunta: "Quem você seria no mundo da Barbie?",
-  descricao: "Barbie Estereotipada, Barbie Presidente, Barbie Estranha, Ken, Allan ou Gloria: descubra quem você seria na Barbielândia (e no mundo real).",
+  descricao: "Barbie Estereotipada, Barbie Presidente, Barbie Estranha, Barbie Advogada, Ken, Allan, Gloria, Sasha ou Ruth: descubra quem você seria na Barbielândia (e no mundo real).",
   emoji: "",
   cor: "#e0218a",
   formato: "categorias",

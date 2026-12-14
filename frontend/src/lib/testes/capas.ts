@@ -12,7 +12,7 @@ import type { TesteId } from "./comum";
  */
 export const INDISPONIVEIS = new Set<TesteId>([
   "tvd", "originals", "bridgerton", "disney",
-  "scream", "barbie", "mitologia", "nordica",
+  "scream", "mitologia", "nordica",
   "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados",
   "futebol", "basquete",
 ]);
@@ -64,4 +64,16 @@ export const CAPAS: Partial<Record<TesteId, Capa>> = {
   stranger: { desktop: "/images/testes/stranger-bg.webp", mobile: "/images/testes/stranger-bg-mobile.webp" },
   tarot: { desktop: "/images/testes/tarot-bg.webp", mobile: "/images/testes/tarot-bg-mobile.webp" },
   tvd: { desktop: "/images/testes/tvd-bg.webp", mobile: "/images/testes/tvd-bg-mobile.webp" },
+  barbie: { desktop: "/images/testes/barbie-bg.webp", mobile: "/images/testes/barbie-bg-mobile.webp" },
+  scream: { desktop: "/images/testes/scream-bg.webp", mobile: "/images/testes/scream-bg-mobile.webp" },
+  mitologia: { desktop: "/images/testes/mitologia-bg.webp", mobile: "/images/testes/mitologia-bg-mobile.webp" },
+  nordica: { desktop: "/images/testes/nordica-bg.webp", mobile: "/images/testes/nordica-bg-mobile.webp" },
+  bigfive: { desktop: "/images/testes/bigfive-bg.webp", mobile: "/images/testes/bigfive-bg-mobile.webp" },
+  disc: { desktop: "/images/testes/disc-bg.webp", mobile: "/images/testes/disc-bg-mobile.webp" },
+  arquetipos: { desktop: "/images/testes/arquetipos-bg.webp", mobile: "/images/testes/arquetipos-bg-mobile.webp" },
+  inteligencias: { desktop: "/images/testes/inteligencias-bg.webp", mobile: "/images/testes/inteligencias-bg-mobile.webp" },
+  virtudes: { desktop: "/images/testes/virtudes-bg.webp", mobile: "/images/testes/virtudes-bg-mobile.webp" },
+  pecados: { desktop: "/images/testes/pecados-bg.webp", mobile: "/images/testes/pecados-bg-mobile.webp" },
+  futebol: { desktop: "/images/testes/futebol-bg.webp", mobile: "/images/testes/futebol-bg-mobile.webp" },
+  basquete: { desktop: "/images/testes/basquete-bg.webp", mobile: "/images/testes/basquete-bg-mobile.webp" },
 };
