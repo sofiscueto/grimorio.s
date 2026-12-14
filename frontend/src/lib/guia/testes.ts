@@ -1468,6 +1468,54 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       diaADia: "É a voz calma da família, estuda antes de agir e resolve com conhecimento o que os outros resolvem na força.",
       historia: "Freya Mikaelson é a irmã mais velha, que ficou séculos longe da família e volta como uma bruxa poderosa.",
     },
+    camille: {
+      fortes: ["Empatia", "Escuta", "Coragem"],
+      desafios: ["Confiar demais nas pessoas", "Querer salvar quem não quer ser salvo"],
+      diaADia: "Ouve a história de todo mundo, faz a pergunta certa e acredita no lado bom das pessoas.",
+      historia: "Camille O'Connell, a Cami, é a bartender e estudante de psicologia que se aproxima de Klaus e vira a voz humana no meio dos vampiros.",
+    },
+    dahlia: {
+      fortes: ["Poder", "Determinação", "Disciplina"],
+      desafios: ["Controle excessivo", "Não aceitar um não"],
+      diaADia: "Sabe o que quer, planeja com frieza e cobra cada promessa que lhe fazem.",
+      historia: "Dahlia é a tia dos Mikaelson, uma bruxa poderosíssima que cobra da família um pacto feito há mil anos.",
+    },
+    hope: {
+      fortes: ["Coragem", "Lealdade", "Talento artístico"],
+      desafios: ["Carregar tudo sozinha", "Se sacrificar demais"],
+      diaADia: "Desenha, protege os amigos e tenta ser melhor do que a história que herdou.",
+      historia: "Hope Mikaelson é a filha de Klaus e Hayley, uma tríbrida que carrega o legado da família mais poderosa do mundo sobrenatural.",
+    },
+    josh: {
+      fortes: ["Humor", "Lealdade", "Resiliência"],
+      desafios: ["Insegurança", "Medo de decepcionar"],
+      diaADia: "Faz piada nas piores horas, coloca os fones para respirar e nunca abandona um amigo.",
+      historia: "Josh Rosza é o vampiro jovem e engraçado que sobrevive a todas as guerras de Nova Orleans ao lado dos amigos.",
+    },
+    lucien: {
+      fortes: ["Ambição", "Charme", "Estratégia"],
+      desafios: ["Guardar mágoas", "Usar as pessoas"],
+      diaADia: "Veste o melhor terno, fecha negócios e sempre tem um plano escondido.",
+      historia: "Lucien Castle é o primeiro vampiro transformado por Klaus, que volta rico, poderoso e cheio de ressentimento.",
+    },
+    sophie: {
+      fortes: ["Determinação", "Senso de dever", "Coragem"],
+      desafios: ["Fazer alianças perigosas", "Colocar a causa acima de si"],
+      diaADia: "Trabalha até tarde, resolve os problemas da comunidade e não descansa até fazer justiça.",
+      historia: "Sophie Deveraux é a bruxa do Bairro Francês que traz Klaus de volta a Nova Orleans para libertar o seu povo.",
+    },
+    hollow: {
+      fortes: ["Persistência", "Paciência", "Persuasão"],
+      desafios: ["Sede de vingança", "Não saber soltar"],
+      diaADia: "Fala pouco, observa muito e volta quantas vezes for preciso até conseguir o que quer.",
+      historia: "The Hollow, Inadu, é uma bruxa ancestral que virou um espírito poderoso e tenta voltar ao mundo dos vivos.",
+    },
+    vincent: {
+      fortes: ["Princípios", "Sabedoria", "Proteção"],
+      desafios: ["Relutância em liderar", "Desconfiança"],
+      diaADia: "Mantém a comunidade unida, desconfia de quem quer poder demais e prefere resolver sem magia.",
+      historia: "Vincent Griffith é o bruxo que não queria mais saber de magia e acaba se tornando o líder das bruxas de Nova Orleans.",
+    },
   },
   bridgerton: {
     daphne: {
