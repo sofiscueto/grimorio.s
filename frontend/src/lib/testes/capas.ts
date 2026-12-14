@@ -11,7 +11,7 @@ import type { TesteId } from "./comum";
  * apagados com "Em breve" no catálogo e no menu, e a página deles não abre. Quando um ficar pronto, tire daqui.
  */
 export const INDISPONIVEIS = new Set<TesteId>([
-  "tvd", "originals", "bridgerton", "disney",
+  "bridgerton",
   "scream", "mitologia", "nordica",
   "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados",
   "futebol", "basquete",
