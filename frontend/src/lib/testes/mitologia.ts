@@ -10,7 +10,7 @@ import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, ty
 const FEN = "fenix", DRA = "dragao", GRI = "grifo", PEG = "pegaso", SER = "sereia", UNI = "unicornio", MIN = "minotauro", ESF = "esfinge", KIT = "kitsune", HID = "hidra";
 
 /** Ilustrações já salvas em public/images/testes/mitologia/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([FEN, DRA, GRI, PEG, SER, UNI, MIN, ESF, KIT, HID]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/mitologia/${key}.webp` : undefined);
 
 const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
