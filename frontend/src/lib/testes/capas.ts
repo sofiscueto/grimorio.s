@@ -12,8 +12,12 @@ import type { TesteId } from "./comum";
  */
 export const INDISPONIVEIS = new Set<TesteId>([
   "bridgerton",
-  "scream",
   "futebol", "basquete",
+  // Onda 3: sem capa nem ilustrações ainda
+  "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "almagemea",
+  "estacao", "flor", "pedra", "cor", "perfume",
+  "criatura", "poder", "elemento", "maldicao",
+  "stopmotion", "starwars",
 ]);
 
 /** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */

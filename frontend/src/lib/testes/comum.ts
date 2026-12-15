@@ -12,7 +12,7 @@
 import type { Gender } from "@/lib/semideuses";
 
 /** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
-export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete"] as const;
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete", "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "almagemea", "estacao", "flor", "pedra", "cor", "perfume", "criatura", "poder", "elemento", "maldicao", "stopmotion", "starwars"] as const;
 export type TesteId = (typeof TESTE_IDS)[number];
 
 export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);
@@ -94,6 +94,11 @@ export interface TesteDef {
    * a categoria `outro`, se existir, abre um campo de texto e o nome digitado fica em extra.nome.
    */
   escolha?: { botao: string; refazer: string };
+  /**
+   * Dois resultados de listas separadas (ex.: uma red flag e uma green flag): `result` sai da primeira lista e
+   * `second` da segunda (ver calcularPar em simples.ts). `rotulos` são os títulos de cada um no resultado.
+   */
+  par?: { rotulos: [string, string]; grupos: [string[], string[]] };
   /** Segunda parte do aviso de fã (depois de "Projeto de fã, feito por diversão e sem fins comerciais."). */
   aviso: string;
   montar: (rand?: () => number) => Pergunta[];

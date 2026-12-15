@@ -34,10 +34,11 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
   const escolha = !!def.escolha;
   const nome = nomeDaEscolha(main, result);
 
-  const ranked = def.categorias
-    .map((c) => ({ c, pct: result.scores[c.key] ?? 0 }))
-    .sort((a, b) => b.pct - a.pct);
-  const best = ranked[0]?.pct || 1;
+  const ranquear = (lista: Categoria[]) => lista.map((c) => ({ c, pct: result.scores[c.key] ?? 0 })).sort((a, b) => b.pct - a.pct);
+  // Testes de dois resultados (Red flag e green flag): uma lista de barras para cada resultado
+  const listas = def.par
+    ? def.par.grupos.map((keys, i) => ({ titulo: def.par!.rotulos[i], itens: ranquear(def.categorias.filter((c) => keys.includes(c.key))) }))
+    : [{ titulo: undefined, itens: ranquear(def.categorias) }];
 
   return (
     <motion.div
@@ -66,7 +67,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
           <Simbolo c={main} px={112} className="animate-bob motion-reduce:animate-none" />
         </motion.div>
         <p className="relative mt-5 text-xs font-semibold uppercase tracking-[0.28em] text-mute">
-          {person.name} · {def.titulo}
+          {person.name} · {def.par ? def.par.rotulos[0] : def.titulo}
         </p>
         <h3 className="relative mt-2 font-serif text-5xl font-semibold" style={{ color: main.color }}>
           {nome}
@@ -79,7 +80,19 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
         )}
-        {entre.length > 1 ? (
+        {def.par && second ? (
+          <div className="relative mx-auto mt-6 max-w-md border-t border-glass-line pt-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-mute">{def.par.rotulos[1]}</p>
+            <p className="mt-1 font-serif text-3xl font-semibold" style={{ color: second.color }}>
+              {second.name}
+            </p>
+            <p className="mt-2 text-sm text-ink/85">{g(second.description)}</p>
+            <Link href={`/testes/${def.id}/${second.key}`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: second.color }}>
+              Tudo sobre {second.name}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        ) : entre.length > 1 ? (
           <p className="relative mt-4 text-sm text-mute">
             Entre{" "}
             {entre.map((c, i) => (
@@ -159,27 +172,35 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
             })}
           </div>
         ) : (
-          <ul className="mt-5 grid gap-3.5">
-            {ranked.map(({ c, pct }, i) => (
-              <li key={c.key}>
-                <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className={`font-semibold ${c.key === result.result ? "text-ink" : "text-ink/80"}`}>
-                    {c.name}
-                  </span>
-                  <span className="tabular-nums text-mute">{pct}%</span>
-                </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-2">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(pct / best) * 100}%` }}
-                    transition={{ duration: 0.9, delay: 0.2 + i * 0.06, ease: EASE }}
-                    className="h-full rounded-full"
-                    style={{ background: c.color }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
+          listas.map(({ titulo, itens }) => {
+            const best = itens[0]?.pct || 1;
+            return (
+              <div key={titulo ?? "todas"}>
+                {titulo && <p className="mt-6 text-sm font-semibold text-ink first:mt-5">{titulo}</p>}
+                <ul className="mt-5 grid gap-3.5">
+                  {itens.map(({ c, pct }, i) => (
+                    <li key={c.key}>
+                      <div className="flex items-baseline justify-between gap-3 text-sm">
+                        <span className={`font-semibold ${c.key === result.result || (def.par && c.key === result.second) ? "text-ink" : "text-ink/80"}`}>
+                          {c.name}
+                        </span>
+                        <span className="tabular-nums text-mute">{pct}%</span>
+                      </div>
+                      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-2">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${(pct / best) * 100}%` }}
+                          transition={{ duration: 0.9, delay: 0.2 + i * 0.06, ease: EASE }}
+                          className="h-full rounded-full"
+                          style={{ background: c.color }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })
         )}
       </div>
       )}

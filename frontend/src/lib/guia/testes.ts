@@ -4,6 +4,8 @@
  */
 
 import type { TesteId } from "../testes";
+import { GUIA_ONDA3 } from "./testes-onda3";
+import { GUIA_SCREAM } from "./scream";
 
 export interface GuiaResultado {
   fortes: string[];
@@ -2322,16 +2324,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       diaADia: "Fecha ciclos com chave de ouro, ama conhecer lugares e sente que faz parte de algo maior.",
     },
   },
-  scream: {
-    sidney: { fortes: ["Resiliência", "Força interior", "Proteção de quem ama"], desafios: ["Desconfiar demais", "Carregar o passado nas costas"], diaADia: "Está sempre atenta ao que acontece em volta, cuida dos amigos e não se deixa derrubar." },
-    gale: { fortes: ["Coragem", "Curiosidade", "Determinação"], desafios: ["Ambição que atropela", "Língua afiada demais"], diaADia: "Vai atrás da história, faz as perguntas difíceis e não sossega até descobrir a verdade." },
-    dewey: { fortes: ["Bondade", "Lealdade", "Presença"], desafios: ["Atrapalhar-se sob pressão", "Ninguém perceber o seu valor"], diaADia: "Aparece quando alguém precisa, ajuda sem pedir nada em troca e deixa todo mundo mais seguro." },
-    randy: { fortes: ["Conhecimento", "Humor", "Raciocínio rápido"], desafios: ["Falar demais", "Piadas na hora errada"], diaADia: "Tem uma referência para tudo, indica filmes para a turma e explica as regras antes de todo mundo." },
-    tara: { fortes: ["Espontaneidade", "Força escondida", "Alegria"], desafios: ["Ser tratada como frágil", "Confiar rápido demais"], diaADia: "Aproveita a vida, ri com os amigos e surpreende quando chega a hora de ser forte." },
-    sam: { fortes: ["Proteção", "Intensidade", "Lealdade à família"], desafios: ["Resolver tudo sozinha", "Lidar com o próprio lado sombrio"], diaADia: "Fica de olho em quem ama, toma as decisões difíceis e faz o que for preciso." },
-    chad: { fortes: ["Otimismo", "Lealdade", "Bom humor"], desafios: ["Confiar demais", "Ir de peito aberto sem pensar"], diaADia: "Topa qualquer plano, defende os amigos e mantém o clima leve mesmo nos piores dias." },
-    mindy: { fortes: ["Inteligência", "Análise", "Confiança"], desafios: ["Achar que sabe mais que todos", "Falar sem filtro"], diaADia: "Monta teorias sobre tudo, adora uma boa discussão e quase sempre acerta o palpite." },
-  },
+  scream: GUIA_SCREAM,
   barbie: {
     estereotipada: { fortes: ["Otimismo", "Gentileza", "Capacidade de se reinventar"], desafios: ["Medo de não ser perfeita", "Crises de identidade"], diaADia: "Começa o dia sorrindo, faz todos se sentirem bem-vindos e descobre que não precisa ser perfeita para ser incrível." },
     presidente: { fortes: ["Liderança", "Responsabilidade", "Visão"], desafios: ["Cobrar demais de si", "Querer controlar tudo"], diaADia: "Organiza, decide e lidera com firmeza, sempre pensando no bem de todo mundo." },
@@ -2425,4 +2418,5 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
   // escolha direta (o time do coração): sem página de resultados
   futebol: {},
   basquete: {},
+  ...GUIA_ONDA3,
 };

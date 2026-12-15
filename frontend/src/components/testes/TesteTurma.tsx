@@ -59,7 +59,9 @@ export default function TesteTurma({ def, people, results, onSelect }: Props) {
           const main = categoriaDe(def, r.result);
           if (!main) return null;
           const entre = entreDe(def, r);
-          const extra = def.escolha
+          const extra = def.par
+            ? `${def.par.rotulos[1]}: ${categoriaDe(def, r.second)?.name ?? ""}`
+            : def.escolha
             ? main.key === OUTRO ? undefined : main.sub
             : def.eixos
             ? main.sub

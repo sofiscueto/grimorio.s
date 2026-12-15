@@ -50,6 +50,28 @@ import { VIRTUDES } from "./virtudes";
 import { PECADOS } from "./pecados";
 import { FUTEBOL } from "./futebol";
 import { BASQUETE } from "./basquete";
+import { APEGO } from "./apego";
+import { DEFESA } from "./defesa";
+import { SOMBRA } from "./sombra";
+import { COMUNICACAO } from "./comunicacao";
+import { CONFLITO } from "./conflito";
+import { NECESSIDADES } from "./necessidades";
+import { PAPEL } from "./papel";
+import { FLAGS } from "./flags";
+import { TROPE } from "./trope";
+import { ROMANCE } from "./romance";
+import { ALMAGEMEA } from "./almagemea";
+import { ESTACAO } from "./estacao";
+import { FLOR } from "./flor";
+import { PEDRA } from "./pedra";
+import { COR } from "./cor";
+import { PERFUME } from "./perfume";
+import { CRIATURA } from "./criatura";
+import { PODER } from "./poder";
+import { ELEMENTO } from "./elemento";
+import { MALDICAO } from "./maldicao";
+import { STOPMOTION } from "./stopmotion";
+import { STARWARS } from "./starwars";
 
 export * from "./comum";
 export { OUTRO, nomeDaEscolha } from "./escolha";
@@ -100,6 +122,28 @@ export const TESTES: Record<TesteId, TesteDef> = {
   pecados: PECADOS,
   futebol: FUTEBOL,
   basquete: BASQUETE,
+  apego: APEGO,
+  defesa: DEFESA,
+  sombra: SOMBRA,
+  comunicacao: COMUNICACAO,
+  conflito: CONFLITO,
+  necessidades: NECESSIDADES,
+  papel: PAPEL,
+  flags: FLAGS,
+  trope: TROPE,
+  romance: ROMANCE,
+  almagemea: ALMAGEMEA,
+  estacao: ESTACAO,
+  flor: FLOR,
+  pedra: PEDRA,
+  cor: COR,
+  perfume: PERFUME,
+  criatura: CRIATURA,
+  poder: PODER,
+  elemento: ELEMENTO,
+  maldicao: MALDICAO,
+  stopmotion: STOPMOTION,
+  starwars: STARWARS,
 };
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);

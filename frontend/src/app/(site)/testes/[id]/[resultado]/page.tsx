@@ -39,10 +39,12 @@ export default async function ResultadoPage({ params }: Props) {
   const turma = await turmaDoGuia<TesteResult>(id);
   const nomes = new Map(turma?.people.map((p) => [p.id, p.name]));
   const validos = turma?.results.filter((r) => nomes.has(r.person_id)) ?? [];
-  const tiraram = turma ? validos.filter((r) => r.result.result === resultado).map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: pct(r.result, resultado) })) : null;
+  // Testes de dois resultados (Red flag e green flag): o segundo resultado também conta como "tirou"
+  const tirou = (r: { result: TesteResult }) => r.result.result === resultado || (!!def.par && r.result.second === resultado);
+  const tiraram = turma ? validos.filter(tirou).map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: pct(r.result, resultado) })) : null;
   // Quem ficou perto: segundo lugar (testes de categorias) ou "entre" duas facções
   const perto =
-    turma && !def.eixos
+    turma && !def.eixos && !def.par
       ? validos
           .filter((r) => r.result.result !== resultado && (r.result.second === resultado || (r.result.extra?.entre ?? "").split(",").includes(resultado)))
           .map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: pct(r.result, resultado) }))

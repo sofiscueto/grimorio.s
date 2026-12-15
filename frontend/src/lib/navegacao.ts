@@ -54,6 +54,8 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Barbie", href: "/testes/barbie", sub: "Quem você seria no mundo da Barbie?", cor: "#e0218a" },
       { titulo: "Criatura mitológica", href: "/testes/mitologia", sub: "Qual criatura mitológica você seria?", cor: "#c9702b" },
       { titulo: "Mitologia nórdica", href: "/testes/nordica", sub: "Qual deus nórdico seria o seu patrono?", cor: "#4a6a9a" },
+      { titulo: "Mundos estranhos", href: "/testes/stopmotion", sub: "Coraline, Jack, Noiva Cadáver e mais", cor: "#4a5a8a" },
+      { titulo: "Star Wars", href: "/testes/starwars", sub: "Quem você seria em Star Wars?", cor: "#e0c040" },
     ],
   },
   {
@@ -83,6 +85,10 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Numerologia", href: "/mistico/numerologia", sub: "Caminho de vida e os números do nome", cor: "#c9a227" },
       { titulo: "Astrologia chinesa", href: "/mistico/chines", sub: "Seu animal e elemento", cor: "#d9482b" },
       { titulo: "Horas iguais", href: "/mistico/horas", sub: "O que quer dizer 11:11?", cor: "#5a9ae0" },
+      { titulo: "Criatura sobrenatural", href: "/testes/criatura", sub: "Qual criatura sobrenatural você seria?", cor: "#5a2a8a" },
+      { titulo: "Poder mágico", href: "/testes/poder", sub: "Qual seria o seu poder mágico?", cor: "#4a5ab0" },
+      { titulo: "Elemento espiritual", href: "/testes/elemento", sub: "Fogo, água, terra, ar ou éter?", cor: "#8a6cd0" },
+      { titulo: "Maldição ou bênção", href: "/testes/maldicao", sub: "O feitiço e o dom que seriam seus", cor: "#5a2a6a" },
     ],
   },
   {
@@ -93,8 +99,31 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
     ],
   },
   {
+    titulo: "Emoções e relações",
+    itens: [
+      { titulo: "Estilo de apego", href: "/testes/apego", sub: "Seguro, ansioso, evitativo ou desorganizado?", cor: "#d4689a" },
+      { titulo: "Mecanismo de defesa", href: "/testes/defesa", sub: "Como a sua cabeça te protege?", cor: "#6a7fc0" },
+      { titulo: "Sombra psicológica", href: "/testes/sombra", sub: "Qual é a sua sombra?", cor: "#5a4a7a" },
+      { titulo: "Estilo de comunicação", href: "/testes/comunicacao", sub: "Assertivo, passivo, agressivo ou passivo-agressivo?", cor: "#3a9a8a" },
+      { titulo: "Estilo de conflito", href: "/testes/conflito", sub: "Como você lida com conflitos?", cor: "#c0562b" },
+      { titulo: "Necessidades emocionais", href: "/testes/necessidades", sub: "O que mais enche o seu coração?", cor: "#e08a5a" },
+      { titulo: "Papel no grupo de amigos", href: "/testes/papel", sub: "Quem você é na sua roda de amigos?", cor: "#e0703a" },
+      { titulo: "Red flag e green flag", href: "/testes/flags", sub: "Uma de cada, todo mundo tem", cor: "#d9342b" },
+      { titulo: "Trope romântico", href: "/testes/trope", sub: "Qual história de amor tem a sua cara?", cor: "#d6297a" },
+      { titulo: "Dinâmica no romance", href: "/testes/romance", sub: "Golden retriever ou gato preto?", cor: "#e0607a" },
+      { titulo: "Alma gêmea fictícia", href: "/testes/almagemea", sub: "Quem seria o seu par nos universos do site?", cor: "#b3365a" },
+    ],
+  },
+  {
     titulo: "Estética",
-    itens: [{ titulo: "Qual sua estética", href: "/testes/estetica", sub: "30 estéticas: Dark Academia, Coquette, Y2K…", cor: "#c98aa8" }],
+    itens: [
+      { titulo: "Qual sua estética", href: "/testes/estetica", sub: "30 estéticas: Dark Academia, Coquette, Y2K…", cor: "#c98aa8" },
+      { titulo: "Estação do ano", href: "/testes/estacao", sub: "Qual estação do ano é você?", cor: "#c0802b" },
+      { titulo: "Flor", href: "/testes/flor", sub: "Qual flor é você?", cor: "#e0607a" },
+      { titulo: "Pedra preciosa", href: "/testes/pedra", sub: "Qual pedra preciosa é você?", cor: "#8a5cc8" },
+      { titulo: "Cor da sua essência", href: "/testes/cor", sub: "Qual cor combina com você por dentro?", cor: "#7a3ab0" },
+      { titulo: "Seu perfume", href: "/testes/perfume", sub: "Qual família de perfume é a sua?", cor: "#c08a5a" },
+    ],
   },
 ];
 
