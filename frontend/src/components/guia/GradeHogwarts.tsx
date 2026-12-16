@@ -83,7 +83,7 @@ export default function GradeHogwarts({ titulo = "Guia de Hogwarts" }: { titulo?
       <div className="mx-auto grid max-w-6xl gap-14">
         <SectionTitle
           title={titulo}
-          subtitle="Tudo o que as cerimônias podem dar: as casas, as madeiras e os núcleos das varinhas e os patronos. Clique em qualquer um para saber mais."
+          subtitle="Tudo o que os testes podem dar: as casas, as madeiras e os núcleos das varinhas e os patronos. Clique em qualquer um para saber mais."
           titleClass="font-serif text-3xl sm:text-4xl"
           accentClass="text-gold"
         />

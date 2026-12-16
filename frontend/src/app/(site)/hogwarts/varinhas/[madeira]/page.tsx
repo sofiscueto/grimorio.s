@@ -53,7 +53,7 @@ export default async function MadeiraPage({ params }: Props) {
           <p>{guia.quem}</p>
         </Bloco>
       </Lado>
-      <Bloco titulo="Na cerimônia da varinha" cor={COR}>
+      <Bloco titulo="No teste da varinha" cor={COR}>
         <p>
           No teste do Grimório, essa madeira aparece para quem responde com mais {TRAIT_NOMES[w.traits[0]].toLowerCase()} e{" "}
           {TRAIT_NOMES[w.traits[1]].toLowerCase()}. Lembrando a regra de Olivaras: é a varinha que escolhe o bruxo.

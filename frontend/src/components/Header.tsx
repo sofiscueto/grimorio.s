@@ -10,6 +10,7 @@ import { loginHref } from "@/lib/constants";
 import { GUIA_NAV, MUNDOS_NAV, mundoAtual } from "@/lib/navegacao";
 import ThemeToggle from "./ThemeToggle";
 import UserMenu from "./UserMenu";
+import Notificacoes from "./Notificacoes";
 import Wordmark from "./Wordmark";
 import GrimoireMark from "./GrimoireMark";
 
@@ -93,8 +94,9 @@ export default function Header({ user }: { user: User | null }) {
           <span className="flex items-center transition-transform duration-500 group-hover:-translate-y-0.5">
             <GrimoireMark className="h-9 w-9 sm:h-10 sm:w-10" animated glow={8} />
           </span>
-          {/* em celular minúsculo (menos de 300px) fica só o símbolo, para o nome não passar por baixo dos botões */}
-          <Wordmark className="text-[1.375rem] max-[299px]:hidden sm:text-[1.5rem]" />
+          {/* só o símbolo em celular minúsculo (menos de 300px) e no tablet (768 a 1023px), onde o menu inteiro
+              aparece e não sobra espaço para o nome sem passar por baixo dos botões */}
+          <Wordmark className="text-[1.375rem] max-[299px]:hidden sm:text-[1.5rem] md:max-lg:hidden" />
         </Link>
 
         <div ref={navRef} className="hidden md:block" onMouseLeave={sair}>
@@ -112,7 +114,11 @@ export default function Header({ user }: { user: User | null }) {
             >
               {active ? (
                 <>
-                  Mundos <span className="text-ink/40">·</span> <span style={{ color: accent }}>{active.titulo}</span>
+                  Mundos
+                  <span className="hidden lg:inline">
+                    {" "}
+                    <span className="text-ink/40">·</span> <span style={{ color: accent }}>{active.titulo}</span>
+                  </span>
                 </>
               ) : (
                 "Mundos"
@@ -144,7 +150,7 @@ export default function Header({ user }: { user: User | null }) {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={() => entrar(painel)}
-                className="absolute left-1/2 top-[calc(100%+1px)] w-[min(94vw,820px)] -translate-x-1/2 rounded-b-3xl border border-t-0 border-ink/10 bg-surface dark:bg-[#0a0b1c] p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.25)] dark:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
+                className="absolute left-1/2 top-[calc(100%+1px)] max-h-[calc(100svh-5rem)] w-[min(96vw,1120px)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-b-3xl border border-t-0 border-ink/10 bg-surface dark:bg-[#0a0b1c] p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.25)] dark:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
               >
                 {painel === "mundos" ? <PainelMundos atual={active?.href} /> : <PainelGuia />}
               </motion.div>
@@ -156,7 +162,10 @@ export default function Header({ user }: { user: User | null }) {
           {/* Em telas bem estreitas o tema vai para dentro do menu, para o cabeçalho caber */}
           <ThemeToggle className="text-ink ring-1 ring-ink/15 hover:bg-ink/10 max-[359px]:hidden" />
           {user ? (
-            <UserMenu user={user} accent={accent} />
+            <>
+              <Notificacoes accent={accent} />
+              <UserMenu user={user} accent={accent} />
+            </>
           ) : (
             <Link
               href={loginHref(pathname)}
@@ -300,10 +309,10 @@ function Rotulo({ children }: { children: React.ReactNode }) {
 /** Link de texto do painel, com um pontinho na cor do mundo quando é a página atual. */
 function ItemPainel({ href, ativo, cor, children }: { href: string; ativo?: boolean; cor?: string; children: React.ReactNode }) {
   return (
-    <li>
+    <li className="break-inside-avoid">
       <Link
         href={href}
-        className={`-mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-ink/[0.06] hover:text-ink ${ativo ? "font-semibold text-ink" : "text-ink/70"}`}
+        className={`-mx-2 flex items-center gap-2 rounded-lg px-2 py-1 text-sm transition-colors hover:bg-ink/[0.06] hover:text-ink ${ativo ? "font-semibold text-ink" : "text-ink/70"}`}
       >
         {ativo && <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full" style={{ background: cor }} />}
         <span className="truncate">{children}</span>
@@ -313,38 +322,39 @@ function ItemPainel({ href, ativo, cor, children }: { href: string; ativo?: bool
 }
 
 /**
- * Painel "Mundos": só nomes, em ordem alfabética. Universos (o grupo maior) em três colunas;
- * os outros grupos empilhados na última coluna.
+ * Painel "Mundos": só nomes, em ordem alfabética (descendo por coluna). Universos, o grupo maior, em cima, em
+ * 3 colunas no tablet e 5 no computador; embaixo, os outros grupos repartidos em 3 ou 4 colunas, um grupo
+ * podendo continuar na coluna seguinte. Assim o painel fica largo e baixo; se a tela for baixa demais,
+ * ele rola por dentro (max-h no painel), em vez de ficar cortado.
  */
 function PainelMundos({ atual }: { atual?: string }) {
   const [universos, ...outros] = MUNDOS_NAV;
   return (
     <div>
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-[3fr_1fr]">
-        <div>
-          <Rotulo>{universos.titulo}</Rotulo>
-          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-3">
-            {universos.itens.map((m) => (
-              <ItemPainel key={m.href} href={m.href} ativo={m.href === atual} cor={m.cor}>
-                {m.titulo}
-              </ItemPainel>
-            ))}
-          </ul>
-        </div>
-        <div className="grid content-start gap-5">
-          {outros.map((g) => (
-            <div key={g.titulo}>
+      <Rotulo>{universos.titulo}</Rotulo>
+      <ul className="columns-3 gap-x-6 lg:columns-5">
+        {universos.itens.map((m) => (
+          <ItemPainel key={m.href} href={m.href} ativo={m.href === atual} cor={m.cor}>
+            {m.titulo}
+          </ItemPainel>
+        ))}
+      </ul>
+      <div className="mt-5 columns-3 gap-x-6 border-t border-ink/10 pt-5 lg:columns-4">
+        {outros.map((g) => (
+          <div key={g.titulo} className="mb-4">
+            {/* o título nunca fica sozinho no pé de uma coluna */}
+            <div className="break-after-avoid">
               <Rotulo>{g.titulo}</Rotulo>
-              <ul>
-                {g.itens.map((m) => (
-                  <ItemPainel key={m.href} href={m.href} ativo={m.href === atual} cor={m.cor}>
-                    {m.titulo}
-                  </ItemPainel>
-                ))}
-              </ul>
             </div>
-          ))}
-        </div>
+            <ul>
+              {g.itens.map((m) => (
+                <ItemPainel key={m.href} href={m.href} ativo={m.href === atual} cor={m.cor}>
+                  {m.titulo}
+                </ItemPainel>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
       <div className="mt-5 flex justify-end border-t border-ink/10 pt-4 text-sm">
         <Link href="/#catalogo" className="inline-flex items-center gap-1.5 font-semibold text-ink/80 hover:text-ink">

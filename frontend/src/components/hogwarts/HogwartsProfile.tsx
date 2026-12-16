@@ -81,7 +81,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
             className="inline-flex h-10 items-center justify-center gap-2 rounded-full ring-1 ring-ink/25 text-sm font-semibold text-ink hover:ring-gold/70 cursor-pointer"
           >
             <ScrollText className="h-4 w-4" />
-            Editar resultado oficial
+            Editar à mão
           </button>
           <button
             type="button"

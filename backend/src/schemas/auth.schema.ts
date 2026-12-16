@@ -9,7 +9,9 @@ export const passwordRule = z
   .max(72)
   .refine((s) => /[A-Z]/.test(s), { message: "precisa de uma letra maiúscula" })
   .refine((s) => /[a-z]/.test(s), { message: "precisa de uma letra minúscula" })
-  .refine((s) => /[^A-Za-z]/.test(s), { message: "precisa de um número ou símbolo" });
+  .refine((s) => /[^A-Za-z]/.test(s), { message: "precisa de um número ou símbolo" })
+  // o bcrypt só olha os primeiros 72 bytes: com acentos e emojis, 72 caracteres podem passar disso
+  .refine((s) => Buffer.byteLength(s, "utf8") <= 72, { message: "está comprida demais" });
 
 /**
  * Nome de usuário: 3 a 20 caracteres, só letras minúsculas sem acento, números, ponto e sublinhado,
@@ -42,4 +44,32 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 
-export const authLabels = { name: "Nome", username: "Nome de usuário", email: "E-mail", password: "Senha" };
+export const forgotSchema = z.object({ email });
+
+/** O token do link do e-mail: 32 bytes em base64url = 43 caracteres. */
+export const resetToken = z.string().trim().regex(/^[A-Za-z0-9_-]{43}$/, "link inválido");
+
+export const resetSchema = z.object({ token: resetToken, password: passwordRule });
+
+/** Foto do site: só caminhos de imagem dentro de /images (ou null para tirar a foto). */
+export const avatarSiteSchema = z.object({
+  imagem: z
+    .string()
+    .trim()
+    .regex(/^\/images\/(?!.*\.\.)[a-z0-9][a-z0-9/_.-]{0,250}\.(webp|png|jpg|jpeg)$/, "escolha uma imagem da galeria")
+    .nullable(),
+});
+
+export const preferenciasSchema = z.object({ email_avisos: z.boolean() });
+
+export const pararSchema = z.object({ u: z.coerce.number().int().positive(), t: z.string().trim().min(10).max(64) });
+
+/** O que a pessoa digitou na busca de @: sem o @, minúsculo, 2 a 20 caracteres válidos. */
+export const buscaSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .transform((s) => s.replace(/^@/, ""))
+  .pipe(z.string().min(2).max(20).regex(/^[a-z0-9._]+$/));
+
+export const authLabels = { name: "Nome", username: "Nome de usuário", email: "E-mail", password: "Senha", token: "Link" };

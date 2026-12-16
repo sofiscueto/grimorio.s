@@ -24,7 +24,7 @@ export default function SortingCeremony({ person, onClose, onSave }: Props) {
   if (!result) {
     return (
       <CeremonyRunner
-        title="Cerimônia de Seleção"
+        title="Seleção da casa"
         storageKey={`hw-selecao-${person.id}`}
         makeQuestions={() => drawSorting()}
         onCancel={onClose}

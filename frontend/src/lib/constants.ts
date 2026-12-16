@@ -20,7 +20,8 @@ export function rememberPerson(id: number) {
 
 /** Endereço para voltar depois do login: só caminhos do próprio site (evita redirecionar para fora). */
 export function safeReturnPath(value: unknown): string | null {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/entrar")) return null;
+  // "/\site.com" e "/\t/site.com" também viram endereço de fora no navegador: nada de barra invertida nem caracteres de controle
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || /[\\\x00-\x1f]/.test(value) || value.startsWith("/entrar")) return null;
   return value;
 }
 

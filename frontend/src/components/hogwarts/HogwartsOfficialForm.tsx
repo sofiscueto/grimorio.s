@@ -55,8 +55,8 @@ export default function HogwartsOfficialForm({ person, initial, onCancel, onSave
     <form onSubmit={submit} className="parchment rounded-[28px] p-6 sm:p-10 ring-1 ring-glass-line">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Resultado do site oficial</p>
-          <h3 className="mt-1 font-hogwarts text-3xl text-ink">O que {person.name} tirou lá?</h3>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Guardar o que você já sabe</p>
+          <h3 className="mt-1 font-hogwarts text-3xl text-ink">Casa, varinha e patrono de {person.name}</h3>
         </div>
         <button type="button" onClick={onCancel} aria-label="Fechar" className="flex h-9 w-9 items-center justify-center rounded-full text-mute hover:bg-surface-2 cursor-pointer">
           <X className="h-4 w-4" />

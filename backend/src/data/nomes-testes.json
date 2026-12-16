@@ -1,0 +1,1358 @@
+{
+ "hogwarts": {
+  "titulo": "Seleção de Hogwarts",
+  "caminho": "/hogwarts",
+  "resultados": {
+   "grifinoria": "Grifinória",
+   "sonserina": "Sonserina",
+   "corvinal": "Corvinal",
+   "lufalufa": "Lufa-Lufa"
+  }
+ },
+ "semideus": {
+  "titulo": "Parente divino",
+  "caminho": "/meio-sangue",
+  "resultados": {
+   "zeus": "Zeus",
+   "hera": "Hera",
+   "poseidon": "Poseidon",
+   "demeter": "Deméter",
+   "ares": "Ares",
+   "atena": "Atena",
+   "apolo": "Apolo",
+   "artemis": "Ártemis",
+   "hefesto": "Hefesto",
+   "afrodite": "Afrodite",
+   "hermes": "Hermes",
+   "dionisio": "Dionísio",
+   "hades": "Hades",
+   "iris": "Íris",
+   "hipnos": "Hipnos",
+   "nemesis": "Nêmesis",
+   "nice": "Nice",
+   "hebe": "Hebe",
+   "tique": "Tique",
+   "hecate": "Hécate",
+   "eolo": "Éolo",
+   "persefone": "Perséfone",
+   "melinoe": "Melinoe",
+   "macaria": "Macária",
+   "nix": "Nix",
+   "eros": "Eros",
+   "selene": "Selene",
+   "eris": "Éris"
+  }
+ },
+ "narnia": {
+  "titulo": "Nárnia",
+  "caminho": "/testes/narnia",
+  "resultados": {
+   "pedro": "Pedro",
+   "susana": "Susana",
+   "edmundo": "Edmundo",
+   "lucia": "Lúcia"
+  }
+ },
+ "avatar": {
+  "titulo": "Avatar",
+  "caminho": "/testes/avatar",
+  "resultados": {
+   "agua": "Água",
+   "terra": "Terra",
+   "fogo": "Fogo",
+   "ar": "Ar",
+   "avatar": "Avatar"
+  }
+ },
+ "fadas": {
+  "titulo": "Tinker Bell",
+  "caminho": "/testes/fadas",
+  "resultados": {
+   "artesa": "Artesã",
+   "agua": "Água",
+   "luz": "Luz",
+   "jardim": "Jardim",
+   "animais": "Animais",
+   "voo": "Voo veloz",
+   "gelo": "Gelo",
+   "po": "Guardiã do pó mágico"
+  }
+ },
+ "vorazes": {
+  "titulo": "Jogos Vorazes",
+  "caminho": "/testes/vorazes",
+  "resultados": {
+   "d1": "Distrito 1",
+   "d2": "Distrito 2",
+   "d3": "Distrito 3",
+   "d4": "Distrito 4",
+   "d5": "Distrito 5",
+   "d6": "Distrito 6",
+   "d7": "Distrito 7",
+   "d8": "Distrito 8",
+   "d9": "Distrito 9",
+   "d10": "Distrito 10",
+   "d11": "Distrito 11",
+   "d12": "Distrito 12"
+  }
+ },
+ "divergente": {
+  "titulo": "Divergente",
+  "caminho": "/testes/divergente",
+  "resultados": {
+   "abnegacao": "Abnegação",
+   "amizade": "Amizade",
+   "audacia": "Audácia",
+   "franqueza": "Franqueza",
+   "erudicao": "Erudição",
+   "divergente": "Divergente"
+  }
+ },
+ "terra-media": {
+  "titulo": "Senhor dos Anéis",
+  "caminho": "/testes/terra-media",
+  "resultados": {
+   "hobbit": "Hobbit",
+   "elfo": "Elfo",
+   "anao": "Anão",
+   "homem": "Homem",
+   "mago": "Mago"
+  }
+ },
+ "winx": {
+  "titulo": "Winx",
+  "caminho": "/testes/winx",
+  "resultados": {
+   "bloom": "Bloom",
+   "stella": "Stella",
+   "flora": "Flora",
+   "musa": "Musa",
+   "tecna": "Tecna",
+   "aisha": "Aisha"
+  }
+ },
+ "cacadores": {
+  "titulo": "Caçadores de Sombras",
+  "caminho": "/testes/cacadores",
+  "resultados": {
+   "cacador": "Caçador de Sombras",
+   "feiticeiro": "Feiticeiro",
+   "lobisomem": "Lobisomem",
+   "vampiro": "Vampiro",
+   "fada": "Fada"
+  }
+ },
+ "poneis": {
+  "titulo": "My Little Pony",
+  "caminho": "/testes/poneis",
+  "resultados": {
+   "twilight": "Twilight Sparkle",
+   "rainbow": "Rainbow Dash",
+   "pinkie": "Pinkie Pie",
+   "rarity": "Rarity",
+   "applejack": "Applejack",
+   "fluttershy": "Fluttershy"
+  }
+ },
+ "pokemon": {
+  "titulo": "Pokémon",
+  "caminho": "/testes/pokemon",
+  "resultados": {
+   "fogo": "Fogo",
+   "agua": "Água",
+   "planta": "Planta",
+   "eletrico": "Elétrico",
+   "psiquico": "Psíquico",
+   "fantasma": "Fantasma",
+   "dragao": "Dragão",
+   "fada": "Fada"
+  }
+ },
+ "descendentes": {
+  "titulo": "Descendentes",
+  "caminho": "/testes/descendentes",
+  "resultados": {
+   "mal": "Mal",
+   "evie": "Evie",
+   "jay": "Jay",
+   "carlos": "Carlos",
+   "ben": "Ben",
+   "uma": "Uma",
+   "harry": "Harry Hook",
+   "audrey": "Audrey",
+   "red": "Red",
+   "chloe": "Chloe Charming"
+  }
+ },
+ "crepusculo": {
+  "titulo": "Crepúsculo",
+  "caminho": "/testes/crepusculo",
+  "resultados": {
+   "bella": "Bella Swan",
+   "edward": "Edward Cullen",
+   "jacob": "Jacob Black",
+   "alice": "Alice Cullen",
+   "rosalie": "Rosalie Hale",
+   "carlisle": "Carlisle Cullen",
+   "renesmee": "Renesmee Cullen",
+   "esme": "Esme Cullen",
+   "jasper": "Jasper Hale",
+   "emmett": "Emmett Cullen",
+   "sam": "Sam Uley",
+   "seth": "Seth Clearwater",
+   "leah": "Leah Clearwater",
+   "quil": "Quil Ateara",
+   "paul": "Paul Lahote",
+   "embry": "Embry Call",
+   "aro": "Aro",
+   "caius": "Caius",
+   "marcus": "Marcus",
+   "jane": "Jane",
+   "alec": "Alec",
+   "james": "James",
+   "victoria": "Victoria",
+   "laurent": "Laurent",
+   "charlie": "Charlie Swan",
+   "renee": "Renée",
+   "billy": "Billy Black"
+  }
+ },
+ "monster": {
+  "titulo": "Monster High",
+  "caminho": "/testes/monster",
+  "resultados": {
+   "draculaura": "Draculaura",
+   "frankie": "Frankie Stein",
+   "clawdeen": "Clawdeen Wolf",
+   "cleo": "Cleo de Nile",
+   "lagoona": "Lagoona Blue",
+   "ghoulia": "Ghoulia Yelps"
+  }
+ },
+ "vingadores": {
+  "titulo": "Marvel: Vingadores",
+  "caminho": "/testes/vingadores",
+  "resultados": {
+   "ferro": "Homem de Ferro",
+   "capitao": "Capitão América",
+   "thor": "Thor",
+   "viuva": "Viúva Negra",
+   "hulk": "Hulk",
+   "gaviao": "Gavião Arqueiro",
+   "wanda": "Feiticeira Escarlate",
+   "aranha": "Homem-Aranha"
+  }
+ },
+ "xmen": {
+  "titulo": "Marvel: X-Men",
+  "caminho": "/testes/xmen",
+  "resultados": {
+   "wolverine": "Wolverine",
+   "jean": "Jean Grey",
+   "ciclope": "Ciclope",
+   "tempestade": "Tempestade",
+   "vampira": "Vampira",
+   "noturno": "Noturno",
+   "professor": "Professor X",
+   "magneto": "Magneto"
+  }
+ },
+ "liga": {
+  "titulo": "DC: Liga da Justiça",
+  "caminho": "/testes/liga",
+  "resultados": {
+   "superman": "Superman",
+   "batman": "Batman",
+   "maravilha": "Mulher-Maravilha",
+   "flash": "Flash",
+   "lanterna": "Lanterna Verde",
+   "aquaman": "Aquaman",
+   "ciborgue": "Ciborgue",
+   "cacador": "Caçador de Marte"
+  }
+ },
+ "gotham": {
+  "titulo": "DC: Vilões de Gotham",
+  "caminho": "/testes/gotham",
+  "resultados": {
+   "coringa": "Coringa",
+   "arlequina": "Arlequina",
+   "hera": "Hera Venenosa",
+   "gata": "Mulher-Gato",
+   "charada": "Charada",
+   "pinguim": "Pinguim",
+   "duas-caras": "Duas-Caras",
+   "espantalho": "Espantalho"
+  }
+ },
+ "stranger": {
+  "titulo": "Stranger Things",
+  "caminho": "/testes/stranger",
+  "resultados": {
+   "onze": "Onze",
+   "mike": "Mike",
+   "dustin": "Dustin",
+   "lucas": "Lucas",
+   "will": "Will",
+   "max": "Max",
+   "steve": "Steve",
+   "nancy": "Nancy",
+   "robin": "Robin",
+   "eddie": "Eddie",
+   "jonathan": "Jonathan",
+   "joyce": "Joyce",
+   "hopper": "Hopper",
+   "murray": "Murray",
+   "erica": "Erica",
+   "billy": "Billy",
+   "karen": "Karen",
+   "bob": "Bob",
+   "alexei": "Alexei",
+   "chrissy": "Chrissy",
+   "holly": "Holly",
+   "derek": "Derek",
+   "brenner": "Brenner",
+   "owens": "Owens",
+   "vecna": "Vecna"
+  }
+ },
+ "tvd": {
+  "titulo": "The Vampire Diaries",
+  "caminho": "/testes/tvd",
+  "resultados": {
+   "elena": "Elena",
+   "stefan": "Stefan",
+   "damon": "Damon",
+   "caroline": "Caroline",
+   "bonnie": "Bonnie",
+   "katherine": "Katherine",
+   "alaric": "Alaric",
+   "matt": "Matt",
+   "tyler": "Tyler",
+   "jeremy": "Jeremy",
+   "silas": "Silas",
+   "vicki": "Vicki",
+   "jenna": "Jenna",
+   "enzo": "Enzo"
+  }
+ },
+ "originals": {
+  "titulo": "The Originals",
+  "caminho": "/testes/originals",
+  "resultados": {
+   "klaus": "Klaus",
+   "elijah": "Elijah",
+   "rebekah": "Rebekah",
+   "kol": "Kol",
+   "hayley": "Hayley",
+   "marcel": "Marcel",
+   "davina": "Davina",
+   "freya": "Freya",
+   "camille": "Cami",
+   "dahlia": "Dahlia",
+   "hope": "Hope",
+   "josh": "Josh",
+   "lucien": "Lucien",
+   "sophie": "Sophie",
+   "hollow": "The Hollow",
+   "vincent": "Vincent"
+  }
+ },
+ "bridgerton": {
+  "titulo": "Bridgerton",
+  "caminho": "/testes/bridgerton",
+  "resultados": {
+   "daphne": "Daphne Bridgerton",
+   "simon": "Simon Basset",
+   "anthony": "Anthony Bridgerton",
+   "kate": "Kate Sharma",
+   "benedict": "Benedict Bridgerton",
+   "colin": "Colin Bridgerton",
+   "eloise": "Eloise Bridgerton",
+   "francesca": "Francesca Bridgerton",
+   "gregory": "Gregory Bridgerton",
+   "hyacinth": "Hyacinth Bridgerton",
+   "violet": "Violet Bridgerton",
+   "penelope": "Penelope Featherington",
+   "portia": "Portia Featherington",
+   "prudence": "Prudence Featherington",
+   "philippa": "Philippa Featherington",
+   "archibald": "Archibald Featherington",
+   "jack-featherington": "Jack Featherington",
+   "finch": "Albion Finch",
+   "dankworth": "Harry Dankworth",
+   "marina": "Marina Thompson",
+   "edwina": "Edwina Sharma",
+   "queen-charlotte": "Rainha Charlotte",
+   "king-george": "Rei George",
+   "brimsley": "Brimsley",
+   "danbury": "Lady Danbury",
+   "will-mondrich": "Will Mondrich",
+   "alice-mondrich": "Alice Mondrich",
+   "nicholas-mondrich": "Nicholas Mondrich",
+   "cressida": "Cressida Cowper",
+   "theo": "Theo Sharpe",
+   "prince-friedrich": "Príncipe Friedrich",
+   "lord-berbrooke": "Lorde Berbrooke",
+   "siena": "Siena Rosso",
+   "lady-tilley": "Lady Tilley Arnold",
+   "lord-debling": "Lorde Debling",
+   "michaela-stirling": "Michaela Stirling",
+   "john-stirling": "John Stirling",
+   "marcus-anderson": "Marcus Anderson",
+   "sophie": "Sophie Baek",
+   "araminta": "Araminta Gun",
+   "rosamund": "Rosamund Li",
+   "posy": "Posy Li",
+   "mrs-crabtree": "Sra. Crabtree",
+   "mr-crabtree": "Sr. Crabtree",
+   "alfie": "Alfie",
+   "footman-john": "John",
+   "hazel": "Hazel",
+   "irma": "Irma Gibbons",
+   "celia": "Celia",
+   "varley": "Sra. Varley",
+   "mrs-wilson": "Sra. Wilson",
+   "humboldt": "Humboldt",
+   "jeffries": "Jeffries",
+   "mrs-colson": "Sra. Colson",
+   "rose": "Rose"
+  }
+ },
+ "disney": {
+  "titulo": "Disney",
+  "caminho": "/testes/disney",
+  "resultados": {
+   "branca": "Branca de Neve",
+   "cinderela": "Cinderela",
+   "aurora": "Aurora",
+   "ariel": "Ariel",
+   "bela": "Bela",
+   "jasmine": "Jasmine",
+   "pocahontas": "Pocahontas",
+   "mulan": "Mulan",
+   "tiana": "Tiana",
+   "rapunzel": "Rapunzel",
+   "merida": "Merida",
+   "moana": "Moana",
+   "elsa": "Elsa",
+   "anna": "Anna",
+   "kristoff": "Kristoff",
+   "raya": "Raya",
+   "kida": "Kida",
+   "megara": "Megara",
+   "hercules": "Hércules",
+   "aladdin": "Aladdin",
+   "eric": "Eric",
+   "adam": "Príncipe Adam",
+   "flynn": "Flynn Rider",
+   "naveen": "Naveen",
+   "hans": "Hans",
+   "phillip": "Phillip",
+   "florian": "Príncipe Florian",
+   "encantado": "Príncipe Encantado",
+   "edward": "Edward",
+   "james": "James",
+   "amber": "Amber",
+   "sofia": "Sofia",
+   "elena": "Elena",
+   "isabel": "Isabel",
+   "vanellope": "Vanellope",
+   "nancy": "Fancy Nancy",
+   "giselle": "Giselle",
+   "eilonwy": "Eilonwy",
+   "arthur": "Arthur",
+   "kuzco": "Kuzco",
+   "melody": "Melody",
+   "attina": "Attina",
+   "aquata": "Aquata",
+   "andrina": "Andrina",
+   "arista": "Arista",
+   "adella": "Adella",
+   "alana": "Alana",
+   "mei": "Mei",
+   "tingting": "Ting-Ting",
+   "su": "Su",
+   "harris": "Harris",
+   "hubert": "Hubert",
+   "hamish": "Hamish"
+  }
+ },
+ "sanrio": {
+  "titulo": "Sanrio",
+  "caminho": "/testes/sanrio",
+  "resultados": {
+   "kitty": "Hello Kitty",
+   "melody": "My Melody",
+   "kuromi": "Kuromi",
+   "cinnamoroll": "Cinnamoroll",
+   "pompompurin": "Pompompurin",
+   "keroppi": "Keroppi",
+   "pochacco": "Pochacco",
+   "badtz": "Badtz-Maru",
+   "gudetama": "Gudetama",
+   "chococat": "Chococat",
+   "lala": "Lala",
+   "kiki": "Kiki"
+  }
+ },
+ "fnaf": {
+  "titulo": "FNAF",
+  "caminho": "/testes/fnaf",
+  "resultados": {
+   "freddy": "Freddy",
+   "bonnie": "Bonnie",
+   "chica": "Chica",
+   "foxy": "Foxy",
+   "golden": "Golden Freddy",
+   "springtrap": "Springtrap",
+   "marionete": "Marionete",
+   "baby": "Circus Baby"
+  }
+ },
+ "mbti": {
+  "titulo": "MBTI",
+  "caminho": "/testes/mbti",
+  "resultados": {
+   "E": "Extroversão",
+   "I": "Introversão",
+   "S": "Sensação",
+   "N": "Intuição",
+   "T": "Pensamento",
+   "F": "Sentimento",
+   "J": "Julgamento",
+   "P": "Percepção",
+   "INTJ": "INTJ",
+   "INTP": "INTP",
+   "ENTJ": "ENTJ",
+   "ENTP": "ENTP",
+   "INFJ": "INFJ",
+   "INFP": "INFP",
+   "ENFJ": "ENFJ",
+   "ENFP": "ENFP",
+   "ISTJ": "ISTJ",
+   "ISFJ": "ISFJ",
+   "ESTJ": "ESTJ",
+   "ESFJ": "ESFJ",
+   "ISTP": "ISTP",
+   "ISFP": "ISFP",
+   "ESTP": "ESTP",
+   "ESFP": "ESFP"
+  }
+ },
+ "amor": {
+  "titulo": "Linguagem do amor",
+  "caminho": "/testes/amor",
+  "resultados": {
+   "afeto": "Afeto físico",
+   "tempo": "Tempo juntos",
+   "conexao": "Conexão emocional",
+   "palavras": "Comunicação afetuosa",
+   "presentes": "Presentes com significado",
+   "acoes": "Ações",
+   "crescimento": "Crescimento e apoio",
+   "intelecto": "Estímulo intelectual"
+  }
+ },
+ "dere": {
+  "titulo": "Dere",
+  "caminho": "/testes/dere",
+  "resultados": {
+   "deredere": "Deredere",
+   "tsundere": "Tsundere",
+   "kuudere": "Kuudere",
+   "dandere": "Dandere",
+   "yandere": "Yandere",
+   "himedere": "Himedere / Ōjidere",
+   "kamidere": "Kamidere",
+   "bakadere": "Bakadere"
+  }
+ },
+ "eneagrama": {
+  "titulo": "Eneagrama",
+  "caminho": "/testes/eneagrama",
+  "resultados": {
+   "tipo1": "Tipo 1",
+   "tipo2": "Tipo 2",
+   "tipo3": "Tipo 3",
+   "tipo4": "Tipo 4",
+   "tipo5": "Tipo 5",
+   "tipo6": "Tipo 6",
+   "tipo7": "Tipo 7",
+   "tipo8": "Tipo 8",
+   "tipo9": "Tipo 9"
+  }
+ },
+ "temperamentos": {
+  "titulo": "Temperamentos",
+  "caminho": "/testes/temperamentos",
+  "resultados": {
+   "sanguineo": "Sanguíneo",
+   "colerico": "Colérico",
+   "melancolico": "Melancólico",
+   "fleumatico": "Fleumático"
+  }
+ },
+ "emocoes": {
+  "titulo": "Emoções",
+  "caminho": "/testes/emocoes",
+  "resultados": {
+   "alegria": "Alegria",
+   "tristeza": "Tristeza",
+   "raiva": "Raiva",
+   "medo": "Medo",
+   "nojinho": "Nojinho",
+   "ansiedade": "Ansiedade",
+   "inveja": "Inveja",
+   "tedio": "Tédio",
+   "nostalgia": "Nostalgia",
+   "vergonha": "Vergonha"
+  }
+ },
+ "alinhamento": {
+  "titulo": "Alinhamento moral",
+  "caminho": "/testes/alinhamento",
+  "resultados": {
+   "leal": "Leal",
+   "caotico": "Caótico",
+   "neutro-ordem": "Neutro",
+   "bom": "Bom",
+   "mau": "Mau",
+   "neutro-moral": "Neutro",
+   "leal-bom": "Leal e Bom",
+   "neutro-bom": "Neutro e Bom",
+   "caotico-bom": "Caótico e Bom",
+   "leal-neutro": "Leal e Neutro",
+   "neutro": "Neutro",
+   "caotico-neutro": "Caótico e Neutro",
+   "leal-mau": "Leal e Mau",
+   "neutro-mau": "Neutro e Mau",
+   "caotico-mau": "Caótico e Mau"
+  }
+ },
+ "estetica": {
+  "titulo": "Qual sua estética",
+  "caminho": "/testes/estetica",
+  "resultados": {
+   "dark-academia": "Dark Academia",
+   "light-academia": "Light Academia",
+   "coquette": "Coquette",
+   "cottagecore": "Cottagecore",
+   "grunge": "Grunge",
+   "y2k": "Y2K",
+   "clean-girl": "Clean Girl",
+   "fairycore": "Fairycore",
+   "old-money": "Old Money",
+   "alt": "Alt",
+   "gothic": "Gothic",
+   "vintage": "Vintage",
+   "princesscore": "Princesscore",
+   "angelcore": "Angelcore",
+   "mermaidcore": "Mermaidcore",
+   "balletcore": "Balletcore",
+   "cybercore": "Cybercore",
+   "dreamcore": "Dreamcore",
+   "cowgirl": "Cowgirl",
+   "kawaii": "Kawaii",
+   "dark-fairycore": "Dark Fairycore",
+   "mob-wife": "Mob Wife",
+   "indie-sleaze": "Indie Sleaze",
+   "streetwear": "Streetwear",
+   "blokecore": "Blokecore",
+   "office-siren": "Office Siren",
+   "romancore": "Romancore",
+   "normcore": "Normcore",
+   "gorpcore": "Gorpcore",
+   "fairy-grunge": "Fairy Grunge"
+  }
+ },
+ "tarot": {
+  "titulo": "Carta do Tarot",
+  "caminho": "/testes/tarot",
+  "resultados": {
+   "louco": "O Louco",
+   "mago": "O Mago",
+   "sacerdotisa": "A Sacerdotisa",
+   "imperatriz": "A Imperatriz",
+   "imperador": "O Imperador",
+   "hierofante": "O Hierofante",
+   "enamorados": "Os Enamorados",
+   "carro": "O Carro",
+   "forca": "A Força",
+   "eremita": "O Eremita",
+   "roda": "A Roda da Fortuna",
+   "justica": "A Justiça",
+   "enforcado": "O Enforcado",
+   "morte": "A Morte",
+   "temperanca": "A Temperança",
+   "diabo": "O Diabo",
+   "torre": "A Torre",
+   "estrela": "A Estrela",
+   "lua": "A Lua",
+   "sol": "O Sol",
+   "julgamento": "O Julgamento",
+   "mundo": "O Mundo"
+  }
+ },
+ "scream": {
+  "titulo": "Pânico",
+  "caminho": "/testes/scream",
+  "resultados": {
+   "sidney": "Sidney",
+   "gale": "Gale",
+   "dewey": "Dewey",
+   "randy": "Randy",
+   "ghostface": "Ghostface",
+   "casey": "Casey",
+   "tatum": "Tatum",
+   "billy": "Billy",
+   "stu": "Stu",
+   "cotton": "Cotton",
+   "neil": "Neil",
+   "sheriff-burke": "Xerife Burke",
+   "arthur-himbry": "Diretor Himbry",
+   "kenny": "Kenny",
+   "hank-loomis": "Hank Loomis",
+   "maureen-evans": "Maureen",
+   "phil-stevens": "Phil",
+   "mickey": "Mickey",
+   "nancy-loomis": "Nancy Loomis",
+   "derek": "Derek",
+   "hallie": "Hallie",
+   "cici": "Cici",
+   "joel": "Joel",
+   "lois-murphy": "Lois",
+   "gus-gold": "Gus Gold",
+   "roman": "Roman",
+   "jennifer": "Jennifer",
+   "mark-kincaid": "Detetive Kincaid",
+   "angelina": "Angelina",
+   "tyson": "Tyson",
+   "martha": "Martha",
+   "christine": "Christine",
+   "john-milton": "John Milton",
+   "steven-stone": "Steven Stone",
+   "sarah-darling": "Sarah Darling",
+   "tom-prinze": "Tom Prinze",
+   "bianca-burnette": "Bianca Burnette",
+   "jill": "Jill",
+   "charlie": "Charlie",
+   "kirby": "Kirby",
+   "judy": "Judy",
+   "kate": "Kate",
+   "olivia": "Olivia",
+   "trevor": "Trevor",
+   "robbie-mercer": "Robbie Mercer",
+   "rebecca-walters": "Rebecca Walters",
+   "marnie": "Marnie",
+   "jenny": "Jenny",
+   "anthony-perkins": "Perkins",
+   "ross-hoss": "Hoss",
+   "sherrie-trudie": "Sherrie e Trudie",
+   "sam": "Sam",
+   "tara": "Tara",
+   "richie": "Richie",
+   "amber": "Amber",
+   "chad": "Chad",
+   "mindy": "Mindy",
+   "wes": "Wes",
+   "liv": "Liv",
+   "vince": "Vince",
+   "richards": "Richards",
+   "farney": "Farney",
+   "detective-bailey": "Detetive Bailey",
+   "quinn": "Quinn",
+   "ethan": "Ethan",
+   "anika": "Anika",
+   "danny": "Danny",
+   "jason": "Jason",
+   "greg": "Greg",
+   "laura-crane": "Laura",
+   "sidney-evans": "Sidney Evans",
+   "tatum-evans": "Tatum Evans",
+   "mark-evans": "Mark Evans",
+   "jessica-bowden": "Jessica Bowden",
+   "hannah-thurman": "Hannah Thurman",
+   "lucas-bowden": "Lucas Bowden",
+   "chloe-parker": "Chloe Parker",
+   "ben-brown": "Ben Brown",
+   "madison": "Madison",
+   "scott": "Scott",
+   "robbie-rivers": "Robbie Rivers",
+   "george-willis": "George Willis",
+   "marco": "Marco",
+   "karl-gibbs": "Karl Gibbs",
+   "aaron": "Aaron",
+   "bella": "Bella",
+   "timmy": "Timmy",
+   "junie": "Junie",
+   "emma-evans": "Emma Evans",
+   "rebecca-evans": "Rebecca Evans"
+  }
+ },
+ "barbie": {
+  "titulo": "Barbie",
+  "caminho": "/testes/barbie",
+  "resultados": {
+   "estereotipada": "Barbie Estereotipada",
+   "presidente": "Barbie Presidente",
+   "estranha": "Barbie Estranha",
+   "ken": "Ken",
+   "allan": "Allan",
+   "gloria": "Gloria",
+   "sasha": "Sasha",
+   "ruth": "Ruth",
+   "advogada": "Barbie Advogada",
+   "rival": "Outro Ken",
+   "patinadora": "Barbie Patinadora"
+  }
+ },
+ "mitologia": {
+  "titulo": "Criatura mitológica",
+  "caminho": "/testes/mitologia",
+  "resultados": {
+   "fenix": "Fênix",
+   "dragao": "Dragão",
+   "grifo": "Grifo",
+   "pegaso": "Pégaso",
+   "sereia": "Sereia",
+   "unicornio": "Unicórnio",
+   "minotauro": "Minotauro",
+   "esfinge": "Esfinge",
+   "kitsune": "Kitsune",
+   "hidra": "Hidra",
+   "centauro": "Centauro",
+   "valquiria": "Valquíria",
+   "kelpie": "Kelpie",
+   "hipogrifo": "Hipogrifo",
+   "cerbero": "Cérbero",
+   "serpente": "Serpente Alada",
+   "quimera": "Quimera",
+   "leviata": "Leviatã",
+   "roc": "Roc",
+   "banshee": "Banshee"
+  }
+ },
+ "nordica": {
+  "titulo": "Mitologia nórdica",
+  "caminho": "/testes/nordica",
+  "resultados": {
+   "odin": "Odin",
+   "thor": "Thor",
+   "loki": "Loki",
+   "freya": "Freya",
+   "frigg": "Frigg",
+   "tyr": "Tyr",
+   "baldr": "Baldr",
+   "heimdall": "Heimdall",
+   "hel": "Hel",
+   "skadi": "Skadi",
+   "aegir": "Aegir",
+   "ran": "Ran",
+   "sigyn": "Sigyn",
+   "sif": "Sif",
+   "idunn": "Idunn",
+   "bragi": "Bragi",
+   "hod": "Hod",
+   "vidar": "Vidar",
+   "njord": "Njord",
+   "freyr": "Freyr"
+  }
+ },
+ "bigfive": {
+  "titulo": "Big Five",
+  "caminho": "/testes/bigfive",
+  "resultados": {
+   "abertura": "Abertura",
+   "conscienciosidade": "Conscienciosidade",
+   "extroversao": "Extroversão",
+   "amabilidade": "Amabilidade",
+   "neuroticismo": "Neuroticismo"
+  }
+ },
+ "disc": {
+  "titulo": "DISC",
+  "caminho": "/testes/disc",
+  "resultados": {
+   "rapido": "Rápido",
+   "calmo": "Calmo",
+   "tarefas": "Tarefas",
+   "pessoas": "Pessoas",
+   "dominancia": "Dominância",
+   "influencia": "Influência",
+   "estabilidade": "Estabilidade",
+   "conformidade": "Conformidade"
+  }
+ },
+ "arquetipos": {
+  "titulo": "Arquétipos de Jung",
+  "caminho": "/testes/arquetipos",
+  "resultados": {
+   "inocente": "Inocente",
+   "comum": "Pessoa Comum",
+   "heroi": "Herói",
+   "cuidador": "Cuidador",
+   "explorador": "Explorador",
+   "rebelde": "Rebelde",
+   "amante": "Amante",
+   "criador": "Criador",
+   "bobo": "Bobo da Corte",
+   "sabio": "Sábio",
+   "mago": "Mago",
+   "governante": "Governante",
+   "alquimista": "Alquimista",
+   "guardiao": "Guardião",
+   "visionario": "Visionário",
+   "mentor": "Mentor"
+  }
+ },
+ "inteligencias": {
+  "titulo": "Inteligências múltiplas",
+  "caminho": "/testes/inteligencias",
+  "resultados": {
+   "linguistica": "Linguística",
+   "logica": "Lógico-matemática",
+   "espacial": "Espacial",
+   "musical": "Musical",
+   "corporal": "Corporal",
+   "interpessoal": "Interpessoal",
+   "intrapessoal": "Intrapessoal",
+   "naturalista": "Naturalista",
+   "existencial": "Existencial"
+  }
+ },
+ "virtudes": {
+  "titulo": "Sua maior virtude",
+  "caminho": "/testes/virtudes",
+  "resultados": {
+   "prudencia": "Prudência",
+   "justica": "Justiça",
+   "coragem": "Coragem",
+   "temperanca": "Temperança",
+   "fe": "Fé",
+   "esperanca": "Esperança",
+   "bondade": "Bondade",
+   "generosidade": "Generosidade",
+   "humildade": "Humildade",
+   "diligencia": "Diligência",
+   "gratidao": "Gratidão",
+   "paciencia": "Paciência"
+  }
+ },
+ "pecados": {
+  "titulo": "Sete pecados capitais",
+  "caminho": "/testes/pecados",
+  "resultados": {
+   "orgulho": "Orgulho",
+   "avareza": "Avareza",
+   "luxuria": "Luxúria",
+   "ira": "Ira",
+   "gula": "Gula",
+   "inveja": "Inveja",
+   "preguica": "Preguiça"
+  }
+ },
+ "futebol": {
+  "titulo": "Time de futebol",
+  "caminho": "/testes/futebol",
+  "resultados": {
+   "flamengo": "Flamengo",
+   "fluminense": "Fluminense",
+   "botafogo": "Botafogo",
+   "vasco": "Vasco da Gama",
+   "corinthians": "Corinthians",
+   "palmeiras": "Palmeiras",
+   "saopaulo": "São Paulo",
+   "santos": "Santos",
+   "bragantino": "Red Bull Bragantino",
+   "mirassol": "Mirassol",
+   "atletico": "Atlético-MG",
+   "cruzeiro": "Cruzeiro",
+   "gremio": "Grêmio",
+   "internacional": "Internacional",
+   "athletico": "Athletico-PR",
+   "coritiba": "Coritiba",
+   "chapecoense": "Chapecoense",
+   "bahia": "Bahia",
+   "vitoria": "Vitória",
+   "remo": "Remo",
+   "outro": "Outro time"
+  }
+ },
+ "basquete": {
+  "titulo": "Time da NBA",
+  "caminho": "/testes/basquete",
+  "resultados": {
+   "hawks": "Atlanta Hawks",
+   "celtics": "Boston Celtics",
+   "nets": "Brooklyn Nets",
+   "hornets": "Charlotte Hornets",
+   "bulls": "Chicago Bulls",
+   "cavaliers": "Cleveland Cavaliers",
+   "pistons": "Detroit Pistons",
+   "pacers": "Indiana Pacers",
+   "heat": "Miami Heat",
+   "bucks": "Milwaukee Bucks",
+   "knicks": "New York Knicks",
+   "magic": "Orlando Magic",
+   "sixers": "Philadelphia 76ers",
+   "raptors": "Toronto Raptors",
+   "wizards": "Washington Wizards",
+   "mavericks": "Dallas Mavericks",
+   "nuggets": "Denver Nuggets",
+   "warriors": "Golden State Warriors",
+   "rockets": "Houston Rockets",
+   "clippers": "Los Angeles Clippers",
+   "lakers": "Los Angeles Lakers",
+   "grizzlies": "Memphis Grizzlies",
+   "timberwolves": "Minnesota Timberwolves",
+   "pelicans": "New Orleans Pelicans",
+   "thunder": "Oklahoma City Thunder",
+   "suns": "Phoenix Suns",
+   "blazers": "Portland Trail Blazers",
+   "kings": "Sacramento Kings",
+   "spurs": "San Antonio Spurs",
+   "jazz": "Utah Jazz"
+  }
+ },
+ "apego": {
+  "titulo": "Estilo de apego",
+  "caminho": "/testes/apego",
+  "resultados": {
+   "seguro": "Seguro",
+   "ansioso": "Ansioso",
+   "evitativo": "Evitativo",
+   "desorganizado": "Desorganizado"
+  }
+ },
+ "defesa": {
+  "titulo": "Mecanismo de defesa",
+  "caminho": "/testes/defesa",
+  "resultados": {
+   "humor": "Humor",
+   "racionalizacao": "Racionalização",
+   "negacao": "Negação",
+   "projecao": "Projeção",
+   "sublimacao": "Sublimação",
+   "deslocamento": "Deslocamento",
+   "evitacao": "Evitação",
+   "intelectualizacao": "Intelectualização"
+  }
+ },
+ "sombra": {
+  "titulo": "Sombra psicológica",
+  "caminho": "/testes/sombra",
+  "resultados": {
+   "critico": "O Crítico",
+   "controlador": "O Controlador",
+   "carente": "O Carente",
+   "orgulhoso": "O Orgulhoso",
+   "medroso": "O Medroso",
+   "rebelde": "O Rebelde"
+  }
+ },
+ "comunicacao": {
+  "titulo": "Estilo de comunicação",
+  "caminho": "/testes/comunicacao",
+  "resultados": {
+   "assertivo": "Assertivo",
+   "passivo": "Passivo",
+   "agressivo": "Agressivo",
+   "passivoagressivo": "Passivo-agressivo"
+  }
+ },
+ "conflito": {
+  "titulo": "Estilo de conflito",
+  "caminho": "/testes/conflito",
+  "resultados": {
+   "competir": "Competir",
+   "colaborar": "Colaborar",
+   "meiotermo": "Meio-termo",
+   "evitar": "Evitar",
+   "acomodar": "Acomodar"
+  }
+ },
+ "necessidades": {
+  "titulo": "Necessidades emocionais",
+  "caminho": "/testes/necessidades",
+  "resultados": {
+   "seguranca": "Segurança",
+   "reconhecimento": "Reconhecimento",
+   "liberdade": "Liberdade",
+   "conexao": "Conexão",
+   "proposito": "Propósito",
+   "diversao": "Diversão",
+   "afeto": "Afeto",
+   "autonomia": "Autonomia"
+  }
+ },
+ "papel": {
+  "titulo": "Papel no grupo de amigos",
+  "caminho": "/testes/papel",
+  "resultados": {
+   "lider": "O Líder",
+   "conselheiro": "O Conselheiro",
+   "palhaco": "O Palhaço",
+   "cuidador": "O Cuidador",
+   "organizador": "O Organizador",
+   "aventureiro": "O Aventureiro",
+   "ouvinte": "O Ouvinte",
+   "caos": "O Caos"
+  }
+ },
+ "flags": {
+  "titulo": "Red flag e green flag",
+  "caminho": "/testes/flags",
+  "resultados": {
+   "r-controle": "Controle demais",
+   "r-sumico": "Some do nada",
+   "r-orgulho": "Nunca pede desculpa",
+   "r-ciume": "Ciúme exagerado",
+   "r-indireta": "Indiretas",
+   "r-promessa": "Promete e esquece",
+   "r-drama": "Drama em tudo",
+   "r-teimosia": "Teimosia",
+   "g-lealdade": "Lealdade",
+   "g-escuta": "Sabe ouvir",
+   "g-sinceridade": "Sinceridade",
+   "g-presenca": "Presença",
+   "g-humor": "Bom humor",
+   "g-generosidade": "Generosidade",
+   "g-respeito": "Respeita o espaço",
+   "g-detalhes": "Cuidado nos detalhes"
+  }
+ },
+ "trope": {
+  "titulo": "Trope romântico",
+  "caminho": "/testes/trope",
+  "resultados": {
+   "inimigos": "Enemies to lovers",
+   "amigos": "Friends to lovers",
+   "grumpy": "Grumpy x Sunshine",
+   "slowburn": "Slow burn",
+   "fakedating": "Fake dating",
+   "segundachance": "Second chance",
+   "proibido": "Amor proibido",
+   "primeiravista": "Amor à primeira vista"
+  }
+ },
+ "romance": {
+  "titulo": "Dinâmica no romance",
+  "caminho": "/testes/romance",
+  "resultados": {
+   "golden": "Golden retriever",
+   "gatopreto": "Gato preto",
+   "protetor": "Protetor",
+   "sonhador": "Sonhador",
+   "brincalhao": "Brincalhão",
+   "intenso": "Intenso"
+  }
+ },
+ "estacao": {
+  "titulo": "Estação do ano",
+  "caminho": "/testes/estacao",
+  "resultados": {
+   "primavera": "Primavera",
+   "verao": "Verão",
+   "outono": "Outono",
+   "inverno": "Inverno"
+  }
+ },
+ "flor": {
+  "titulo": "Flor",
+  "caminho": "/testes/flor",
+  "resultados": {
+   "rosa": "Rosa",
+   "girassol": "Girassol",
+   "lirio": "Lírio",
+   "lavanda": "Lavanda",
+   "orquidea": "Orquídea",
+   "margarida": "Margarida",
+   "tulipa": "Tulipa",
+   "lotus": "Lótus"
+  }
+ },
+ "pedra": {
+  "titulo": "Pedra preciosa",
+  "caminho": "/testes/pedra",
+  "resultados": {
+   "ametista": "Ametista",
+   "rubi": "Rubi",
+   "esmeralda": "Esmeralda",
+   "safira": "Safira",
+   "quartzo": "Quartzo rosa",
+   "onix": "Ônix",
+   "citrino": "Citrino",
+   "opala": "Opala"
+  }
+ },
+ "cor": {
+  "titulo": "Cor da sua essência",
+  "caminho": "/testes/cor",
+  "resultados": {
+   "vermelho": "Vermelho",
+   "laranja": "Laranja",
+   "amarelo": "Amarelo",
+   "verde": "Verde",
+   "azul": "Azul",
+   "roxo": "Roxo",
+   "rosa": "Rosa",
+   "preto": "Preto",
+   "branco": "Branco"
+  }
+ },
+ "perfume": {
+  "titulo": "Seu perfume",
+  "caminho": "/testes/perfume",
+  "resultados": {
+   "floral": "Floral",
+   "citrico": "Cítrico",
+   "amadeirado": "Amadeirado",
+   "ambar": "Âmbar",
+   "gourmand": "Gourmand",
+   "aquatico": "Aquático"
+  }
+ },
+ "criatura": {
+  "titulo": "Criatura sobrenatural",
+  "caminho": "/testes/criatura",
+  "resultados": {
+   "vampiro": "Vampiro",
+   "lobisomem": "Lobisomem",
+   "bruxa": "Bruxa",
+   "fantasma": "Fantasma",
+   "fada": "Fada",
+   "sereia": "Sereia",
+   "demonio": "Demônio",
+   "anjo": "Anjo"
+  }
+ },
+ "poder": {
+  "titulo": "Poder mágico",
+  "caminho": "/testes/poder",
+  "resultados": {
+   "telepatia": "Telepatia",
+   "teletransporte": "Teletransporte",
+   "tempo": "Controle do tempo",
+   "cura": "Cura",
+   "invisibilidade": "Invisibilidade",
+   "elementos": "Controle dos elementos",
+   "ilusao": "Ilusão",
+   "premonicao": "Premonição"
+  }
+ },
+ "elemento": {
+  "titulo": "Elemento espiritual",
+  "caminho": "/testes/elemento",
+  "resultados": {
+   "fogo": "Fogo",
+   "agua": "Água",
+   "terra": "Terra",
+   "ar": "Ar",
+   "eter": "Éter"
+  }
+ },
+ "maldicao": {
+  "titulo": "Maldição ou bênção",
+  "caminho": "/testes/maldicao",
+  "resultados": {
+   "m-sono": "Sono eterno",
+   "m-verdade": "Só falar a verdade",
+   "m-sorte": "Azar no jogo",
+   "m-esquecimento": "Esquecer tudo",
+   "m-espelho": "Sem reflexo",
+   "m-pressa": "Pressa eterna",
+   "m-solidao": "Torre isolada",
+   "m-sentir": "Sentir tudo em dobro",
+   "b-sorte": "Sorte no caminho",
+   "b-encanto": "Encanto",
+   "b-cura": "Mãos que curam",
+   "b-sabedoria": "Sabedoria",
+   "b-voz": "Voz encantada",
+   "b-juventude": "Juventude eterna",
+   "b-animais": "Falar com os animais",
+   "b-coragem": "Coragem sem fim"
+  }
+ },
+ "stopmotion": {
+  "titulo": "Mundos estranhos",
+  "caminho": "/testes/stopmotion",
+  "resultados": {
+   "coraline": "Coraline",
+   "wybie": "Wybie",
+   "outramae": "Outra Mãe",
+   "jack": "Jack Skellington",
+   "sally": "Sally",
+   "oogie": "Oogie Boogie",
+   "victor": "Victor Van Dort",
+   "emily": "Emily",
+   "victoria": "Victoria Everglot",
+   "prue": "Prue McKeel",
+   "curtis": "Curtis Mehlberg",
+   "norman": "Norman Babcock",
+   "neil": "Neil Downe",
+   "aggie": "Aggie Prenderghast",
+   "victorf": "Victor Frankenstein",
+   "sparky": "Sparky",
+   "elsa": "Elsa Van Helsing",
+   "dj": "DJ Walters",
+   "chowder": "Chowder",
+   "jenny": "Jenny Bennett",
+   "kubo": "Kubo",
+   "eggs": "Eggs",
+   "link": "Mr. Link"
+  }
+ },
+ "starwars": {
+  "titulo": "Star Wars",
+  "caminho": "/testes/starwars",
+  "resultados": {
+   "luke": "Luke Skywalker",
+   "leia": "Leia Organa",
+   "han": "Han Solo",
+   "chewbacca": "Chewbacca",
+   "yoda": "Yoda",
+   "vader": "Darth Vader",
+   "rey": "Rey",
+   "grogu": "Grogu",
+   "obiwan": "Obi-Wan Kenobi",
+   "padme": "Padmé Amidala",
+   "ahsoka": "Ahsoka Tano",
+   "kylo": "Kylo Ren",
+   "finn": "Finn",
+   "din": "Din Djarin",
+   "lando": "Lando Calrissian",
+   "palpatine": "Palpatine"
+  }
+ },
+ "got": {
+  "titulo": "Game of Thrones",
+  "caminho": "/testes/got",
+  "resultados": {
+   "jon": "Jon Snow",
+   "daenerys": "Daenerys Targaryen",
+   "tyrion": "Tyrion Lannister",
+   "arya": "Arya Stark",
+   "sansa": "Sansa Stark",
+   "cersei": "Cersei Lannister",
+   "jaime": "Jaime Lannister",
+   "ned": "Ned Stark",
+   "robb": "Robb Stark",
+   "bran": "Bran Stark",
+   "brienne": "Brienne de Tarth",
+   "cao": "Sandor Clegane",
+   "varys": "Varys",
+   "mindinho": "Petyr Baelish",
+   "joffrey": "Joffrey Baratheon",
+   "margaery": "Margaery Tyrell",
+   "oberyn": "Oberyn Martell",
+   "sam": "Samwell Tarly",
+   "davos": "Davos Seaworth",
+   "theon": "Theon Greyjoy",
+   "ygritte": "Ygritte",
+   "missandei": "Missandei",
+   "tormund": "Tormund",
+   "melisandre": "Melisandre"
+  }
+ }
+}

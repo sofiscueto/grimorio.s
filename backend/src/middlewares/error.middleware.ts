@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import multer from "multer";
 import { ApiError } from "../utils/ApiError";
-import { MAX_UPLOAD_MB } from "./upload.middleware";
+import { MAX_AVATAR_MB, MAX_UPLOAD_MB } from "./upload.middleware";
 
 const MULTER_MESSAGES: Record<string, string> = {
   LIMIT_FILE_SIZE: `O print é grande demais. O tamanho máximo é ${MAX_UPLOAD_MB} MB por imagem.`,
@@ -22,6 +22,10 @@ export function errorMiddleware(err: unknown, _req: Request, res: Response, _nex
   }
 
   if (err instanceof multer.MulterError) {
+    // a foto de perfil tem limite próprio (2 MB)
+    if (err.code === "LIMIT_FILE_SIZE" && err.field === "foto") {
+      return res.status(400).json({ success: false, message: `A foto é grande demais. O máximo é ${MAX_AVATAR_MB} MB.` });
+    }
     const message = MULTER_MESSAGES[err.code] ?? "Não foi possível processar o arquivo enviado.";
     return res.status(400).json({ success: false, message });
   }

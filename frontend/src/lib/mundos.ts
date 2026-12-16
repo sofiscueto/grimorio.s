@@ -46,7 +46,7 @@ export const MUNDOS: Mundo[] = [
     nome: "Hogwarts",
     eyebrow: "Escola de Magia",
     titulo: "Casa, varinha e patrono",
-    descricao: "Três cerimônias para cada um: a Seleção da casa, a varinha e o patrono. Ou guarde o resultado que você tirou no site oficial.",
+    descricao: "A Seleção da casa, a varinha e o patrono de cada um. Faça os testes aqui ou guarde o que você já sabe.",
     accent: "#d9b24a",
     fonte: "font-serif",
     bg: { desktop: "/images/hogwarts-bg.webp", mobile: "/images/hogwarts-bg-mobile.webp", desktopPosition: "object-[58%_center]" },

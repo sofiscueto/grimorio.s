@@ -65,6 +65,8 @@ export interface Contato {
   name: string;
   /** Nome de usuário (o e-mail não aparece para os outros). */
   username: string | null;
+  /** Foto da conta (Cloudinary ou imagem do site). */
+  avatar_url: string | null;
   /** A pessoa "você" dessa conta (é ela que aparece nos testes), se já foi marcada. */
   person_id: number | null;
 }
@@ -75,10 +77,35 @@ export interface Amizades {
   outgoing: Contato[];
 }
 
+/** Central de notificações do cabeçalho. */
+export interface Notificacoes {
+  /** Pedidos de amizade que chegaram (dá para aceitar ou recusar dali). */
+  pedidos: Contato[];
+  /** Conta antiga sem nome de usuário. */
+  semUsername: boolean;
+  /** Conta sem a pessoa marcada como "você". */
+  semPessoa: boolean;
+}
+
 export interface User {
   id: number;
   name: string;
   email: string;
   /** Nome de usuário único (sem o @). Contas antigas podem ainda não ter. */
   username: string | null;
+  /** Foto: endereço do Cloudinary (enviada) ou caminho de uma imagem do site (/images/...). */
+  avatar_url: string | null;
+  /** Recebe os e-mails de aviso (pedidos de amizade e resultados dos amigos). */
+  email_avisos: boolean;
+}
+
+/** Uma conta achada na busca de @. */
+export interface ContaEncontrada {
+  username: string;
+  name: string;
+  avatar_url: string | null;
+  /** Como ela está ligada à minha conta. */
+  relacao: "amigo" | "enviado" | "recebido" | null;
+  /** id da amizade (para aceitar o pedido que ela mandou). */
+  amizade_id: number | null;
 }

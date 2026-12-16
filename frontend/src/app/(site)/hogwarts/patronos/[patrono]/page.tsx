@@ -34,7 +34,7 @@ export default async function PatronoPage({ params }: Props) {
   const deLivro = f.de && !f.de.startsWith("só");
 
   const etiquetas = [
-    f.oficial ? "Aparece no teste oficial" : doTeste ? "Teste do Grimório" : "Dos livros",
+    ...(deLivro ? ["Dos livros"] : []),
     ...(doTeste ? doTeste.traits.map((t) => TRAIT_NOMES[t]) : []),
   ];
   const amigos = await amigosHogwarts((r) => patronoSlug(r.patronus) === patrono && "");
@@ -65,9 +65,7 @@ export default async function PatronoPage({ params }: Props) {
           <p>
             {deLivro
               ? `É o patrono de ${f.de}.`
-              : f.oficial
-                ? "É uma das formas que o teste oficial do Wizarding World pode dar."
-                : "Aparece na cerimônia do patrono do Grimório."}
+              : "É uma das formas que o teste do patrono pode dar."}
           </p>
           {irmas.length > 0 && (
             <p className="mt-3 text-sm text-mute">

@@ -5,22 +5,34 @@ import * as readingController from "../controllers/reading.controller";
 import * as claudeController from "../controllers/claude.controller";
 import * as quizController from "../controllers/quiz.controller";
 import * as friendController from "../controllers/friend.controller";
-import { authRateLimiter, claudeRateLimiter } from "../middlewares/rateLimit.middleware";
-import { chartImagesUpload } from "../middlewares/upload.middleware";
+import * as notificationController from "../controllers/notification.controller";
+import { amizadeRateLimiter, authRateLimiter, buscaRateLimiter, fotoRateLimiter, claudeRateLimiter, consultaRateLimiter, forgotEmailRateLimiter, loginEmailRateLimiter } from "../middlewares/rateLimit.middleware";
+import { avatarUpload, chartImagesUpload } from "../middlewares/upload.middleware";
 import { authMiddleware } from "../middlewares/auth.middleware";
 
 const router = Router();
 
 // Abertas: criar conta e entrar (com limite de tentativas)
 router.post("/auth/register", authRateLimiter, authController.register);
-router.post("/auth/login", authRateLimiter, authController.login);
-router.get("/auth/username/:username", authController.usernameDisponivel);
+router.post("/auth/login", authRateLimiter, loginEmailRateLimiter, authController.login);
+router.get("/auth/username/:username", consultaRateLimiter, authController.usernameDisponivel);
+// Esqueci minha senha: pedir o link, conferir o link e trocar a senha
+router.post("/auth/forgot", authRateLimiter, forgotEmailRateLimiter, authController.forgot);
+router.get("/auth/reset/:token", consultaRateLimiter, authController.resetValido);
+router.post("/auth/reset", authRateLimiter, authController.reset);
+// "Parar de receber" dos e-mails de aviso (link assinado, sem login)
+router.post("/email/parar", consultaRateLimiter, authController.pararEmails);
 
 // Daqui para baixo, tudo exige login e só enxerga os dados da própria conta
 router.use(authMiddleware);
 
 router.get("/auth/me", authController.me);
 router.put("/auth/username", authController.setUsername);
+router.put("/auth/avatar", authController.setAvatarDoSite);
+router.post("/auth/avatar", fotoRateLimiter, avatarUpload, authController.enviarAvatar);
+router.put("/auth/preferencias", authController.setPreferencias);
+// Busca de contas pelo @ (para pedir amizade)
+router.get("/users/search", buscaRateLimiter, authController.buscar);
 
 router.get("/people", personController.list);
 router.post("/people", personController.create);
@@ -30,9 +42,12 @@ router.put("/people/:id/self", personController.markSelf);
 
 // Amizades: pedir pelo nome de usuário, aceitar, recusar/cancelar/desfazer
 router.get("/friends", friendController.list);
-router.post("/friends", friendController.request);
+router.post("/friends", amizadeRateLimiter, friendController.request);
 router.post("/friends/:id/accept", friendController.accept);
 router.delete("/friends/:id", friendController.remove);
+
+// Central de notificações (pedidos de amizade e o que falta na conta)
+router.get("/notifications", notificationController.list);
 
 router.get("/readings", readingController.list);
 router.post("/readings", readingController.create);

@@ -17,6 +17,19 @@ const envSchema = z.object({
   // Quem criar a conta com este e-mail herda os dados que já existiam antes das contas (pessoas sem dono).
   OWNER_EMAIL: z.string().trim().toLowerCase().email().optional().or(z.literal("").transform(() => undefined)),
 
+  // "Esqueci minha senha": e-mails pelo Resend. Sem chave, em desenvolvimento o link aparece no terminal do backend;
+  // em produção o pedido é aceito, mas nenhum e-mail sai (e o erro fica no log).
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default("Grimório <onboarding@resend.dev>"),
+  // Endereço público do site, para montar o link do e-mail (sem barra no fim).
+  SITE_URL: z.string().url().default("http://localhost:3000").transform((v) => v.replace(/\/+$/, "")),
+
+  // Fotos de perfil enviadas pelas pessoas (Cloudinary, plano grátis). Sem as três, o envio fica desligado
+  // e dá para escolher só as imagens do próprio site.
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
+
   // Opcional: sem chave, as rotas do Claude respondem 503 e o resto da API segue normal.
   ANTHROPIC_API_KEY: z.string().optional(),
   ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),

@@ -10,7 +10,7 @@ export default function PatronosPage() {
     <GuiaIndice
       voltar={{ href: "/hogwarts", texto: "Hogwarts" }}
       titulo="Os patronos"
-      texto={`São ${PATRONO_FORMAS.length} formas: as do teste oficial, as dos personagens dos livros e as da cerimônia do Grimório. Clique em uma para ver o que ela diz sobre quem a conjura.`}
+      texto={`São ${PATRONO_FORMAS.length} formas: as que o teste pode dar e as dos personagens dos livros. Clique em uma para ver o que ela diz sobre quem a conjura.`}
     >
       <ListaPatronos />
     </GuiaIndice>

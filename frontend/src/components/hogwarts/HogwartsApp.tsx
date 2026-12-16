@@ -6,7 +6,7 @@ import { useState } from "react";
 import Image from "next/image";
 import HeroBackground from "../HeroBackground";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Info, ScrollText, Sparkles } from "lucide-react";
+import { ArrowRight, ScrollText, Sparkles } from "lucide-react";
 import type { Person, QuizResult } from "@/types";
 import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
@@ -54,7 +54,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
   async function save(personId: number, patch: Partial<HogwartsResult> & { house?: House }) {
     const base = results[personId];
     const merged = { ...base, ...patch } as HogwartsResult;
-    if (!merged.house) throw new Error("Faça a Cerimônia de Seleção primeiro.");
+    if (!merged.house) throw new Error("Faça a Seleção da casa primeiro.");
     if (!merged.source) merged.source = "teste";
     const saved = await api.saveQuizResult(personId, "hogwarts", merged);
     setResults((all) => ({ ...all, [personId]: saved.result }));
@@ -74,7 +74,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
     if (!current) return;
     const ok = await confirm({
       title: `Apagar o perfil de Hogwarts de ${current.name}?`,
-      description: "Casa, varinha, patrono e mascote dessa pessoa saem do caderno. Dá para refazer as cerimônias depois.",
+      description: "Casa, varinha, patrono e mascote dessa pessoa saem do caderno. Dá para refazer depois.",
       confirmLabel: "Apagar",
       tone: "danger",
     });
@@ -125,7 +125,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
               Hogwarts
             </h1>
             <p className="mx-auto mt-5 max-w-lg text-lg text-white/75">
-              Três cerimônias para cada um: a casa, a varinha e o patrono. Ou guarde o que vocês tiraram no site oficial.
+              A casa, a varinha e o patrono de cada um. Faça os testes aqui ou guarde o que você já sabe.
             </p>
           </motion.div>
 
@@ -182,7 +182,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
                     onSave={async (r) => {
                       await save(current.id, r);
                       close();
-                      toast("magic", "Resultado oficial guardado", "Casa, varinha e patrono do site oficial já estão no perfil.");
+                      toast("magic", "Guardado", "Casa, varinha e patrono já estão no perfil.");
                     }}
                   />
                 </Panel>
@@ -234,7 +234,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
                         className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink ring-1 ring-gold/50 hover:bg-gold/10 cursor-pointer"
                       >
                         <ScrollText className="h-4 w-4" />
-                        Já tenho do site oficial
+                        Já sei os meus
                       </button>
                     </div>
                   </div>
@@ -244,12 +244,6 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
           ) : (
             <EmptyCaderno />
           )}
-
-          <p className="mx-auto mt-6 flex max-w-2xl items-start justify-center gap-2 text-center text-xs text-mute">
-            <Info className="mt-0.5 h-3.5 w-3.5 flex-none" />
-            As cerimônias daqui são feitas para o site, inspiradas no estilo dos testes oficiais. O resultado pode ser diferente do que vocês tiraram lá; para
-            guardar o oficial, use &quot;Resultado do site oficial&quot;.
-          </p>
         </div>
       </section>
 

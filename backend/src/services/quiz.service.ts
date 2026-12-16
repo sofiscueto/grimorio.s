@@ -2,6 +2,7 @@ import { db } from "../config/database";
 import { ApiError } from "../utils/ApiError";
 import { assertOwner, visiblePersonIds } from "./person.service";
 import type { Quiz } from "../schemas/quiz.schema";
+import { avisarResultado, chaveDoResultado } from "./avisos.service";
 
 export interface QuizResult {
   person_id: number;
@@ -37,13 +38,17 @@ export async function listResults(userId: number, quiz?: Quiz): Promise<QuizResu
 
 /** Salva (ou substitui) o resultado do teste da pessoa. */
 export async function saveResult(userId: number, personId: number, quiz: Quiz, result: unknown): Promise<QuizResult> {
-  await assertOwner(personId, userId);
+  const pessoa = await assertOwner(personId, userId);
+  const antes = await db<QuizRow>("quiz_results").where({ person_id: personId, quiz }).first("result");
 
   const payload = { result: JSON.stringify(result), updated_at: db.fn.now() };
   const updated = await db("quiz_results").where({ person_id: personId, quiz }).update(payload);
   if (!updated) await db("quiz_results").insert({ person_id: personId, quiz, ...payload });
 
   const row = await db<QuizRow>("quiz_results").where({ person_id: personId, quiz }).first();
+  // e-mail para os amigos: só pela pessoa "você" da conta e só quando o resultado mudou
+  const chaveAntes = antes ? chaveDoResultado(quiz, JSON.parse(antes.result)) : null;
+  if (pessoa.is_self && chaveDoResultado(quiz, result) && chaveDoResultado(quiz, result) !== chaveAntes) avisarResultado(userId, quiz, result);
   return toResult(row!);
 }
 

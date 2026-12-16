@@ -1,4 +1,4 @@
-import type { Amizades, ApiResponse, Person, PersonInput, Placements, QuizKind, QuizResult, Reading, User } from "@/types";
+import type { Amizades, ContaEncontrada, Notificacoes, ApiResponse, Person, PersonInput, Placements, QuizKind, QuizResult, Reading, User } from "@/types";
 
 /**
  * Chamadas feitas pelo navegador. Vão para /api (rota do próprio site), que acrescenta o token da sessão
@@ -47,6 +47,23 @@ export const deletePerson = (id: number) => request<void>(`/people/${id}`, { met
 export const markSelf = (id: number) => request<Person>(`/people/${id}/self`, { method: "PUT" });
 
 export const getFriends = () => request<Amizades>("/friends");
+
+export const getNotificacoes = () => request<Notificacoes>("/notifications");
+
+/** Contas cujo @ começa com o que foi digitado (a partir de 2 letras). */
+export const buscarContas = (q: string, signal?: AbortSignal) => request<ContaEncontrada[]>(`/users/search?q=${encodeURIComponent(q)}`, { signal });
+
+/** Foto de perfil: uma imagem do site (caminho /images/...) ou null para tirar. */
+export const setAvatarDoSite = (imagem: string | null) => request<User>("/auth/avatar", jsonInit("PUT", { imagem }));
+
+/** Foto de perfil enviada do aparelho (até 2 MB; o servidor recorta em 400x400). */
+export function enviarAvatar(foto: File) {
+  const body = new FormData();
+  body.append("foto", foto);
+  return request<User>("/auth/avatar", { method: "POST", body });
+}
+
+export const setEmailAvisos = (ligado: boolean) => request<User>("/auth/preferencias", jsonInit("PUT", { email_avisos: ligado }));
 /** Pede amizade pelo nome de usuário. "accepted" quando a outra pessoa já tinha pedido (vira amizade na hora). */
 export const requestFriend = (username: string) => request<{ status: "pending" | "accepted" }>("/friends", jsonInit("POST", { username }));
 export const usernameDisponivel = (username: string) =>

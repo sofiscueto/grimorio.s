@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, AtSign, Check, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, AtSign, Check, Eye, EyeOff, Loader2, Lock, Mail, MailCheck, User } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import Wordmark from "@/components/Wordmark";
 import GrimoireMark from "@/components/GrimoireMark";
@@ -11,11 +11,11 @@ import WaveText from "@/components/WaveText";
 import { SITE_TAGLINE } from "@/lib/brand";
 import { usernameDisponivel } from "@/lib/api";
 import { limparUsername, regraUsername } from "@/lib/username";
-import { loginAction, registerAction, type AuthState } from "../actions";
+import { forgotAction, loginAction, registerAction, resetAction, type AuthState } from "../actions";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type Mode = "entrar" | "criar";
+export type Mode = "entrar" | "criar" | "esqueci";
 
 const FIELD =
   "h-12 w-full rounded-2xl border border-white/15 bg-white/[0.05] pl-11 pr-4 text-[0.9375rem] text-white placeholder:text-white/40 outline-none transition-[border-color,box-shadow] hover:border-white/25 focus:border-[#a98bff] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgb(169_139_255/0.25)]";
@@ -60,6 +60,54 @@ export default function AuthView({ initialMode, voltar }: { initialMode: Mode; v
   const [mode, setMode] = useState<Mode>(initialMode);
 
   return (
+    <AuthShell voltar={voltar}>
+      {mode === "esqueci" ? (
+        <EsqueciForm onVoltar={() => setMode("entrar")} />
+      ) : (
+        <>
+          {/* Abas Entrar / Criar conta */}
+          <div role="tablist" className="mb-6 grid grid-cols-2 rounded-full bg-white/[0.06] p-1 ring-1 ring-white/10">
+            {(["entrar", "criar"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={mode === m}
+                onClick={() => setMode(m)}
+                className={`relative rounded-full py-2.5 text-sm font-semibold transition-colors cursor-pointer ${mode === m ? "text-[#160b2c]" : "text-white/75 hover:text-white"}`}
+              >
+                {mode === m && (
+                  <motion.span layoutId="auth-tab" className="absolute inset-0 rounded-full bg-[#b79bff]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                )}
+                <span className="relative">{m === "entrar" ? "Entrar" : "Criar conta"}</span>
+              </button>
+            ))}
+          </div>
+
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0, x: mode === "criar" ? 24 : -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: mode === "criar" ? -24 : 24 }}
+              transition={{ duration: 0.3, ease: EASE }}
+            >
+              {mode === "entrar" ? (
+                <LoginForm voltar={voltar} onSwitch={() => setMode("criar")} onForgot={() => setMode("esqueci")} />
+              ) : (
+                <RegisterForm voltar={voltar} onSwitch={() => setMode("entrar")} />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </>
+      )}
+    </AuthShell>
+  );
+}
+
+/** O céu, a marca do Grimório e o cartão do formulário: a mesma moldura para entrar, criar conta e trocar a senha. */
+export function AuthShell({ voltar, children }: { voltar?: string; children: ReactNode }) {
+  return (
     <main className="dark sky relative min-h-svh overflow-hidden text-white">
       {/* Mesmo céu estrelado da página inicial, preso à tela (fixed): não muda quando o formulário cresce */}
       <div aria-hidden className="fixed inset-0">
@@ -86,38 +134,7 @@ export default function AuthView({ initialMode, voltar }: { initialMode: Mode; v
               </h1>
             </div>
 
-            <div className="relative mt-8 rounded-[28px] bg-white/[0.03] p-6 ring-1 ring-white/10 backdrop-blur-xl sm:p-7">
-              {/* Abas Entrar / Criar conta */}
-              <div role="tablist" className="mb-6 grid grid-cols-2 rounded-full bg-white/[0.06] p-1 ring-1 ring-white/10">
-                {(["entrar", "criar"] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === m}
-                    onClick={() => setMode(m)}
-                    className={`relative rounded-full py-2.5 text-sm font-semibold transition-colors cursor-pointer ${mode === m ? "text-[#160b2c]" : "text-white/75 hover:text-white"}`}
-                  >
-                    {mode === m && (
-                      <motion.span layoutId="auth-tab" className="absolute inset-0 rounded-full bg-[#b79bff]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
-                    )}
-                    <span className="relative">{m === "entrar" ? "Entrar" : "Criar conta"}</span>
-                  </button>
-                ))}
-              </div>
-
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.div
-                  key={mode}
-                  initial={{ opacity: 0, x: mode === "criar" ? 24 : -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: mode === "criar" ? -24 : 24 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                >
-                  {mode === "entrar" ? <LoginForm voltar={voltar} onSwitch={() => setMode("criar")} /> : <RegisterForm voltar={voltar} onSwitch={() => setMode("entrar")} />}
-                </motion.div>
-              </AnimatePresence>
-            </div>
+            <div className="relative mt-8 rounded-[28px] bg-white/[0.03] p-6 ring-1 ring-white/10 backdrop-blur-xl sm:p-7">{children}</div>
           </motion.div>
         </div>
       </div>
@@ -125,13 +142,16 @@ export default function AuthView({ initialMode, voltar }: { initialMode: Mode; v
   );
 }
 
-function LoginForm({ onSwitch, voltar }: { onSwitch: () => void; voltar?: string }) {
+function LoginForm({ onSwitch, onForgot, voltar }: { onSwitch: () => void; onForgot: () => void; voltar?: string }) {
   const { state, formRef, onSubmit, isPending } = useAuthForm(loginAction);
   return (
     <form ref={formRef} onSubmit={onSubmit} className="grid gap-4" noValidate>
       {voltar && <input type="hidden" name="voltar" value={voltar} />}
       <Field label="E-mail" icon={<Mail className="h-4 w-4" />} name="email" type="email" autoComplete="username" required error={state.errors?.email} />
       <PasswordField label="Senha" name="password" autoComplete="current-password" required error={state.errors?.password} />
+      <button type="button" onClick={onForgot} className="-mt-2 w-fit justify-self-end text-sm font-semibold text-[#c9b2ff] underline-offset-4 hover:underline cursor-pointer">
+        Esqueci minha senha
+      </button>
       <FormAlert message={state.error} />
       <Submit pending={isPending} label="Entrar" pendingLabel="Entrando…" />
       <p className="text-center text-sm text-white/70">
@@ -164,19 +184,7 @@ function RegisterForm({ onSwitch, voltar }: { onSwitch: () => void; voltar?: str
         onChange={(e) => setPassword(e.target.value)}
         error={state.errors?.password}
       />
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs" aria-label="Regras da senha">
-        {PASSWORD_RULES.map((rule) => {
-          const ok = rule.test(password);
-          return (
-            <li key={rule.label} className={`flex items-center gap-1.5 transition-colors ${ok ? "text-[#9fe0a8]" : "text-white/60"}`}>
-              <span className={`flex h-4 w-4 items-center justify-center rounded-full ${ok ? "bg-[#9fe0a8]/20" : "bg-white/10"}`}>
-                {ok && <Check className="h-3 w-3" strokeWidth={3} />}
-              </span>
-              {rule.label}
-            </li>
-          );
-        })}
-      </ul>
+      <RegrasSenha password={password} />
       <PasswordField label="Confirme a senha" name="confirm" autoComplete="new-password" required error={state.errors?.confirm} />
       <FormAlert message={state.error} />
       <Submit pending={isPending} disabled={!strong} label="Criar minha conta" pendingLabel="Criando…" />
@@ -187,6 +195,80 @@ function RegisterForm({ onSwitch, voltar }: { onSwitch: () => void; voltar?: str
         </button>
       </p>
     </form>
+  );
+}
+
+/** Pede o link de nova senha. Depois de enviar, a mensagem é a mesma para qualquer e-mail (não entrega quem tem conta). */
+function EsqueciForm({ onVoltar }: { onVoltar: () => void }) {
+  const { state, formRef, onSubmit, isPending } = useAuthForm(forgotAction);
+  return (
+    <div>
+      <button type="button" onClick={onVoltar} className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/70 hover:text-white cursor-pointer">
+        <ArrowLeft className="h-4 w-4" />
+        Voltar para entrar
+      </button>
+      {state.enviado ? (
+        <div role="status" className="text-center">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#b79bff]/15 text-[#c9b2ff]">
+            <MailCheck className="h-7 w-7" />
+          </span>
+          <h2 className="mt-4 font-serif text-2xl text-white">Confira o seu e-mail</h2>
+          <p className="mt-2 text-sm text-white/70">
+            Se existir uma conta com <strong className="break-all font-semibold text-white">{state.enviado}</strong>, mandamos um link para escolher uma senha nova.
+          </p>
+          <p className="mt-3 text-xs text-white/55">O link vale por 1 hora e só funciona uma vez. Não chegou? Olhe o spam ou peça de novo daqui a pouco.</p>
+        </div>
+      ) : (
+        <form ref={formRef} onSubmit={onSubmit} className="grid gap-4" noValidate>
+          <div>
+            <h2 className="font-serif text-2xl text-white">Esqueci minha senha</h2>
+            <p className="mt-1 text-sm text-white/70">Digite o e-mail da sua conta e mandamos um link para você escolher uma senha nova.</p>
+          </div>
+          <Field label="E-mail" icon={<Mail className="h-4 w-4" />} name="email" type="email" autoComplete="email" required error={state.errors?.email} />
+          <FormAlert message={state.error} />
+          <Submit pending={isPending} label="Mandar o link" pendingLabel="Mandando…" />
+        </form>
+      )}
+    </div>
+  );
+}
+
+/** Senha nova pelo link do e-mail (página /entrar/nova-senha). */
+export function NovaSenhaForm({ token }: { token: string }) {
+  const { state, formRef, onSubmit, isPending } = useAuthForm(resetAction);
+  const [password, setPassword] = useState("");
+  const strong = PASSWORD_RULES.every((r) => r.test(password));
+  return (
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-4" noValidate>
+      <input type="hidden" name="token" value={token} />
+      <div>
+        <h2 className="font-serif text-2xl text-white">Escolha uma senha nova</h2>
+        <p className="mt-1 text-sm text-white/70">Depois de salvar, você já entra com ela. Nos outros aparelhos, a sessão antiga se encerra.</p>
+      </div>
+      <PasswordField label="Senha nova" name="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} error={state.errors?.password} />
+      <RegrasSenha password={password} />
+      <PasswordField label="Confirme a senha nova" name="confirm" autoComplete="new-password" required error={state.errors?.confirm} />
+      <FormAlert message={state.error} />
+      <Submit pending={isPending} disabled={!strong} label="Salvar a senha nova" pendingLabel="Salvando…" />
+    </form>
+  );
+}
+
+function RegrasSenha({ password }: { password: string }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs" aria-label="Regras da senha">
+      {PASSWORD_RULES.map((rule) => {
+        const ok = rule.test(password);
+        return (
+          <li key={rule.label} className={`flex items-center gap-1.5 transition-colors ${ok ? "text-[#9fe0a8]" : "text-white/60"}`}>
+            <span className={`flex h-4 w-4 items-center justify-center rounded-full ${ok ? "bg-[#9fe0a8]/20" : "bg-white/10"}`}>
+              {ok && <Check className="h-3 w-3" strokeWidth={3} />}
+            </span>
+            {rule.label}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
