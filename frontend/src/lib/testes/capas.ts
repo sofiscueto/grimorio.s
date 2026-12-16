@@ -11,10 +11,9 @@ import type { TesteId } from "./comum";
  * apagados com "Em breve" no catálogo e no menu, e a página deles não abre. Quando um ficar pronto, tire daqui.
  */
 export const INDISPONIVEIS = new Set<TesteId>([
-  "bridgerton",
   "futebol", "basquete",
   // Onda 3: sem capa nem ilustrações ainda
-  "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "almagemea",
+  "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance",
   "estacao", "flor", "pedra", "cor", "perfume",
   "criatura", "poder", "elemento", "maldicao",
   "stopmotion", "starwars",

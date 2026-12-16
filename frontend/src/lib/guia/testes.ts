@@ -6,6 +6,7 @@
 import type { TesteId } from "../testes";
 import { GUIA_ONDA3 } from "./testes-onda3";
 import { GUIA_SCREAM } from "./scream";
+import { GUIA_BRIDGERTON } from "./bridgerton";
 
 export interface GuiaResultado {
   fortes: string[];
@@ -1519,56 +1520,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       historia: "Vincent Griffith é o bruxo que não queria mais saber de magia e acaba se tornando o líder das bruxas de Nova Orleans.",
     },
   },
-  bridgerton: {
-    daphne: {
-      fortes: ["Elegância", "Vontade firme", "Charme"],
-      desafios: ["Se preocupar demais com aparências", "Esconder o que sente"],
-      diaADia: "Encanta qualquer pessoa, sabe exatamente o que quer e não aceita menos do que um amor de verdade.",
-      historia: "Daphne é a primeira filha Bridgerton a debutar, protagonista da primeira temporada.",
-    },
-    anthony: {
-      fortes: ["Responsabilidade", "Proteção", "Amor pela família"],
-      desafios: ["Querer controlar tudo", "Medo de perder quem ama"],
-      diaADia: "Cuida de todos os irmãos, leva tudo a sério e só baixa a guarda com quem conquista a confiança dele.",
-      historia: "Anthony é o visconde e o irmão mais velho, que assumiu a família cedo demais.",
-    },
-    kate: {
-      fortes: ["Independência", "Competitividade", "Lealdade à família"],
-      desafios: ["Esquecer de cuidar de si", "Orgulho"],
-      diaADia: "Ganha qualquer jogo, responde à altura e se sacrifica pelos irmãos sem reclamar.",
-      historia: "Kate Sharma chega a Londres para ajudar a irmã a se casar e acaba no centro da segunda temporada.",
-    },
-    benedict: {
-      fortes: ["Criatividade", "Liberdade", "Curiosidade"],
-      desafios: ["Fugir de compromissos", "Não saber o que quer"],
-      diaADia: "Prefere um ateliê a um baile, desenha todo mundo e procura o que o faz se sentir vivo.",
-      historia: "Benedict é o segundo irmão Bridgerton, o artista da família, que não se encaixa nas regras da sociedade.",
-    },
-    colin: {
-      fortes: ["Gentileza", "Sociabilidade", "Curiosidade pelo mundo"],
-      desafios: ["Demorar a perceber o que sente", "Buscar aprovação"],
-      diaADia: "Faz amizade com todo mundo, sonha com viagens e é o amigo mais gentil da festa.",
-      historia: "Colin é o terceiro irmão Bridgerton, viajante e melhor amigo de Penelope.",
-    },
-    eloise: {
-      fortes: ["Inteligência", "Coragem de questionar", "Sinceridade"],
-      desafios: ["Falar sem filtro", "Teimosia"],
-      diaADia: "Lê tudo, discute ideias com qualquer um e não aceita que decidam a vida dela.",
-      historia: "Eloise é a irmã Bridgerton que quer mais do que um casamento e vive investigando quem é Lady Whistledown.",
-    },
-    penelope: {
-      fortes: ["Observação", "Talento com as palavras", "Força escondida"],
-      desafios: ["Guardar coisas demais", "Se subestimar"],
-      diaADia: "Fica num canto, percebe tudo e escreve como ninguém. Quando aparece, surpreende todo mundo.",
-      historia: "Penelope Featherington é a vizinha e amiga dos Bridgerton, com um grande segredo sobre a sociedade.",
-    },
-    danbury: {
-      fortes: ["Sabedoria", "Presença", "Comentários certeiros"],
-      desafios: ["Se meter na vida de todos", "Exigência"],
-      diaADia: "Dá os melhores conselhos sem pedir licença e protege, do seu jeito exigente, quem escolheu apoiar.",
-      historia: "Lady Danbury é a dama mais respeitada (e temida) da alta sociedade, madrinha de muita gente.",
-    },
-  },
+  bridgerton: GUIA_BRIDGERTON,
   disney: {
     branca: {
       fortes: ["Gentileza", "Acolhimento", "Fé nas pessoas"],
