@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const COM = "competir", COL = "colaborar", MEI = "meiotermo", EVI = "evitar", ACO = "acomodar";
 
 /** Ilustrações já salvas em public/images/testes/conflito/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([COM, COL, MEI, EVI, ACO]);
 const estilo = fabricaResultado("conflito", IMAGENS);
 
 export const CONFLITO_CATEGORIAS = [

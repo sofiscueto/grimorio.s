@@ -17,7 +17,7 @@ export const perguntaSimples = (id: string, text: string, ops: [string, string][
  * quando a key está em `imagens` (ao salvar uma nova, acrescente no Set do teste). Sem ilustração, aparece a inicial.
  */
 export const fabricaResultado =
-  (pasta: string, imagens: Set<string>) =>
+  (pasta: string, imagens: Set<string>, personagens: Set<string> = new Set()) =>
   (key: string, name: string, sub: string, color: string, description: string): Categoria => ({
     key,
     name,
@@ -26,6 +26,7 @@ export const fabricaResultado =
     color,
     description,
     imagem: imagens.has(key) ? `/images/testes/${pasta}/${key}.webp` : undefined,
+    personagem: personagens.has(key) ? `/images/testes/${pasta}/personagens/${key}.webp` : undefined,
   });
 
 /** Conta padrão do formato "categorias", guardando o gênero quando o teste pergunta. */

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GuiaPagina, { Bloco, Lado, Lista, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, Lista, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { ELEMENT_TEXT, POINTS, hasPlacement } from "@/lib/astro";
 import { GUIA_SIGNOS } from "@/lib/guia/astros";
-import { turmaDoGuia } from "@/lib/guia/turma";
+import { amigosDoGuia } from "@/lib/guia/amigos";
 import { ELEMENTOS_INFO, SIGNOS } from "@/lib/signos";
 
 interface Props {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: s ? `${s.nome} · Astros` : "Astros" };
 }
 
-/** A página de um signo: essência, forças, desafios, amor, amizade, trabalho e quem da turma tem algo nele. */
+/** A página de um signo: essência, forças, desafios, amor, amizade, trabalho e quem entre você e seus amigos tem algo nele. */
 export default async function SignoPage({ params }: Props) {
   const { signo } = await params;
   const s = SIGNOS.find((x) => x.key === signo);
@@ -40,9 +40,9 @@ export default async function SignoPage({ params }: Props) {
   const proximo = SIGNOS[(s.index + 1) % 12];
   const href = `/astros/signos/${s.key}`;
 
-  const turma = await turmaDoGuia();
-  const pessoas = turma
-    ? turma.people
+  const amigos = await amigosDoGuia();
+  const pessoas = amigos
+    ? amigos.people
         .map((p) => ({ p, pontos: POINTS.filter((pt) => { const pl = p.placements[pt.key]; return hasPlacement(pl) && pl.sign === s.index; }) }))
         .filter((x) => x.pontos.length > 0)
         .map(({ p, pontos }) => ({ nome: p.name, detalhe: pontos.map((pt) => pt.label).join(", ") }))
@@ -145,7 +145,7 @@ export default async function SignoPage({ params }: Props) {
         </Bloco>
       </Lado>
 
-      <NaTurma
+      <EntreAmigos
         titulo={`${s.nome}: você e seus amigos`}
         pessoas={pessoas}
         vazio={`Ninguém entre você e seus amigos tem planetas em ${s.nome} ainda.`}

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GuiaPagina, { Bloco, Lado, Lista, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, Lista, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { godImage } from "@/components/meio/GodIcon";
 import type { SemideusResult } from "@/components/meio/SemideusTest";
 import { GUIA_DEUSES } from "@/lib/guia/deuses";
-import { turmaDoGuia } from "@/lib/guia/turma";
+import { amigosDoGuia } from "@/lib/guia/amigos";
 import { GODS, GOD_BY_KEY, genderize, type GodKey } from "@/lib/semideuses";
 
 interface Props {
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: isGod(deus) ? `${GOD_BY_KEY[deus].name} · Meio-Sangue` : "Meio-Sangue" };
 }
 
-/** A página de um deus: quem é, como são os filhos, dons e quem da turma foi reconhecido por ele. */
+/** A página de um deus: quem é, como são os filhos, dons e quem dos seus amigos foi reconhecido por ele. */
 export default async function DeusPage({ params }: Props) {
   const { deus } = await params;
   if (!isGod(deus)) notFound();
@@ -29,14 +29,14 @@ export default async function DeusPage({ params }: Props) {
   const proximo = GODS[(i + 1) % GODS.length];
   const href = `/meio-sangue/deuses/${deus}`;
 
-  const turma = await turmaDoGuia<SemideusResult>("semideus");
-  const nomes = new Map(turma?.people.map((p) => [p.id, p.name]));
-  const filhos = turma
-    ? turma.results.filter((r) => r.result.parent === deus && nomes.has(r.person_id)).map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: `${r.result.scores[deus] ?? 0}%` }))
+  const amigos = await amigosDoGuia<SemideusResult>("semideus");
+  const nomes = new Map(amigos?.people.map((p) => [p.id, p.name]));
+  const filhos = amigos
+    ? amigos.results.filter((r) => r.result.parent === deus && nomes.has(r.person_id)).map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: `${r.result.scores[deus] ?? 0}%` }))
     : null;
   // Quem tem esse deus entre os três mais fortes, sem ter sido reconhecido por ele
-  const parecidos = turma
-    ? turma.results
+  const parecidos = amigos
+    ? amigos.results
         .filter((r) => r.result.parent !== deus && nomes.has(r.person_id))
         .filter((r) => Object.entries(r.result.scores).sort((a, b) => b[1] - a[1]).slice(0, 3).some(([k]) => k === deus))
         .map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: `${r.result.scores[deus] ?? 0}%` }))
@@ -95,14 +95,14 @@ export default async function DeusPage({ params }: Props) {
         </Bloco>
       )}
 
-      <NaTurma
+      <EntreAmigos
         titulo={`Filhos de ${god.name}: você e seus amigos`}
         pessoas={filhos}
         vazio={god.traits.length ? "Ninguém entre você e seus amigos foi reconhecido por essa divindade ainda." : "Essa divindade não reconhece semideuses no teste."}
         voltarPara={href}
         cor={god.color}
       />
-      {parecidos && parecidos.length > 0 && <NaTurma titulo="Também têm um pouco dessa divindade" pessoas={parecidos} vazio="" voltarPara={href} cor={god.color} />}
+      {parecidos && parecidos.length > 0 && <EntreAmigos titulo="Também têm um pouco dessa divindade" pessoas={parecidos} vazio="" voltarPara={href} cor={god.color} />}
     </GuiaPagina>
   );
 }

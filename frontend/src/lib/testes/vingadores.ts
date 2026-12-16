@@ -1,11 +1,12 @@
 /**
  * Teste "Qual Vingador você seria?" (universo Marvel). Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa conhecer os filmes): 16 perguntas × 4 opções.
- * São 8 heróis, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 8 heróis. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const FER = "ferro", CAP = "capitao", THO = "thor", VIU = "viuva", HUL = "hulk", GAV = "gaviao", WAN = "wanda", ARA = "aranha";
 
@@ -17,12 +18,6 @@ const PERSONAGENS = new Set<string>(["ferro", "capitao", "thor", "viuva", "hulk"
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/vingadores/personagens/${key}.webp` : undefined);
 /** Agachados ou de lado ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { ferro: 1.25, viuva: 1.5, gaviao: 1.45, aranha: 1.35 };
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const VINGADORES_CATEGORIAS: Categoria[] = [
   {
@@ -115,104 +110,93 @@ export const VINGADORES_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const VINGADORES_PERGUNTAS: Pergunta[] = [
-  q("grupo", "Num trabalho em grupo, você é quem…", [
-    ["ferro", "Refaz a parte dos outros de madrugada porque achou que dava para fazer melhor."],
-    ["viuva", "Faz a parte mais chata sem reclamar e sem ninguém perceber."],
-    ["capitao", "Reúne todo mundo e lembra por que a gente está fazendo isso."],
-    ["thor", "Anima o grupo com uma energia meio exagerada."],
+  pergunta("o1", "ousadia", "Um alarme dispara no prédio e ninguém sabe o motivo. Você…", [
+    [-2, "Saio pela escada de emergência, como manda o protocolo."],
+    [-1, "Espero alguém descobrir o que é."],
+    [1, "Vou ver o que está acontecendo, com cuidado."],
+    [2, "Corro na direção do barulho."],
   ]),
-  q("dia-livre", "Um dia livre, sem obrigação nenhuma. Como ele é?", [
-    ["thor", "Comida boa, gente barulhenta e uma história bem contada."],
-    ["aranha", "Tento fazer dez coisas e acabo atrasad{a} para todas."],
-    ["viuva", "Sozinh{a}, num lugar que ninguém sabe que eu frequento."],
-    ["wanda", "Em casa, revendo uma série antiga que me acalma."],
+  pergunta("o2", "ousadia", "Uma chance única aparece, mas o risco é alto. Você…", [
+    [-2, "Deixo passar. Outras virão."],
+    [-1, "Penso muito e provavelmente desisto."],
+    [1, "Aceito, depois de calcular o risco."],
+    [2, "Aceito na hora."],
   ]),
-  q("problema", "Um problema enorme cai no seu colo. O que você faz?", [
-    ["hulk", "Respiro fundo, porque minha primeira reação nunca é a melhor."],
-    ["aranha", "Tento resolver sozinh{a} antes de alguém descobrir."],
-    ["gaviao", "Resolvo de forma prática e volto para casa a tempo do jantar."],
-    ["wanda", "Sinto tudo de uma vez, e isso pode me ajudar ou me atrapalhar."],
+  pergunta("s1", "social", "Uma comemoração depois de um dia vitorioso. Você…", [
+    [-2, "Vou para casa descansar, sozinh{a}."],
+    [-1, "Fico um pouco e saio de fininho."],
+    [1, "Fico até o fim, conversando."],
+    [2, "Sou quem puxa o brinde e a música."],
   ]),
-  q("frase", "Qual destas frases é a sua cara?", [
-    ["hulk", "Eu estou sempre tentando manter a calma."],
-    ["aranha", "Eu dou conta. Acho. Talvez."],
-    ["gaviao", "Alguém tem que ser o normal do grupo."],
-    ["wanda", "O que eu sinto é grande demais para caber em mim."],
+  pergunta("s2", "social", "Quantas pessoas sabem de verdade como você está hoje?", [
+    [-2, "Ninguém."],
+    [-1, "Uma pessoa, talvez."],
+    [1, "Alguns amigos próximos."],
+    [2, "Todo mundo. Eu conto tudo."],
   ]),
-  q("sexta", "Sexta-feira à noite. Onde você está?", [
-    ["ferro", "Numa festa que eu mesm{a} dei, mas entediad{a} no meio dela."],
-    ["gaviao", "Em casa com a família, comendo pizza."],
-    ["capitao", "Com dois amigos de longa data, numa conversa sem pressa."],
-    ["hulk", "Lendo ou estudando. Lugar cheio me deixa tens{a}."],
+  pergunta("c1", "coracao", "Para decidir algo importante, você confia…", [
+    [-2, "Só nos fatos."],
+    [-1, "Mais nos fatos, um pouco no instinto."],
+    [1, "Mais no que sinto, um pouco nos fatos."],
+    [2, "No que o coração mandar."],
   ]),
-  q("motiva", "O que te faz levantar da cama num dia difícil?", [
-    ["capitao", "Saber que alguém precisa de mim."],
-    ["aranha", "A sensação de que dá para fazer diferença no meu bairro."],
-    ["viuva", "Ainda tenho contas a acertar com o meu passado."],
-    ["gaviao", "Quem está me esperando em casa."],
+  pergunta("c2", "coracao", "Quando algo te emociona, você…", [
+    [-2, "Disfarço muito bem."],
+    [-1, "Deixo passar em silêncio."],
+    [1, "Comento com alguém."],
+    [2, "Todo mundo vê na hora."],
   ]),
-  q("defeito", "Qual é o seu defeito mais sincero?", [
-    ["thor", "Me acho mais do que deveria, e às vezes isso dá errado."],
-    ["aranha", "Assumo coisas demais e não consigo dizer não."],
-    ["viuva", "Não confio em quase ninguém."],
-    ["wanda", "Quando sofro, levo tudo junto comigo."],
+  pergunta("r1", "ordem", "Antes de uma missão importante, você…", [
+    [-2, "Vou e vejo na hora."],
+    [-1, "Penso por alto no caminho."],
+    [1, "Repasso o plano algumas vezes."],
+    [2, "Tenho cada passo, cada saída e cada plano B."],
   ]),
-  q("sonho", "Qual seria a sua vida dos sonhos?", [
-    ["thor", "Ter a minha família reunida de novo, mesmo a parte complicada dela."],
-    ["aranha", "Conseguir equilibrar tudo e ainda ter tempo para os amigos."],
-    ["viuva", "Ter uma família que eu escolhi, e que me escolheu também."],
-    ["wanda", "Uma vida simples, numa casa tranquila, com quem eu amo."],
+  pergunta("r2", "ordem", "Sua relação com horários é…", [
+    [-2, "Que horários?"],
+    [-1, "Chego mais ou menos na hora."],
+    [1, "Chego na hora."],
+    [2, "Chego dez minutos antes, sempre."],
   ]),
-  q("amigo", "Que tipo de amig{a} você é?", [
-    ["ferro", "[Aquela|Aquele|Aquele] que resolve seu problema com um presente caríssimo, e depois uma piada."],
-    ["wanda", "[Aquela|Aquele|Aquele] que sente junto com você, intensamente."],
-    ["thor", "[Aquela|Aquele|Aquele] que te dá um abraço apertado e te chama de irmão."],
-    ["hulk", "[Aquela|Aquele|Aquele] que escuta, sem julgar, com toda a paciência."],
+  pergunta("b1", "bondade", "Alguém que você não conhece precisa de ajuda e você está com pressa. Você…", [
+    [-2, "Sigo. Tenho meus compromissos."],
+    [-1, "Indico alguém que possa ajudar."],
+    [1, "Paro e ajudo rápido."],
+    [2, "Paro, ajudo e me atraso sem problema."],
   ]),
-  q("discussao", "No meio de uma discussão, você…", [
-    ["ferro", "Ganho no argumento e na ironia, e depois me arrependo."],
-    ["wanda", "Fico em silêncio até explodir de uma vez."],
-    ["thor", "Falo alto, mas esqueço da briga em dez minutos."],
-    ["hulk", "Saio da sala antes de perder o controle."],
+  pergunta("b2", "bondade", "Você ganhou o crédito por algo que o grupo fez junto. Você…", [
+    [-2, "Aceito. Fui eu que mais apareci."],
+    [-1, "Aceito, mas agradeço o grupo depois."],
+    [1, "Divido o crédito na hora."],
+    [2, "Passo o crédito todo para os outros."],
   ]),
-  q("irrita", "O que mais te irrita?", [
-    ["capitao", "Gente que abandona os outros quando aperta."],
-    ["aranha", "Adulto que não leva você a sério."],
-    ["viuva", "Gente que fala demais e não faz nada."],
-    ["gaviao", "Drama desnecessário."],
+  pergunta("l1", "lideranca", "O grupo discorda sobre o que fazer. Você…", [
+    [-2, "Espero decidirem."],
+    [-1, "Voto e sigo a maioria."],
+    [1, "Proponho um caminho e convenço o grupo."],
+    [2, "Decido e assumo a responsabilidade."],
   ]),
-  q("regras", "O que você pensa das regras?", [
-    ["ferro", "Regras são para quem não tem ideia melhor."],
-    ["viuva", "Aprendi a quebrar regras. Hoje escolho quais seguir."],
-    ["capitao", "Sigo as justas, e enfrento quem impõe as injustas."],
-    ["thor", "Gosto delas, até elas me atrapalharem."],
-  ]),
-  q("critica", "Alguém te critica com razão. Você…", [
-    ["ferro", "Respondo com uma piada e depois passo a noite pensando nisso."],
-    ["viuva", "Agradeço, guardo e ajusto sem fazer alarde."],
-    ["capitao", "Escuto, admito e peço desculpas."],
-    ["thor", "Fico ofendid{a} por um minuto, depois concordo."],
-  ]),
-  q("viagem", "Numa viagem, você é quem…", [
-    ["ferro", "Paga o hotel bom para todo mundo e muda o roteiro."],
-    ["gaviao", "Leva o lanche, o remédio e o carregador extra."],
-    ["capitao", "Visita museus e lugares históricos."],
-    ["hulk", "Procura um lugar calmo, longe da multidão."],
-  ]),
-  q("elogio", "Qual elogio você gostaria de ouvir?", [
-    ["hulk", "Você é muito mais gentil do que pensa."],
-    ["aranha", "Você é muito mais madur{a} do que a sua idade."],
-    ["gaviao", "Você é a pessoa mais confiável que eu conheço."],
-    ["wanda", "Você é muito mais forte do que imagina."],
-  ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["ferro", "Não ter feito o suficiente para proteger todo mundo."],
-    ["gaviao", "Não estar lá quando minha família precisar."],
-    ["capitao", "Ficar sem lugar num mundo que mudou sem mim."],
-    ["hulk", "Machucar alguém sem querer."],
+  pergunta("l2", "lideranca", "Numa equipe, você prefere…", [
+    [-2, "Receber a tarefa pronta."],
+    [-1, "Apoiar quem coordena."],
+    [1, "Coordenar uma parte."],
+    [2, "Coordenar tudo."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  ferro: [2, 1, -1, -1, 0, 2],
+  capitao: [1, 0, 0, 2, 2, 2],
+  thor: [2, 2, 2, -2, 1, 1],
+  viuva: [1, -2, -2, 1, 0, 0],
+  hulk: [-2, -1, 1, 0, 1, -1],
+  gaviao: [-1, 0, -1, 2, 1, -1],
+  wanda: [0, -2, 2, -1, 0, -1],
+  aranha: [1, 1, 1, -2, 2, -1],
+};
 
 export const VINGADORES: TesteDef = {
   id: "vingadores",
@@ -226,9 +210,9 @@ export const VINGADORES: TesteDef = {
   usaGenero: true,
   categorias: VINGADORES_CATEGORIAS,
   aviso: "Não tem relação com a Marvel nem com a Disney. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(VINGADORES_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(VINGADORES_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, VINGADORES_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

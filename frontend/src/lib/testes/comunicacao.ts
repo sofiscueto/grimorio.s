@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const ASS = "assertivo", PAS = "passivo", AGR = "agressivo", PAG = "passivoagressivo";
 
 /** Ilustrações já salvas em public/images/testes/comunicacao/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["assertivo", "passivo", "agressivo", "passivoagressivo"]);
 const estilo = fabricaResultado("comunicacao", IMAGENS);
 
 export const COMUNICACAO_CATEGORIAS = [

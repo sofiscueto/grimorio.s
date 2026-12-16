@@ -5,7 +5,7 @@
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { embaralhar, opcoesEscala, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import { amostrarPorChave, opcoesEscala, type Categoria, type Pergunta, type TesteDef } from "./comum";
 import { calcularNiveis } from "./escala-niveis";
 
 const LIN = "linguistica", LOG = "logica", ESP = "espacial", MUS = "musical", COR = "corporal", INT = "interpessoal", INA = "intrapessoal", NAT = "naturalista", EXI = "existencial";
@@ -89,6 +89,6 @@ export const INTELIGENCIAS: TesteDef = {
   usaGenero: true,
   categorias: INTELIGENCIAS_CATEGORIAS,
   aviso: "Não é um teste oficial nem psicológico; é uma versão feita para brincar, inspirada na teoria das inteligências múltiplas.",
-  montar: (rand) => embaralhar(INTELIGENCIAS_FRASES, rand),
-  calcular: (escolhas, gender) => ({ ...calcularNiveis(escolhas, KEYS, 4), ...(gender ? { extra: { genero: gender } } : {}) }),
+  montar: (rand) => amostrarPorChave(INTELIGENCIAS_FRASES, 3, rand),
+  calcular: (escolhas, gender) => ({ ...calcularNiveis(escolhas, KEYS, 3), ...(gender ? { extra: { genero: gender } } : {}) }),
 };

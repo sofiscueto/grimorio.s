@@ -1,7 +1,7 @@
 /**
  * Cálculos do grupo Místico que saem da data de nascimento (não são testes de perguntas):
  * Arcano de nascimento, Numerologia, Astrologia chinesa e Horas iguais. Cada um tem a página /mistico/<id>,
- * aparece no perfil de cada pessoa (Astros) e mostra a turma lado a lado. Nada é guardado no backend:
+ * aparece no perfil de cada pessoa (Astros) e mostra os amigos lado a lado. Nada é guardado no backend:
  * tudo é calculado na hora a partir do campo "Nascimento" (e do "Nome completo de nascimento", na numerologia).
  */
 

@@ -142,7 +142,7 @@ export const POKEMON_PERGUNTAS: Pergunta[] = [
   q("amigos", "Como os seus amigos te descrevem?", [
     ["fogo", "Intens{a}: quando gosta, gosta muito."],
     ["dragao", "Orgulhos{a}, mas leal até o fim."],
-    ["planta", "Calm{a} e [acolhedora|acolhedor|acolhedore], o porto seguro da turma."],
+    ["planta", "Calm{a} e [acolhedora|acolhedor|acolhedore], o porto seguro do grupo."],
     ["psiquico", "Na sua, mas parece ler a mente de todo mundo."],
   ]),
   q("defeito", "Qual é o seu ponto fraco?", [

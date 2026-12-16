@@ -6,7 +6,7 @@ import { loginHref } from "@/lib/constants";
 
 /**
  * Molde das páginas do guia (um deus, um signo, um ponto do mapa…): topo com a imagem, blocos de texto
- * e a seção da turma. Abertas a visitantes; quem entrou vê também quem da turma tem aquilo.
+ * e a seção dos amigos. Abertas a visitantes; quem entrou vê também quem, entre você e seus amigos, tem aquilo.
  */
 export default function GuiaPagina({
   voltar,
@@ -147,10 +147,10 @@ export function Lado({ children }: { children: ReactNode }) {
 }
 
 /**
- * "Na sua turma": quem entrou vê as pessoas do caderno ligadas a esta página; quem não entrou, o convite.
+ * "Você e seus amigos": quem entrou vê as pessoas ligadas a esta página; quem não entrou, o convite.
  * `pessoas` = null quando a pessoa não entrou.
  */
-export function NaTurma({
+export function EntreAmigos({
   pessoas,
   vazio,
   voltarPara,

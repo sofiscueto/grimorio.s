@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GuiaPagina, { Bloco, Lado, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { ELEMENT_TEXT, POINTS, POINT_BY_KEY, SIGNS, elementOf, formatDegree, hasPlacement, pointImage, type PointKey } from "@/lib/astro";
 import { GRUPOS_PONTOS, GUIA_PONTOS } from "@/lib/guia/astros";
-import { turmaDoGuia } from "@/lib/guia/turma";
+import { amigosDoGuia } from "@/lib/guia/amigos";
 import { SIGNOS } from "@/lib/signos";
 
 interface Props {
@@ -31,9 +31,9 @@ export default async function PontoPage({ params }: Props) {
   const href = `/astros/posicoes/${ponto}`;
   const cor = "var(--color-violet)";
 
-  const turma = await turmaDoGuia();
-  const pessoas = turma
-    ? turma.people
+  const amigos = await amigosDoGuia();
+  const pessoas = amigos
+    ? amigos.people
         .filter((pe) => hasPlacement(pe.placements[ponto]))
         .map((pe) => {
           const pl = pe.placements[ponto]!;
@@ -64,7 +64,7 @@ export default async function PontoPage({ params }: Props) {
         </Bloco>
       </Lado>
 
-      <NaTurma
+      <EntreAmigos
         titulo={`${p.label}: você e seus amigos`}
         pessoas={pessoas}
         vazio={`Ninguém entre você e seus amigos tem ${p.label} cadastrado ainda. Dá para preencher em Astros, em "Editar pessoa".`}

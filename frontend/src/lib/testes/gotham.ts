@@ -1,12 +1,13 @@
 /**
  * Teste "Qual vilão de Gotham você seria?" (universo DC, o lado "do mal"). Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa conhecer os filmes): 16 perguntas × 4 opções.
- * São 8 vilões, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 8 vilões. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * O tom é de brincadeira: cada vilão vira um traço de personalidade, nada de violência.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const COR = "coringa", ARL = "arlequina", HER = "hera", GAT = "gata", CHA = "charada", PIN = "pinguim", DUA = "duas-caras", ESP = "espantalho";
 
@@ -18,12 +19,6 @@ const PERSONAGENS = new Set<string>(["coringa", "arlequina", "hera", "gata", "ch
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/gotham/personagens/${key}.webp` : undefined);
 /** Agachados ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { gata: 1.35 };
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const GOTHAM_CATEGORIAS: Categoria[] = [
   {
@@ -116,110 +111,99 @@ export const GOTHAM_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const GOTHAM_PERGUNTAS: Pergunta[] = [
-  q("grupo", "Num trabalho em grupo, você é quem…", [
-    ["coringa", "Muda o tema do trabalho na véspera só para ver a reação."],
-    ["gata", "Faz a sua parte, pega o crédito e some."],
-    ["arlequina", "Anima todo mundo e segue o líder até o fim."],
-    ["hera", "Prefere fazer sozinh{a}. Gente atrapalha."],
+  pergunta("o1", "ousadia", "Você está numa cidade grande à noite, sem planos. Você…", [
+    [-2, "Volto para o hotel."],
+    [-1, "Dou uma volta perto."],
+    [1, "Exploro um bairro novo."],
+    [2, "Vou onde me disseram para não ir."],
   ]),
-  q("dia-livre", "Um dia livre. O que você faz?", [
-    ["hera", "Fico em casa cuidando das minhas coisas, longe de gente."],
-    ["espantalho", "Leio sobre psicologia e o comportamento das pessoas."],
-    ["gata", "Ando pela cidade e entro onde não deveria, só para ver."],
-    ["duas-caras", "Não consigo decidir. Jogo uma moeda."],
+  pergunta("o2", "ousadia", "Uma aposta alta com chance de perder tudo. Você…", [
+    [-2, "Não aposto."],
+    [-1, "Aposto pouco."],
+    [1, "Aposto uma boa parte."],
+    [2, "Tudo."],
   ]),
-  q("problema", "Um problema aparece. Como você resolve?", [
-    ["charada", "De um jeito tão engenhoso que todo mundo precisa saber que fui eu."],
-    ["espantalho", "Descubro do que as pessoas envolvidas têm medo."],
-    ["pinguim", "Faço um acordo com quem pode me ajudar, por um preço."],
-    ["duas-caras", "Penso nos dois lados por tanto tempo que o problema muda."],
+  pergunta("s1", "social", "Numa festa, você…", [
+    [-2, "Não vou."],
+    [-1, "Fico num canto observando."],
+    [1, "Converso com algumas pessoas."],
+    [2, "Sou o centro das atenções."],
   ]),
-  q("frase", "Qual destas frases é a sua cara?", [
-    ["charada", "Se eu sou tão inteligente, por que ninguém percebe?"],
-    ["espantalho", "Todo mundo tem um ponto fraco. É só procurar."],
-    ["pinguim", "Me subestimaram a vida inteira. Erro deles."],
-    ["duas-caras", "Tem dias em que eu mesm{a} não sei quem sou."],
+  pergunta("s2", "social", "Sua vida ideal tem…", [
+    [-2, "Quase ninguém por perto."],
+    [-1, "Pouca gente, bem escolhida."],
+    [1, "Um bom grupo de amigos."],
+    [2, "Gente para todo lado."],
   ]),
-  q("sexta", "Sexta à noite. Onde você está?", [
-    ["coringa", "Onde tem caos. Se não tem, eu levo."],
-    ["pinguim", "Num restaurante elegante, fechando negócio."],
-    ["arlequina", "Dançando em cima da mesa."],
-    ["charada", "Num jogo de perguntas, ganhando de todo mundo."],
+  pergunta("c1", "coracao", "Alguém te decepciona. Você…", [
+    [-2, "Anoto e sigo. Fica registrado."],
+    [-1, "Penso friamente no que fazer."],
+    [1, "Fico mal por dias."],
+    [2, "Explodo na hora."],
   ]),
-  q("motiva", "O que te motiva?", [
-    ["arlequina", "Ser amad{a} e me divertir no caminho."],
-    ["espantalho", "Entender como a mente funciona."],
-    ["gata", "Liberdade. Ninguém manda em mim."],
-    ["pinguim", "Respeito, status, e um lugar à mesa."],
+  pergunta("c2", "coracao", "Suas decisões são guiadas por…", [
+    [-2, "Cálculo."],
+    [-1, "Mais cálculo que sentimento."],
+    [1, "Mais sentimento que cálculo."],
+    [2, "Puro sentimento."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["hera", "Gosto mais de plantas e bichos do que de gente."],
-    ["espantalho", "Uso o que sei sobre as pessoas contra elas."],
-    ["gata", "Não consigo resistir a algo que não é meu."],
-    ["duas-caras", "Mudo de ideia de um minuto para o outro."],
+  pergunta("r1", "ordem", "Seu jeito de conseguir o que quer é…", [
+    [-2, "No improviso."],
+    [-1, "Com uma ideia geral."],
+    [1, "Com um plano."],
+    [2, "Com um plano detalhado, pensado há meses."],
   ]),
-  q("sonho", "Qual seria a sua vida ideal?", [
-    ["hera", "Um lugar isolado e cheio de verde, sem ninguém para me incomodar."],
-    ["espantalho", "Ser reconhecid{a} como a maior autoridade no meu assunto."],
-    ["gata", "Viajar o mundo sem dever nada a ninguém."],
-    ["duas-caras", "Uma vida sem dilemas, finalmente em paz comigo."],
+  pergunta("r2", "ordem", "Imprevistos te deixam…", [
+    [-2, "Animad{a}. Adoro."],
+    [-1, "Tranquil{a}."],
+    [1, "Incomodad{a}."],
+    [2, "Furios{a}. Nada deveria fugir do plano."],
   ]),
-  q("amigo", "Que tipo de amig{a} você é?", [
-    ["coringa", "Imprevisível. Ninguém sabe o que esperar."],
-    ["duas-caras", "Leal num dia, distante no outro."],
-    ["hera", "Poucas amizades, mas defendo cada uma com unhas e dentes."],
-    ["charada", "Quem sempre tem uma resposta, mesmo sem pergunta."],
+  pergunta("b1", "bondade", "Você pode subir na vida passando por cima de alguém. Você…", [
+    [-2, "Passo."],
+    [-1, "Passo, mas com um pouco de culpa."],
+    [1, "Procuro outro caminho."],
+    [2, "Nunca. Prefiro não subir."],
   ]),
-  q("discussao", "Numa discussão, você…", [
-    ["coringa", "Rio na cara da pessoa, e isso a irrita mais ainda."],
-    ["duas-caras", "Concordo, discordo, e concordo de novo."],
-    ["hera", "Fico fri{a} e ataco com uma frase só."],
-    ["charada", "Provo que tenho razão com três argumentos e uma pegadinha."],
+  pergunta("b2", "bondade", "Alguém deixa cair dinheiro na rua sem perceber. Você…", [
+    [-2, "Pego e guardo."],
+    [-1, "Penso um pouco antes de devolver."],
+    [1, "Chamo a pessoa e devolvo."],
+    [2, "Corro atrás dela até devolver."],
   ]),
-  q("irrita", "O que mais te irrita?", [
-    ["arlequina", "Gente séria demais."],
-    ["espantalho", "Gente que acha que não tem medo de nada."],
-    ["gata", "Gente que tenta me prender."],
-    ["pinguim", "Gente que ri de mim."],
+  pergunta("l1", "lideranca", "Num grupo, você prefere…", [
+    [-2, "Seguir alguém."],
+    [-1, "Ser o braço direito."],
+    [1, "Dividir o comando."],
+    [2, "Mandar."],
   ]),
-  q("regras", "O que você pensa das regras?", [
-    ["coringa", "Regras? Que graça teria?"],
-    ["gata", "Existem para serem contornadas com estilo."],
-    ["arlequina", "Sigo as do meu grupo. As outras, não."],
-    ["hera", "A natureza não segue as regras de ninguém."],
-  ]),
-  q("critica", "Alguém te critica. Você…", [
-    ["coringa", "Acho hilário."],
-    ["gata", "Dou um sorriso e esqueço em dois segundos."],
-    ["arlequina", "Fico triste, depois faço algo bem exagerado."],
-    ["hera", "Corto a pessoa da minha vida."],
-  ]),
-  q("viagem", "Numa viagem, você…", [
-    ["coringa", "Não tem roteiro. A graça é o improviso."],
-    ["pinguim", "Fica no hotel mais caro, com serviço de quarto."],
-    ["arlequina", "Vai a todos os parques de diversão."],
-    ["charada", "Faz todos os jogos de escape da cidade."],
-  ]),
-  q("elogio", "Qual elogio você mais gostaria de ouvir?", [
-    ["charada", "Você é a pessoa mais inteligente que eu conheço."],
-    ["espantalho", "Você entende as pessoas como ninguém."],
-    ["pinguim", "Você chegou longe, contra todas as expectativas."],
-    ["duas-caras", "Você é just{a}, mesmo nos dias difíceis."],
-  ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["coringa", "Ficar entediad{a}."],
-    ["pinguim", "Voltar a não ser ninguém."],
-    ["arlequina", "Ser abandonad{a} por quem eu amo."],
-    ["charada", "Que alguém seja mais esperto que eu."],
+  pergunta("l2", "lideranca", "Quando discordam de você, você…", [
+    [-2, "Cedo."],
+    [-1, "Argumento um pouco e cedo."],
+    [1, "Insisto até convencer."],
+    [2, "Faço do meu jeito de qualquer forma."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  coringa: [2, 2, 1, -2, -2, 1],
+  arlequina: [2, 2, 2, -2, 0, -1],
+  hera: [1, -2, 2, 0, -2, 0],
+  gata: [2, -1, 0, -2, 0, -2],
+  charada: [0, 0, -2, 2, -1, 1],
+  pinguim: [0, 1, -1, 1, -2, 2],
+  "duas-caras": [-1, -1, 2, 1, 2, 1],
+  espantalho: [-1, -2, -2, 2, -2, 0],
+};
 
 export const GOTHAM: TesteDef = {
   id: "gotham",
   titulo: "DC: Vilões de Gotham",
   pergunta: "Qual vilão de Gotham você seria?",
-  descricao: "Coringa, Arlequina, Hera Venenosa, Mulher-Gato, Charada, Pinguim, Duas-Caras ou Espantalho: descubra o seu lado \"do mal\" e compare com a turma.",
+  descricao: "Coringa, Arlequina, Hera Venenosa, Mulher-Gato, Charada, Pinguim, Duas-Caras ou Espantalho: descubra o seu lado \"do mal\" e compare com seus amigos.",
   emoji: "",
   cor: "#6a3fa0",
   formato: "categorias",
@@ -227,9 +211,9 @@ export const GOTHAM: TesteDef = {
   usaGenero: true,
   categorias: GOTHAM_CATEGORIAS,
   aviso: "Não tem relação com a DC Comics nem com a Warner Bros. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(GOTHAM_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(GOTHAM_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, GOTHAM_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

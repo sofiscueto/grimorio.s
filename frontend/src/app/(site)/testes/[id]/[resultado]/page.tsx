@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Simbolo, { SOBRA_PERSONAGEM, temPersonagem } from "@/components/testes/Simbolo";
 import TesteEmBreve from "@/components/testes/TesteEmBreve";
-import GuiaPagina, { Bloco, Lado, Lista, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, Lista, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { GUIA_TESTES } from "@/lib/guia/testes";
-import { turmaDoGuia } from "@/lib/guia/turma";
+import { amigosDoGuia } from "@/lib/guia/amigos";
 import { genderizeAmbos } from "@/lib/semideuses";
 import { INDISPONIVEIS, TESTES, categoriaDe, isTesteId, polosDoResultado, resultadosDe, type TesteResult } from "@/lib/testes";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: c ? `${c.name} · ${TESTES[id].titulo}` : TESTES[id].titulo };
 }
 
-/** Um resultado possível de um teste: o que ele quer dizer, fortes, desafios, dia a dia e quem da turma tirou. */
+/** Um resultado possível de um teste: o que ele quer dizer, fortes, desafios, dia a dia e quem dos seus amigos tirou. */
 export default async function ResultadoPage({ params }: Props) {
   const { id, resultado } = await params;
   if (!isTesteId(id)) notFound();
@@ -36,15 +36,15 @@ export default async function ResultadoPage({ params }: Props) {
   const n = genderizeAmbos;
   const href = `/testes/${id}/${resultado}`;
 
-  const turma = await turmaDoGuia<TesteResult>(id);
-  const nomes = new Map(turma?.people.map((p) => [p.id, p.name]));
-  const validos = turma?.results.filter((r) => nomes.has(r.person_id)) ?? [];
+  const amigos = await amigosDoGuia<TesteResult>(id);
+  const nomes = new Map(amigos?.people.map((p) => [p.id, p.name]));
+  const validos = amigos?.results.filter((r) => nomes.has(r.person_id)) ?? [];
   // Testes de dois resultados (Red flag e green flag): o segundo resultado também conta como "tirou"
   const tirou = (r: { result: TesteResult }) => r.result.result === resultado || (!!def.par && r.result.second === resultado);
-  const tiraram = turma ? validos.filter(tirou).map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: pct(r.result, resultado) })) : null;
+  const tiraram = amigos ? validos.filter(tirou).map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: pct(r.result, resultado) })) : null;
   // Quem ficou perto: segundo lugar (testes de categorias) ou "entre" duas facções
   const perto =
-    turma && !def.eixos && !def.par
+    amigos && !def.eixos && !def.par
       ? validos
           .filter((r) => r.result.result !== resultado && (r.result.second === resultado || (r.result.extra?.entre ?? "").split(",").includes(resultado)))
           .map((r) => ({ nome: nomes.get(r.person_id)!, detalhe: pct(r.result, resultado) }))
@@ -74,24 +74,24 @@ export default async function ResultadoPage({ params }: Props) {
       </Bloco>
       <Lado>
         <Bloco titulo="Pontos fortes" cor={c.color}>
-          <Lista itens={guia.fortes} cor={c.color} />
+          <Lista itens={guia.fortes.map(n)} cor={c.color} />
         </Bloco>
         <Bloco titulo="Desafios" cor={c.color}>
-          <Lista itens={guia.desafios} cor={c.color} />
+          <Lista itens={guia.desafios.map(n)} cor={c.color} />
         </Bloco>
       </Lado>
       {guia.historia ? (
         <Lado>
           <Bloco titulo="No dia a dia" cor={c.color}>
-            <p>{guia.diaADia}</p>
+            <p>{n(guia.diaADia)}</p>
           </Bloco>
           <Bloco titulo="Na história" cor={c.color}>
-            <p>{guia.historia}</p>
+            <p>{n(guia.historia)}</p>
           </Bloco>
         </Lado>
       ) : (
         <Bloco titulo="No dia a dia" cor={c.color}>
-          <p>{guia.diaADia}</p>
+          <p>{n(guia.diaADia)}</p>
         </Bloco>
       )}
       {def.eixos && (
@@ -102,8 +102,8 @@ export default async function ResultadoPage({ params }: Props) {
           />
         </Bloco>
       )}
-      <NaTurma titulo="Na sua turma" pessoas={tiraram} vazio="Ninguém da sua turma tirou esse resultado ainda." voltarPara={href} cor={c.color} />
-      {perto.length > 0 && <NaTurma titulo="Ficaram perto" pessoas={perto} vazio="" voltarPara={href} cor={c.color} />}
+      <EntreAmigos titulo="Entre você e seus amigos" pessoas={tiraram} vazio="Ninguém entre você e seus amigos tirou esse resultado ainda." voltarPara={href} cor={c.color} />
+      {perto.length > 0 && <EntreAmigos titulo="Ficaram perto" pessoas={perto} vazio="" voltarPara={href} cor={c.color} />}
       <p className="text-center text-sm text-mute">
         <Link href={`/testes/${id}`} className="underline decoration-dotted underline-offset-4 hover:text-ink">
           Fazer o teste {def.titulo}

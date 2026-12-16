@@ -76,7 +76,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
         <p className="relative mx-auto mt-4 max-w-md text-ink/85">{g(main.description)}</p>
         {!escolha && (
         <Link href={`/testes/${def.id}/${main.key}`} className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: main.color }}>
-          Tudo sobre {main.name}: fortes, desafios e quem da turma tirou
+          Tudo sobre {main.name}: fortes, desafios e quem dos seus amigos tirou
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
         )}

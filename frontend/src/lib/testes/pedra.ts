@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const AME = "ametista", RUB = "rubi", ESM = "esmeralda", SAF = "safira", QUA = "quartzo", ONI = "onix", CIT = "citrino", OPA = "opala";
 
 /** Ilustrações já salvas em public/images/testes/pedra/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["ametista", "rubi", "esmeralda", "safira", "quartzo", "onix", "citrino", "opala"]);
 const pedra = fabricaResultado("pedra", IMAGENS);
 
 export const PEDRA_CATEGORIAS = [

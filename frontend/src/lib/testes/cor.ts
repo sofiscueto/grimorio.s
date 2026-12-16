@@ -1,16 +1,16 @@
 /**
  * Teste "Qual é a cor da sua essência?" Formato "categorias".
- * Perguntas originais: 12 perguntas × 4 opções, cada cor aparece 6 vezes.
+ * Perguntas originais: 12 perguntas × 4 opções, cada cor aparece 6 vezes (o branco entra como 5ª opção em 6 perguntas).
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { montarCategorias, type Pergunta, type TesteDef } from "./comum";
 import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simples";
 
-const VER = "vermelho", LAR = "laranja", AMA = "amarelo", VRD = "verde", AZU = "azul", ROX = "roxo", ROS = "rosa", PRE = "preto";
+const VER = "vermelho", LAR = "laranja", AMA = "amarelo", VRD = "verde", AZU = "azul", ROX = "roxo", ROS = "rosa", PRE = "preto", BRA = "branco";
 
 /** Ilustrações já salvas em public/images/testes/cor/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["vermelho", "laranja", "amarelo", "verde", "azul", "roxo", "rosa", "preto", "branco"]);
 const cor = fabricaResultado("cor", IMAGENS);
 
 export const COR_CATEGORIAS = [
@@ -22,6 +22,7 @@ export const COR_CATEGORIAS = [
   cor(ROX, "Roxo", "Mistério e imaginação", "#7a3ab0", "A cor da sua essência é roxo: imaginação, intuição e um toque de mistério. Você é original, sensível ao que ninguém vê e tem um mundo inteiro dentro da cabeça."),
   cor(ROS, "Rosa", "Ternura e afeto", "#e870a0", "A cor da sua essência é rosa: ternura, afeto e romantismo. Você é doce sem ser frágil, ama cuidar das pessoas e acredita que gentileza muda o mundo."),
   cor(PRE, "Preto", "Elegância e força", "#1a1a20", "A cor da sua essência é preto: elegância, força e mistério. Você é reservad{a}, sabe o que quer e não precisa de barulho para impor presença. Quem te conhece de verdade sabe a profundidade que existe aí."),
+  cor(BRA, "Branco", "Paz e clareza", "#e8e4dc", "A cor da sua essência é branco: paz, clareza e recomeço. Você é transparente, gosta das coisas simples e bem resolvidas e traz leveza para qualquer ambiente. Perto de você, até o caos parece organizar."),
 ];
 
 /** Combinações de cada pergunta montadas para que cada cor apareça exatamente 6 vezes. */
@@ -37,18 +38,21 @@ export const COR_PERGUNTAS: Pergunta[] = [
     [ROX, "Algo místico, como um baralho de tarot."],
     [ROS, "Uma carta cheia de carinho."],
     [PRE, "Algo elegante e atemporal."],
+    [BRA, "Um caderno em branco, cheio de possibilidades."],
   ]),
   q("dia-ruim", "Num dia ruim, você…", [
     [VER, "Ponho para fora na hora."],
     [AMA, "Procuro qualquer motivo para rir."],
     [AZU, "Fico em silêncio até entender."],
     [ROS, "Busco colo."],
+    [BRA, "Arrumo a casa para arrumar a cabeça."],
   ]),
   q("viagem", "Que viagem você faria?", [
     [LAR, "Um festival de música."],
     [VRD, "Uma trilha numa floresta."],
     [ROX, "Uma cidade cheia de lendas."],
     [PRE, "Uma capital charmosa, à noite."],
+    [BRA, "Uma praia deserta e silenciosa."],
   ]),
   q("talento", "O seu talento:", [
     [VER, "Coragem."],
@@ -61,6 +65,7 @@ export const COR_PERGUNTAS: Pergunta[] = [
     [VRD, "Cheia de plantas."],
     [ROS, "Fofa, com almofadas por todo lado."],
     [PRE, "Minimalista e sofisticada."],
+    [BRA, "Clarinha, arejada e sempre em ordem."],
   ]),
   q("amor", "No amor, você é…", [
     [VER, "Paixão de cinema."],
@@ -85,6 +90,7 @@ export const COR_PERGUNTAS: Pergunta[] = [
     [VRD, "Manhã cedinho."],
     [AZU, "Fim de tarde."],
     [ROX, "Meia-noite."],
+    [BRA, "O amanhecer."],
   ]),
   q("roupa", "A peça favorita do seu armário:", [
     [VER, "Algo que chama atenção."],
@@ -97,6 +103,7 @@ export const COR_PERGUNTAS: Pergunta[] = [
     [VRD, "Equilíbrio."],
     [AZU, "Calma."],
     [ROS, "Carinho."],
+    [BRA, "Paz."],
   ]),
 ];
 
@@ -104,7 +111,7 @@ export const COR: TesteDef = {
   id: "cor",
   titulo: "Cor da sua essência",
   pergunta: "Qual é a cor da sua essência?",
-  descricao: "Vermelho, laranja, amarelo, verde, azul, roxo, rosa ou preto: descubra qual cor combina com quem você é por dentro.",
+  descricao: "Vermelho, laranja, amarelo, verde, azul, roxo, rosa, preto ou branco: descubra qual cor combina com quem você é por dentro.",
   emoji: "",
   cor: "#7a3ab0",
   formato: "categorias",

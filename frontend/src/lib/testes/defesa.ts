@@ -11,7 +11,7 @@ const HUM = "humor", RAC = "racionalizacao", NEG = "negacao", PRO = "projecao";
 const SUB = "sublimacao", DESL = "deslocamento", EVI = "evitacao", INT = "intelectualizacao";
 
 /** Ilustrações já salvas em public/images/testes/defesa/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["humor", "racionalizacao", "negacao", "projecao", "sublimacao", "deslocamento", "evitacao", "intelectualizacao"]);
 const mecanismo = fabricaResultado("defesa", IMAGENS);
 
 export const DEFESA_CATEGORIAS = [

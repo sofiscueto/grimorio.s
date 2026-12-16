@@ -4,7 +4,7 @@
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
-import { embaralhar, opcoesEscala, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
+import { amostrarPorChave, opcoesEscala, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
 
 /** Ilustrações já salvas em public/images/testes/eneagrama/<key>.webp (ex.: "tipo1"). Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>(["tipo1", "tipo2", "tipo3", "tipo4", "tipo5", "tipo6", "tipo7", "tipo8", "tipo9"]);
@@ -71,7 +71,7 @@ const KEYS = ENEAGRAMA_CATEGORIAS.map((c) => c.key);
 
 /** Soma a escala de cada tipo (de -8 a 8), desloca para 0–16 e calcula a parte de cada um. Empate: o respondido por último. */
 function calcularEneagrama(escolhas: Opcao[]) {
-  const pontos = Object.fromEntries(KEYS.map((k) => [k, 8])) as Record<string, number>;
+  const pontos = Object.fromEntries(KEYS.map((k) => [k, 6])) as Record<string, number>;
   escolhas.forEach((o) => {
     for (const [k, v] of Object.entries(o.pesos)) if (k in pontos) pontos[k] += v;
   });
@@ -94,6 +94,6 @@ export const ENEAGRAMA: TesteDef = {
   usaGenero: true,
   categorias: ENEAGRAMA_CATEGORIAS,
   aviso: "Não é um teste oficial nem psicológico; é uma versão feita para brincar, inspirada nos nove tipos do Eneagrama.",
-  montar: (rand) => embaralhar(ENEAGRAMA_FRASES, rand),
+  montar: (rand) => amostrarPorChave(ENEAGRAMA_FRASES, 3, rand),
   calcular: (escolhas, gender) => ({ ...calcularEneagrama(escolhas), ...(gender ? { extra: { genero: gender } } : {}) }),
 };

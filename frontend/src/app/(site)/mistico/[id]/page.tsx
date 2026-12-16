@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: isMisticoId(id) ? MISTICOS[id].titulo : "Místico" };
 }
 
-/** Um cálculo do grupo Místico (aberto a visitantes, que usam só a calculadora). Quem entrou vê cada pessoa e a turma. */
+/** Um cálculo do grupo Místico (aberto a visitantes, que usam só a calculadora). Quem entrou vê cada pessoa, lado a lado com os amigos. */
 export default async function MisticoPage({ params }: Props) {
   const { id } = await params;
   if (!isMisticoId(id)) notFound();

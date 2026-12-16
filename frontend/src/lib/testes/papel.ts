@@ -11,7 +11,7 @@ const LID = "lider", CON = "conselheiro", PAL = "palhaco", CUI = "cuidador";
 const ORG = "organizador", AVE = "aventureiro", OUV = "ouvinte", CAO = "caos";
 
 /** Ilustrações já salvas em public/images/testes/papel/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["lider", "conselheiro", "palhaco", "cuidador", "organizador", "aventureiro", "ouvinte", "caos"]);
 const papel = fabricaResultado("papel", IMAGENS);
 
 export const PAPEL_CATEGORIAS = [

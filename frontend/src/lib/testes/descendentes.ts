@@ -1,11 +1,12 @@
 /**
  * Teste "Qual descendente você seria?" (universo de Descendentes). Formato "categorias".
- * Perguntas originais: 15 perguntas × 4 opções. São 10 personagens, e as combinações de cada pergunta
- * foram montadas para que cada um apareça exatamente 6 vezes.
+ * São 10 personagens. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const MAL = "mal", EVI = "evie", JAY = "jay", CAR = "carlos", BEN = "ben", UMA = "uma";
 const HAR = "harry", AUD = "audrey", RED = "red", CHL = "chloe";
@@ -16,12 +17,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/descendentes
 /** Recortes dos personagens (PNG sem fundo) em public/images/testes/descendentes/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["chloe", "uma", "ben", "evie", "mal", "audrey", "harry", "carlos", "jay", "red"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/descendentes/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   {
@@ -52,7 +47,7 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
     sub: "O filho de Jafar",
     emoji: "",
     color: "#c9302c",
-    description: "Você é rápid{a}, espert{a} e atlétic{a}, com uma lábia que ninguém vence. Já foi de pegar o que não era seu; hoje usa a agilidade para jogar em time e defender a turma.",
+    description: "Você é rápid{a}, espert{a} e atlétic{a}, com uma lábia que ninguém vence. Já foi de pegar o que não era seu; hoje usa a agilidade para jogar em time e defender os amigos.",
   },
   {
     key: CAR,
@@ -126,98 +121,95 @@ export const DESCENDENTES_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const DESCENDENTES_PERGUNTAS: Pergunta[] = [
-  q("talento", "Do que você mais se orgulha em você?", [
-    ["evie", "De ser subestimad{a} e provar todo dia que sou mais do que parece."],
-    ["red", "De nunca ter me dobrado para ninguém."],
-    ["ben", "De conseguir enxergar o melhor nas pessoas."],
-    ["uma", "De ter construído tudo sem ajuda de ninguém."],
+  pergunta("o1", "ousadia", "Você tem a chance de mudar de escola para um lugar onde ninguém te conhece. Você…", [
+    [-2, "Fico onde estou."],
+    [-1, "Penso muito e talvez vá."],
+    [1, "Vou, um pouco nervos{a}."],
+    [2, "Vou e já chego fazendo barulho."],
   ]),
-  q("amigo", "Um amigo novo está com dificuldade de se enturmar. Você…", [
-    ["evie", "Dou uma força no visual e na autoestima dele."],
-    ["chloe", "Chamo para a próxima aventura do grupo, sem nem perguntar."],
-    ["carlos", "Me identifico na hora e fico do lado dele."],
-    ["ben", "Apresento para todo mundo e garanto que seja bem recebido."],
+  pergunta("o2", "ousadia", "Uma regra injusta na escola. Você…", [
+    [-2, "Cumpro."],
+    [-1, "Reclamo com os amigos."],
+    [1, "Falo com a direção."],
+    [2, "Quebro a regra na frente de todo mundo."],
   ]),
-  q("objeto", "Qual destes objetos você guardaria para sempre?", [
-    ["mal", "Um caderno com tudo que eu desenhei quando ninguém me entendia."],
-    ["harry", "Algo que uma pessoa muito importante me deu, e que eu exibo para todo mundo."],
-    ["jay", "Uma medalha de uma competição que eu ganhei suando."],
-    ["carlos", "Uma coisa que eu mesm{a} consertei e que ninguém achava que ia funcionar."],
+  pergunta("s1", "social", "No refeitório, você…", [
+    [-2, "Como sozinh{a}."],
+    [-1, "Sento com o melhor amigo."],
+    [1, "Sento com o grupo."],
+    [2, "Passo em todas as mesas."],
   ]),
-  q("livre", "Uma tarde livre, sem ninguém te cobrando nada. O que faz?", [
-    ["jay", "Treino ou jogo alguma coisa até cansar."],
-    ["chloe", "Vou para um lugar novo e vejo o que acontece."],
-    ["carlos", "Fico mexendo em algum projeto meu, de fone, sem ver a hora."],
-    ["harry", "Arrumo uma confusão divertida com os amigos."],
+  pergunta("s2", "social", "Num baile da escola, você…", [
+    [-2, "Não vou."],
+    [-1, "Vou e fico num canto."],
+    [1, "Danço com os amigos."],
+    [2, "Sou a atração da pista."],
   ]),
-  q("sonho", "O que você mais quer da vida?", [
-    ["mal", "Ser aceit{a} sem precisar fingir ser outra pessoa."],
-    ["chloe", "Viver coisas que ninguém da minha família viveu."],
-    ["ben", "Deixar o lugar onde vivo mais justo do que encontrei."],
-    ["audrey", "O reconhecimento que eu sempre achei que era meu."],
+  pergunta("c1", "coracao", "Seus sentimentos são…", [
+    [-2, "Assunto só meu."],
+    [-1, "Algo que eu mostro pouco."],
+    [1, "Fáceis de perceber."],
+    [2, "Escancarados."],
   ]),
-  q("ilha", "Você cresceu num lugar difícil. O que levou de lá?", [
-    ["evie", "Aprendi a me virar e a fazer muito com pouco."],
-    ["red", "Raiva de quem manda. E vontade de mudar isso."],
-    ["ben", "Nada disso. Cresci com tudo, e por isso me sinto em dívida."],
-    ["harry", "Um jeito de sobreviver: barulho, pose e lealdade a quem me acolheu."],
+  pergunta("c2", "coracao", "Para escolher um lado, você vai…", [
+    [-2, "Pelo que é vantajoso."],
+    [-1, "Pela lógica."],
+    [1, "Pelo que sinto."],
+    [2, "Por quem eu amo, sempre."],
   ]),
-  q("cor", "Você entra numa festa. Qual é a sua vibe?", [
-    ["evie", "Arrumad{a} com capricho, puxando conversa com todo mundo."],
-    ["chloe", "Animad{a}, procurando quem topa fazer algo diferente depois."],
-    ["jay", "Confiante, já conhecendo meio mundo."],
-    ["red", "Desconfiad{a}, perto da saída, mas atent{a} a tudo."],
+  pergunta("r1", "ordem", "Um evento importante na semana que vem. Você…", [
+    [-2, "Lembro no dia."],
+    [-1, "Me preparo na véspera."],
+    [1, "Me preparo com antecedência."],
+    [2, "Já está tudo pronto há semanas."],
   ]),
-  q("lugar", "Num grupo, qual é a sua posição natural?", [
-    ["mal", "Líder relutante. Não pedi, mas assumo."],
-    ["harry", "Braço direito fiel, e o mais barulhento."],
-    ["jay", "Quem vai na frente quando precisa de força."],
-    ["uma", "Quem manda. E todo mundo sabe disso."],
+  pergunta("r2", "ordem", "Sua rotina é…", [
+    [-2, "Inexistente."],
+    [-1, "Flexível."],
+    [1, "Organizada."],
+    [2, "Rígida."],
   ]),
-  q("defeito", "Qual é o seu maior defeito?", [
-    ["carlos", "Fico nervos{a} e travo nas horas erradas."],
-    ["audrey", "Sinto inveja de quem recebe o que eu queria."],
-    ["uma", "Guardo rancor por anos."],
-    ["harry", "Ajo antes de pensar, e exagero."],
+  pergunta("b1", "bondade", "Alguém de quem você não gosta está em apuros. Você…", [
+    [-2, "Assisto de camarote."],
+    [-1, "Não ajudo, mas não atrapalho."],
+    [1, "Ajudo, sem muita vontade."],
+    [2, "Ajudo de verdade."],
   ]),
-  q("feitico", "Se pudesse mudar uma coisa em você num estalar de dedos, seria…", [
-    ["mal", "Parar de achar que não mereço as coisas boas."],
-    ["chloe", "Ter mais paciência para o que é devagar."],
-    ["jay", "Parar de querer pegar o que não é meu."],
-    ["audrey", "Parar de me comparar com os outros."],
+  pergunta("b2", "bondade", "Você consegue algo que todo mundo quer. Você…", [
+    [-2, "Guardo para mim."],
+    [-1, "Divido com o meu grupo."],
+    [1, "Divido com quem precisar."],
+    [2, "Dou para quem nunca teve."],
   ]),
-  q("festa", "Na organização de uma festa, qual parte você pega?", [
-    ["evie", "As roupas e o visual de todo mundo."],
-    ["audrey", "Garantir que tudo saia perfeito e na etiqueta."],
-    ["carlos", "Som, luz e qualquer coisa que tenha fio."],
-    ["ben", "Os convites, para não deixar ninguém de fora."],
+  pergunta("l1", "lideranca", "No seu grupo, você é…", [
+    [-2, "Quem segue."],
+    [-1, "O braço direito."],
+    [1, "Quem divide o comando."],
+    [2, "Quem manda."],
   ]),
-  q("frase", "Qual destas frases você diria?", [
-    ["mal", "Eu não sou o que esperavam de mim, e tudo bem."],
-    ["uma", "Quem me subestimou vai se arrepender."],
-    ["carlos", "Tenho medo, mas vou assim mesmo."],
-    ["ben", "Todo mundo merece uma segunda chance."],
-  ]),
-  q("briga", "Alguém mexe com um amigo seu. Você…", [
-    ["jay", "Me coloco na frente. Quero ver repetir."],
-    ["red", "Rebato com uma resposta que deixa a pessoa sem chão."],
-    ["uma", "Não faço nada agora. Mas vou me lembrar."],
-    ["harry", "Entro na briga rindo, antes de alguém me impedir."],
-  ]),
-  q("elogio", "Qual elogio te deixa mais feliz?", [
-    ["evie", "Você é muito mais inteligente do que as pessoas imaginam."],
-    ["red", "Você tem coragem de dizer o que ninguém diz."],
-    ["uma", "Você é [uma líder|um líder|ume líder] de verdade."],
-    ["audrey", "Você é impecável."],
-  ]),
-  q("medo", "Qual destes medos é o seu?", [
-    ["mal", "Virar justamente quem eu jurei que nunca seria."],
-    ["chloe", "Passar a vida inteira sem ter vivido nada marcante."],
-    ["audrey", "Perder o meu lugar para alguém."],
-    ["red", "Ser controlad{a} por alguém."],
+  pergunta("l2", "lideranca", "Alguém precisa falar em nome do grupo. Você…", [
+    [-2, "Me escondo."],
+    [-1, "Ajudo a preparar o discurso."],
+    [1, "Falo, se me pedirem."],
+    [2, "Já estou no microfone."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  mal: [1, -1, 1, -1, 1, 1],
+  evie: [0, 2, 1, 1, 1, -1],
+  jay: [2, 1, -1, -1, 0, 0],
+  carlos: [-2, -1, -1, 1, 1, -2],
+  ben: [0, 1, 1, 1, 2, 2],
+  uma: [2, 0, -1, 0, -2, 2],
+  harry: [2, 2, 1, -2, -1, -1],
+  audrey: [0, 1, 1, 2, -1, 1],
+  red: [2, -1, 0, -1, 0, 1],
+  chloe: [2, 2, 1, -1, 1, 0],
+};
 
 export const DESCENDENTES: TesteDef = {
   id: "descendentes",
@@ -231,9 +223,9 @@ export const DESCENDENTES: TesteDef = {
   usaGenero: true,
   categorias: DESCENDENTES_CATEGORIAS,
   aviso: "Não tem relação com a Disney. Descendentes pertence aos seus donos.",
-  montar: (rand) => montarCategorias(DESCENDENTES_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(DESCENDENTES_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, DESCENDENTES_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

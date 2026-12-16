@@ -64,12 +64,12 @@ export const DISC_PERGUNTAS: Pergunta[] = [
   ]),
   situacao("problema", "Surgiu um problema inesperado. Você…", [
     "Resolve na hora, do jeito mais rápido.",
-    "Chama a turma para pensar junto.",
+    "Chama o grupo para pensar junto.",
     "Mantém a calma e acalma os outros.",
     "Analisa a causa antes de fazer qualquer coisa.",
   ]),
   situacao("festa", "Numa festa, você é quem…", [
-    "Decide para onde a turma vai depois.",
+    "Decide para onde o grupo vai depois.",
     "Conversa com todo mundo e faz amizades novas.",
     "Fica com os amigos de sempre, num canto tranquilo.",
     "Repara em todos os detalhes da decoração.",
@@ -100,7 +100,7 @@ export const DISC_PERGUNTAS: Pergunta[] = [
   ]),
   situacao("elogio", "Qual elogio você mais gosta de ouvir?", [
     "Você é incrível para resolver as coisas.",
-    "Você é a alegria da turma.",
+    "Você é a alegria do grupo.",
     "Você é uma pessoa em quem dá para confiar.",
     "Seu trabalho é impecável.",
   ]),

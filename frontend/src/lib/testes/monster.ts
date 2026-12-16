@@ -1,10 +1,12 @@
 /**
  * Teste "Qual monstro de Monster High você seria?" (universo de Monster High). Formato "categorias".
- * Perguntas originais: 12 perguntas × 6 opções, uma de cada personagem (cada uma aparece 12 vezes).
+ * São 6 personagens. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const DRA = "draculaura", FRA = "frankie", CLA = "clawdeen", CLE = "cleo", LAG = "lagoona", GHO = "ghoulia";
 
@@ -16,12 +18,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/monster/${ke
 /** Recortes dos personagens (sem fundo) em public/images/testes/monster/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["clawdeen", "cleo", "draculaura", "frankie", "ghoulia", "lagoona"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/monster/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const MONSTER_CATEGORIAS: Categoria[] = [
   {
@@ -52,7 +48,7 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
     sub: "A filha do Lobisomem",
     emoji: "",
     color: "#8a4fbf",
-    description: "Você é confiança, estilo e lealdade de matilha. Ousad{a} e franc{a}, tem um olho ótimo para moda, fala o que pensa e é sempre quem sai primeiro em defesa da turma.",
+    description: "Você é confiança, estilo e lealdade de matilha. Ousad{a} e franc{a}, tem um olho ótimo para moda, fala o que pensa e é sempre quem sai primeiro em defesa dos amigos.",
   },
   {
     key: CLE,
@@ -86,104 +82,91 @@ export const MONSTER_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const MONSTER_PERGUNTAS: Pergunta[] = [
-  q("intervalo", "No intervalo, você costuma estar…", [
-    ["draculaura", "Conversando sobre quem está gostando de quem."],
-    ["ghoulia", "Lendo alguma coisa, e só levanto o olho se a conversa for boa."],
-    ["frankie", "Perguntando sobre tudo para quem chegou agora, porque quero entender o lugar."],
-    ["lagoona", "Do lado de fora, sem pressa nenhuma."],
-    ["clawdeen", "Defendendo um amigo que alguém resolveu provocar."],
-    ["cleo", "Decidindo o que o grupo vai fazer no fim de semana."],
+  pergunta("o1", "ousadia", "Primeira semana numa escola nova. Você…", [
+    [-2, "Fico quiet{a} até entender como tudo funciona."],
+    [-1, "Me arrisco aos poucos."],
+    [1, "Experimento tudo que der."],
+    [2, "Já entrei em três clubes e num time."],
   ]),
-  q("estilo", "Alguém elogia a sua roupa. Qual é a sua reação mais provável?", [
-    ["draculaura", "Fico toda feliz e devolvo com três elogios."],
-    ["ghoulia", "Agradeço, meio sem graça. Nem pensei muito nela."],
-    ["frankie", "Conto a história inteira de onde veio cada peça."],
-    ["lagoona", "Rio. Peguei a primeira coisa confortável que vi."],
-    ["clawdeen", "Agradeço, e já dou umas dicas de como a pessoa usaria algo parecido."],
-    ["cleo", "Agradeço. Sei que está bonita, foi pensada para isso."],
+  pergunta("o2", "ousadia", "Um visual totalmente diferente do seu. Você…", [
+    [-2, "Nunca."],
+    [-1, "Só um detalhe."],
+    [1, "Experimento num fim de semana."],
+    [2, "Uso no primeiro dia de aula."],
   ]),
-  q("cor", "Qual destas frases você usaria como legenda de uma foto sua?", [
-    ["draculaura", "Coração mole, mas mordida firme."],
-    ["ghoulia", "Pensando demais, como sempre."],
-    ["frankie", "Primeira vez em tudo e amando cada segundo."],
-    ["lagoona", "Sem pressa, sem drama."],
-    ["clawdeen", "Quem mexe com os meus, mexe comigo."],
-    ["cleo", "Não é arrogância, é padrão."],
+  pergunta("s1", "social", "No intervalo, você…", [
+    [-2, "Fico sozinh{a}, lendo."],
+    [-1, "Fico com a minha melhor amizade."],
+    [1, "Fico com o grupo."],
+    [2, "Passo por todas as mesas."],
   ]),
-  q("medo", "O que mais te machucaria?", [
-    ["draculaura", "Descobrir que alguém que eu adoro não gosta de mim de verdade."],
-    ["ghoulia", "Ser subestimad{a} porque não falo muito."],
-    ["frankie", "Ser tratad{a} como estranh{a} só por ser diferente."],
-    ["lagoona", "Ver um lugar que eu amo ser destruído por descuido."],
-    ["clawdeen", "Ver alguém da minha família sendo humilhado."],
-    ["cleo", "Perder o respeito que demorei para conquistar."],
+  pergunta("s2", "social", "Sua festa do pijama ideal tem…", [
+    [-2, "Só eu."],
+    [-1, "Uma pessoa."],
+    [1, "Umas cinco pessoas."],
+    [2, "A escola inteira."],
   ]),
-  q("defeito", "Qual crítica você já ouviu mais de uma vez?", [
-    ["draculaura", "Você confia em todo mundo rápido demais."],
-    ["ghoulia", "Você esquece de responder as mensagens."],
-    ["frankie", "Você fala antes de pensar."],
-    ["lagoona", "Você deixa tudo para depois."],
-    ["clawdeen", "Você perde a paciência fácil."],
-    ["cleo", "Você quer mandar em tudo."],
+  pergunta("c1", "coracao", "Uma crush não responde sua mensagem. Você…", [
+    [-2, "Nem reparo."],
+    [-1, "Penso que está ocupad{a}."],
+    [1, "Fico ansios{a}."],
+    [2, "Monto um drama inteiro na cabeça."],
   ]),
-  q("amizade", "O que você mais oferece numa amizade?", [
-    ["draculaura", "Carinho e incentivo. Faço festa para cada conquista sua."],
-    ["ghoulia", "Lealdade em silêncio. Apareço quando importa."],
-    ["frankie", "Entusiasmo. Topo qualquer coisa nova com você."],
-    ["lagoona", "Calma. Comigo ninguém precisa fingir nada."],
-    ["clawdeen", "Proteção. Ninguém fala mal de você perto de mim."],
-    ["cleo", "Portas abertas. Se eu gosto de você, você entra em qualquer lugar."],
+  pergunta("c2", "coracao", "Para escolher uma roupa, você pensa…", [
+    [-2, "No que é prático."],
+    [-1, "No que combina com o dia."],
+    [1, "No que tem a ver com o meu humor."],
+    [2, "No que vai me fazer sentir incrível."],
   ]),
-  q("pet", "Que tipo de bicho de estimação combina com você?", [
-    ["draculaura", "Um bichinho carente que dorme no meu colo."],
-    ["ghoulia", "Um bicho quieto que não exige muito."],
-    ["frankie", "Um bicho meio esquisito que ninguém queria adotar."],
-    ["lagoona", "Um bicho que eu resgatei e que vive solto pelo quintal."],
-    ["clawdeen", "Um cachorro grande e protetor."],
-    ["cleo", "Um bicho de raça, cheio de personalidade e manias."],
+  pergunta("r1", "ordem", "Seu armário é…", [
+    [-2, "Um caos."],
+    [-1, "Meio bagunçado."],
+    [1, "Arrumado."],
+    [2, "Organizado por cor e ocasião."],
   ]),
-  q("sonho", "Se você pudesse mudar uma coisa no mundo, seria…", [
-    ["draculaura", "Que as pessoas fossem mais gentis umas com as outras."],
-    ["ghoulia", "Que as pessoas lessem mais antes de opinar."],
-    ["frankie", "Que ninguém precisasse esconder quem é."],
-    ["lagoona", "Que cuidassem melhor da natureza."],
-    ["clawdeen", "Que o talento de cada um fosse levado a sério."],
-    ["cleo", "Que as coisas fossem feitas direito, para variar."],
+  pergunta("r2", "ordem", "Trabalho para entregar sexta. Você…", [
+    [-2, "Faço na sexta de manhã."],
+    [-1, "Faço quinta à noite."],
+    [1, "Faço durante a semana."],
+    [2, "Entreguei na segunda."],
   ]),
-  q("problema", "Uma amiga chega chorando. O que você faz primeiro?", [
-    ["draculaura", "Abraço e só depois pergunto o que houve."],
-    ["ghoulia", "Escuto tudo e depois aponto onde está o problema."],
-    ["frankie", "Pergunto mil coisas, porque quero entender direito."],
-    ["lagoona", "Levo ela para dar uma volta e respirar."],
-    ["clawdeen", "Pergunto quem fez isso. Na hora."],
-    ["cleo", "Digo para ela se recompor e já monto um plano."],
+  pergunta("b1", "bondade", "Alguém novo está sendo excluíd{a}. Você…", [
+    [-2, "Não me meto."],
+    [-1, "Dou um sorriso."],
+    [1, "Chamo para sentar comigo."],
+    [2, "Apresento para todo mundo e defendo."],
   ]),
-  q("superpoder", "Num trabalho em grupo, você é quem…", [
-    ["draculaura", "Mantém todo mundo motivado com mensagem de apoio."],
-    ["ghoulia", "Faz a parte difícil sem alarde."],
-    ["frankie", "Tem a ideia mais diferente."],
-    ["lagoona", "Acalma quando a coisa aperta."],
-    ["clawdeen", "Cuida da apresentação e do visual."],
-    ["cleo", "Divide as tarefas e cobra os prazos."],
+  pergunta("b2", "bondade", "Você ganhou um ingresso a mais para um show. Você…", [
+    [-2, "Vendo."],
+    [-1, "Dou para quem me fizer um favor."],
+    [1, "Dou para um amigo."],
+    [2, "Dou para quem nunca foi a um show."],
   ]),
-  q("festa", "Você está organizando uma festa. Qual é a sua prioridade?", [
-    ["draculaura", "Que todo mundo se sinta convidado e querido."],
-    ["ghoulia", "Que tenha um cantinho para quem quer conversar sem barulho."],
-    ["frankie", "Que tenha algo inesperado que ninguém viu antes."],
-    ["lagoona", "Que seja ao ar livre e sem cerimônia."],
-    ["clawdeen", "Que o visual esteja impecável."],
-    ["cleo", "Que seja a festa de que todo mundo vai falar na segunda."],
+  pergunta("l1", "lideranca", "No grupo de amigos, quem decide o programa?", [
+    [-2, "Os outros."],
+    [-1, "Dou sugestões."],
+    [1, "Eu, perguntando o que acham."],
+    [2, "Eu."],
   ]),
-  q("materia", "Qual destes elogios você mais gostaria de ouvir?", [
-    ["draculaura", "Você faz as pessoas se sentirem amadas."],
-    ["ghoulia", "Você é mais inteligente do que deixa parecer."],
-    ["frankie", "Você é corajos{a} de ser quem é."],
-    ["lagoona", "Do seu lado tudo fica mais leve."],
-    ["clawdeen", "Você tem um talento que ninguém mais tem."],
-    ["cleo", "Você nasceu para liderar."],
+  pergunta("l2", "lideranca", "Ser [a capitã|o capitão|e capitane] de um time é…", [
+    [-2, "Pressão demais."],
+    [-1, "Algo que aceito se ninguém quiser."],
+    [1, "Legal."],
+    [2, "O meu lugar."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  draculaura: [0, 2, 2, -1, 2, 0],
+  frankie: [2, 1, 1, -1, 1, -1],
+  clawdeen: [2, 1, 1, 0, 2, 1],
+  cleo: [1, 1, -1, 2, -1, 2],
+  lagoona: [-1, 0, 1, -2, 1, -2],
+  ghoulia: [-1, -2, -2, 1, 0, -1],
+};
 
 export const MONSTER: TesteDef = {
   id: "monster",
@@ -197,9 +180,9 @@ export const MONSTER: TesteDef = {
   usaGenero: true,
   categorias: MONSTER_CATEGORIAS,
   aviso: "Não tem relação com a Mattel. Monster High pertence aos seus donos.",
-  montar: (rand) => montarCategorias(MONSTER_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(MONSTER_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, MONSTER_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

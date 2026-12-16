@@ -1,10 +1,11 @@
 /**
  * Teste "Qual fada Winx você seria?" (universo do Clube das Winx). Formato "categorias".
- * Perguntas originais: 12 perguntas × 6 opções, uma de cada fada (cada fada aparece 12 vezes).
- * As opções falam de jeitos de agir do dia a dia, sem poderes nem marcas da série, para não entregar a fada.
+ * São 6 fadas. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const BLO = "bloom", STE = "stella", FLO = "flora", MUS = "musa", TEC = "tecna", AIS = "aisha";
 
@@ -16,12 +17,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/winx/${key}.
 /** Recortes dos personagens (sem fundo) em public/images/testes/winx/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["aisha", "bloom", "flora", "musa", "stella", "tecna"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/winx/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const WINX_CATEGORIAS: Categoria[] = [
   {
@@ -86,104 +81,91 @@ export const WINX_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const WINX_PERGUNTAS: Pergunta[] = [
-  q("critica", "Você recebe uma crítica dura de alguém que respeita. O que passa pela sua cabeça?", [
-    [BLO, "Vou provar que consigo, nem que precise tentar dez vezes."],
-    [STE, "Fico chatead{a}, desabafo com alguém e no dia seguinte já passou."],
-    [FLO, "Será que eu magoei alguém sem perceber?"],
-    [MUS, "Não falo nada, mas fico remoendo por dias."],
-    [TEC, "Separo o que faz sentido do que é exagero e ajusto o que der."],
-    [AIS, "Escuto, mas no fim faço do meu jeito."],
+  pergunta("o1", "ousadia", "Você descobre que tem um poder novo. Você…", [
+    [-2, "Fico com medo e não uso."],
+    [-1, "Testo escondid{a}."],
+    [1, "Treino até dominar."],
+    [2, "Uso na primeira oportunidade."],
   ]),
-  q("grupo", "Num trabalho em grupo, qual parte sempre sobra para você?", [
-    [BLO, "Decidir quando ninguém tem coragem de decidir."],
-    [STE, "Deixar a apresentação bonita e o grupo animado."],
-    [FLO, "Garantir que todo mundo foi ouvido."],
-    [MUS, "Avisar quando a ideia está ruim, sem rodeio."],
-    [TEC, "Dividir as tarefas e montar o cronograma."],
-    [AIS, "Fazer a minha parte rápido, do meu jeito."],
+  pergunta("o2", "ousadia", "Uma viagem para um lugar que você não conhece. Você…", [
+    [-2, "Prefiro ficar."],
+    [-1, "Vou, se for com amigos."],
+    [1, "Vou e exploro."],
+    [2, "Vou sozinh{a}, se precisar."],
   ]),
-  q("sabado", "Sábado sem nenhum plano. O que você faz?", [
-    [BLO, "Saio para conhecer algum lugar onde nunca fui."],
-    [STE, "Chamo todo mundo e transformo o dia num programa."],
-    [FLO, "Fico em casa, cuidando das minhas coisas sem pressa."],
-    [MUS, "Fico no meu canto, sem querer muita conversa."],
-    [TEC, "Resolvo aquela pendência que estava me incomodando."],
-    [AIS, "Faço alguma coisa ao ar livre até cansar."],
+  pergunta("s1", "social", "Uma tarde de folga. Você…", [
+    [-2, "Fico no quarto, com fone."],
+    [-1, "Com a minha melhor amizade."],
+    [1, "Com o grupo."],
+    [2, "No shopping, encontrando todo mundo."],
   ]),
-  q("segredo", "Uma amiga te conta um problema sério. Você…", [
-    [BLO, "Já quer resolver, mesmo que ela não tenha pedido."],
-    [STE, "Tenta animar ela antes de qualquer coisa."],
-    [FLO, "Fica do lado e deixa ela falar o quanto precisar."],
-    [MUS, "Diz com sinceridade o que acha, mesmo que doa."],
-    [TEC, "Pensa nas opções e mostra as mais seguras."],
-    [AIS, "Respeita o espaço dela e fica por perto."],
+  pergunta("s2", "social", "Numa festa, você…", [
+    [-2, "Não vou."],
+    [-1, "Fico perto de quem conheço."],
+    [1, "Converso com todo mundo."],
+    [2, "Sou a última pessoa a ir embora."],
   ]),
-  q("irrita", "O que mais te irrita numa pessoa?", [
-    [BLO, "Ver alguém sendo injusto com quem não pode se defender."],
-    [STE, "Gente que estraga o clima à toa."],
-    [FLO, "Grosseria gratuita."],
-    [MUS, "Falsidade."],
-    [TEC, "Gente que fala sem pensar e sem argumento."],
-    [AIS, "Alguém querendo mandar na minha vida."],
+  pergunta("c1", "coracao", "Diante de um problema, você usa…", [
+    [-2, "A lógica."],
+    [-1, "Mais a lógica."],
+    [1, "Mais a intuição."],
+    [2, "A intuição."],
   ]),
-  q("frase", "Qual frase você mais diria?", [
-    [BLO, "Deixa comigo."],
-    [STE, "Vai dar tudo certo, confia."],
-    [FLO, "Calma, a gente conversa."],
-    [MUS, "Não tô a fim de falar sobre isso agora."],
-    [TEC, "Vamos por partes."],
-    [AIS, "Ninguém me segura."],
+  pergunta("c2", "coracao", "Quando algo te emociona, você…", [
+    [-2, "Disfarço."],
+    [-1, "Guardo para mim."],
+    [1, "Conto para alguém."],
+    [2, "Todo mundo percebe na hora."],
   ]),
-  q("folga", "Você ganhou uma semana de folga. Qual é o plano?", [
-    [BLO, "Ir atrás de um mistério que sempre me intrigou."],
-    [STE, "Viajar com os amigos para um lugar animado."],
-    [FLO, "Um lugar tranquilo, longe de todo barulho."],
-    [MUS, "Visitar alguém de quem eu sinto falta."],
-    [TEC, "Aprender alguma coisa que eu queria há tempos."],
-    [AIS, "Uma aventura com bastante adrenalina."],
+  pergunta("r1", "ordem", "Prova importante na semana que vem. Você…", [
+    [-2, "Estudo no dia."],
+    [-1, "Estudo na véspera."],
+    [1, "Estudo durante a semana."],
+    [2, "Estudo com cronograma desde o mês passado."],
   ]),
-  q("choro", "Alguém começa a chorar perto de você. Como você reage?", [
-    [BLO, "Pergunto quem fez isso e já quero tomar uma atitude."],
-    [STE, "Abraço e tento arrancar um sorriso."],
-    [FLO, "Fico com o coração apertado e acolho com calma."],
-    [MUS, "Entendo de verdade, porque também sinto tudo muito forte."],
-    [TEC, "Fico sem saber o que dizer, mas ofereço ajuda prática."],
-    [AIS, "Fico por perto, sem forçar conversa."],
+  pergunta("r2", "ordem", "Seu quarto é…", [
+    [-2, "Uma bagunça."],
+    [-1, "Meio bagunçado."],
+    [1, "Arrumado."],
+    [2, "Cada coisa no seu lugar."],
   ]),
-  q("medo", "Qual destes medos é mais seu?", [
-    [BLO, "Não conseguir proteger quem eu amo."],
-    [STE, "Ficar sozinh{a} e ser [esquecida|esquecido|esquecide]."],
-    [FLO, "Ser o motivo de uma briga."],
-    [MUS, "Perder alguém importante."],
-    [TEC, "Perder o controle do que eu sinto."],
-    [AIS, "Viver uma vida que eu não escolhi."],
+  pergunta("b1", "bondade", "Uma colega está com dificuldade numa matéria que você domina. Você…", [
+    [-2, "Não é comigo."],
+    [-1, "Ajudo, se pedir."],
+    [1, "Ofereço ajuda."],
+    [2, "Monto um grupo de estudo para ela."],
   ]),
-  q("conflito", "Você discutiu com alguém que ama. Você…", [
-    [BLO, "Fala na hora, de cabeça quente."],
-    [STE, "Faz um drama, mas perdoa rápido."],
-    [FLO, "Cede para a coisa não piorar."],
-    [MUS, "Se fecha e fica dias sem tocar no assunto."],
-    [TEC, "Espera esfriar e volta com argumentos."],
-    [AIS, "Sai para dar uma volta e esfriar a cabeça sozinh{a}."],
+  pergunta("b2", "bondade", "O grupo ganhou um prêmio graças a você. Você…", [
+    [-2, "Faço questão de que todo mundo saiba."],
+    [-1, "Gosto que reconheçam."],
+    [1, "Divido o mérito."],
+    [2, "Digo que foi o grupo todo."],
   ]),
-  q("elogio", "Qual elogio mais combina com você?", [
-    [BLO, "\"Você não desiste de ninguém.\""],
-    [STE, "\"Com você tudo fica mais divertido.\""],
-    [FLO, "\"Você tem um jeito que acalma.\""],
-    [MUS, "\"Você é de verdade.\""],
-    [TEC, "\"Você sempre tem uma solução.\""],
-    [AIS, "\"Você faz o próprio caminho.\""],
+  pergunta("l1", "lideranca", "Na hora do perigo, você…", [
+    [-2, "Sigo as outras."],
+    [-1, "Apoio quem lidera."],
+    [1, "Dou a ideia do plano."],
+    [2, "Vou na frente."],
   ]),
-  q("decisao", "Diante de uma decisão importante, você…", [
-    [BLO, "Vai pelo instinto e depois vê no que dá."],
-    [STE, "Pede opinião para todo mundo."],
-    [FLO, "Pensa em como cada escolha vai afetar os outros."],
-    [MUS, "Segue o que sente, mesmo que não seja o mais lógico."],
-    [TEC, "Faz uma lista de prós e contras."],
-    [AIS, "Escolhe o caminho que te deixa mais livre."],
+  pergunta("l2", "lideranca", "Num trabalho em grupo, você…", [
+    [-2, "Faço o que me pedem."],
+    [-1, "Ajudo quem organiza."],
+    [1, "Divido as tarefas com alguém."],
+    [2, "Organizo tudo."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  bloom: [2, 0, 2, -1, 1, 2],
+  stella: [1, 2, 1, -2, 0, 0],
+  flora: [-1, 0, 2, 0, 2, -1],
+  musa: [0, -2, 1, -1, -1, 0],
+  tecna: [-1, -1, -2, 2, 0, 0],
+  aisha: [2, 1, 0, 0, 1, 1],
+};
 
 export const WINX: TesteDef = {
   id: "winx",
@@ -197,9 +179,9 @@ export const WINX: TesteDef = {
   usaGenero: true,
   categorias: WINX_CATEGORIAS,
   aviso: "Não tem relação com a Rainbow nem com a Nickelodeon. O Clube das Winx pertence aos seus donos.",
-  montar: (rand) => montarCategorias(WINX_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(WINX_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, WINX_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

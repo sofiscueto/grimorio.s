@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const FOG = "fogo", AGU = "agua", TER = "terra", AR = "ar", ETE = "eter";
 
 /** Ilustrações já salvas em public/images/testes/elemento/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([FOG, AGU, TER, AR, ETE]);
 const elemento = fabricaResultado("elemento", IMAGENS);
 
 export const ELEMENTO_CATEGORIAS = [

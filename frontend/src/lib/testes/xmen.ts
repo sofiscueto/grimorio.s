@@ -1,11 +1,12 @@
 /**
  * Teste "Qual X-Men você seria?" (universo Marvel). Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa conhecer os filmes): 16 perguntas × 4 opções.
- * São 8 mutantes, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 8 mutantes. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const WOL = "wolverine", JEA = "jean", CIC = "ciclope", TEM = "tempestade", VAM = "vampira", NOT = "noturno", PRO = "professor", MAG = "magneto";
 
@@ -17,12 +18,6 @@ const PERSONAGENS = new Set<string>(["wolverine", "jean", "ciclope", "tempestade
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/xmen/personagens/${key}.webp` : undefined);
 /** Sentados ou de lado ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { professor: 1.25, wolverine: 1.15 };
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const XMEN_CATEGORIAS: Categoria[] = [
   {
@@ -115,104 +110,93 @@ export const XMEN_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const XMEN_PERGUNTAS: Pergunta[] = [
-  q("grupo", "Num trabalho em grupo, você é quem…", [
-    ["wolverine", "Some, faz a parte difícil sozinh{a} e reaparece no dia da entrega."],
-    ["tempestade", "Mantém a calma quando todo mundo começa a brigar."],
-    ["jean", "Percebe quem está mal e conversa com essa pessoa."],
-    ["ciclope", "Faz o cronograma e cobra cada prazo."],
+  pergunta("o1", "ousadia", "Você descobre que tem um talento raro que ninguém mais tem. Você…", [
+    [-2, "Escondo de todo mundo."],
+    [-1, "Conto só para quem confio."],
+    [1, "Testo aos poucos o que consigo fazer."],
+    [2, "Uso na hora, e que vejam."],
   ]),
-  q("dia-livre", "Um dia livre. O que você faz?", [
-    ["ciclope", "Organizo a semana seguinte. Descansar me deixa inquiet{a}."],
-    ["magneto", "Leio sobre história, para entender os erros que o mundo repete."],
-    ["tempestade", "Fico ao ar livre, cuidando das plantas, em silêncio."],
-    ["professor", "Jogo xadrez e converso longamente com alguém."],
+  pergunta("o2", "ousadia", "Uma situação perigosa e alguém precisa ir primeiro. Você…", [
+    [-2, "Fico atrás e cubro de longe."],
+    [-1, "Vou, mas no meio do grupo."],
+    [1, "Vou entre os primeiros."],
+    [2, "Já fui."],
   ]),
-  q("problema", "Um problema sério aparece. Qual é a sua primeira reação?", [
-    ["vampira", "Digo que não é comigo, mas acabo me envolvendo."],
-    ["magneto", "Desconfio de quem diz que quer ajudar."],
-    ["noturno", "Rezo, faço uma piada nervosa e vou."],
-    ["professor", "Escuto todos os lados antes de agir."],
+  pergunta("s1", "social", "Seu lugar preferido numa escola grande seria…", [
+    [-2, "Um canto onde ninguém me ache."],
+    [-1, "A biblioteca, com uma pessoa."],
+    [1, "O pátio, com um grupo."],
+    [2, "Onde estiver todo mundo."],
   ]),
-  q("frase", "Qual destas frases você diria?", [
-    ["vampira", "Queria que as pessoas pudessem chegar perto de mim sem medo."],
-    ["magneto", "Ninguém vai proteger a gente além da gente."],
-    ["noturno", "Não julgue ninguém pela aparência."],
-    ["professor", "Toda pessoa merece uma chance de ser compreendida."],
+  pergunta("s2", "social", "Alguém novo chega. Você…", [
+    [-2, "Observo de longe por semanas."],
+    [-1, "Espero a pessoa vir falar."],
+    [1, "Vou me apresentar."],
+    [2, "Apresento a pessoa para todo mundo."],
   ]),
-  q("sexta", "Sexta à noite. Onde você está?", [
-    ["wolverine", "Num bar qualquer, sozinh{a}, e de mau humor se alguém puxar conversa."],
-    ["noturno", "Contando histórias engraçadas para a turma."],
-    ["jean", "Num programa calmo com quem eu amo."],
-    ["vampira", "Numa festa, mas de luva e a uma distância segura de todo mundo."],
+  pergunta("c1", "coracao", "Diante de uma injustiça, o que fala mais alto?", [
+    [-2, "A estratégia: o que funciona."],
+    [-1, "A razão, com um pouco de raiva."],
+    [1, "A emoção, com um pouco de cálculo."],
+    [2, "O que eu sinto, na hora."],
   ]),
-  q("motiva", "O que mais te motiva?", [
-    ["jean", "Ajudar os outros a entenderem o que sentem."],
-    ["magneto", "Garantir que nunca mais façam com a gente o que já fizeram."],
-    ["tempestade", "Ser exemplo para os mais novos."],
-    ["noturno", "Provar que dá para ser gentil num mundo duro."],
+  pergunta("c2", "coracao", "Quando você sente muito, você…", [
+    [-2, "Guardo tudo trancado."],
+    [-1, "Penso sozinh{a} antes de falar."],
+    [1, "Desabafo com alguém."],
+    [2, "Transborda, não tem jeito."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["ciclope", "Sou rígid{a} e levo tudo a sério demais."],
-    ["magneto", "Não consigo perdoar."],
-    ["tempestade", "Pareço distante, mesmo quando estou sentindo muito."],
-    ["professor", "Acho que sei o que é melhor para todo mundo."],
+  pergunta("r1", "ordem", "Treino, para você, é…", [
+    [-2, "Desnecessário. Eu aprendo na prática."],
+    [-1, "Quando dá tempo."],
+    [1, "Parte da semana."],
+    [2, "Todo dia, no mesmo horário, sem falta."],
   ]),
-  q("sonho", "Qual é o seu grande sonho?", [
-    ["ciclope", "Construir algo estável e duradouro para a próxima geração."],
-    ["magneto", "Um lugar só nosso, onde ninguém precise se esconder."],
-    ["tempestade", "Liderar com sabedoria, sem precisar levantar a voz."],
-    ["professor", "Um mundo onde todo mundo conviva em paz."],
+  pergunta("r2", "ordem", "Regras da casa onde você mora:", [
+    [-2, "Ignoro quase todas."],
+    [-1, "Sigo as que fazem sentido."],
+    [1, "Sigo quase todas."],
+    [2, "Fui eu que escrevi."],
   ]),
-  q("amigo", "Que tipo de amig{a} você é?", [
-    ["wolverine", "Ranzinza por fora, [protetora|protetor|protetore] por dentro."],
-    ["professor", "Quem sempre tem um bom conselho."],
-    ["ciclope", "Quem sempre aparece no horário combinado."],
-    ["vampira", "Engraçad{a} e sincer{a}, mas difícil de abraçar."],
+  pergunta("b1", "bondade", "Alguém que já te tratou mal pede ajuda. Você…", [
+    [-2, "Recuso."],
+    [-1, "Ajudo, se eu ganhar algo com isso."],
+    [1, "Ajudo, com um pé atrás."],
+    [2, "Ajudo de coração."],
   ]),
-  q("discussao", "Numa discussão, você…", [
-    ["wolverine", "Perco a paciência e saio batendo a porta."],
-    ["professor", "Falo baixo e calmo até todo mundo ouvir."],
-    ["ciclope", "Lembro as regras que a gente combinou."],
-    ["vampira", "Solto uma resposta afiada e mudo de assunto."],
+  pergunta("b2", "bondade", "Para proteger os seus, você aceitaria prejudicar quem não tem culpa?", [
+    [-2, "Sim, sem pensar duas vezes."],
+    [-1, "Se não tivesse outro jeito."],
+    [1, "Só em último caso, e me sentiria mal."],
+    [2, "Nunca."],
   ]),
-  q("irrita", "O que mais te irrita?", [
-    ["jean", "Gente que não percebe o mal que faz aos outros."],
-    ["magneto", "Gente ingênua que acha que os outros sempre vão ser bons."],
-    ["tempestade", "Gente que perde o controle por qualquer coisa."],
-    ["noturno", "Gente que zomba de quem é diferente."],
+  pergunta("l1", "lideranca", "Quando ninguém sabe o que fazer, você…", [
+    [-2, "Espero uma ordem."],
+    [-1, "Sugiro algo para quem está à frente."],
+    [1, "Proponho um plano."],
+    [2, "Assumo o comando."],
   ]),
-  q("regras", "O que você pensa das regras?", [
-    ["wolverine", "Regra é coisa dos outros."],
-    ["tempestade", "Sigo, mas sei quando chegou a hora de mudá-las."],
-    ["jean", "Sigo, mas o coração às vezes fala mais alto."],
-    ["ciclope", "Sem regras, vira bagunça."],
-  ]),
-  q("critica", "Alguém te critica. Você…", [
-    ["wolverine", "Dou de ombros. Já ouvi coisa pior."],
-    ["tempestade", "Ouço com calma e respondo com firmeza."],
-    ["jean", "Tento entender o que a pessoa está sentindo."],
-    ["ciclope", "Fico chatead{a}, mas reconheço se tiver razão."],
-  ]),
-  q("viagem", "Numa viagem, você…", [
-    ["wolverine", "Prefere ir de moto, sem roteiro."],
-    ["noturno", "Quer conhecer igrejas antigas e o circo da cidade."],
-    ["jean", "Organiza tudo para que todo mundo se divirta."],
-    ["vampira", "Vai no banco de trás, ouvindo música alta."],
-  ]),
-  q("elogio", "Qual elogio te toca mais?", [
-    ["vampira", "Você não é o que tem medo de ser."],
-    ["magneto", "Você é a pessoa mais determinada que eu conheço."],
-    ["noturno", "Sua bondade é contagiante."],
-    ["professor", "Você muda a vida de quem passa por você."],
-  ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["wolverine", "Esquecer quem eu sou."],
-    ["noturno", "Ser rejeitad{a} pela minha aparência."],
-    ["jean", "Perder o controle do que existe dentro de mim."],
-    ["vampira", "Nunca poder ficar perto de quem eu amo."],
+  pergunta("l2", "lideranca", "Ensinar os mais novos é…", [
+    [-2, "Algo que eu evito."],
+    [-1, "Algo que faço se pedirem."],
+    [1, "Algo de que eu gosto."],
+    [2, "Minha missão."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  wolverine: [2, -2, 0, -2, 1, 0],
+  jean: [0, 1, 2, 0, 2, 0],
+  ciclope: [0, 0, -2, 2, 1, 2],
+  tempestade: [1, -1, -1, 0, 2, 2],
+  vampira: [1, 1, 2, -2, 0, -1],
+  noturno: [-1, 2, 1, 0, 2, -2],
+  professor: [-1, 0, 0, 1, 2, 2],
+  magneto: [2, -1, 1, 1, -2, 2],
+};
 
 export const XMEN: TesteDef = {
   id: "xmen",
@@ -226,9 +210,9 @@ export const XMEN: TesteDef = {
   usaGenero: true,
   categorias: XMEN_CATEGORIAS,
   aviso: "Não tem relação com a Marvel nem com a Disney. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(XMEN_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(XMEN_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, XMEN_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

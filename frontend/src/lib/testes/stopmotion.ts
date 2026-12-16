@@ -19,9 +19,11 @@ const VFR = "victorf", SPA = "sparky", ELS = "elsa";
 const DJ = "dj", CHO = "chowder", JEN = "jenny";
 const KUB = "kubo", EGG = "eggs", LIN = "link";
 
-/** Ilustrações já salvas em public/images/testes/stopmotion/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const p = fabricaResultado("stopmotion", IMAGENS);
+/** Medalhões em public/images/testes/stopmotion/<key>.webp e recortes em .../personagens/<key>.webp. */
+const TODOS = ["coraline", "wybie", "outramae", "jack", "sally", "oogie", "victor", "emily", "victoria", "prue", "curtis", "norman", "neil", "aggie", "victorf", "sparky", "elsa", "dj", "chowder", "jenny", "kubo", "eggs", "link"];
+const IMAGENS = new Set<string>(TODOS);
+const PERSONAGENS = new Set<string>(TODOS);
+const p = fabricaResultado("stopmotion", IMAGENS, PERSONAGENS);
 
 export const STOPMOTION_CATEGORIAS = [
   p(COR, "Coraline", "Coraline e o Mundo Secreto", "#3a6ac0", "Você é a Coraline: curios{a}, corajos{a} e sem paciência para o tédio. Abre todas as portas (até as que deveria deixar fechadas) e, quando a coisa aperta, enfrenta qualquer monstro para salvar quem ama."),
@@ -43,7 +45,7 @@ export const STOPMOTION_CATEGORIAS = [
   p(ELS, "Elsa Van Helsing", "Frankenweenie", "#9a7ab0", "Você é a Elsa: doce, gentil e um pouco tímid{a}. Tem uma voz bonita, um coração sensível e um jeito calmo que acalma quem está perto."),
   p(DJ, "DJ Walters", "A Casa Monstro", "#4a6a9a", "Você é o DJ: [observadora|observador|observadore], cautelos{a} e responsável. Repara em tudo, desconfia do que parece estranho e é quem monta o plano quando ninguém mais acredita."),
   p(CHO, "Chowder", "A Casa Monstro", "#c0602b", "Você é o Chowder: engraçad{a}, atrapalhad{a} e meio fanfarrão. Diz que não tem medo de nada (tem) e transforma até um susto numa piada."),
-  p(JEN, "Jenny Bennett", "A Casa Monstro", "#c03a5a", "Você é a Jenny: inteligente, prática e líder nata. Não perde tempo com bobagem, organiza a turma e resolve o problema enquanto os outros ainda estão discutindo."),
+  p(JEN, "Jenny Bennett", "A Casa Monstro", "#c03a5a", "Você é a Jenny: inteligente, prática e líder nata. Não perde tempo com bobagem, organiza o grupo e resolve o problema enquanto os outros ainda estão discutindo."),
   p(KUB, "Kubo", "Kubo e as Cordas Mágicas", "#d0482b", "Você é o Kubo: contador de histórias, criativ{a} e corajos{a}. Transforma papel em magia, música em aventura e carrega a família no coração aonde for."),
   p(EGG, "Eggs", "Os Boxtrolls", "#8a6a3a", "Você é o Eggs: puro de coração e criado longe do padrão. Defende quem os outros rejeitam e mostra que família é quem cuida de você, não quem se parece com você."),
   p(LIN, "Mr. Link", "Link Perdido", "#7a8a4a", "Você é o Mr. Link: gentil, educad{a} e levando tudo ao pé da letra. Está em busca do seu lugar no mundo e descobre que pertencer é ter amigos de verdade."),

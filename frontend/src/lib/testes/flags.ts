@@ -16,7 +16,7 @@ const G_LEA = "g-lealdade", G_ESC = "g-escuta", G_SIN = "g-sinceridade", G_PRE =
 const G_HUM = "g-humor", G_GEN = "g-generosidade", G_RES = "g-respeito", G_DET = "g-detalhes";
 
 /** Ilustrações já salvas em public/images/testes/flags/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["r-controle", "r-sumico", "r-orgulho", "r-ciume", "r-indireta", "r-promessa", "r-drama", "r-teimosia", "g-lealdade", "g-escuta", "g-sinceridade", "g-presenca", "g-humor", "g-generosidade", "g-respeito", "g-detalhes"]);
 const flag = fabricaResultado("flags", IMAGENS);
 
 const VERMELHO = "#d9342b", VERDE = "#3fa86a";

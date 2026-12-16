@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GuiaPagina, { Bloco, Lado, Lista, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, Lista, EntreAmigos } from "@/components/guia/GuiaPagina";
 import HouseCrest from "@/components/hogwarts/HouseCrest";
 import { GUIA_CASAS } from "@/lib/guia/hogwarts";
-import { turmaHogwarts } from "@/lib/guia/hogwarts-turma";
+import { amigosHogwarts } from "@/lib/guia/hogwarts-amigos";
 import { HOUSES, HOUSE_ORDER, type House } from "@/lib/hogwarts";
 
 interface Props {
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: isCasa(casa) ? `${HOUSES[casa].name} · Hogwarts` : "Hogwarts" };
 }
 
-/** Uma casa de Hogwarts: como são os alunos, fundador, fantasma, sala comunal e quem da turma é dela. */
+/** Uma casa de Hogwarts: como são os alunos, fundador, fantasma, sala comunal e quem dos seus amigos é dela. */
 export default async function CasaPage({ params }: Props) {
   const { casa } = await params;
   if (!isCasa(casa)) notFound();
@@ -28,7 +28,7 @@ export default async function CasaPage({ params }: Props) {
   const proximo = HOUSES[HOUSE_ORDER[(i + 1) % 4]];
   const cor = "var(--gc)";
 
-  const pessoas = await turmaHogwarts((r) => r.house === casa && "");
+  const pessoas = await amigosHogwarts((r) => r.house === casa && "");
 
   return (
     <GuiaPagina
@@ -70,7 +70,7 @@ export default async function CasaPage({ params }: Props) {
           <p>{guia.curiosidade}</p>
         </Bloco>
       </Lado>
-      <NaTurma titulo={`Da ${h.name} na sua turma`} pessoas={pessoas} vazio="Ninguém da sua turma foi selecionado para essa casa ainda." voltarPara={`/hogwarts/casas/${casa}`} cor={cor} />
+      <EntreAmigos titulo={`Da ${h.name} entre você e seus amigos`} pessoas={pessoas} vazio="Ninguém entre você e seus amigos foi selecionado para essa casa ainda." voltarPara={`/hogwarts/casas/${casa}`} cor={cor} />
     </GuiaPagina>
   );
 }

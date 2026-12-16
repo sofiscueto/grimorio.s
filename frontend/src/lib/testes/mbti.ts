@@ -7,7 +7,7 @@
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
-import { embaralhar, ESCALA, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
+import { amostrarPorChave, ESCALA, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
 
 export const MBTI_EIXOS: [string, string][] = [
   ["E", "I"],
@@ -53,10 +53,10 @@ export const MBTI_TIPOS: Categoria[] = [
   tipo("INFP", "Coração idealista", "🌷", NF, "Você é guiad{a} pelos seus valores e por um mundo interior enorme. Sensível e criativ{a}, enxerga beleza onde os outros não olham."),
   tipo("ENFJ", "Farol das pessoas", "🌟", NF, "Você puxa o melhor dos outros e une grupos em volta de um propósito. Calorosamente persuasiv{a}, se importa de verdade com todo mundo."),
   tipo("ENFP", "Fábrica de possibilidades", "🎈", NF, "Você se empolga com gente, ideias e começos. Espontâne{a} e afetuos{a}, transforma qualquer encontro numa aventura."),
-  tipo("ISTJ", "Pilar confiável", "🏛️", SJ, "Você cumpre o que promete, segue o que funciona e cuida dos detalhes. Discret{a} e responsável, é o porto firme da turma."),
+  tipo("ISTJ", "Pilar confiável", "🏛️", SJ, "Você cumpre o que promete, segue o que funciona e cuida dos detalhes. Discret{a} e responsável, é o porto firme do grupo."),
   tipo("ISFJ", "Porto seguro", "☕", SJ, "Você lembra do aniversário de todo mundo e cuida sem fazer alarde. Leal, paciente e atent{a} ao que as pessoas precisam."),
   tipo("ESTJ", "Mão firme", "📋", SJ, "Você organiza, decide e coloca as coisas nos trilhos. Prátic{a} e diret{a} ao ponto, gosta de regras claras e trabalho bem feito."),
-  tipo("ESFJ", "Abraço da turma", "🎂", SJ, "Você é quem junta o pessoal, prepara a festa e garante que ninguém fique de fora. Atencios{a} e [acolhedora|acolhedor|acolhedore], vive para os seus."),
+  tipo("ESFJ", "Abraço do grupo", "🎂", SJ, "Você é quem junta o pessoal, prepara a festa e garante que ninguém fique de fora. Atencios{a} e [acolhedora|acolhedor|acolhedore], vive para os seus."),
   tipo("ISTP", "Mão na massa", "🔧", SP, "Você entende as coisas consertando, testando e fazendo. Calm{a} sob pressão, resolve na prática o que muita gente só discute."),
   tipo("ISFP", "Alma artista", "🎨", SP, "Você sente o mundo pelos sentidos e se expressa do seu jeito. Gentil e livre, vive o presente e respeita o espaço de cada um."),
   tipo("ESTP", "Faísca em movimento", "🏄", SP, "Você vive o agora: age rápido, arrisca e se diverte com o desafio. Ótim{a} em crise, péssim{a} em ficar parad{a}."),
@@ -127,7 +127,7 @@ export const MBTI: TesteDef = {
   id: "mbti",
   titulo: "MBTI",
   pergunta: "Qual é o seu tipo de personalidade?",
-  descricao: "32 pares de frases opostas, 4 eixos e 16 tipos possíveis. Em cada par, marque de que lado você fica.",
+  descricao: "20 pares de frases opostas, sorteados entre 32, 4 eixos e 16 tipos possíveis. Em cada par, marque de que lado você fica.",
   emoji: "🧠",
   cor: "#8e6cf0",
   formato: "escala",
@@ -137,7 +137,7 @@ export const MBTI: TesteDef = {
   especiais: MBTI_TIPOS,
   eixos: MBTI_EIXOS,
   aviso: "Este não é o teste oficial MBTI®, marca da The Myers-Briggs Company; é uma versão feita para brincar, inspirada nos mesmos quatro eixos. As perguntas vêm da OEJTS (Open Extended Jungian Type Scales, Open-Source Psychometrics Project, CC BY-NC-SA 4.0), traduzidas e adaptadas.",
-  montar: (rand) => embaralhar(MBTI_FRASES, rand),
+  montar: (rand) => amostrarPorChave(MBTI_FRASES, 5, rand),
   calcular: (escolhas, gender) => {
     const eixos = eixosDe(escolhas);
     const result = eixos.map((e) => e.letra).join("");

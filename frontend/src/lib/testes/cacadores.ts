@@ -95,7 +95,7 @@ export const CACADORES_PERGUNTAS: Pergunta[] = [
     ["vampiro", "Num canto mais escuro, e as pessoas vêm até mim."],
     ["feiticeiro", "No centro, e provavelmente fui eu que dei a festa."],
     ["fada", "Passeando entre os grupos, ouvindo mais do que falando."],
-    ["lobisomem", "Com a minha turma de sempre, rindo alto."],
+    ["lobisomem", "Com os amigos de sempre, rindo alto."],
   ]),
   q("defeito", "Qual é o seu pior defeito?", [
     ["cacador", "Acho que o certo é o que eu aprendi, e pronto."],

@@ -11,7 +11,7 @@ import { GUIA_BRIDGERTON } from "./bridgerton";
 export interface GuiaResultado {
   fortes: string[];
   desafios: string[];
-  /** Como esse resultado aparece na vida real, na turma, no trabalho. */
+  /** Como esse resultado aparece na vida real, entre amigos, no trabalho. */
   diaADia: string;
   /** Testes de universo: quem é esse resultado na história. */
   historia?: string;
@@ -86,7 +86,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     agua: {
       fortes: ["Calma contagiante", "Intuição e sensibilidade", "Flexibilidade"],
       desafios: ["Indecisão", "Evitar falar do que incomoda"],
-      diaADia: "É quem tranquiliza a turma no meio do caos e sabe a hora certa de deixar as coisas fluírem.",
+      diaADia: "É quem tranquiliza o grupo no meio do caos e sabe a hora certa de deixar as coisas fluírem.",
       historia: "Fadas da água cuidam do orvalho, dos rios e das gotas. Silvermist é a mais serena do grupo.",
     },
     luz: {
@@ -104,7 +104,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     animais: {
       fortes: ["Empatia enorme", "Coragem para defender quem não tem voz", "Espírito livre e brincalhão"],
       desafios: ["Seguir o coração e esquecer a regra", "Se arriscar demais por outros"],
-      diaADia: "É quem para na rua para fazer carinho em todo bicho e adota as causas perdidas da turma.",
+      diaADia: "É quem para na rua para fazer carinho em todo bicho e adota as causas perdidas dos amigos.",
       historia: "Fadas dos animais cuidam das criaturas da floresta. Fawn é a mais destemida e se aproxima até de bichos perigosos.",
     },
     voo: {
@@ -122,7 +122,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     po: {
       fortes: ["Responsabilidade com o que é precioso", "Cuidado e organização", "Quem segura o grupo nos bastidores"],
       desafios: ["Medo de errar", "Pouco reconhecimento pelo próprio trabalho"],
-      diaADia: "É quem guarda a senha do Wi-Fi, a chave reserva e os segredos da turma, sem deixar nada se perder.",
+      diaADia: "É quem guarda a senha do Wi-Fi, a chave reserva e os segredos dos amigos, sem deixar nada se perder.",
       historia: "Os guardiões cuidam do pó de fada, que dá a todas o poder de voar. Sem eles, ninguém sai do chão.",
     },
   },
@@ -210,13 +210,13 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     amizade: {
       fortes: ["Paz e bondade", "Acolhimento", "Alegria simples"],
       desafios: ["Fugir de conflito a qualquer custo", "Concordar para não brigar"],
-      diaADia: "É quem faz a turma rir, cuida das plantas e transforma briga em abraço.",
+      diaADia: "É quem faz todo mundo rir, cuida das plantas e transforma briga em abraço.",
       historia: "A facção que acredita que a agressividade é o problema. Usam vermelho e amarelo e cuidam das plantações.",
     },
     audacia: {
       fortes: ["Coragem para agir", "Gosto pelo desafio", "Protege os outros"],
       desafios: ["Confundir coragem com imprudência", "Esconder o medo"],
-      diaADia: "É quem topa o brinquedo mais radical e defende a turma quando o clima esquenta.",
+      diaADia: "É quem topa o brinquedo mais radical e defende os amigos quando o clima esquenta.",
       historia: "A facção que acredita que a covardia é a raiz dos males. Usam preto e protegem a cidade.",
     },
     franqueza: {
@@ -304,7 +304,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     INFJ: {
       fortes: ["Entende as pessoas por dentro", "Convicções fortes", "Visão de um mundo melhor"],
       desafios: ["Se esgotar absorvendo os outros", "Perfeccionismo"],
-      diaADia: "É quem a turma procura para conversar sério e percebe o que ninguém disse.",
+      diaADia: "É quem os amigos procuram para conversar sério e percebe o que ninguém disse.",
     },
     INFP: {
       fortes: ["Valores firmes", "Criatividade e imaginação", "Empatia profunda"],
@@ -378,7 +378,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     anao: {
       fortes: ["Trabalho bem feito e persistência", "Lealdade de pedra", "Franqueza"],
       desafios: ["Teimosia e orgulho", "Guardar rancor por muito tempo"],
-      diaADia: "É quem monta o móvel sem manual, defende a turma em qualquer discussão e não esquece uma promessa.",
+      diaADia: "É quem monta o móvel sem manual, defende os amigos em qualquer discussão e não esquece uma promessa.",
       historia: "Os anões vivem em reinos escavados nas montanhas, como Erebor e Moria. São mestres ferreiros e mineiros, orgulhosos da sua história.",
     },
     homem: {
@@ -410,7 +410,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     flora: {
       fortes: ["Gentileza", "Paciência", "Cuidado com tudo o que é vivo"],
       desafios: ["Dificuldade de se impor", "Evitar conflitos a qualquer custo"],
-      diaADia: "É quem cuida das plantas, acalma a turma e percebe quando alguém não está bem.",
+      diaADia: "É quem cuida das plantas, acalma o grupo e percebe quando alguém não está bem.",
       historia: "Flora vem de Linphea, um planeta coberto de natureza, e conversa com as plantas.",
     },
     musa: {
@@ -428,7 +428,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     aisha: {
       fortes: ["Energia e determinação", "Independência", "Adaptação"],
       desafios: ["Teimosia", "Impaciência com regras sem sentido"],
-      diaADia: "É quem chama a turma para dançar, praticar esporte e sair da rotina.",
+      diaADia: "É quem chama os amigos para dançar, praticar esporte e sair da rotina.",
       historia: "Princesa de Andros, Aisha (também chamada de Layla) controla a Morphix, uma substância mágica que muda de forma como a água.",
     },
   },
@@ -448,7 +448,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     lobisomem: {
       fortes: ["Lealdade à matilha", "Instinto e franqueza", "Força para proteger"],
       desafios: ["Perder a paciência", "Desconfiar de quem é diferente"],
-      diaADia: "É quem defende a turma sem pensar, fala o que sente e prefere uma pizza com os amigos a uma festa chique.",
+      diaADia: "É quem defende os amigos sem pensar, fala o que sente e prefere uma pizza com os amigos a uma festa chique.",
       historia: "Os lobisomens vivem em matilhas com um líder. Luke Garroway, que cuidou de Clary como um pai, é um deles.",
     },
     vampiro: {
@@ -646,7 +646,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     mal: {
       fortes: ["Criatividade", "Coragem para mudar de lado", "Proteção feroz dos amigos"],
       desafios: ["Guardar tudo até explodir", "Sentir que precisa escolher entre dois mundos"],
-      diaADia: "Desenha nas margens do caderno, fala pouco sobre o que sente e encara qualquer um que mexa com a sua turma.",
+      diaADia: "Desenha nas margens do caderno, fala pouco sobre o que sente e encara qualquer um que mexa com os seus amigos.",
       historia: "Filha da Malévola, Mal sai da Ilha dos Perdidos para Auradon e descobre que pode ser boa sem deixar de ser ela mesma.",
     },
     evie: {
@@ -676,7 +676,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     uma: {
       fortes: ["Liderança", "Determinação", "Força de vontade"],
       desafios: ["Rancor", "Querer vencer a qualquer custo"],
-      diaADia: "Junta a turma em minutos, não esquece uma promessa quebrada e luta pelos que ficaram para trás.",
+      diaADia: "Junta o grupo em minutos, não esquece uma promessa quebrada e luta pelos que ficaram para trás.",
       historia: "Filha da Úrsula, Uma ficou na Ilha dos Perdidos, comanda a própria tripulação e quer justiça para quem foi esquecido.",
     },
     harry: {
@@ -910,7 +910,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     sanguineo: {
       fortes: ["Comunicação", "Alegria", "Facilidade para fazer amigos"],
       desafios: ["Começar e não terminar", "Esquecer compromissos"],
-      diaADia: "Conhece todo mundo pelo nome, conta a história mais engraçada da mesa e é quem chama a turma para sair.",
+      diaADia: "Conhece todo mundo pelo nome, conta a história mais engraçada da mesa e é quem chama os amigos para sair.",
       historia: "Na teoria antiga dos quatro temperamentos, o sanguíneo é ligado ao ar e ao sangue: quente, úmido e expansivo.",
     },
     colerico: {
@@ -1189,13 +1189,13 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       fortes: ["Força que surpreende", "Lealdade total", "Diz muito com poucas palavras"],
       desafios: ["Confiar nas pessoas", "Lidar com o que sente"],
       diaADia: "Fala pouco, observa tudo e defende os amigos sem pensar duas vezes. Tem um fraco por waffles e por quem a trata como família.",
-      historia: "Onze é uma menina com poderes que fugiu de um laboratório e foi acolhida pela turma de Hawkins.",
+      historia: "Onze é uma menina com poderes que fugiu de um laboratório e foi acolhida pelos amigos de Hawkins.",
     },
     mike: {
       fortes: ["Lealdade", "Liderança", "Paixão pelo que ama"],
       desafios: ["Teimosia", "Ciúme quando se sente deixado de lado"],
-      diaADia: "Chama a turma, organiza a sessão de jogo e é o primeiro a dizer que amigos não mentem.",
-      historia: "Mike Wheeler é o mestre do jogo do grupo e o coração da amizade que segura a turma nos piores momentos.",
+      diaADia: "Chama os amigos, organiza a sessão de jogo e é o primeiro a dizer que amigos não mentem.",
+      historia: "Mike Wheeler é o mestre do jogo do grupo e o coração da amizade que segura o grupo nos piores momentos.",
     },
     dustin: {
       fortes: ["Curiosidade", "Humor", "Otimismo"],
@@ -1207,7 +1207,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       fortes: ["Pé no chão", "Coragem", "Proteção"],
       desafios: ["Desconfiança do novo", "Querer provar o próprio valor"],
       diaADia: "É quem pergunta se o plano faz sentido e, mesmo achando que não, vai junto para proteger todo mundo.",
-      historia: "Lucas Sinclair é o mais prático da turma, sempre com o estilingue e a coragem de enfrentar o que for.",
+      historia: "Lucas Sinclair é o mais prático do grupo, sempre com o estilingue e a coragem de enfrentar o que for.",
     },
     will: {
       fortes: ["Sensibilidade", "Criatividade", "Resistência"],
@@ -1219,7 +1219,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       fortes: ["Independência", "Coragem", "Lealdade depois que confia"],
       desafios: ["Esconder a tristeza", "Afastar quem quer ajudar"],
       diaADia: "Anda de skate, responde com sarcasmo e não mostra quando está mal, mas é leal para a vida toda.",
-      historia: "Max Mayfield chega a Hawkins como a novata durona do skate e vira parte essencial da turma.",
+      historia: "Max Mayfield chega a Hawkins como a novata durona do skate e vira parte essencial do grupo.",
     },
     steve: {
       fortes: ["Coração grande", "Proteção", "Aprende com os erros"],
@@ -1237,7 +1237,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       fortes: ["Inteligência", "Humor", "Autenticidade"],
       desafios: ["Falar demais quando está nervosa", "Ansiedade"],
       diaADia: "Fala sem parar, decifra o que ninguém entende e transforma qualquer turno chato num momento divertido.",
-      historia: "Robin Buckley trabalha com Steve numa sorveteria e vira peça-chave da turma ao decifrar uma mensagem secreta.",
+      historia: "Robin Buckley trabalha com Steve numa sorveteria e vira peça-chave do grupo ao decifrar uma mensagem secreta.",
     },
     eddie: {
       fortes: ["Generosidade", "Acolher quem é diferente", "Criatividade"],
@@ -1267,13 +1267,13 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       fortes: ["Desconfiança certeira", "Inteligência", "Sinceridade"],
       desafios: ["Paranoia", "Falta de tato"],
       diaADia: "Vive cercado de recortes de jornal, fala o que pensa sem filtro e quase sempre já sabia de tudo.",
-      historia: "Murray Bauman é um ex-jornalista que investiga conspirações e acaba sendo o aliado mais improvável da turma.",
+      historia: "Murray Bauman é um ex-jornalista que investiga conspirações e acaba sendo o aliado mais improvável do grupo.",
     },
     erica: {
       fortes: ["Esperteza", "Coragem", "Senso de negócio"],
       desafios: ["Arrogância", "Não fazer nada de graça"],
       diaADia: "Responde todo mundo à altura, adora sorvete e só entra num plano depois de negociar o pagamento.",
-      historia: "Erica Sinclair é a irmã mais nova de Lucas, que passa pelos dutos de ventilação de um shopping para ajudar a turma.",
+      historia: "Erica Sinclair é a irmã mais nova de Lucas, que passa pelos dutos de ventilação de um shopping para ajudar os amigos.",
     },
     billy: {
       fortes: ["Presença", "Força", "Capacidade de se redimir"],

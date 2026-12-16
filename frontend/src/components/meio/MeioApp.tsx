@@ -245,7 +245,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
         </div>
       </section>
 
-      {/* Turma */}
+      {/* Você e seus amigos */}
       <section className="relative px-5 md:px-8 pb-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 text-center">

@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const ROS = "rosa", GIR = "girassol", LIR = "lirio", LAV = "lavanda", ORQ = "orquidea", MAR = "margarida", TUL = "tulipa", LOT = "lotus";
 
 /** Ilustrações já salvas em public/images/testes/flor/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["rosa", "girassol", "lirio", "lavanda", "orquidea", "margarida", "tulipa", "lotus"]);
 const flor = fabricaResultado("flor", IMAGENS);
 
 export const FLOR_CATEGORIAS = [

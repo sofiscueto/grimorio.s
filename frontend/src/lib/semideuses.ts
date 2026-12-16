@@ -245,7 +245,7 @@ export const GODS: God[] = [
     icon: "Sun",
     color: "#f5b400",
     traits: [
-      "Não tenho problema em fazer amizade; me enturmo fácil em qualquer lugar.",
+      "Não tenho problema em fazer amizade; fico à vontade em qualquer lugar.",
       "Falo bastante, me comunico bem e gosto de companhia.",
       "Tenho segurança em mim e sei que sou [boa|bom|boe] no que faço.",
       "Costumo tratar todo mundo com simpatia.",
@@ -765,7 +765,7 @@ export const GODS: God[] = [
       "Sou [boa|bom|boe] de conversa, porque sei ouvir e só falo quando é preciso.",
       "Quando começo a conversar, tenho assunto para dar e vender.",
       "Perco amigos por causa das minhas mudanças de humor; nem todo mundo entende.",
-      "Às vezes nem consigo me enturmar, porque as pessoas fazem uma imagem ruim de mim.",
+      "Às vezes nem consigo fazer amigos, porque as pessoas fazem uma imagem ruim de mim.",
       "Por ouvir bastante, sei de muita coisa.",
       "Estou sempre atent{a} ao que acontece ao redor.",
       "Percebo quando alguém só está comigo por interesse.",

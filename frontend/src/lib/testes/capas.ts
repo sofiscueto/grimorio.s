@@ -12,11 +12,6 @@ import type { TesteId } from "./comum";
  */
 export const INDISPONIVEIS = new Set<TesteId>([
   "futebol", "basquete",
-  // Onda 3: sem capa nem ilustrações ainda
-  "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance",
-  "estacao", "flor", "pedra", "cor", "perfume",
-  "criatura", "poder", "elemento", "maldicao",
-  "stopmotion", "starwars",
 ]);
 
 /** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */
@@ -78,4 +73,26 @@ export const CAPAS: Partial<Record<TesteId, Capa>> = {
   pecados: { desktop: "/images/testes/pecados-bg.webp", mobile: "/images/testes/pecados-bg-mobile.webp" },
   futebol: { desktop: "/images/testes/futebol-bg.webp", mobile: "/images/testes/futebol-bg-mobile.webp" },
   basquete: { desktop: "/images/testes/basquete-bg.webp", mobile: "/images/testes/basquete-bg-mobile.webp" },
+  apego: { desktop: "/images/testes/apego-bg.webp", mobile: "/images/testes/apego-bg-mobile.webp" },
+  defesa: { desktop: "/images/testes/defesa-bg.webp", mobile: "/images/testes/defesa-bg-mobile.webp" },
+  sombra: { desktop: "/images/testes/sombra-bg.webp", mobile: "/images/testes/sombra-bg-mobile.webp" },
+  comunicacao: { desktop: "/images/testes/comunicacao-bg.webp", mobile: "/images/testes/comunicacao-bg-mobile.webp" },
+  conflito: { desktop: "/images/testes/conflito-bg.webp", mobile: "/images/testes/conflito-bg-mobile.webp" },
+  necessidades: { desktop: "/images/testes/necessidades-bg.webp", mobile: "/images/testes/necessidades-bg-mobile.webp" },
+  papel: { desktop: "/images/testes/papel-bg.webp", mobile: "/images/testes/papel-bg-mobile.webp" },
+  flags: { desktop: "/images/testes/flags-bg.webp", mobile: "/images/testes/flags-bg-mobile.webp" },
+  trope: { desktop: "/images/testes/trope-bg.webp", mobile: "/images/testes/trope-bg-mobile.webp" },
+  romance: { desktop: "/images/testes/romance-bg.webp", mobile: "/images/testes/romance-bg-mobile.webp" },
+  estacao: { desktop: "/images/testes/estacao-bg.webp", mobile: "/images/testes/estacao-bg-mobile.webp" },
+  flor: { desktop: "/images/testes/flor-bg.webp", mobile: "/images/testes/flor-bg-mobile.webp" },
+  pedra: { desktop: "/images/testes/pedra-bg.webp", mobile: "/images/testes/pedra-bg-mobile.webp" },
+  cor: { desktop: "/images/testes/cor-bg.webp", mobile: "/images/testes/cor-bg-mobile.webp" },
+  perfume: { desktop: "/images/testes/perfume-bg.webp", mobile: "/images/testes/perfume-bg-mobile.webp" },
+  criatura: { desktop: "/images/testes/criatura-bg.webp", mobile: "/images/testes/criatura-bg-mobile.webp" },
+  poder: { desktop: "/images/testes/poder-bg.webp", mobile: "/images/testes/poder-bg-mobile.webp" },
+  elemento: { desktop: "/images/testes/elemento-bg.webp", mobile: "/images/testes/elemento-bg-mobile.webp" },
+  maldicao: { desktop: "/images/testes/maldicao-bg.webp", mobile: "/images/testes/maldicao-bg-mobile.webp" },
+  stopmotion: { desktop: "/images/testes/stopmotion-bg.webp", mobile: "/images/testes/stopmotion-bg-mobile.webp" },
+  starwars: { desktop: "/images/testes/starwars-bg.webp", mobile: "/images/testes/starwars-bg-mobile.webp" },
+  got: { desktop: "/images/testes/got-bg.webp", mobile: "/images/testes/got-bg-mobile.webp" },
 };

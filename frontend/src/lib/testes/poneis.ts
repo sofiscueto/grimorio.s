@@ -1,10 +1,12 @@
 /**
  * Teste "Qual pônei você seria?" (universo de My Little Pony: A Amizade é Mágica). Formato "categorias".
- * Perguntas originais: 12 perguntas × 6 opções, uma de cada pônei (cada uma aparece 12 vezes).
+ * São 6 pôneis. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const TWI = "twilight", RAI = "rainbow", PIN = "pinkie", RAR = "rarity", APP = "applejack", FLU = "fluttershy";
 
@@ -17,12 +19,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/poneis/${key
 const PERSONAGENS = new Set<string>(["applejack", "fluttershy", "pinkie", "rainbow", "rarity", "twilight"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/poneis/personagens/${key}.webp` : undefined);
 
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
-
 export const PONEIS_CATEGORIAS: Categoria[] = [
   {
     key: TWI,
@@ -32,7 +28,7 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
     sub: "O Elemento da Magia",
     emoji: "",
     color: "#8e5bd6",
-    description: "Você ama aprender, organizar e entender como tudo funciona. Estudios{a} e responsável, descobriu que a maior magia de todas é a amizade, e é quem une a turma.",
+    description: "Você ama aprender, organizar e entender como tudo funciona. Estudios{a} e responsável, descobriu que a maior magia de todas é a amizade, e é quem une o grupo.",
   },
   {
     key: RAI,
@@ -86,104 +82,91 @@ export const PONEIS_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const PONEIS_PERGUNTAS: Pergunta[] = [
-  q("tarde", "Você ganhou uma tarde livre, sem ninguém te pedindo nada. Como ela termina?", [
-    ["twilight", "Com uma lista riscada e a sensação de ter aprendido alguma coisa."],
-    ["rainbow", "Suad{a} e com a sensação de que bati meu próprio recorde."],
-    ["pinkie", "Com gente que eu nem conhecia de manhã virando meus amigos."],
-    ["rarity", "Com alguma coisa bonita que eu fiz e que ninguém tinha pedido."],
-    ["applejack", "Com aquela tarefa chata finalmente resolvida, e eu satisfeit{a}."],
-    ["fluttershy", "Em silêncio, em paz, sem ter precisado falar com ninguém."],
+  pergunta("o1", "ousadia", "Um desafio que ninguém conseguiu ainda. Você…", [
+    [-2, "Nem tento."],
+    [-1, "Penso muito antes."],
+    [1, "Tento, com preparo."],
+    [2, "Tento agora mesmo."],
   ]),
-  q("problema", "O grupo está diante de um problema que ninguém sabe resolver. Qual é o seu primeiro impulso?", [
-    ["twilight", "Pesquisar como outras pessoas já resolveram isso antes."],
-    ["rainbow", "Partir para a ação. A gente descobre no caminho."],
-    ["pinkie", "Aliviar o clima, porque gente nervosa não pensa direito."],
-    ["rarity", "Pensar numa solução que não deixe tudo uma bagunça depois."],
-    ["applejack", "Arregaçar as mangas e fazer o que precisa ser feito, mesmo cansativo."],
-    ["fluttershy", "Esperar alguém dar a ideia e ajudar do jeito que eu puder."],
+  pergunta("o2", "ousadia", "Um bosque escuro no caminho de casa. Você…", [
+    [-2, "Dou a volta, mesmo levando o dobro do tempo."],
+    [-1, "Passo, mas só com alguém."],
+    [1, "Passo, de lanterna."],
+    [2, "Passo cantando."],
   ]),
-  q("defeito", "Qual dessas frases alguém próximo diria sobre você num dia ruim?", [
-    ["twilight", "Você se cobra demais e surta quando foge do plano."],
-    ["rainbow", "Você não sabe perder, nem num jogo besta."],
-    ["pinkie", "Você não percebe quando é hora de parar."],
-    ["rarity", "Você transforma qualquer contratempo numa tragédia."],
-    ["applejack", "Você é teimos{a} e não aceita ajuda nem quando precisa."],
-    ["fluttershy", "Você diz sim para tudo e depois fica sobrecarregad{a}."],
+  pergunta("s1", "social", "Seu jeito de recarregar a energia é…", [
+    [-2, "Sozinh{a}, em silêncio."],
+    [-1, "Com uma pessoa querida."],
+    [1, "Com os amigos."],
+    [2, "Numa festa."],
   ]),
-  q("presente", "Um amigo faz aniversário amanhã e você esqueceu. O que você faz?", [
-    ["twilight", "Pesquiso a noite inteira até achar algo que tenha a ver com ele."],
-    ["rainbow", "Levo para um programa diferente, algo que dê um friozinho na barriga."],
-    ["pinkie", "Junto todo mundo em cima da hora e faço surpresa."],
-    ["rarity", "Faço algo com as minhas mãos, nem que eu vire a noite."],
-    ["applejack", "Admito que esqueci e compenso ajudando ele no que precisar."],
-    ["fluttershy", "Escrevo um bilhete carinhoso. Ele vai entender."],
+  pergunta("s2", "social", "Chega alguém novo na cidade. Você…", [
+    [-2, "Me escondo."],
+    [-1, "Cumprimento de longe."],
+    [1, "Vou dar as boas-vindas."],
+    [2, "Faço uma festa de boas-vindas."],
   ]),
-  q("medo", "Qual dessas situações tira mais o seu sono?", [
-    ["twilight", "Ser cobrad{a} por algo que eu deveria saber e não sei."],
-    ["rainbow", "Ficar para trás enquanto todo mundo avança."],
-    ["pinkie", "Perceber que me deixaram de fora de um plano."],
-    ["rarity", "Me dedicar muito a algo e ninguém dar valor."],
-    ["applejack", "Decepcionar alguém que conta comigo."],
-    ["fluttershy", "Ter que confrontar alguém cara a cara."],
+  pergunta("c1", "coracao", "Uma pessoa querida está chorando. Você…", [
+    [-2, "Ofereço uma solução prática."],
+    [-1, "Pergunto o que aconteceu."],
+    [1, "Abraço."],
+    [2, "Choro junto."],
   ]),
-  q("festa", "Você está numa festa onde conhece pouca gente. Onde te encontram?", [
-    ["twilight", "Conversando a fundo com uma única pessoa sobre um assunto que me interessa."],
-    ["rainbow", "No meio de uma aposta ou brincadeira que eu mesm{a} comecei."],
-    ["pinkie", "Apresentando gente para gente. Saio de lá com dez contatos novos."],
-    ["rarity", "Elogiando alguém e reparando em cada detalhe da decoração."],
-    ["applejack", "Ajudando o dono da casa a repor as coisas."],
-    ["fluttershy", "Perto do cachorro da casa, bem mais à vontade."],
+  pergunta("c2", "coracao", "Na hora de decidir, você vai…", [
+    [-2, "Pelos fatos."],
+    [-1, "Mais pelos fatos."],
+    [1, "Mais pelo coração."],
+    [2, "Pelo coração."],
   ]),
-  q("talento", "No trabalho ou na escola, você é reconhecid{a} por…", [
-    ["twilight", "Ser quem mais se prepara."],
-    ["rainbow", "Ser rápid{a} e não ter medo de arriscar."],
-    ["pinkie", "Deixar qualquer ambiente mais leve."],
-    ["rarity", "Ter bom gosto e caprichar no acabamento."],
-    ["applejack", "Ser de confiança e cumprir o que promete."],
-    ["fluttershy", "Ter paciência com quem ninguém tem."],
+  pergunta("r1", "ordem", "Uma festa para organizar em uma semana. Você…", [
+    [-2, "Resolvo tudo no dia."],
+    [-1, "Começo dois dias antes."],
+    [1, "Faço uma lista e vou cumprindo."],
+    [2, "Tenho cronograma, lista e plano B."],
   ]),
-  q("amizade", "O que faria você se afastar de um amigo?", [
-    ["twilight", "Ele parar de querer crescer e só repetir os mesmos erros."],
-    ["rainbow", "Ele me abandonar num momento difícil."],
-    ["pinkie", "Ele não ter mais alegria nenhuma quando a gente se vê."],
-    ["rarity", "Ele ser mesquinho e nunca retribuir nada."],
-    ["applejack", "Ele mentir para mim, mesmo que seja coisa pequena."],
-    ["fluttershy", "Ele ser grosso com quem não pode se defender."],
+  pergunta("r2", "ordem", "Seu quarto é…", [
+    [-2, "Um caos."],
+    [-1, "Meio bagunçado."],
+    [1, "Arrumado."],
+    [2, "Impecável."],
   ]),
-  q("dia-chuvoso", "Você precisa esperar três horas numa sala sem internet. O que faz?", [
-    ["twilight", "Tiro um caderno e organizo os planos da semana."],
-    ["rainbow", "Fico inquiet{a}, ando de um lado para o outro, invento um desafio."],
-    ["pinkie", "Puxo conversa com quem estiver do lado."],
-    ["rarity", "Reparo em tudo e penso em como deixaria aquela sala mais bonita."],
-    ["applejack", "Procuro alguma coisa útil para fazer enquanto isso."],
-    ["fluttershy", "Fico tranquil{a}. Gosto de um pouco de silêncio."],
+  pergunta("b1", "bondade", "Você tem algo que alguém precisa mais que você. Você…", [
+    [-2, "Fico com ele."],
+    [-1, "Empresto."],
+    [1, "Dou."],
+    [2, "Dou e ainda pergunto se precisa de mais alguma coisa."],
   ]),
-  q("briga", "Dois amigos seus brigaram feio. Qual é a sua parte?", [
-    ["twilight", "Entender o que deu errado para não acontecer de novo."],
-    ["rainbow", "Ficar do lado de quem eu acho que tem razão, sem ficar em cima do muro."],
-    ["pinkie", "Juntar os dois num programa até eles esquecerem a briga."],
-    ["rarity", "Lembrar a cada um o que o outro já fez de bom por ele."],
-    ["applejack", "Falar a verdade para os dois, mesmo que nenhum goste."],
-    ["fluttershy", "Ouvir cada um em particular, com calma."],
+  pergunta("b2", "bondade", "Um vizinho pede ajuda num dia em que você estava descansando. Você…", [
+    [-2, "Digo que não posso."],
+    [-1, "Ajudo, reclamando um pouco."],
+    [1, "Ajudo."],
+    [2, "Ajudo e fico até o fim."],
   ]),
-  q("lugar", "Ao montar o seu quarto, o que não pode faltar?", [
-    ["twilight", "Um lugar para cada coisa, e tudo no lugar."],
-    ["rainbow", "Espaço livre. Não aguento ambiente apertado."],
-    ["pinkie", "Cor, fotos dos amigos e coisa pendurada na parede."],
-    ["rarity", "Uma peça especial que faça a pessoa parar e olhar."],
-    ["applejack", "Coisas que duram e que alguém da família me deu."],
-    ["fluttershy", "Plantas, luz baixa e um cantinho aconchegante."],
+  pergunta("l1", "lideranca", "No grupo de amigos, você…", [
+    [-2, "Vou aonde forem."],
+    [-1, "Dou ideias."],
+    [1, "Organizo os encontros."],
+    [2, "Lidero."],
   ]),
-  q("sonho", "Daqui a dez anos, o que faria você se sentir realizad{a}?", [
-    ["twilight", "Ser referência no que eu faço e poder ensinar alguém."],
-    ["rainbow", "Ser reconhecid{a} como [a melhor|o melhor|e melhor] em alguma coisa."],
-    ["pinkie", "Olhar em volta e ver muita gente feliz por minha causa."],
-    ["rarity", "Ver o meu trabalho admirado por quem eu admiro."],
-    ["applejack", "Ver minha família estável e bem cuidada."],
-    ["fluttershy", "Ter uma vida calma ao lado de quem eu amo."],
+  pergunta("l2", "lideranca", "Quando alguém precisa falar com a pessoa responsável, você…", [
+    [-2, "Torço para não ser eu."],
+    [-1, "Vou junto com alguém."],
+    [1, "Vou, se ninguém quiser."],
+    [2, "Sou a pessoa responsável."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  twilight: [-1, -2, -1, 2, 1, 1],
+  rainbow: [2, 1, -1, -2, 0, 2],
+  pinkie: [1, 2, 2, -2, 1, 0],
+  rarity: [0, 1, 2, 2, 2, -1],
+  applejack: [1, 0, -2, 2, 1, 1],
+  fluttershy: [-2, -2, 1, 0, 2, -2],
+};
 
 export const PONEIS: TesteDef = {
   id: "poneis",
@@ -197,9 +180,9 @@ export const PONEIS: TesteDef = {
   usaGenero: true,
   categorias: PONEIS_CATEGORIAS,
   aviso: "Não tem relação com a Hasbro. My Little Pony pertence aos seus donos.",
-  montar: (rand) => montarCategorias(PONEIS_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(PONEIS_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, PONEIS_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

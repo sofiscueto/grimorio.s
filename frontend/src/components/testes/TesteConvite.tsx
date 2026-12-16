@@ -50,7 +50,7 @@ export default function TesteConvite({ def }: { def: TesteDef }) {
               Já tenho conta
             </Link>
           </div>
-          <p className="mt-4 max-w-md text-sm text-mute">Com a conta, você faz o teste para você e para a turma, e os resultados ficam guardados para comparar.</p>
+          <p className="mt-4 max-w-md text-sm text-mute">Com a conta, você faz o teste, adiciona seus amigos e os resultados ficam guardados para comparar.</p>
         </div>
       </section>
 

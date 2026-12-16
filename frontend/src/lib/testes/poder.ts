@@ -11,7 +11,7 @@ const TEL = "telepatia", TLP = "teletransporte", TEM = "tempo", CUR = "cura";
 const INV = "invisibilidade", ELE = "elementos", ILU = "ilusao", PRE = "premonicao";
 
 /** Ilustrações já salvas em public/images/testes/poder/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["telepatia", "teletransporte", "tempo", "cura", "invisibilidade", "elementos", "ilusao", "premonicao"]);
 const poder = fabricaResultado("poder", IMAGENS);
 
 export const PODER_CATEGORIAS = [

@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const PRI = "primavera", VER = "verao", OUT = "outono", INV = "inverno";
 
 /** Ilustrações já salvas em public/images/testes/estacao/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([PRI, VER, OUT, INV]);
 const estacao = fabricaResultado("estacao", IMAGENS);
 
 export const ESTACAO_CATEGORIAS = [

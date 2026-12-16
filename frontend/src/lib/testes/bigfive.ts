@@ -6,7 +6,7 @@
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { embaralhar, opcoesEscala, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import { amostrarPorChave, opcoesEscala, type Categoria, type Pergunta, type TesteDef } from "./comum";
 import { calcularNiveis } from "./escala-niveis";
 
 const ABE = "abertura", CON = "conscienciosidade", EXT = "extroversao", AMA = "amabilidade", NEU = "neuroticismo";
@@ -29,7 +29,7 @@ const traco = (key: string, sigla: string, name: string, sub: string, color: str
 export const BIGFIVE_CATEGORIAS: Categoria[] = [
   traco(ABE, "A", "Abertura", "Curiosidade e imaginação", "#7a5cc8", "O seu traço mais forte é a Abertura: você é curios{a}, criativ{a} e adora ideias novas. Gosta de arte, de viagens, de conversas profundas e de experimentar o que ainda não conhece."),
   traco(CON, "C", "Conscienciosidade", "Organização e responsabilidade", "#2f6fc0", "O seu traço mais forte é a Conscienciosidade: você é organizad{a}, responsável e cumpre o que promete. Planeja, termina o que começa e é a pessoa em quem todo mundo confia para dar conta."),
-  traco(EXT, "E", "Extroversão", "Energia e gente por perto", "#e0a526", "O seu traço mais forte é a Extroversão: você ganha energia com as pessoas. Animad{a} e comunicativ{a}, gosta de movimento, de conversa e de estar no meio da turma."),
+  traco(EXT, "E", "Extroversão", "Energia e gente por perto", "#e0a526", "O seu traço mais forte é a Extroversão: você ganha energia com as pessoas. Animad{a} e comunicativ{a}, gosta de movimento, de conversa e de estar no meio do grupo."),
   traco(AMA, "Am", "Amabilidade", "Gentileza e cooperação", "#3fa86a", "O seu traço mais forte é a Amabilidade: você é gentil, empátic{a} e gosta de ajudar. Prefere cooperar a competir e faz todo mundo se sentir bem-vindo."),
   traco(NEU, "N", "Neuroticismo", "Sensibilidade emocional", "#c0567a", "O seu traço mais forte é o Neuroticismo, que aqui quer dizer sensibilidade emocional: você sente tudo com intensidade e percebe as coisas antes dos outros. Só lembre de cuidar de você nos dias mais pesados."),
 ];
@@ -102,6 +102,6 @@ export const BIGFIVE: TesteDef = {
   usaGenero: true,
   categorias: BIGFIVE_CATEGORIAS,
   aviso: "Não é um teste oficial nem psicológico; é uma versão feita para brincar, com os 50 itens públicos do IPIP (International Personality Item Pool), traduzidos.",
-  montar: (rand) => embaralhar(BIGFIVE_FRASES, rand),
-  calcular: (escolhas, gender) => ({ ...calcularNiveis(escolhas, KEYS, 10), ...(gender ? { extra: { genero: gender } } : {}) }),
+  montar: (rand) => amostrarPorChave(BIGFIVE_FRASES, 5, rand),
+  calcular: (escolhas, gender) => ({ ...calcularNiveis(escolhas, KEYS, 5), ...(gender ? { extra: { genero: gender } } : {}) }),
 };

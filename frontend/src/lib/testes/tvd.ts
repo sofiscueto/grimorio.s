@@ -1,11 +1,13 @@
 /**
  * Teste "Quem você seria em The Vampire Diaries?". Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa ter visto a série): 28 perguntas × 4 opções.
- * São 14 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 14 personagens.
+ * Formato de perfil (ver perfil.ts): 18 perguntas sobre o jeito de quem responde, sem nada da história, e o resultado é o personagem
+ * com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const ELE = "elena", STE = "stefan", DAM = "damon", CAR = "caroline", BON = "bonnie", KAT = "katherine", ALA = "alaric", MAT = "matt";
 const TYL = "tyler", JER = "jeremy", SIL = "silas", VIC = "vicki", JEN = "jenna", ENZ = "enzo";
@@ -17,12 +19,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/tvd/${key}.w
 /** Recortes dos personagens (sem fundo) em public/images/testes/tvd/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(TODOS);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/tvd/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const TVD_CATEGORIAS: Categoria[] = [
   {
@@ -167,176 +163,135 @@ export const TVD_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 18 perguntas sobre o jeito de quem responde, 3 por traço, sem nada da história. */
 export const TVD_PERGUNTAS: Pergunta[] = [
-  q("diario", "Como você lida com o que sente?", [
-    ["elena", "Escrevo. Colocar no papel me ajuda a entender."],
-    ["bonnie", "Guardo para mim e sigo cuidando dos outros."],
-    ["stefan", "Remoo em silêncio por muito, muito tempo."],
-    ["jeremy", "Desenho. É o jeito que eu tenho de colocar para fora."],
+  pergunta("o1", "ousadia", "Uma festa no meio da floresta, sem sinal de celular. Você…", [
+    [-2, "Não vou. Nada de bom acontece na floresta à noite."],
+    [-1, "Vou, mas volto cedo."],
+    [1, "Vou e fico até o fim."],
+    [2, "Sou eu que dou a ideia de entrar mais fundo na mata."],
   ]),
-  q("ajuda", "Um amigo pede ajuda com algo complicado. Você…", [
-    ["stefan", "Ajudo, mesmo que isso me custe caro."],
-    ["jenna", "Ajudo, mesmo sem saber direito como. A gente descobre junto."],
-    ["caroline", "Monto uma planilha com tudo o que precisa ser feito."],
-    ["alaric", "Dou um conselho honesto e de quem já viu muita coisa."],
+  pergunta("o2", "ousadia", "Você descobre um segredo perigoso sobre a sua cidade. Você…", [
+    [-2, "Finjo que não vi nada."],
+    [-1, "Conto para alguém de confiança e espero."],
+    [1, "Investigo, com cuidado."],
+    [2, "Vou atrás da verdade, custe o que custar."],
   ]),
-  q("conflito", "Alguém que você ama fez algo imperdoável. E agora?", [
-    ["stefan", "Perdoo, mas fico sofrendo calad{a} por muito tempo."],
-    ["katherine", "Penso no que eu ganho ficando ou indo embora."],
-    ["enzo", "Cobro na mesma moeda. Mas, se a amizade for de verdade, eu volto."],
-    ["bonnie", "Me afasto, mesmo que doa. Tenho limites."],
+  pergunta("o3", "ousadia", "Alguém propõe uma viagem de carro sem destino, agora. Você…", [
+    [-2, "Agora? Nem pensar."],
+    [-1, "Só se for para um lugar perto."],
+    [1, "Topo, depois de pegar umas coisas."],
+    [2, "Já estou no carro."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["vicki", "Ser invisível para todo mundo."],
-    ["caroline", "Ser sempre a segunda opção de alguém."],
-    ["matt", "Ficar para trás enquanto todo mundo segue em frente."],
-    ["damon", "Descobrir que ninguém escolheria a mim."],
+  pergunta("s1", "social", "Baile da escola. Você…", [
+    [-2, "Não vou."],
+    [-1, "Vou, cumprimento os amigos e saio cedo."],
+    [1, "Danço e converso com todo mundo."],
+    [2, "Estou na comissão que organizou."],
   ]),
-  q("festa", "Numa festa, você é quem…", [
-    ["damon", "Está no bar, fazendo comentários ácidos."],
-    ["alaric", "Está tomando conta de alguém, sem conseguir relaxar."],
-    ["vicki", "Dança até o fim e esquece todos os problemas."],
-    ["katherine", "Chegou sem convite e virou o centro das atenções."],
+  pergunta("s2", "social", "Seu lugar preferido para passar a tarde é…", [
+    [-2, "Meu quarto, com a porta fechada."],
+    [-1, "Um canto tranquilo, com uma pessoa só."],
+    [1, "O bar da cidade, com os amigos."],
+    [2, "Onde estiver mais cheio."],
   ]),
-  q("raiva", "Quando você fica com raiva, o que acontece?", [
-    ["caroline", "Fico mais organizad{a} e mais [mandona|mandão|mandone]."],
-    ["tyler", "Explodo. Depois me arrependo, mas na hora não seguro."],
-    ["katherine", "Sorrio, e planejo."],
-    ["elena", "Choro, desabafo, e depois volto a pensar nos outros."],
+  pergunta("s3", "social", "Num grupo novo, você…", [
+    [-2, "Fico quiet{a} até alguém puxar assunto."],
+    [-1, "Converso com quem está do lado."],
+    [1, "Me apresento para várias pessoas."],
+    [2, "Em uma hora já conheço todo mundo."],
   ]),
-  q("segredo", "Um amigo te conta um segredo pesado. Você…", [
-    ["caroline", "Guardo, mas é muito difícil não contar para ninguém."],
-    ["matt", "Guardo. Sou tipo um cofre."],
-    ["bonnie", "Guardo e tento descobrir como ajudar."],
-    ["silas", "Guardo, e uso na hora certa."],
+  pergunta("c1", "coracao", "Seu diário, se você tivesse um, seria…", [
+    [-2, "Uma lista de fatos e tarefas."],
+    [-1, "Curto e objetivo."],
+    [1, "Cheio de pensamentos sobre o que eu sinto."],
+    [2, "Páginas e páginas de emoção."],
   ]),
-  q("frase", "Qual destas frases é a sua cara?", [
-    ["matt", "Eu sou a pessoa normal no meio do caos."],
-    ["katherine", "Eu sempre escolho a mim mesm{a}."],
-    ["silas", "Eu espero o tempo que for preciso."],
-    ["bonnie", "Eu sempre acabo me sacrificando pelos outros."],
+  pergunta("c2", "coracao", "Alguém te magoou. Você…", [
+    [-2, "Corto o laço e sigo a vida."],
+    [-1, "Penso com calma antes de reagir."],
+    [1, "Fico mal por dias."],
+    [2, "Sinto tudo de uma vez, e todo mundo percebe."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["bonnie", "Me coloco em último lugar."],
-    ["elena", "Quero salvar todo mundo e esqueço de mim."],
-    ["katherine", "Penso primeiro em mim."],
-    ["tyler", "Sou orgulhos{a} e esquentad{a}."],
+  pergunta("c3", "coracao", "Na hora de escolher entre duas pessoas, você vai…", [
+    [-2, "Pela lógica: quem faz mais sentido para a minha vida."],
+    [-1, "Pela cabeça, ouvindo um pouco o coração."],
+    [1, "Pelo coração, ouvindo um pouco a cabeça."],
+    [2, "Pelo coração, sem pensar duas vezes."],
   ]),
-  q("poder", "Se pudesse ter um dom extraordinário, qual escolheria?", [
-    ["damon", "Fazer as pessoas esquecerem as besteiras que eu falei."],
-    ["silas", "Saber o que todo mundo está pensando."],
-    ["bonnie", "Proteger os meus de qualquer mal."],
-    ["matt", "Nenhum. Quero só uma vida normal."],
+  pergunta("r1", "ordem", "A festa da cidade é em uma semana. Você…", [
+    [-2, "Lembro no dia."],
+    [-1, "Vejo a roupa na véspera."],
+    [1, "Já sei o que vou vestir e com quem vou."],
+    [2, "Estou com uma lista de tarefas para a organização."],
   ]),
-  q("plano", "O grupo precisa de um plano. Como você ajuda?", [
-    ["enzo", "Vou junto, desde que meu amigo esteja do meu lado."],
-    ["stefan", "Me ofereço para a parte mais arriscada."],
-    ["alaric", "Pesquiso a história do problema para entender a raiz."],
-    ["elena", "Lembro a todos por que estamos fazendo isso."],
+  pergunta("r2", "ordem", "Uma prova importante amanhã. Você…", [
+    [-2, "Vou no que eu lembrar."],
+    [-1, "Estudo à noite, correndo."],
+    [1, "Já revisei durante a semana."],
+    [2, "Estudo há um mês, com resumo e cronograma."],
   ]),
-  q("lugar", "Onde você se sente em paz?", [
-    ["jenna", "Na cozinha de casa, mesmo sem saber cozinhar direito."],
-    ["damon", "Na estrada, de carro, com a música alta."],
-    ["alaric", "Numa sala de aula vazia, depois do expediente."],
-    ["stefan", "Num lugar calmo, lendo algo antigo."],
+  pergunta("r3", "ordem", "Seu jeito de resolver problemas é…", [
+    [-2, "No impulso."],
+    [-1, "Improvisando com o que tenho."],
+    [1, "Pensando antes no que fazer."],
+    [2, "Com plano detalhado e cada passo previsto."],
   ]),
-  q("sabado", "Sábado à tarde. O que você faz?", [
-    ["jeremy", "Jogo videogame, desenho e não falo com ninguém."],
-    ["damon", "Durmo até tarde e depois provoco alguém."],
-    ["matt", "Trabalho e depois jogo bola com os amigos."],
-    ["stefan", "Leio, ou escrevo, ou fico pensando na vida."],
+  pergunta("b1", "bondade", "Um amigo está em apuros por culpa dele mesmo. Você…", [
+    [-2, "Deixo ele aprender sozinho."],
+    [-1, "Ajudo, mas cobro depois."],
+    [1, "Ajudo sem cobrar nada."],
+    [2, "Me coloco no lugar dele, se for preciso."],
   ]),
-  q("grupo", "No seu grupo de amigos, você é quem…", [
-    ["alaric", "Tenta tomar conta de todo mundo, quase sempre sem sucesso."],
-    ["jenna", "Tenta ser a pessoa responsável, mas acaba sendo a mais divertida."],
-    ["elena", "Une todo mundo e é o motivo de muitos dos problemas."],
-    ["caroline", "Organiza tudo e não aceita um não."],
+  pergunta("b2", "bondade", "Você tem a chance de se salvar, mas deixaria alguém para trás. Você…", [
+    [-2, "Me salvo."],
+    [-1, "Me salvo e volto para buscar depois."],
+    [1, "Tento salvar os dois."],
+    [2, "Fico para que a outra pessoa saia."],
   ]),
-  q("elogio", "Qual elogio te toca mais?", [
-    ["matt", "Você é a pessoa mais confiável que eu conheço."],
-    ["caroline", "Você é muito mais forte do que acha."],
-    ["jeremy", "Você ficou mais forte depois de tudo o que passou."],
-    ["damon", "Por trás de toda essa pose, você tem um bom coração."],
+  pergunta("b3", "bondade", "Alguém novo na escola está sozinho no almoço. Você…", [
+    [-2, "Não é comigo."],
+    [-1, "Dou um oi de longe."],
+    [1, "Chamo para sentar com a gente."],
+    [2, "Passo o dia apresentando a escola inteira."],
   ]),
-  q("amor", "Como você ama?", [
-    ["elena", "Com o coração dividido entre o que é seguro e o que é intenso."],
-    ["alaric", "Com cuidado. Já perdi gente demais."],
-    ["vicki", "Rápido demais, e quase sempre com a pessoa errada."],
-    ["katherine", "Com intensidade, mas nunca mais do que a mim mesm{a}."],
+  pergunta("l1", "lideranca", "O grupo precisa de um plano. Você…", [
+    [-2, "Espero alguém montar."],
+    [-1, "Dou uma ideia para quem está organizando."],
+    [1, "Proponho um plano e ouço os outros."],
+    [2, "Monto o plano e distribuo as tarefas."],
   ]),
-  q("noite", "Sexta à noite. Onde você está?", [
-    ["vicki", "Numa festa que ninguém sabe direito de quem é."],
-    ["enzo", "Num bar, contando uma história que ninguém acredita."],
-    ["jenna", "Em casa, com uma série, fingindo que vou dormir cedo."],
-    ["matt", "Trabalhando no turno da noite."],
+  pergunta("l2", "lideranca", "Se alguém discorda de você numa decisão importante, você…", [
+    [-2, "Cedo na hora."],
+    [-1, "Explico, mas aceito o que decidirem."],
+    [1, "Insisto até chegar num acordo."],
+    [2, "Faço do meu jeito."],
   ]),
-  q("familia", "Como é a sua relação com a família?", [
-    ["jeremy", "Perdi muita gente, e por isso protejo quem sobrou."],
-    ["jenna", "Virei responsável por todo mundo sem ter pedido."],
-    ["tyler", "Complicada. Cresci tentando provar que não sou igual ao meu pai."],
-    ["caroline", "Faço de tudo para deixar todo mundo orgulhoso."],
-  ]),
-  q("sempre", "Se você vivesse para sempre, o que faria?", [
-    ["silas", "Esperaria o tempo que fosse preciso para conseguir o que quero."],
-    ["enzo", "Rodaria o mundo, com um bom amigo do lado."],
-    ["stefan", "Tentaria compensar os erros do passado."],
-    ["vicki", "Aproveitaria cada festa sem pensar no amanhã."],
-  ]),
-  q("selvagem", "Quando aparece o seu lado mais selvagem?", [
-    ["tyler", "Quando alguém mexe comigo. Aí não seguro."],
-    ["vicki", "Quando cansei de fingir que está tudo bem."],
-    ["silas", "Nunca. Os outros só veem o que eu deixo."],
-    ["damon", "Quando machucam alguém que eu amo."],
-  ]),
-  q("talento", "Qual é o seu talento?", [
-    ["jeremy", "Desenhar, e acertar o alvo de primeira."],
-    ["silas", "Convencer qualquer pessoa de qualquer coisa."],
-    ["jenna", "Improvisar quando ninguém sabe o que fazer."],
-    ["bonnie", "Resolver o impossível no último minuto."],
-  ]),
-  q("erro", "Você errou feio. E agora?", [
-    ["tyler", "Assumo, peço desculpa e prometo que vou mudar."],
-    ["enzo", "Brindo ao erro e sigo em frente."],
-    ["jenna", "Rio de nervoso e tento consertar."],
-    ["elena", "Me culpo por semanas."],
-  ]),
-  q("amigo", "O que você espera de um amigo?", [
-    ["enzo", "Lealdade total. Eu daria a vida por um amigo."],
-    ["vicki", "Que me aceite do jeito que eu sou, sem sermão."],
-    ["jeremy", "Que não me trate como alguém frágil."],
-    ["katherine", "Que saiba guardar segredos, principalmente os meus."],
-  ]),
-  q("rotina", "Como você é na escola ou no trabalho?", [
-    ["vicki", "Chego atrasad{a} e saio mais cedo."],
-    ["tyler", "Quero ser [a melhor|o melhor|e melhor] em tudo, principalmente no esporte."],
-    ["jenna", "Estou sempre correndo atrás do prazo."],
-    ["alaric", "Levo a sério, mesmo quando ninguém mais leva."],
-  ]),
-  q("desejo", "O que você mais quer na vida?", [
-    ["silas", "Uma coisa só. E vou conseguir, custe o que custar."],
-    ["jeremy", "Paz, depois de tanta perda."],
-    ["matt", "Uma vida simples, com as pessoas de que eu gosto."],
-    ["caroline", "Tudo. E tudo perfeito."],
-  ]),
-  q("musica", "Qual trilha sonora combina com você?", [
-    ["enzo", "Um jazz antigo num bar escuro."],
-    ["tyler", "Rock pesado, no volume máximo."],
-    ["stefan", "Algo melancólico, para ouvir sozinh{a}."],
-    ["katherine", "Algo que faça todo mundo olhar quando eu entro."],
-  ]),
-  q("estrada", "Uma viagem de carro sem destino. Você…", [
-    ["enzo", "Topo na hora, e escolho a música."],
-    ["silas", "Só vou se o destino for o que eu quero."],
-    ["damon", "Dirijo, e ninguém mexe no rádio."],
-    ["bonnie", "Vou, mas com um mapa e um plano de emergência."],
-  ]),
-  q("perda", "Como você lida com uma perda?", [
-    ["jeremy", "Me fecho por um tempo, e depois transformo em força."],
-    ["tyler", "Fico com raiva do mundo inteiro."],
-    ["elena", "Sinto tudo de uma vez e me apoio nos amigos."],
-    ["alaric", "Tomo algo forte e sigo cuidando dos outros."],
+  pergunta("l3", "lideranca", "Na hora do perigo, você é quem…", [
+    [-2, "Segue as instruções."],
+    [-1, "Cobre quem está na frente."],
+    [1, "Vai na frente junto com alguém."],
+    [2, "Diz o que cada um tem que fazer."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  elena: [1, 0, 2, 0, 2, 0],
+  stefan: [0, -1, 1, 1, 2, 0],
+  damon: [2, 0, 1, -2, -1, 1],
+  caroline: [0, 2, 1, 2, 1, 2],
+  bonnie: [1, -1, 1, 0, 2, -1],
+  katherine: [2, 0, -2, 1, -2, 1],
+  alaric: [0, -1, -2, 1, 1, 2],
+  matt: [-1, 0, 0, 0, 2, -2],
+  tyler: [2, 1, 2, -2, -1, 0],
+  jeremy: [1, -2, 1, -1, 1, -1],
+  silas: [1, -1, -2, 2, -2, 2],
+  vicki: [2, 1, 1, -2, -1, -2],
+  jenna: [1, 2, 1, -2, 1, 0],
+  enzo: [2, 1, -1, -2, 0, -1],
+};
 
 export const TVD: TesteDef = {
   id: "tvd",
@@ -350,9 +305,9 @@ export const TVD: TesteDef = {
   usaGenero: true,
   categorias: TVD_CATEGORIAS,
   aviso: "Não tem relação com a The CW, a Warner Bros. nem com os autores dos livros. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(TVD_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(TVD_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, TVD_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

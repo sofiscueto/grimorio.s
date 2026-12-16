@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GuiaPagina, { Bloco, Lado, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { GUIA_MADEIRAS } from "@/lib/guia/hogwarts";
-import { turmaHogwarts } from "@/lib/guia/hogwarts-turma";
+import { amigosHogwarts } from "@/lib/guia/hogwarts-amigos";
 import { TRAIT_NOMES } from "@/lib/guia/hogwarts-nomes";
 import { WOODS, slug, wandImage } from "@/lib/hogwarts";
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: w ? `Varinha de ${w.name} · Hogwarts` : "Hogwarts" };
 }
 
-/** Uma madeira de varinha: como ela é, quem ela escolhe e quem da turma tem uma. */
+/** Uma madeira de varinha: como ela é, quem ela escolhe e quem dos seus amigos tem uma. */
 export default async function MadeiraPage({ params }: Props) {
   const { madeira } = await params;
   const w = achar(madeira);
@@ -28,7 +28,7 @@ export default async function MadeiraPage({ params }: Props) {
   const anterior = WOODS[(i - 1 + WOODS.length) % WOODS.length];
   const proximo = WOODS[(i + 1) % WOODS.length];
 
-  const turma = await turmaHogwarts((r) =>
+  const amigos = await amigosHogwarts((r) =>
     slug(r.wand?.wood ?? "") === madeira ? [r.wand?.core, r.wand?.length].filter(Boolean).join(", ") : false
   );
 
@@ -59,7 +59,7 @@ export default async function MadeiraPage({ params }: Props) {
           {TRAIT_NOMES[w.traits[1]].toLowerCase()}. Lembrando a regra de Olivaras: é a varinha que escolhe o bruxo.
         </p>
       </Bloco>
-      <NaTurma titulo={`Varinhas de ${w.name} na sua turma`} pessoas={turma} vazio="Ninguém da sua turma tem uma varinha dessa madeira ainda." voltarPara={`/hogwarts/varinhas/${madeira}`} cor={COR} />
+      <EntreAmigos titulo={`Varinhas de ${w.name} entre você e seus amigos`} pessoas={amigos} vazio="Ninguém entre você e seus amigos tem uma varinha dessa madeira ainda." voltarPara={`/hogwarts/varinhas/${madeira}`} cor={COR} />
     </GuiaPagina>
   );
 }

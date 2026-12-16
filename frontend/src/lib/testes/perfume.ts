@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const FLO = "floral", CIT = "citrico", MAD = "amadeirado", AMB = "ambar", GOU = "gourmand", AQU = "aquatico";
 
 /** Ilustrações já salvas em public/images/testes/perfume/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["floral", "citrico", "amadeirado", "ambar", "gourmand", "aquatico"]);
 const perfume = fabricaResultado("perfume", IMAGENS);
 
 export const PERFUME_CATEGORIAS = [

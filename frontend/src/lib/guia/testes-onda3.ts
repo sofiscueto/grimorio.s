@@ -6,14 +6,14 @@
 import type { TesteId } from "../testes";
 import type { GuiaResultado } from "./testes";
 
-type Onda3 = Extract<TesteId, "apego" | "defesa" | "sombra" | "comunicacao" | "conflito" | "necessidades" | "papel" | "flags" | "trope" | "romance" | "almagemea" | "estacao" | "flor" | "pedra" | "cor" | "perfume" | "criatura" | "poder" | "elemento" | "maldicao" | "stopmotion" | "starwars">;
+type Onda3 = Extract<TesteId, "apego" | "defesa" | "sombra" | "comunicacao" | "conflito" | "necessidades" | "papel" | "flags" | "trope" | "romance" | "estacao" | "flor" | "pedra" | "cor" | "perfume" | "criatura" | "poder" | "elemento" | "maldicao" | "stopmotion" | "starwars" | "got">;
 
 type Guia = Record<string, GuiaResultado>;
 const g = (fortes: string[], desafios: string[], diaADia: string, historia?: string): GuiaResultado => ({ fortes, desafios, diaADia, ...(historia ? { historia } : {}) });
 
 export const GUIA_ONDA3: Record<Onda3, Guia> = {
   apego: {
-    seguro: g(["Confia sem se perder", "Fala do que sente", "Fica bem junto e sozinho"], ["Impaciência com quem tem mais medo", "Achar que todo mundo funciona igual"], "Responde quando pode, não surta com um silêncio e é o porto calmo da turma."),
+    seguro: g(["Confia sem se perder", "Fala do que sente", "Fica bem junto e sozinho"], ["Impaciência com quem tem mais medo", "Achar que todo mundo funciona igual"], "Responde quando pode, não surta com um silêncio e é o porto calmo do grupo."),
     ansioso: g(["Carinho de sobra", "Atenção aos detalhes", "Entrega nas relações"], ["Ler um silêncio como rejeição", "Precisar de confirmação o tempo todo"], "Lembra das datas, manda mensagem de bom dia e sente cada pequena mudança no clima."),
     evitativo: g(["Independência", "Calma nas crises", "Respeita o espaço dos outros"], ["Dificuldade de falar do que sente", "Se afastar quando fica sério"], "Resolve tudo sozinho, precisa do seu canto e demonstra carinho mais com atitudes do que com palavras."),
     desorganizado: g(["Sensibilidade profunda", "Empatia por quem sofre", "Capacidade de mudar"], ["Vai e vem nas relações", "Dificuldade de confiar"], "Quer muito estar perto e às vezes foge; com gente segura por perto, vai se acalmando."),
@@ -53,14 +53,14 @@ export const GUIA_ONDA3: Record<Onda3, Guia> = {
     seguranca: g(["Constância", "Planejamento", "Lealdade"], ["Medo de mudanças", "Ansiedade com o incerto"], "Gosta de rotina, de promessas cumpridas e de saber o que vem pela frente."),
     reconhecimento: g(["Dedicação", "Ambição", "Sabe valorizar os outros"], ["Depender de elogios", "Sentir-se invisível"], "Se esforça de verdade e um elogio sincero recarrega a semana inteira."),
     liberdade: g(["Espírito aventureiro", "Adaptação", "Leveza"], ["Dificuldade com compromissos", "Inquietação"], "Precisa de espaço para mudar de ideia, de plano e de lugar."),
-    conexao: g(["Lealdade", "Empatia", "Cria laços fundos"], ["Sofrer com distância", "Medo de não pertencer"], "Cuida da turma, junta todo mundo e se sente em casa entre os seus."),
+    conexao: g(["Lealdade", "Empatia", "Cria laços fundos"], ["Sofrer com distância", "Medo de não pertencer"], "Cuida dos amigos, junta todo mundo e se sente em casa entre os seus."),
     proposito: g(["Motivação", "Visão", "Causa própria"], ["Esvaziar com tarefas sem sentido", "Esquecer de descansar"], "Precisa saber por que está fazendo o que faz, e com isso tem energia infinita."),
     diversao: g(["Alegria", "Criatividade", "Contagia os outros"], ["Fugir do tédio a todo custo", "Ser levado menos a sério"], "Transforma qualquer dia em programa e qualquer programa em festa."),
     afeto: g(["Carinho", "Gentileza", "Expressa amor"], ["Sentir falta de demonstrações", "Medo de não ser amado"], "Abraça, manda bilhete e floresce quando recebe carinho de volta."),
     autonomia: g(["Independência", "Capacidade", "Confiança em si"], ["Dificuldade de aceitar ajuda", "Incômodo com quem decide por você"], "Escolhe do seu jeito, no seu tempo, e se sente bem quando confiam nisso."),
   },
   papel: {
-    lider: g(["Iniciativa", "Decisão", "Faz acontecer"], ["Querer decidir tudo", "Carregar peso demais"], "Escolhe o lugar, avisa a turma e garante que o plano saia do papel."),
+    lider: g(["Iniciativa", "Decisão", "Faz acontecer"], ["Querer decidir tudo", "Carregar peso demais"], "Escolhe o lugar, avisa o grupo e garante que o plano saia do papel."),
     conselheiro: g(["Sensatez", "Visão de fora", "Palavras certas"], ["Pedir pouco conselho", "Pensar demais nos problemas dos outros"], "É para quem todo mundo liga quando está perdido."),
     palhaco: g(["Humor", "Leveza", "Quebra o gelo"], ["Esconder a tristeza atrás da piada", "Não ser levado a sério"], "Tem meme para tudo e faz o grupo rir até nos piores dias."),
     cuidador: g(["Atenção", "Carinho", "Memória para datas"], ["Esquecer de si", "Cansaço"], "Lembra dos aniversários, percebe quem está mal e aparece com sorvete."),
@@ -105,18 +105,6 @@ export const GUIA_ONDA3: Record<Onda3, Guia> = {
     brincalhao: g(["Humor", "Leveza", "Diversão"], ["Fugir dos assuntos sérios", "Piada na hora errada"], "Implica, inventa apelido e faz a pessoa rir até doer a barriga."),
     intenso: g(["Profundidade", "Entrega", "Paixão"], ["Oito ou oitenta", "Sofrer demais"], "Quer conversa de madrugada e não sabe amar pela metade."),
   },
-  almagemea: {
-    damon: g(["Provocação divertida", "Intensidade", "Faria tudo por você"], ["Encrenca garantida", "Sarcasmo demais"], "Viagens de carro sem destino e respostas afiadas.", "O irmão Salvatore encrenqueiro de The Vampire Diaries, que ama com tudo."),
-    stefan: g(["Gentileza", "Profundidade", "Lealdade"], ["Guardar tudo", "Lado sombrio"], "Conversas longas e calma.", "O irmão Salvatore gentil de The Vampire Diaries, que escreve diários e luta contra o próprio lado sombrio."),
-    klaus: g(["Proteção", "Arte", "Paixão"], ["Perigo", "Drama"], "Um amor intenso, cheio de quadros e promessas eternas.", "O híbrido Mikaelson de The Originals, perigoso com o mundo e doce com quem ama."),
-    edward: g(["Devoção", "Romantismo", "Proteção"], ["Proteção demais", "Mistério"], "Piano, eternidade e cuidado em excesso.", "O vampiro de Crepúsculo, antiquado e completamente devoto."),
-    jacob: g(["Calor humano", "Lealdade", "Amizade"], ["Impulsividade", "Cabeça quente"], "O amigo que sempre esteve ali e espera o tempo que for.", "O amigo caloroso de Crepúsculo, de abraço de urso e coração aberto."),
-    percy: g(["Lealdade", "Humor", "Aventura"], ["Distração", "Piada na hora errada"], "Praia, comida azul e alguém que atravessa qualquer abismo por você.", "O filho de Poseidon da série Percy Jackson, leal até o fim."),
-    steve: g(["Cuidado", "Bom coração", "Presença"], ["Achar que precisa cuidar de todos", "Inseguranças escondidas"], "Carona para tudo e o seu lanche favorito sempre no carro.", "O popular de Stranger Things que virou babá de todo mundo."),
-    anthony: g(["Responsabilidade", "Proteção", "Devoção"], ["Orgulho", "Mandar demais"], "Começa com discussão e termina em devoção.", "O mais velho dos Bridgerton, que carrega a família nas costas."),
-    colin: g(["Romantismo", "Escrita", "Enxerga você"], ["Demorar para perceber", "Viver viajando"], "Cartas de lugares distantes e páginas escritas sobre você.", "O Bridgerton viajante e escritor."),
-    eddie: g(["Autenticidade", "Criatividade", "Coração mole"], ["Ser mal julgado", "Fugir do perigo (até não fugir mais)"], "RPG de madrugada, música alta e muita lealdade.", "O mestre de RPG de Stranger Things, esquisito e de coração enorme."),
-  },
   estacao: {
     primavera: g(["Esperança", "Doçura", "Recomeços"], ["Ingenuidade", "Se abater com o cinza"], "Põe flores na mesa, começa projetos novos e vê o lado bom das coisas."),
     verao: g(["Alegria", "Energia", "Calor humano"], ["Inquietação", "Pouca paciência com a rotina"], "Ama praia, festa, dia comprido e gente por perto."),
@@ -152,6 +140,7 @@ export const GUIA_ONDA3: Record<Onda3, Guia> = {
     roxo: g(["Imaginação", "Intuição", "Originalidade"], ["Viver na própria cabeça", "Ser incompreendido"], "Tem um mundo inteiro dentro da cabeça."),
     rosa: g(["Ternura", "Afeto", "Gentileza"], ["Se magoar fácil", "Idealizar"], "Ama cuidar das pessoas e acredita que gentileza muda o mundo."),
     preto: g(["Elegância", "Força", "Profundidade"], ["Parecer distante", "Fechar-se demais"], "Não precisa de barulho para impor presença."),
+    branco: g(["Paz", "Clareza", "Sinceridade"], ["Perfeccionismo", "Evitar bagunça emocional"], "Traz leveza e ordem para qualquer ambiente."),
   },
   perfume: {
     floral: g(["Romantismo", "Delicadeza", "Charme"], ["Idealizar", "Sensibilidade à flor da pele"], "Deixa um rastro doce por onde passa."),
@@ -163,7 +152,7 @@ export const GUIA_ONDA3: Record<Onda3, Guia> = {
   },
   criatura: {
     vampiro: g(["Elegância", "Mistério", "Charme"], ["Orgulho", "Frieza aparente"], "Ama a noite, as coisas antigas e guarda o coração a sete chaves."),
-    lobisomem: g(["Lealdade", "Proteção", "Intensidade"], ["Perder o controle", "Ciúme da matilha"], "Defende a turma como se fosse família."),
+    lobisomem: g(["Lealdade", "Proteção", "Intensidade"], ["Perder o controle", "Ciúme da matilha"], "Defende os amigos como se fosse família."),
     bruxa: g(["Sabedoria", "Independência", "Intuição"], ["Guardar rancor", "Desconfiança"], "Faz as coisas acontecerem do seu jeito, com ervas, velas e força de vontade."),
     fantasma: g(["Observação", "Memória", "Profundidade"], ["Nostalgia", "Passar despercebido"], "Percebe o que ninguém percebe e guarda histórias antigas."),
     fada: g(["Criatividade", "Leveza", "Encanto"], ["Travessuras", "Dispersão"], "Espalha encanto e um pouco de confusão por onde voa."),
@@ -226,7 +215,7 @@ export const GUIA_ONDA3: Record<Onda3, Guia> = {
     elsa: g(["Doçura", "Gentileza", "Voz bonita"], ["Timidez", "Se deixar levar"], "Acalma quem está perto com o seu jeito calmo.", "A vizinha gentil de Victor em Frankenweenie."),
     dj: g(["Observação", "Responsabilidade", "Planejamento"], ["Desconfiança", "Ninguém acreditar em você"], "Repara em tudo e monta o plano.", "O menino que vigia pela janela a casa estranha do outro lado da rua em A Casa Monstro."),
     chowder: g(["Humor", "Lealdade", "Coragem (às vezes)"], ["Se gabar", "Atrapalhar"], "Diz que não tem medo de nada e transforma susto em piada.", "O melhor amigo atrapalhado de DJ em A Casa Monstro."),
-    jenny: g(["Inteligência", "Liderança", "Praticidade"], ["Impaciência com bobagem", "Mandar demais"], "Organiza a turma e resolve o problema.", "A garota esperta que lidera os meninos em A Casa Monstro."),
+    jenny: g(["Inteligência", "Liderança", "Praticidade"], ["Impaciência com bobagem", "Mandar demais"], "Organiza o grupo e resolve o problema.", "A garota esperta que lidera os meninos em A Casa Monstro."),
     kubo: g(["Criatividade", "Coragem", "Amor pela família"], ["Carregar perdas", "Ir sozinho"], "Transforma papel em magia e música em aventura.", "O menino que conta histórias com origamis mágicos e enfrenta espíritos antigos."),
     eggs: g(["Pureza", "Defende os diferentes", "Lealdade"], ["Ingenuidade", "Não saber de onde veio"], "Mostra que família é quem cuida de você.", "O menino criado pelos Boxtrolls, que os defende da cidade inteira."),
     link: g(["Gentileza", "Educação", "Sinceridade"], ["Levar tudo ao pé da letra", "Procurar onde pertence"], "Está em busca do seu lugar no mundo.", "A criatura de Link Perdido, que viaja o mundo atrás de parentes e encontra amigos."),
@@ -248,5 +237,31 @@ export const GUIA_ONDA3: Record<Onda3, Guia> = {
     din: g(["Honra", "Proteção", "Lealdade"], ["Rigidez com o código", "Fala pouco"], "Protege muito e fala pouco.", "O caçador de recompensas Mandaloriano que adota Grogu."),
     lando: g(["Charme", "Negociação", "Estilo"], ["Não resistir a um bom negócio", "Vaidade"], "Fecha qualquer acordo com a melhor capa da galáxia.", "O administrador da Cidade das Nuvens e velho amigo de Han."),
     palpatine: g(["Estratégia", "Paciência", "Visão de longo prazo"], ["Manipulação", "Ambição sem limite"], "Ama um plano bem feito (use para o bem).", "O senador que se torna Imperador e manipula a galáxia inteira."),
+  },
+  got: {
+    jon: g(["Senso de justiça", "Lealdade", "Liderança sem vaidade"], ["Carregar tudo sozinho", "Melancolia"], "Faz o certo mesmo quando custa caro.", "O filho criado em Winterfell que vai para a Patrulha da Noite e acaba liderando o Norte."),
+    daenerys: g(["Propósito", "Força de vontade", "Inspira multidões"], ["Impulsividade", "Querer tudo do seu jeito"], "Quer quebrar o que está errado no mundo.", "A herdeira exilada dos Targaryen, Mãe dos Dragões, que atravessa o mar para reivindicar o Trono de Ferro."),
+    tyrion: g(["Inteligência", "Humor", "Diplomacia"], ["Ironia demais", "Beber para não sentir"], "Lê, conversa com todo mundo e resolve no argumento.", "O Lannister mais espirituoso, que vira Mão do Rei e conselheiro de rainhas."),
+    arya: g(["Independência", "Coragem", "Determinação"], ["Teimosia", "Guardar rancor"], "Segue o próprio caminho e não aceita caixinhas.", "A caçula rebelde dos Stark, que treina para se tornar uma assassina sem rosto."),
+    sansa: g(["Estratégia", "Resiliência", "Observação"], ["Desconfiança", "Frieza aparente"], "Aprende com tudo e protege os seus com inteligência.", "A filha mais velha dos Stark, que sobrevive à corte e se torna Senhora de Winterfell."),
+    cersei: g(["Determinação", "Amor pela família", "Ambição"], ["Vingança", "Desconfiar de todos"], "Faz qualquer coisa pelos seus.", "A rainha Lannister que joga o jogo dos tronos como ninguém."),
+    jaime: g(["Coragem", "Habilidade", "Capacidade de mudar"], ["Arrogância", "Dividido entre lealdades"], "Parece confiante demais, mas está aprendendo a escolher o certo.", "O cavaleiro Lannister conhecido como Regicida, que vive uma longa redenção."),
+    ned: g(["Honra", "Honestidade", "Senso de dever"], ["Rigidez", "Confiar nas pessoas erradas"], "Cumpre a palavra, custe o que custar.", "O Senhor de Winterfell que vira Mão do Rei e tenta fazer política com honra."),
+    robb: g(["Carisma", "Coragem", "Liderança"], ["Seguir o coração na hora errada", "Pressa"], "Vai na frente e inspira lealdade.", "O filho mais velho de Ned, proclamado Rei do Norte."),
+    bran: g(["Visão do todo", "Calma", "Memória"], ["Distância", "Parecer frio"], "Observa tudo e fala pouco.", "O Stark que perde os movimentos das pernas e se torna o Corvo de Três Olhos."),
+    brienne: g(["Lealdade", "Honra", "Disciplina"], ["Se cobrar demais", "Dificuldade de se abrir"], "Cumpre cada promessa e prova o seu valor.", "A guerreira de Tarth que jura proteger as filhas de Catelyn e vira cavaleira."),
+    cao: g(["Franqueza", "Força", "Proteção a quem merece"], ["Mau humor", "Desconfiança"], "Fala o que pensa e cuida do seu jeito.", "Sandor Clegane, o guarda-costas com medo de fogo que acompanha Arya por um tempo."),
+    varys: g(["Informação", "Discrição", "Paciência"], ["Segredos demais", "Ninguém confiar em você"], "Sabe de tudo antes de todo mundo.", "O Mestre dos Sussurros, com espiões em todos os cantos do reino."),
+    mindinho: g(["Estratégia", "Leitura de pessoas", "Ambição"], ["Manipulação", "Ninguém ser confiável"], "Está sempre três passos à frente.", "Petyr Baelish, o Mestre da Moeda que transforma o caos em escada."),
+    joffrey: g(["Presença", "Confiança"], ["Crueldade", "Não aceitar ser contrariado"], "Ama uma plateia (use para o bem).", "O rei jovem e mimado de Porto Real."),
+    margaery: g(["Charme", "Inteligência social", "Generosidade"], ["Ambição", "Jogar sempre"], "Conquista qualquer sala.", "A Tyrell que se casa com reis e conquista o povo de Porto Real."),
+    oberyn: g(["Paixão", "Charme", "Ousadia"], ["Vingança", "Se expor demais"], "Vive tudo em volume máximo.", "O príncipe de Dorne, a Víbora Vermelha, que chega a Porto Real em busca de justiça."),
+    sam: g(["Conhecimento", "Gentileza", "Coragem inesperada"], ["Insegurança", "Medo de confronto"], "Resolve com livros o que os outros tentam na força.", "O amigo de Jon na Patrulha da Noite, que estuda para ser meistre."),
+    davos: g(["Honestidade", "Bom senso", "Lealdade"], ["Ingenuidade com política", "Ser subestimado pela origem"], "Diz a verdade para quem precisa ouvir.", "O ex-contrabandista que vira conselheiro de Stannis e depois de Jon."),
+    theon: g(["Capacidade de recomeçar", "Coragem tardia", "Lealdade reencontrada"], ["Necessidade de aprovação", "Escolhas por impulso"], "Vive dividido, mas escolhe o lado certo no fim.", "O herdeiro das Ilhas de Ferro criado pelos Stark."),
+    ygritte: g(["Liberdade", "Coragem", "Franqueza"], ["Teimosia", "Desconfiar de quem é de fora"], "Não aceita que ninguém diga como viver.", "A selvagem do Povo Livre, arqueira e grande amor de Jon."),
+    missandei: g(["Inteligência", "Lealdade", "Calma"], ["Guardar o que sente", "Confiar demais na causa"], "Aprende rápido e traduz o que ninguém entende.", "A tradutora que fala muitas línguas e se torna conselheira e amiga de Daenerys."),
+    tormund: g(["Alegria", "Lealdade", "Força"], ["Exagero", "Falta de filtro"], "Ri alto, conta histórias e luta junto.", "O líder do Povo Livre que se torna aliado de Jon."),
+    melisandre: g(["Fé", "Determinação", "Mistério"], ["Fanatismo", "Fins que justificam os meios"], "Vê sinais em tudo.", "A sacerdotisa vermelha do Senhor da Luz."),
   },
 };

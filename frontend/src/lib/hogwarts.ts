@@ -192,7 +192,7 @@ export const SORTING_POOL: Question[] = [
     text: "Amanhã tem uma prova muito difícil. Hoje à noite você…",
     options: [
       { label: "Estuda até tarde, e com prazer.", houses: { [C]: 2, [S]: 1 } },
-      { label: "Junta a turma para estudarem juntos.", houses: { [L]: 2, [C]: 1 } },
+      { label: "Junta os amigos para estudarem juntos.", houses: { [L]: 2, [C]: 1 } },
       { label: "Descobre o que o professor costuma cobrar.", houses: { [S]: 2, [C]: 1 } },
       { label: "Dorme cedo e confia no que já sabe.", houses: { [G]: 2, [L]: 1 } },
     ],

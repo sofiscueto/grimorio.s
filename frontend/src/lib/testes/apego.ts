@@ -13,7 +13,7 @@ const SEG = "seguro", ANS = "ansioso", EVI = "evitativo", DES = "desorganizado";
 const KEYS = [SEG, ANS, EVI, DES];
 
 /** Ilustrações já salvas em public/images/testes/apego/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([SEG, ANS, EVI, DES]);
 const estilo = fabricaResultado("apego", IMAGENS);
 
 export const APEGO_CATEGORIAS = [

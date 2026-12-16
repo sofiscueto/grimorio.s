@@ -13,8 +13,10 @@ const LUK = "luke", LEI = "leia", HAN = "han", CHE = "chewbacca", YOD = "yoda", 
 const OBI = "obiwan", PAD = "padme", AHS = "ahsoka", KYL = "kylo", FIN = "finn", DIN = "din", LAN = "lando", PAL = "palpatine";
 
 /** Ilustrações já salvas em public/images/testes/starwars/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
-const p = fabricaResultado("starwars", IMAGENS);
+const TODOS = ["luke", "leia", "han", "chewbacca", "yoda", "vader", "rey", "grogu", "obiwan", "padme", "ahsoka", "kylo", "finn", "din", "lando", "palpatine"];
+const IMAGENS = new Set<string>(TODOS);
+const PERSONAGENS = new Set<string>(TODOS);
+const p = fabricaResultado("starwars", IMAGENS, PERSONAGENS);
 
 export const STARWARS_CATEGORIAS = [
   p(LUK, "Luke Skywalker", "O sonhador que virou herói", "#e0c060", "Você é o Luke: idealista, esperançoso e com a sensação de que nasceu para algo maior. Acredita no bem das pessoas, até de quem todo mundo já desistiu, e essa fé muda o destino de muita gente."),

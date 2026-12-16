@@ -1,11 +1,13 @@
 /**
  * Teste "Quem você seria em The Originals?". Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa ter visto a série): 32 perguntas × 4 opções.
- * São 16 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 16 personagens.
+ * Formato de perfil (ver perfil.ts): 18 perguntas sobre o jeito de quem responde, sem nada da história, e o resultado é o personagem
+ * com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const KLA = "klaus", ELI = "elijah", REB = "rebekah", KOL = "kol", HAY = "hayley", MAR = "marcel", DAV = "davina", FRE = "freya";
 const CAM = "camille", DAH = "dahlia", HOP = "hope", JOS = "josh", LUC = "lucien", SOP = "sophie", HOL = "hollow", VIN = "vincent";
@@ -17,12 +19,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/originals/${
 /** Recortes dos personagens (sem fundo) em public/images/testes/originals/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(TODOS);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/originals/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const ORIGINALS_CATEGORIAS: Categoria[] = [
   {
@@ -187,200 +183,137 @@ export const ORIGINALS_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 18 perguntas sobre o jeito de quem responde, 3 por traço, sem nada da história. */
 export const ORIGINALS_PERGUNTAS: Pergunta[] = [
-  q("familia", "O que família significa para você?", [
-    ["klaus", "Tudo. E ai de quem ameaçar a minha."],
-    ["hayley", "A que eu escolhi, mais do que a que eu herdei."],
-    ["elijah", "Um compromisso que eu mantenho, custe o que custar."],
-    ["hope", "Um legado que eu quero honrar, e um peso que eu carrego."],
+  pergunta("o1", "ousadia", "Uma festa de máscaras num casarão antigo, cheia de desconhecidos. Você…", [
+    [-2, "Recuso o convite. Não conheço ninguém."],
+    [-1, "Vou, mas fico perto de quem conheço."],
+    [1, "Vou e circulo para ver quem está lá."],
+    [2, "Vou sem máscara, só para chamar atenção."],
   ]),
-  q("segredo", "Você descobre um segredo grande sobre alguém próximo. O que faz?", [
-    ["elijah", "Guardo, e cuido para que não machuque ninguém."],
-    ["freya", "Investigo mais a fundo antes de falar qualquer coisa."],
-    ["camille", "Tento entender por que a pessoa escondeu isso."],
-    ["davina", "Fico com medo e conto para a única pessoa em quem confio."],
+  pergunta("o2", "ousadia", "Alguém poderoso te desafia na frente de todos. Você…", [
+    [-2, "Abaixo a cabeça e saio dali."],
+    [-1, "Respondo depois, com calma e em particular."],
+    [1, "Respondo na hora, mas com cuidado."],
+    [2, "Aceito o desafio ali mesmo."],
   ]),
-  q("magoa", "Como você reage quando alguém te magoa?", [
-    ["lucien", "Sorrio, espero, e cobro com juros."],
-    ["marcel", "Mostro que sou maior do que a mágoa, e construo algo em cima dela."],
-    ["rebekah", "Fico com o coração partido e conto para todo mundo."],
-    ["hayley", "Engulo, e sigo em frente pelos que dependem de mim."],
+  pergunta("o3", "ousadia", "Você recebe uma proposta arriscada que pode mudar a sua vida. Você…", [
+    [-2, "Recuso. Prefiro o que já conheço."],
+    [-1, "Peço um tempo e provavelmente recuso."],
+    [1, "Aceito, depois de entender os riscos."],
+    [2, "Aceito antes de ouvir o resto."],
   ]),
-  q("conselho", "Que tipo de conselho você costuma dar?", [
-    ["marcel", "Conquiste o seu lugar. Ninguém vai te dar de graça."],
-    ["kol", "Aproveite. A vida é curta, até para quem vive muito."],
-    ["freya", "Proteja quem você ama, mesmo que eles não saibam."],
-    ["vincent", "Não mexa com o que você não entende."],
+  pergunta("s1", "social", "Uma noite livre no Bairro Francês. Você…", [
+    [-2, "Fico em casa, longe do barulho."],
+    [-1, "Um jantar tranquilo com uma pessoa só."],
+    [1, "Um bar com música ao vivo e alguns amigos."],
+    [2, "Desfile, festa de rua e gente até amanhecer."],
   ]),
-  q("talento", "No que você é bo{a}?", [
-    ["josh", "Em fazer piada no meio do caos."],
-    ["davina", "Em aprender coisas difíceis em pouquíssimo tempo."],
-    ["kol", "Em irritar as pessoas certas."],
-    ["marcel", "Em fazer as pessoas confiarem em mim."],
+  pergunta("s2", "social", "Como as pessoas costumam te descrever logo que te conhecem?", [
+    [-2, "Fechad{a}. Difícil de ler."],
+    [-1, "Na sua, mas educad{a}."],
+    [1, "Simpátic{a} e fácil de conversar."],
+    [2, "A alma da festa."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["kol", "Faço coisas imprudentes só para chamar atenção."],
-    ["rebekah", "Me apaixono pelas pessoas erradas."],
-    ["marcel", "Não sei dividir o que eu construí."],
-    ["dahlia", "Quero controlar tudo e todos."],
+  pergunta("s3", "social", "Você está passando por uma fase difícil. Você…", [
+    [-2, "Some do mapa até melhorar."],
+    [-1, "Conta para uma pessoa só."],
+    [1, "Chama alguns amigos para distrair."],
+    [2, "Enche a casa de gente. Sozinh{a} é pior."],
   ]),
-  q("noite", "Uma noite livre. O que você faz?", [
-    ["kol", "Saio sem destino e volto com uma história escandalosa."],
-    ["sophie", "Fico até tarde no trabalho e depois resolvo os problemas da comunidade."],
-    ["hayley", "Fico com quem eu amo, em casa, em silêncio."],
-    ["davina", "Saio escondid{a} para ver os amigos."],
+  pergunta("c1", "coracao", "Alguém que você ama fez uma coisa errada. O que pesa mais?", [
+    [-2, "O que a pessoa fez. Erro é erro."],
+    [-1, "O erro, mas considero o contexto."],
+    [1, "O que sinto pela pessoa, mas o erro conta."],
+    [2, "O amor. Eu perdoo quase tudo."],
   ]),
-  q("frase", "Qual destas frases é sua?", [
-    ["freya", "Esperei muito tempo para ter uma família. Não vou perder."],
-    ["marcel", "Esta cidade é minha. Eu a construí."],
-    ["rebekah", "Eu só queria uma vida normal."],
-    ["hollow", "Cedo ou tarde, todos vão me ouvir."],
+  pergunta("c2", "coracao", "Quando você está com raiva, todo mundo…", [
+    [-2, "Nem percebe. Eu guardo tudo."],
+    [-1, "Percebe só pelo silêncio."],
+    [1, "Percebe pela cara e pelo tom."],
+    [2, "Fica sabendo na hora, e em alto volume."],
   ]),
-  q("lider", "Como você lidera?", [
-    ["hayley", "Pelo exemplo, na linha de frente."],
-    ["klaus", "Pelo medo, se for preciso. E pelo respeito, se der."],
-    ["sophie", "Pela causa. Faço o que for preciso pelo meu povo."],
-    ["freya", "Nos bastidores, cuidando de tudo sem aparecer."],
+  pergunta("c3", "coracao", "Uma decisão grande precisa ser tomada até amanhã. Você…", [
+    [-2, "Analiso os fatos e ignoro o que sinto."],
+    [-1, "Faço uma lista e consulto a minha intuição no fim."],
+    [1, "Vou pelo que sinto e confiro se faz sentido."],
+    [2, "Sigo o coração, mesmo que pareça loucura."],
   ]),
-  q("liberdade", "O que liberdade significa para você?", [
-    ["rebekah", "Viver longe da família por um tempo e ser só eu."],
-    ["hollow", "Nunca mais ficar pres{a} a nada nem a ninguém."],
-    ["hayley", "Correr sem destino, sem ninguém me prendendo."],
-    ["freya", "Não ter mais ninguém controlando a minha vida."],
+  pergunta("r1", "ordem", "Como você lida com um inimigo?", [
+    [-2, "Reajo na hora, do jeito que der."],
+    [-1, "Penso um pouco e ajo."],
+    [1, "Monto um plano antes de qualquer passo."],
+    [2, "Tenho um plano, um plano B e um plano C."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["marcel", "Ser esquecid{a} por quem me criou."],
-    ["elijah", "Descobrir que eu sou o monstro da história."],
-    ["josh", "Ficar sozinh{a}, sem ninguém que me aceite como eu sou."],
-    ["klaus", "Ser abandonad{a} por todos, de novo."],
+  pergunta("r2", "ordem", "Sua agenda da semana é…", [
+    [-2, "Não existe. Cada dia é uma surpresa."],
+    [-1, "Só os compromissos importantes."],
+    [1, "Organizada, com espaço para imprevistos."],
+    [2, "Detalhada hora a hora."],
   ]),
-  q("presente", "Qual presente você daria a alguém especial?", [
-    ["hayley", "Um lugar seguro para ficar."],
-    ["elijah", "Um livro antigo, com uma dedicatória escrita à mão."],
-    ["camille", "Uma conversa sincera, daquelas que mudam o dia."],
-    ["rebekah", "Uma noite inesquecível, com dança e vestido bonito."],
+  pergunta("r3", "ordem", "Você vai dar uma festa. Como prepara?", [
+    [-2, "Chamo o pessoal na hora e vejo o que acontece."],
+    [-1, "Compro umas coisas no mesmo dia."],
+    [1, "Organizo lista de convidados e cardápio."],
+    [2, "Planejo cada detalhe semanas antes."],
   ]),
-  q("arte", "Qual forma de arte mais combina com você?", [
-    ["davina", "Violino, ou qualquer coisa que dê para tocar sozinh{a}."],
-    ["rebekah", "Dança, numa festa cheia."],
-    ["lucien", "Coisas caras e bem-feitas, que mostram quem eu sou."],
-    ["elijah", "Piano clássico."],
+  pergunta("b1", "bondade", "Um desconhecido pede abrigo numa noite de tempestade. Você…", [
+    [-2, "Não abro a porta. Não é problema meu."],
+    [-1, "Indico um lugar para ele ir."],
+    [1, "Deixo entrar, com um olho nele."],
+    [2, "Abro a porta, preparo um chá e arrumo a cama."],
   ]),
-  q("protecao", "Alguém ameaça uma pessoa que você ama. Você…", [
-    ["davina", "Fico com raiva e faço algo que talvez me arrependa."],
-    ["vincent", "Tento resolver sem magia, mas, se precisar, uso tudo o que sei."],
-    ["klaus", "Faço essa ameaça desaparecer. De um jeito ou de outro."],
-    ["kol", "Revido em dobro, só por diversão."],
+  pergunta("b2", "bondade", "Você pode ganhar muito, mas alguém perderia com isso. Você…", [
+    [-2, "Ganho. O mundo é assim."],
+    [-1, "Ganho e tento compensar a pessoa depois."],
+    [1, "Procuro um jeito de ninguém sair perdendo."],
+    [2, "Abro mão. Não vale o mal que causa."],
   ]),
-  q("briga", "Numa briga de família, você é quem…", [
-    ["freya", "Tenta reunir todo mundo de novo."],
-    ["kol", "Joga lenha na fogueira."],
-    ["klaus", "Começou a briga."],
-    ["dahlia", "Coloca todo mundo no lugar, porque quem manda sou eu."],
+  pergunta("b3", "bondade", "O que vem primeiro para você?", [
+    [-2, "Eu."],
+    [-1, "Eu, e depois quem eu escolhi."],
+    [1, "Quem eu amo, depois eu."],
+    [2, "Qualquer um que precise, mesmo quem eu nem conheço."],
   ]),
-  q("amor", "Como você ama?", [
-    ["klaus", "Intensamente, mas com dificuldade de confiar."],
-    ["davina", "Como alguém que ainda está aprendendo."],
-    ["elijah", "De longe, por anos, sem dizer nada."],
-    ["hope", "Com coragem, mesmo com medo de perder."],
+  pergunta("l1", "lideranca", "Num grupo sem rumo, você…", [
+    [-2, "Espero alguém decidir."],
+    [-1, "Apoio quem tiver a melhor ideia."],
+    [1, "Dou a direção, mas escuto todo mundo."],
+    [2, "Assumo, e quem não gostar que saia."],
   ]),
-  q("bar", "Num bar, você é quem…", [
-    ["camille", "Está atrás do balcão, ouvindo a história de todo mundo."],
-    ["dahlia", "Observa todos de longe, decidindo quem vale a pena."],
-    ["josh", "Faz piada de nervoso e escolhe a próxima música."],
-    ["klaus", "Chega tarde e transforma a noite num espetáculo."],
+  pergunta("l2", "lideranca", "Quando alguém te dá uma ordem, você…", [
+    [-2, "Cumpro sem discutir."],
+    [-1, "Cumpro e falo depois se não concordei."],
+    [1, "Questiono antes de cumprir."],
+    [2, "Só cumpro se eu concordar."],
   ]),
-  q("heranca", "O que você herdou da sua família?", [
-    ["dahlia", "Um poder enorme, e o direito de cobrar o que é meu."],
-    ["hope", "Um nome pesado demais para carregar."],
-    ["lucien", "Nada. Tudo o que eu tenho, eu conquistei."],
-    ["elijah", "Um senso de dever que nunca me abandona."],
-  ]),
-  q("sozinho", "Quando está sozinh{a}, você…", [
-    ["hope", "Desenho, e tento não pensar em tudo o que perdi."],
-    ["josh", "Coloco os fones e me desligo do mundo."],
-    ["sophie", "Penso no próximo passo do plano."],
-    ["rebekah", "Sonho com a vida que eu ainda vou ter."],
-  ]),
-  q("mentira", "Alguém mentiu para você. Como reage?", [
-    ["josh", "Fico magoad{a}, mas perdoo rápido demais."],
-    ["lucien", "Anoto. Um dia eu cobro."],
-    ["hollow", "Eu já sabia. Também estava mentindo."],
-    ["kol", "Minto de volta, e melhor."],
-  ]),
-  q("comunidade", "O que você faz pelas pessoas à sua volta?", [
-    ["lucien", "Ofereço oportunidades, sempre com alguma condição."],
-    ["sophie", "Luto por elas, mesmo que precise sujar as mãos."],
-    ["vincent", "Protejo, e tento manter todo mundo longe de confusão."],
-    ["hayley", "Fico na linha de frente, sem pensar duas vezes."],
-  ]),
-  q("poder", "Se tivesse um poder enorme, o que faria?", [
-    ["sophie", "Usaria para salvar quem eu amo."],
-    ["hollow", "Usaria até ninguém mais conseguir me parar."],
-    ["camille", "Tentaria entender, antes de usar."],
-    ["marcel", "Construiria um lugar onde todos fossem bem-vindos."],
-  ]),
-  q("controle", "Quanto você gosta de estar no controle?", [
-    ["hollow", "Gosto de controlar sem que ninguém perceba."],
-    ["vincent", "Prefiro não mandar em nada, mas assumo se for preciso."],
-    ["dahlia", "Muito. Tudo fica melhor do meu jeito."],
-    ["davina", "Odeio que me controlem, então eu cuido da minha vida."],
-  ]),
-  q("perdido", "Um amigo está perdido. O que você diz?", [
-    ["vincent", "Fique longe do que não é da sua conta, e vai dar tudo certo."],
-    ["camille", "Me conta o que está sentindo. A gente entende junto."],
-    ["hope", "Você é mais forte do que pensa. Eu sei, porque já estive aí."],
-    ["freya", "Vamos com calma. Tudo tem solução se a gente estudar."],
-  ]),
-  q("sexta", "Sexta à noite. Onde você está?", [
-    ["camille", "No bar, trabalhando e conversando com estranhos."],
-    ["dahlia", "Em casa, sozinh{a}, exatamente como eu quero."],
-    ["josh", "Numa festa, perto da saída, mas me divertindo."],
-    ["kol", "Arrumando confusão em algum lugar da cidade."],
-  ]),
-  q("ambicao", "Qual é a sua ambição?", [
-    ["dahlia", "Ter tudo o que me pertence. Inclusive pessoas."],
-    ["hope", "Proteger todo mundo, mesmo que custe caro."],
-    ["lucien", "Ser [a mais poderosa|o mais poderoso|e mais poderose] da sala."],
-    ["hayley", "Dar à minha família uma vida em paz."],
-  ]),
-  q("insonia", "O que te tira o sono?", [
-    ["hope", "Repetir os erros da minha família."],
-    ["josh", "Decepcionar os meus amigos."],
-    ["sophie", "Não conseguir fazer justiça por quem eu perdi."],
-    ["marcel", "Perder tudo o que eu construí."],
-  ]),
-  q("estilo", "Como é o seu estilo?", [
-    ["josh", "Camiseta, fone de ouvido e um moletom confortável."],
-    ["lucien", "Roupa sob medida e um relógio caro."],
-    ["hollow", "Algo simples e escuro. Não preciso chamar atenção."],
-    ["davina", "Vestido leve e um colar que significa muito para mim."],
-  ]),
-  q("regras", "O que você acha das regras?", [
-    ["lucien", "Servem para quem não sabe contorná-las."],
-    ["sophie", "Respeito as que protegem o meu povo."],
-    ["vincent", "Existem por um motivo. Eu sigo, e cobro de quem não segue."],
-    ["freya", "Algumas eu estudo, outras eu reescrevo."],
-  ]),
-  q("chance", "Você daria uma segunda chance a quem te traiu?", [
-    ["sophie", "Se for útil para a causa, sim."],
-    ["hollow", "Não. Eu espero, e me vingo."],
-    ["camille", "Sim. Todo mundo merece ser ouvido."],
-    ["klaus", "Talvez. Mas eu nunca esqueço."],
-  ]),
-  q("passado", "Como você lida com o passado?", [
-    ["hollow", "Volto, de novo e de novo, até conseguir o que quero."],
-    ["vincent", "Tento deixar para trás, mas ele sempre me encontra."],
-    ["dahlia", "Guardo cada promessa que me fizeram, e cobro."],
-    ["elijah", "Carrego com dignidade, mesmo pesando."],
-  ]),
-  q("lar", "O que faz um lugar virar lar?", [
-    ["vincent", "Uma comunidade unida, em que um cuida do outro."],
-    ["camille", "Gente com quem dá para conversar de verdade."],
-    ["hope", "Estar perto de quem sobrou da minha família."],
-    ["rebekah", "Um lugar onde eu possa finalmente ser feliz."],
+  pergunta("l3", "lideranca", "Qual lugar você prefere ocupar?", [
+    [-2, "Nos bastidores, sem atenção."],
+    [-1, "Ao lado de quem manda, como conselheir{a}."],
+    [1, "Dividindo o comando com alguém de confiança."],
+    [2, "No trono."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  klaus: [2, 0, 2, -1, -2, 2],
+  elijah: [0, 0, -1, 2, 1, 1],
+  rebekah: [2, 1, 2, -2, 0, 0],
+  kol: [2, 1, 0, -2, -2, -1],
+  hayley: [2, 0, 1, -1, 1, 1],
+  marcel: [1, 2, 0, 1, 0, 2],
+  davina: [1, -1, 2, -1, 0, -1],
+  freya: [-1, -1, 0, 2, 2, 0],
+  camille: [-1, 1, 1, 0, 2, -1],
+  dahlia: [1, -1, -2, 2, -2, 2],
+  hope: [2, -2, 1, 0, 2, 0],
+  josh: [0, 2, 1, -1, 1, -2],
+  lucien: [1, 1, -2, 2, -1, 1],
+  sophie: [1, 0, 0, 1, 2, 2],
+  hollow: [0, -2, -2, 2, -2, 1],
+  vincent: [0, -1, -1, 1, 2, 1],
+};
 
 export const ORIGINALS: TesteDef = {
   id: "originals",
@@ -394,9 +327,9 @@ export const ORIGINALS: TesteDef = {
   usaGenero: true,
   categorias: ORIGINALS_CATEGORIAS,
   aviso: "Não tem relação com a The CW nem com a Warner Bros. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(ORIGINALS_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(ORIGINALS_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, ORIGINALS_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

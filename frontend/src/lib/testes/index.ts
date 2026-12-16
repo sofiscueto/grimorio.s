@@ -60,7 +60,6 @@ import { PAPEL } from "./papel";
 import { FLAGS } from "./flags";
 import { TROPE } from "./trope";
 import { ROMANCE } from "./romance";
-import { ALMAGEMEA } from "./almagemea";
 import { ESTACAO } from "./estacao";
 import { FLOR } from "./flor";
 import { PEDRA } from "./pedra";
@@ -72,6 +71,7 @@ import { ELEMENTO } from "./elemento";
 import { MALDICAO } from "./maldicao";
 import { STOPMOTION } from "./stopmotion";
 import { STARWARS } from "./starwars";
+import { GOT } from "./got";
 
 export * from "./comum";
 export { OUTRO, nomeDaEscolha } from "./escolha";
@@ -132,7 +132,6 @@ export const TESTES: Record<TesteId, TesteDef> = {
   flags: FLAGS,
   trope: TROPE,
   romance: ROMANCE,
-  almagemea: ALMAGEMEA,
   estacao: ESTACAO,
   flor: FLOR,
   pedra: PEDRA,
@@ -144,6 +143,7 @@ export const TESTES: Record<TesteId, TesteDef> = {
   maldicao: MALDICAO,
   stopmotion: STOPMOTION,
   starwars: STARWARS,
+  got: GOT,
 };
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);

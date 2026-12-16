@@ -1,11 +1,13 @@
 /**
  * Teste "Quem você seria em Crepúsculo?" (universo da saga Crepúsculo). Formato "categorias".
- * Perguntas originais: 27 perguntas × 5 opções. São 27 personagens (Cullen, matilha, Volturi, nômades e a família Swan),
- * e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 5 vezes.
+ * São 27 personagens (Cullen, matilha, Volturi, nômades e a família Swan).
+ * Formato de perfil (ver perfil.ts): 18 perguntas sobre o jeito de quem responde, sem nada da história, e o resultado é o personagem
+ * com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas como no Meio-Sangue ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const BEL = "bella", EDW = "edward", JAC = "jacob", ALI = "alice", ROS = "rosalie", CAR = "carlisle";
 const REN = "renesmee", ESM = "esme", JAS = "jasper", EMM = "emmett";
@@ -24,12 +26,6 @@ const PERSONAGENS = new Set<string>([
   "alec", "alice", "aro", "bella", "billy", "caius", "carlisle", "charlie", "edward", "embry", "emmett", "esme", "jacob", "james", "jane", "jasper", "laurent", "leah", "marcus", "paul", "quil", "renee", "renesmee", "rosalie", "sam", "seth", "victoria",
 ]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/crepusculo/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 const p = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({
   key,
@@ -72,203 +68,154 @@ export const CREPUSCULO_CATEGORIAS: Categoria[] = [
   p(BIL, "Billy Black", "O guardião das lendas quileutes", "#7a5a3a", "Você é sabedoria e tradição. Guarda as histórias da sua família, dá conselhos certeiros e sabe que o passado ensina a cuidar do futuro."),
 ];
 
+/** 18 perguntas sobre o jeito de quem responde, 3 por traço, sem nada da história. */
 export const CREPUSCULO_PERGUNTAS: Pergunta[] = [
-  q("fds", "Como é um fim de semana bom para você?", [
-    ["jacob", "Mexendo em alguma coisa na garagem, com um amigo do lado e música alta."],
-    ["charlie", "Sozinh{a} no silêncio, de preferência perto da água, sem conversa."],
-    ["carlisle", "Ajudando alguém que precisa. Folga para mim é ser útil."],
-    ["renee", "Começando um passatempo novo que eu provavelmente vou largar."],
-    ["quil", "Cuidando de uma criança da família e brincando junto."],
+  pergunta("o1", "ousadia", "Uma trilha na floresta que ninguém usa há anos. Você…", [
+    [-2, "Fico na estrada, obrigad{a}."],
+    [-1, "Entro um pouco e volto."],
+    [1, "Vou, levando um mapa."],
+    [2, "Vou até o fim, de preferência correndo."],
   ]),
-  q("decide", "Num grupo, como você toma decisões?", [
-    ["aro", "Escuto todos com interesse e no fim faço o que eu já queria."],
-    ["laurent", "Fico do lado de quem parece que vai ganhar."],
-    ["caius", "Sigo a regra. Se tiver punição, que seja exemplar."],
-    ["charlie", "Falo pouco, mas quando falo, está decidido."],
-    ["marcus", "Deixo os outros decidirem. Já não me importo tanto."],
+  pergunta("o2", "ousadia", "Pular de um penhasco no mar. Você…", [
+    [-2, "Nunca."],
+    [-1, "Só olho os outros pularem."],
+    [1, "Pulo, depois de ver alguém fazer primeiro."],
+    [2, "Sou a primeira pessoa a pular."],
   ]),
-  q("defeito", "Qual é o seu pior defeito?", [
-    ["seth", "Confio rápido demais em quem acabei de conhecer."],
-    ["aro", "Coleciono pessoas interessantes como se fossem objetos."],
-    ["leah", "Machuco com palavras antes que me machuquem."],
-    ["laurent", "Penso primeiro em salvar a minha pele."],
-    ["paul", "Perco a cabeça por qualquer coisa."],
+  pergunta("o3", "ousadia", "Você tem a chance de recomeçar a vida numa cidade onde não conhece ninguém. Você…", [
+    [-2, "Fico onde estou."],
+    [-1, "Penso por meses e talvez vá."],
+    [1, "Vou, com um plano de volta."],
+    [2, "Faço as malas hoje."],
   ]),
-  q("presente", "Que tipo de presente você costuma dar?", [
-    ["bella", "Algo simples e prático, e fico sem graça na hora de entregar."],
-    ["marcus", "Quase nunca dou presente. Não levo jeito para isso."],
-    ["quil", "Algo feito com paciência, pensando na pessoa o tempo todo."],
-    ["laurent", "Algo elegante, que causa boa impressão."],
-    ["paul", "Algo que eu escolhi no impulso, na última hora."],
+  pergunta("s1", "social", "Um dia de chuva sem nada para fazer. Você…", [
+    [-2, "Fico sozinh{a} com um livro."],
+    [-1, "Chamo uma pessoa para ver um filme."],
+    [1, "Junto um grupo para jogar alguma coisa."],
+    [2, "Organizo uma festa mesmo com chuva."],
   ]),
-  q("dom", "Que habilidade você tem e quase ninguém percebe?", [
-    ["edward", "Sei o que as pessoas estão pensando só de olhar."],
-    ["embry", "Passo despercebid{a} e escuto tudo."],
-    ["alice", "Sinto quando uma coisa vai dar errado antes de dar."],
-    ["victoria", "Sei a hora exata de sumir de uma situação."],
-    ["renesmee", "Aprendo qualquer coisa numa velocidade assustadora."],
+  pergunta("s2", "social", "Primeiro dia numa escola nova. Você…", [
+    [-2, "Torço para ninguém me notar."],
+    [-1, "Falo só com quem falar comigo."],
+    [1, "Puxo conversa com quem senta perto."],
+    [2, "No fim do dia, já fiz um grupo."],
   ]),
-  q("amizade", "Como você é como amig{a}?", [
-    ["alice", "A pessoa que adota você antes mesmo de te conhecer direito."],
-    ["embry", "Quiet{a}, mas fiel. Fico até o fim."],
-    ["sam", "A pessoa que assume a responsabilidade pelo grupo inteiro."],
-    ["aro", "[Encantadora|Encantador|Encantadore], e sempre querendo saber mais sobre você."],
-    ["seth", "Sempre de bom humor e do lado de todo mundo."],
+  pergunta("s3", "social", "Seu jeito de se divertir é…", [
+    [-2, "Sozinh{a}, em silêncio."],
+    [-1, "Com uma ou duas pessoas próximas."],
+    [1, "Com o grupo de sempre."],
+    [2, "Com o máximo de gente possível."],
   ]),
-  q("desafio", "Alguém te desafia publicamente. O que você faz?", [
-    ["rosalie", "Respondo com um olhar que encerra a conversa."],
-    ["caius", "Faço essa pessoa se arrepender, para servir de exemplo."],
-    ["jasper", "Calculo a situação inteira antes de mover um músculo."],
-    ["james", "Fico animad{a}. Agora virou um jogo."],
-    ["emmett", "Aceito rindo, e já apostando quanto vou ganhar."],
+  pergunta("c1", "coracao", "Você se apaixona…", [
+    [-2, "Raramente, e com muita desconfiança."],
+    [-1, "Devagar, depois de conhecer bem."],
+    [1, "Fácil, mas com os pés no chão."],
+    [2, "Inteir{a}, e para sempre."],
   ]),
-  q("mundos", "Você precisa escolher entre duas pessoas que ama e que estão brigando. Você…", [
-    ["bella", "Tento ficar com as duas, mesmo que isso me rasgue por dentro."],
-    ["sam", "Escolho o que for melhor para o grupo, mesmo que me custe."],
-    ["rosalie", "Digo exatamente o que penso dos dois lados."],
-    ["leah", "Me afasto de tudo. Não vou sofrer de novo."],
-    ["carlisle", "Busco um acordo em que ninguém precise perder."],
+  pergunta("c2", "coracao", "Uma pessoa querida vai embora da cidade. Você…", [
+    [-2, "Desejo boa sorte e sigo."],
+    [-1, "Sinto falta, mas me acostumo."],
+    [1, "Fico mal por um tempo."],
+    [2, "Sinto como se faltasse um pedaço de mim."],
   ]),
-  q("clima", "Qual destes dias combina com o seu humor mais comum?", [
-    ["bella", "Nublado e silencioso. Prefiro passar despercebid{a}."],
-    ["marcus", "Cinzento e parado. Nada me empolga muito."],
-    ["esme", "Ameno, com cheiro de comida caseira."],
-    ["billy", "De chuva leve, perfeito para contar histórias antigas."],
-    ["sam", "Pesado, com muita coisa nas costas."],
+  pergunta("c3", "coracao", "Numa discussão, você usa mais…", [
+    [-2, "Argumentos frios."],
+    [-1, "Fatos, com um pouco de emoção."],
+    [1, "O que eu sinto, com alguns fatos."],
+    [2, "O coração aberto, sem filtro."],
   ]),
-  q("amor", "Como você ama?", [
-    ["edward", "Intensamente, e morrendo de medo de fazer mal a quem amo."],
-    ["james", "Do jeito que caço objetivos: até o fim."],
-    ["jacob", "Abertamente, sem esconder nada, mesmo quando não sou correspondid{a}."],
-    ["billy", "Com lealdade de décadas, mesmo depois que a pessoa se foi."],
-    ["esme", "Cuidando. Alimentando. Fazendo um lar."],
+  pergunta("r1", "ordem", "Uma viagem de fim de semana para a praia. Você…", [
+    [-2, "Vou com a roupa do corpo."],
+    [-1, "Jogo umas coisas na mochila na hora de sair."],
+    [1, "Faço a mala na véspera."],
+    [2, "Tenho uma lista e reservas feitas há semanas."],
   ]),
-  q("briga", "Dois amigos estão a ponto de brigar feio. Você…", [
-    ["jacob", "Entro no meio, esquentad{a}, e talvez piore as coisas."],
-    ["seth", "Tento fazer os dois rirem para baixar a tensão."],
-    ["carlisle", "Falo com calma e lembro o que os dois têm em comum."],
-    ["laurent", "Saio de fininho. Não é problema meu."],
-    ["sam", "Dou a palavra final, e os dois obedecem."],
+  pergunta("r2", "ordem", "Regras, para você, são…", [
+    [-2, "Sugestões."],
+    [-1, "Úteis, mas dá para quebrar algumas."],
+    [1, "Importantes, com exceções."],
+    [2, "Feitas para serem seguidas."],
   ]),
-  q("morar", "Como seria a sua casa?", [
-    ["renesmee", "Cheia de gente que me ama e me mima."],
-    ["charlie", "Pequena, prática, com uma poltrona e uma TV."],
-    ["esme", "Restaurada por mim, com cada cômodo pensado."],
-    ["renee", "Ensolarada, cheia de coisas inacabadas."],
-    ["victoria", "Não tenho casa. Estou sempre em movimento."],
+  pergunta("r3", "ordem", "Como é a sua rotina?", [
+    [-2, "Não tenho rotina."],
+    [-1, "Mais ou menos, depende do dia."],
+    [1, "Tenho, e gosto dela."],
+    [2, "Igual todo dia, do jeito que eu gosto."],
   ]),
-  q("importa", "O que mais importa para você?", [
-    ["quil", "Proteger quem depende de mim, por quanto tempo for."],
-    ["renee", "Ser feliz agora. Amanhã a gente vê."],
-    ["caius", "Ordem. Sem ela, tudo desmorona."],
-    ["billy", "Que as tradições da minha família não se percam."],
-    ["marcus", "Já importou muita coisa. Hoje, só a memória de alguém."],
+  pergunta("b1", "bondade", "Alguém que você mal conhece está em perigo. Você…", [
+    [-2, "Não me meto."],
+    [-1, "Chamo ajuda e me afasto."],
+    [1, "Ajudo como der."],
+    [2, "Me arrisco para tirar a pessoa de lá."],
   ]),
-  q("papel", "Qual papel você ocupa na sua família ou grupo de amigos?", [
-    ["carlisle", "Quem todo mundo procura para um conselho."],
-    ["james", "Quem some e volta sem explicar nada."],
-    ["emmett", "Quem faz todo mundo rir, mesmo no pior momento."],
-    ["billy", "Quem guarda as histórias de todo mundo."],
-    ["leah", "Quem fala o que ninguém tem coragem de falar."],
+  pergunta("b2", "bondade", "Você tem algo que todo mundo quer. Você…", [
+    [-2, "Guardo para mim."],
+    [-1, "Divido com quem me der algo em troca."],
+    [1, "Divido com quem eu gosto."],
+    [2, "Divido com todo mundo."],
   ]),
-  q("festa", "Numa festa, onde você está?", [
-    ["edward", "Num canto, observando, querendo ir embora."],
-    ["aro", "No centro, como anfitri[ã|ão|ão] de todos."],
-    ["alice", "Fui eu que organizei. E está perfeito."],
-    ["victoria", "Entrei sem ser convidad{a}. E ninguém viu quando saí."],
-    ["emmett", "Desafiando alguém para uma queda de braço."],
+  pergunta("b3", "bondade", "Para você, vencer…", [
+    [-2, "É o que importa, de qualquer jeito."],
+    [-1, "É bom, se não machucar ninguém próximo."],
+    [1, "Só vale se for justo."],
+    [2, "Não vale nada se alguém sair ferido."],
   ]),
-  q("esporte", "Num jogo entre amigos, como você se comporta?", [
-    ["alice", "Já sei quem vai ganhar antes de começar."],
-    ["paul", "Brigo com o juiz, com o time e comigo mesm{a}."],
-    ["emmett", "Jogo para ganhar, mas ganhar rindo."],
-    ["embry", "Faço a minha parte em silêncio. Ninguém me nota, mas eu resolvo."],
-    ["quil", "Jogo para divertir quem está assistindo."],
+  pergunta("l1", "lideranca", "Num grupo, você costuma ser…", [
+    [-2, "Quem acompanha."],
+    [-1, "Quem apoia quem lidera."],
+    [1, "Quem dá a ideia que o grupo segue."],
+    [2, "Quem lidera."],
   ]),
-  q("irrita", "O que te irrita de verdade?", [
-    ["renesmee", "Que me tratem como criança."],
-    ["embry", "Gente fazendo fofoca sobre a minha família."],
-    ["jasper", "Ambiente com muita gente nervosa ao mesmo tempo."],
-    ["charlie", "Ter que falar sobre sentimentos."],
-    ["paul", "Ser provocad{a}. Eu sempre caio."],
+  pergunta("l2", "lideranca", "Uma decisão difícil precisa ser tomada pelo grupo. Você…", [
+    [-2, "Deixo os outros decidirem."],
+    [-1, "Dou minha opinião se me perguntarem."],
+    [1, "Puxo a conversa até chegar numa decisão."],
+    [2, "Decido e assumo as consequências."],
   ]),
-  q("frase", "Qual destas frases é a sua cara?", [
-    ["renesmee", "Quero entender tudo, e rápido."],
-    ["victoria", "Eu não esqueço."],
-    ["jasper", "Sinto o clima de um lugar antes de entrar nele."],
-    ["renee", "Já mudei de ideia três vezes hoje, e tudo bem."],
-    ["seth", "Todo mundo tem um lado bom."],
-  ]),
-  q("medo", "O que mais te assusta?", [
-    ["bella", "Ser um peso para quem eu amo."],
-    ["leah", "Ser trocad{a} de novo."],
-    ["rosalie", "Nunca ter a vida que eu imaginei para mim."],
-    ["james", "O tédio. Uma vida sem desafio."],
-    ["esme", "Perder um filho, de sangue ou de coração."],
-  ]),
-  q("musica", "Que tipo de música toca na sua cabeça?", [
-    ["edward", "Piano clássico, melancólico, de madrugada."],
-    ["jasper", "Algo antigo e calmo, de outra época."],
-    ["jacob", "Rock alto, com o vidro do carro aberto."],
-    ["caius", "Algo solene, quase militar."],
-    ["rosalie", "Algo dramático e elegante, que preenche a sala."],
-  ]),
-  q("lealdade", "Alguém em quem você confia muito te pede algo que você acha errado. O que faz?", [
-    ["jane", "Faço, e faço bem feito. Quem eu sigo não erra."],
-    ["alec", "Faço sem discutir. Não é minha função questionar."],
-    ["aro", "Faço, mas tiro alguma vantagem disso para mim."],
-    ["sam", "Recuso, mesmo que custe a minha posição no grupo."],
-    ["embry", "Obedeço calad{a}, e penso nisso por semanas."],
-  ]),
-  q("irmaos", "Como é a sua relação com irmãos, primos ou quem cresceu com você?", [
-    ["jane", "Somos inseparáveis. Contra o mundo, sempre juntos."],
-    ["alec", "Fico na sombra dessa pessoa. E tudo bem para mim."],
-    ["leah", "Brigamos o tempo todo, mas ninguém mexe com a minha família."],
-    ["seth", "Sou quem tenta fazer todo mundo se dar bem."],
-    ["jasper", "Demorei a me sentir parte da família, mas hoje eu protejo todos."],
-  ]),
-  q("silencio", "Num lugar cheio e barulhento, você…", [
-    ["jane", "Encaro quem está fazendo barulho até a pessoa parar."],
-    ["alec", "Me desligo de tudo e fico só observando."],
-    ["charlie", "Procuro um canto com TV e fico quiet{a}."],
-    ["edward", "Me sinto sufocad{a} com os pensamentos de todo mundo e vou embora."],
-    ["caius", "Reclamo da falta de ordem."],
-  ]),
-  q("aparencia", "As pessoas costumam te subestimar. Por quê?", [
-    ["jane", "Porque pareço frágil, e ninguém espera o que eu sou capaz de fazer."],
-    ["bella", "Porque sou quiet{a} e desastrad{a}, mas sou mais teimos{a} do que pareço."],
-    ["alice", "Porque sou pequen{a} e animad{a}, e esquecem que eu vejo longe."],
-    ["victoria", "Porque fujo, e acham que é medo. É estratégia."],
-    ["renee", "Porque sou distraíd{a}, mas sei muito bem o que quero da vida."],
-  ]),
-  q("dor", "Alguém te machuca de propósito. Qual é a sua reação?", [
-    ["jane", "Devolvo, e faço questão de que doa mais."],
-    ["esme", "Perdoo, mas fico um tempo me recuperando em silêncio."],
-    ["paul", "Explodo na hora."],
-    ["james", "Agora virou pessoal. E eu não paro até ganhar."],
-    ["quil", "Engulo e penso em quem depende de mim antes de reagir."],
-  ]),
-  q("frieza", "Como os outros te veem quando não te conhecem?", [
-    ["alec", "Fri{a} e distante, mas educad{a}."],
-    ["jacob", "Simpátic{a} e escancarad{a}, um livro aberto."],
-    ["carlisle", "Calm{a} e confiável, alguém a quem pedir ajuda."],
-    ["emmett", "[Grandalhona|Grandalhão|Grandalhone] e [brincalhona|brincalhão|brincalhone], impossível de levar a sério."],
-    ["laurent", "Elegante, mas difícil de saber de que lado está."],
-  ]),
-  q("ordem", "O que você faria se pudesse mandar por um dia?", [
-    ["alec", "Faria o que me pedissem, com perfeição. Mandar não é comigo."],
-    ["renesmee", "Juntaria todo mundo que eu amo num lugar só."],
-    ["billy", "Contaria as histórias antigas para os mais novos não esquecerem."],
-    ["marcus", "Nada. Deixaria tudo do jeito que está."],
-    ["rosalie", "Faria tudo do meu jeito, e todo mundo ia ver que eu tinha razão."],
+  pergunta("l3", "lideranca", "O que você sente quando todo mundo olha para você esperando uma resposta?", [
+    [-2, "Vontade de sumir."],
+    [-1, "Desconforto, mas respondo."],
+    [1, "Responsabilidade, e gosto disso."],
+    [2, "Que estou no meu lugar."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  bella: [1, -2, 1, 0, 1, -1],
+  edward: [0, -1, 2, 1, 1, 0],
+  jacob: [2, 1, 2, -1, 1, 0],
+  alice: [1, 2, 1, 1, 1, 1],
+  rosalie: [0, 0, -1, 1, -1, 1],
+  carlisle: [-1, 0, 0, 1, 2, 1],
+  renesmee: [0, 1, 1, 0, 1, -2],
+  esme: [-1, 1, 2, 0, 2, 0],
+  jasper: [-1, -1, -1, 2, 0, 1],
+  emmett: [2, 2, 0, -2, 0, 0],
+  sam: [0, 0, -1, 1, 1, 2],
+  seth: [1, 2, 1, 0, 2, -1],
+  leah: [1, -1, -1, 0, -1, 0],
+  quil: [1, 1, 1, -1, 2, -1],
+  paul: [2, 0, 2, -2, -1, -1],
+  embry: [0, -2, 0, 0, 1, -1],
+  aro: [0, 2, -1, 1, -2, 2],
+  caius: [-1, -1, -2, 2, -2, 2],
+  marcus: [-2, -2, 2, 0, 0, 0],
+  jane: [1, -1, -1, 1, -2, 0],
+  alec: [-1, -2, -2, 1, -1, -1],
+  james: [2, -1, -1, 1, -2, 1],
+  victoria: [2, -1, 2, -1, -2, 1],
+  laurent: [-1, 1, -2, 0, -1, -1],
+  charlie: [-1, -2, -1, 1, 1, 0],
+  renee: [2, 1, 1, -2, 0, -1],
+  billy: [-1, 0, 0, 2, 1, 1],
+};
 
 export const CREPUSCULO: TesteDef = {
   id: "crepusculo",
   titulo: "Crepúsculo",
   pergunta: "Quem você seria em Crepúsculo?",
-  descricao: "Os Cullen, a matilha de La Push, os Volturi, os nômades e a família Swan: descubra com quem você mais se parece entre 25 personagens de Forks.",
+  descricao: "Os Cullen, a matilha de La Push, os Volturi, os nômades e a família Swan: descubra com quem você mais se parece entre 27 personagens de Forks.",
   emoji: "",
   cor: "#8b1a2b",
   formato: "categorias",
@@ -276,9 +223,9 @@ export const CREPUSCULO: TesteDef = {
   usaGenero: true,
   categorias: CREPUSCULO_CATEGORIAS,
   aviso: "Não tem relação com Stephenie Meyer nem com os estúdios dos filmes. Crepúsculo pertence aos seus donos.",
-  montar: (rand) => montarCategorias(CREPUSCULO_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(CREPUSCULO_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, CREPUSCULO_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

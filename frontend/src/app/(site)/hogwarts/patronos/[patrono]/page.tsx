@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GuiaPagina, { Bloco, Lado, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { GUIA_PATRONOS } from "@/lib/guia/hogwarts";
-import { patronoSlug, turmaHogwarts } from "@/lib/guia/hogwarts-turma";
+import { patronoSlug, amigosHogwarts } from "@/lib/guia/hogwarts-amigos";
 import { TRAIT_NOMES } from "@/lib/guia/hogwarts-nomes";
 import { PATRONUSES, patronusImage, slug } from "@/lib/hogwarts";
 import { PATRONO_FORMAS } from "@/lib/patronos";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: f ? `Patrono: ${f.name} · Hogwarts` : "Hogwarts" };
 }
 
-/** Uma forma de patrono: o que ela diz sobre quem a conjura, quem a tem nos livros e na turma. */
+/** Uma forma de patrono: o que ela diz sobre quem a conjura, quem a tem nos livros e entre os seus amigos. */
 export default async function PatronoPage({ params }: Props) {
   const { patrono } = await params;
   const f = achar(patrono);
@@ -37,7 +37,7 @@ export default async function PatronoPage({ params }: Props) {
     f.oficial ? "Aparece no teste oficial" : doTeste ? "Teste do Grimório" : "Dos livros",
     ...(doTeste ? doTeste.traits.map((t) => TRAIT_NOMES[t]) : []),
   ];
-  const turma = await turmaHogwarts((r) => patronoSlug(r.patronus) === patrono && "");
+  const amigos = await amigosHogwarts((r) => patronoSlug(r.patronus) === patrono && "");
 
   return (
     <GuiaPagina
@@ -85,7 +85,7 @@ export default async function PatronoPage({ params }: Props) {
         </Bloco>
       </Lado>
       {!patronusImage(f.name) && <p className="text-sm text-mute">A ilustração dessa forma ainda vai chegar.</p>}
-      <NaTurma titulo="Na sua turma" pessoas={turma} vazio="Ninguém da sua turma conjurou esse patrono ainda." voltarPara={`/hogwarts/patronos/${patrono}`} cor={COR} />
+      <EntreAmigos titulo="Entre você e seus amigos" pessoas={amigos} vazio="Ninguém entre você e seus amigos conjurou esse patrono ainda." voltarPara={`/hogwarts/patronos/${patrono}`} cor={COR} />
     </GuiaPagina>
   );
 }

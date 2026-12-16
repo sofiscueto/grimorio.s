@@ -1,17 +1,13 @@
 /**
  * Teste "Qual irmão Pevensie você seria?" (universo de Nárnia). Formato "categorias".
- * Perguntas originais: 12 perguntas × 4 opções, cada irmão aparece uma vez por pergunta (12 vezes no total).
+ * São 4 irmãos. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const P = "pedro", S = "susana", E = "edmundo", L = "lucia";
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const NARNIA_CATEGORIAS: Categoria[] = [
   {
@@ -56,80 +52,89 @@ export const NARNIA_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const NARNIA_PERGUNTAS: Pergunta[] = [
-  q("passagem", "Você descobre um caminho que não aparece em nenhum mapa. O que faz?", [
-    ["lucia", "Vou por ele. Tenho a sensação de que era para eu achar."],
-    ["edmundo", "Guardo segredo por um tempo. Quero ver o que ganho com isso."],
-    ["pedro", "Chamo os outros e vou na frente."],
-    ["susana", "Marco onde estou e só sigo se tiver como voltar."],
+  pergunta("o1", "ousadia", "Você acha uma passagem secreta numa casa velha. Você…", [
+    [-2, "Fecho e não conto para ninguém."],
+    [-1, "Chamo alguém antes de entrar."],
+    [1, "Entro um pouco para ver."],
+    [2, "Entro até o fim."],
   ]),
-  q("defeito", "Qual crítica sobre você tem um fundo de verdade?", [
-    ["pedro", "Você acha que tudo é responsabilidade sua."],
-    ["lucia", "Você acredita em qualquer história."],
-    ["susana", "Você cresce rápido demais e esquece de brincar."],
-    ["edmundo", "Você guarda rancor e fala o que não devia quando está com raiva."],
+  pergunta("o2", "ousadia", "Um lago congelado no caminho. Você…", [
+    [-2, "Dou a volta, por mais longe que seja."],
+    [-1, "Testo o gelo e provavelmente dou a volta."],
+    [1, "Atravesso devagar."],
+    [2, "Atravesso correndo."],
   ]),
-  q("inverno", "A sua cidade passa por uma crise longa. Qual papel você assume?", [
-    ["pedro", "Organizar as pessoas e decidir o que fazer primeiro."],
-    ["lucia", "Visitar quem está sozinho e manter o ânimo de todo mundo."],
-    ["susana", "Cuidar do básico: comida, remédio, contas."],
-    ["edmundo", "Descobrir quem está lucrando com a crise."],
+  pergunta("s1", "social", "Num inverno longo, dentro de casa, você…", [
+    [-2, "Fico no meu quarto."],
+    [-1, "Fico com um irmão ou amigo."],
+    [1, "Jogo alguma coisa com a família."],
+    [2, "Invento uma festa para todo mundo."],
   ]),
-  q("leao", "Alguém muito mais sábio que você pede para confiar nele sem explicar nada.", [
-    ["lucia", "Confio. Às vezes a gente sente antes de entender."],
-    ["edmundo", "Desconfio. Já me enganei antes com quem parecia confiável."],
-    ["pedro", "Confio, mas quero saber o que se espera de mim."],
-    ["susana", "Peço pelo menos um motivo. Não sou de pular no escuro."],
+  pergunta("s2", "social", "Com estranhos, você…", [
+    [-2, "Fico calad{a}."],
+    [-1, "Respondo o que me perguntam."],
+    [1, "Puxo conversa."],
+    [2, "Faço amizade na hora."],
   ]),
-  q("doce", "Alguém te oferece exatamente o que você mais quer, em troca de um favor pequeno e estranho.", [
-    ["edmundo", "Confesso que a tentação é grande. E talvez eu aceite."],
-    ["lucia", "Pergunto por que a pessoa quer tanto isso."],
-    ["susana", "Recuso. Ninguém dá nada de graça."],
-    ["pedro", "Recuso e aviso os outros para tomarem cuidado com essa pessoa."],
+  pergunta("c1", "coracao", "Alguém conta uma história impossível. Você…", [
+    [-2, "Peço provas."],
+    [-1, "Desconfio, mas escuto."],
+    [1, "Acho que pode ser verdade."],
+    [2, "Acredito na hora."],
   ]),
-  q("tarde", "Uma tarde de chuva numa casa enorme e desconhecida. O que você faz?", [
-    ["lucia", "Exploro cada cômodo, cada armário."],
-    ["edmundo", "Reclamo do tédio e provoco quem está perto."],
-    ["pedro", "Invento uma brincadeira para o tempo passar para todo mundo."],
-    ["susana", "Pego um livro e fico em silêncio perto da janela."],
+  pergunta("c2", "coracao", "Na hora de perdoar, você…", [
+    [-2, "Penso se a pessoa merece."],
+    [-1, "Perdoo, depois de um tempo."],
+    [1, "Perdoo logo."],
+    [2, "Já perdoei antes da pessoa pedir."],
   ]),
-  q("papel", "Qual papel você costuma ter entre irmãos, primos ou amigos?", [
-    ["pedro", "Quem apazigua as brigas e assume a culpa se precisar."],
-    ["lucia", "Quem acredita nas histórias que ninguém mais acredita."],
-    ["susana", "Quem lembra todo mundo de levar casaco e voltar antes de escurecer."],
-    ["edmundo", "Quem provoca, mas é o primeiro a notar quando algo está errado."],
+  pergunta("r1", "ordem", "Antes de uma viagem longa, você…", [
+    [-2, "Vou do jeito que estou."],
+    [-1, "Pego o básico."],
+    [1, "Faço uma lista."],
+    [2, "Levo casaco, comida, mapa e uma lista conferida."],
   ]),
-  q("volta", "Você passou por algo incrível e, de volta à rotina, ninguém acredita. Você…", [
-    ["susana", "Com o tempo, começo a achar que exagerei."],
-    ["edmundo", "Paro de contar. Quem acreditou, acreditou."],
-    ["lucia", "Continuo contando. Eu sei o que vivi."],
-    ["pedro", "Fico com saudade e procuro um jeito de voltar."],
+  pergunta("r2", "ordem", "Na escola, você era…", [
+    [-2, "Quem esquecia a lição."],
+    [-1, "Quem fazia na última hora."],
+    [1, "Quem fazia em dia."],
+    [2, "Quem adiantava a do mês."],
   ]),
-  q("presente", "Qual destes presentes você escolheria?", [
-    ["pedro", "Algo que me ajude a proteger quem eu amo."],
-    ["lucia", "Algo que ajude a curar quem está mal."],
-    ["susana", "Algo que me ajude a pedir socorro de longe."],
-    ["edmundo", "Não preciso de presente. Prefiro receber o perdão de alguém."],
+  pergunta("b1", "bondade", "Te oferecem algo que você quer muito, em troca de entregar um segredo de alguém. Você…", [
+    [-2, "Aceito."],
+    [-1, "Fico tentad{a} e penso no assunto."],
+    [1, "Recuso."],
+    [2, "Recuso e aviso a pessoa."],
   ]),
-  q("titulo", "Que apelido os seus amigos te dariam?", [
-    ["pedro", "Quem segura as pontas."],
-    ["lucia", "Quem enxerga o lado bom."],
-    ["susana", "A voz da razão."],
-    ["edmundo", "Quem mais mudou com o tempo."],
+  pergunta("b2", "bondade", "Sobrou só um cobertor numa noite fria. Você…", [
+    [-2, "Fico com ele."],
+    [-1, "Divido, se pedirem."],
+    [1, "Divido na hora."],
+    [2, "Dou para quem está com mais frio."],
   ]),
-  q("erro", "Você errou feio com alguém. E agora?", [
-    ["edmundo", "Morro de vergonha, mas aprendo de um jeito que não esqueço nunca."],
-    ["lucia", "Peço desculpas na hora, de coração."],
-    ["pedro", "Assumo a culpa na frente de todo mundo."],
-    ["susana", "Penso bem antes, para pedir desculpas do jeito certo."],
+  pergunta("l1", "lideranca", "Num grupo de irmãos ou amigos, você…", [
+    [-2, "Vou com o grupo."],
+    [-1, "Dou opinião quando pedem."],
+    [1, "Organizo quando precisa."],
+    [2, "Lidero."],
   ]),
-  q("vespera", "É a véspera de algo muito importante. Como você passa a noite?", [
-    ["pedro", "Conversando com cada pessoa do grupo, para ver se estão bem."],
-    ["lucia", "Com calma. Tenho fé que vai dar certo."],
-    ["susana", "Revisando cada detalhe do plano."],
-    ["edmundo", "Sem dormir, pensando no que pode dar errado."],
+  pergunta("l2", "lideranca", "Quando a decisão é difícil, você…", [
+    [-2, "Deixo outra pessoa decidir."],
+    [-1, "Ajudo quem decide."],
+    [1, "Decido ouvindo os outros."],
+    [2, "Decido e assumo."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  pedro: [1, 1, 0, 1, 2, 2],
+  susana: [-1, -1, -2, 2, 1, 1],
+  edmundo: [1, -1, -2, -2, -2, -1],
+  lucia: [2, 1, 2, -1, 2, -1],
+};
 
 export const NARNIA: TesteDef = {
   id: "narnia",
@@ -142,9 +147,9 @@ export const NARNIA: TesteDef = {
   grupo: "universo",
   categorias: NARNIA_CATEGORIAS,
   aviso: "Não tem relação com a C.S. Lewis Company nem com os estúdios dos filmes. As Crônicas de Nárnia pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(NARNIA_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(NARNIA_PERGUNTAS, rand),
   calcular: (escolhas) => {
-    const { result, second, scores } = calcularCategorias(escolhas, NARNIA_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores };
   },
 };

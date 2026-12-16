@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const CRI = "critico", CON = "controlador", CAR = "carente", ORG = "orgulhoso", MED = "medroso", REB = "rebelde";
 
 /** Ilustrações já salvas em public/images/testes/sombra/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["critico", "controlador", "carente", "orgulhoso", "medroso", "rebelde"]);
 const sombra = fabricaResultado("sombra", IMAGENS);
 
 export const SOMBRA_CATEGORIAS = [

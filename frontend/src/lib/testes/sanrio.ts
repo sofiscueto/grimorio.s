@@ -1,11 +1,13 @@
 /**
  * Teste "Qual personagem da Sanrio você seria?". Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa conhecer os personagens): 24 perguntas × 4 opções.
- * São 12 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 12 personagens.
+ * Formato de perfil (ver perfil.ts): 18 perguntas sobre o jeito de quem responde, sem nada da história, e o resultado é o personagem
+ * com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const KIT = "kitty", MEL = "melody", KUR = "kuromi", CIN = "cinnamoroll", POM = "pompompurin", KER = "keroppi", POC = "pochacco", BAD = "badtz";
 const GUD = "gudetama", CHO = "chococat", LAL = "lala", KIK = "kiki";
@@ -17,12 +19,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/sanrio/${key
 /** Recortes dos personagens (sem fundo) em public/images/testes/sanrio/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(TODOS);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/sanrio/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const SANRIO_CATEGORIAS: Categoria[] = [
   {
@@ -147,152 +143,133 @@ export const SANRIO_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 18 perguntas sobre o jeito de quem responde, 3 por traço, sem nada da história. */
 export const SANRIO_PERGUNTAS: Pergunta[] = [
-  q("tarde", "Uma tarde livre. O que você faz?", [
-    ["kitty", "Chamo amigos para casa e preparo um lanche para todo mundo."],
-    ["gudetama", "Nada. Fico deitad{a} olhando para o teto, e está ótimo."],
-    ["melody", "Ajudo alguém da família com alguma coisa e depois tomo um chá."],
-    ["cinnamoroll", "Fico olhando pela janela, imaginando coisas."],
+  pergunta("o1", "ousadia", "Um brinquedo novo no parque, que ninguém testou ainda. Você…", [
+    [-2, "Espero uns meses para ver se é seguro."],
+    [-1, "Olho os outros irem primeiro."],
+    [1, "Vou, segurando a mão de alguém."],
+    [2, "Sou a primeira pessoa da fila."],
   ]),
-  q("amizade", "Que tipo de amig{a} você é?", [
-    ["chococat", "Quem fica sabendo de tudo primeiro e te conta."],
-    ["badtz", "Ranzinza, mas apareço quando importa."],
-    ["kuromi", "Implicante por fora, fiel por dentro."],
-    ["pochacco", "Quem chama para fazer alguma coisa toda hora."],
+  pergunta("o2", "ousadia", "Uma comida que você nunca viu no cardápio. Você…", [
+    [-2, "Peço o de sempre."],
+    [-1, "Provo do prato de alguém."],
+    [1, "Peço, mas com um acompanhamento conhecido."],
+    [2, "Peço a mais estranha de todas."],
   ]),
-  q("roupa", "Como você se veste num dia comum?", [
-    ["lala", "Com tons pastel e algum detalhe de estrela."],
-    ["keroppi", "Com roupa confortável para sair andando por aí."],
-    ["kuromi", "De preto, mas com um detalhe fofo escondido."],
-    ["pompompurin", "Com a primeira coisa que achei. Confortável é o que importa."],
+  pergunta("o3", "ousadia", "Alguém te chama para uma aventura sem destino. Você…", [
+    [-2, "Fico em casa, quentinh{a}."],
+    [-1, "Pergunto mil detalhes antes."],
+    [1, "Vou, levando um lanche."],
+    [2, "Já estou na porta."],
   ]),
-  q("elogio", "Qual elogio você mais gosta de ouvir?", [
-    ["keroppi", "Você deixa tudo mais divertido."],
-    ["cinnamoroll", "Você é tão gentil que nem parece real."],
-    ["pochacco", "Você tem uma energia contagiante."],
-    ["kiki", "Você tem as ideias mais criativas."],
+  pergunta("s1", "social", "Seu aniversário ideal é…", [
+    [-2, "Em casa, sem festa."],
+    [-1, "Com uma ou duas pessoas especiais."],
+    [1, "Com os amigos de sempre."],
+    [2, "Festa grande, com todo mundo convidado."],
   ]),
-  q("grupo", "No seu grupo de amigos, você é quem…", [
-    ["kuromi", "Implica com todo mundo, mas não deixa ninguém de fora."],
-    ["chococat", "Sabe responder qualquer pergunta."],
-    ["cinnamoroll", "Fala pouco, mas todo mundo adora ter por perto."],
-    ["keroppi", "Puxa o grupo para as aventuras."],
+  pergunta("s2", "social", "No recreio, você…", [
+    [-2, "Fico lendo num cantinho."],
+    [-1, "Converso com o melhor amigo."],
+    [1, "Brinco com o grupo."],
+    [2, "Conheço todo mundo e todo mundo me conhece."],
   ]),
-  q("talento", "Qual é o seu talento?", [
-    ["cinnamoroll", "Acalmar qualquer pessoa só de estar perto."],
-    ["melody", "Dar bons conselhos, de um jeito doce."],
-    ["lala", "Transformar qualquer coisa em arte."],
-    ["kitty", "Fazer amizade com todo mundo."],
+  pergunta("s3", "social", "Uma tarde livre perfeita é…", [
+    [-2, "Sozinh{a}, sem ninguém para conversar."],
+    [-1, "Um chá com uma pessoa querida."],
+    [1, "Um piquenique com amigos."],
+    [2, "Um passeio com um monte de gente."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["gudetama", "Desanimo antes mesmo de começar."],
-    ["badtz", "Sou do contra e reclamo de tudo."],
-    ["pompompurin", "Sou preguiços{a} demais."],
-    ["pochacco", "Sou desastrad{a} e não paro quiet{a}."],
+  pergunta("c1", "coracao", "Você ganha um presente feito à mão. Você…", [
+    [-2, "Agradeço e guardo."],
+    [-1, "Fico contente e agradeço."],
+    [1, "Fico emocionad{a} e guardo com carinho."],
+    [2, "Choro de alegria."],
   ]),
-  q("frase", "Qual destas frases é sua?", [
-    ["badtz", "Não pedi a opinião de ninguém."],
-    ["keroppi", "Bora ver o que tem ali?"],
-    ["kiki", "Tive uma ideia!"],
-    ["pompompurin", "Pode ser amanhã?"],
+  pergunta("c2", "coracao", "Para escolher um presente para alguém, você pensa…", [
+    [-2, "No que é mais útil."],
+    [-1, "No que a pessoa precisa, com um toque pessoal."],
+    [1, "No que vai deixar a pessoa feliz."],
+    [2, "Em algo que faça a pessoa chorar de emoção."],
   ]),
-  q("comida", "Qual comida tem a sua cara?", [
-    ["pompompurin", "Uma sobremesa cremosa, comida bem devagar."],
-    ["kitty", "Uma torta feita em casa, para dividir."],
-    ["gudetama", "Ovo. Simples e sem esforço."],
-    ["badtz", "Qualquer coisa que os outros acham estranha."],
+  pergunta("c3", "coracao", "Quando alguém está triste perto de você, você…", [
+    [-2, "Ofereço uma solução prática."],
+    [-1, "Pergunto o que aconteceu."],
+    [1, "Dou um abraço."],
+    [2, "Fico triste junto."],
   ]),
-  q("sonho", "Qual é o seu sonho?", [
-    ["kuromi", "Ser [a líder|o líder|e líder] da minha própria turma."],
-    ["kitty", "Ter amigos no mundo inteiro."],
-    ["lala", "Que o pedido que fiz para uma estrela se realize."],
-    ["badtz", "Mandar em tudo, nem que seja por um dia."],
+  pergunta("r1", "ordem", "Seu estojo é…", [
+    [-2, "Uma bagunça. Nem sei o que tem dentro."],
+    [-1, "Meio bagunçado."],
+    [1, "Arrumadinho."],
+    [2, "Cada caneta no lugar, por cor."],
   ]),
-  q("chuva", "Dia de chuva. O que você faz?", [
-    ["keroppi", "Saio para pular nas poças."],
-    ["melody", "Faço bolo com a minha mãe e ouço música calma."],
-    ["pochacco", "Fico agitad{a} porque não posso sair."],
-    ["chococat", "Leio sobre algum assunto aleatório até virar especialista."],
+  pergunta("r2", "ordem", "Fim de semana, você…", [
+    [-2, "Acordo e vejo o que dá vontade."],
+    [-1, "Tenho uma ou duas ideias."],
+    [1, "Já sei o que vou fazer."],
+    [2, "Tenho tudo anotado na agenda."],
   ]),
-  q("festa", "Numa festa, você está…", [
-    ["pompompurin", "Na mesa de doces, há meia hora."],
-    ["kiki", "Fazendo mil perguntas para alguém que acabei de conhecer."],
-    ["keroppi", "Organizando uma brincadeira."],
-    ["melody", "Ajudando a servir e conversando com os mais velhos."],
+  pergunta("r3", "ordem", "Arrumar o quarto, para você, é…", [
+    [-2, "Algo que eu faço uma vez por ano."],
+    [-1, "Algo que eu faço quando não dá mais."],
+    [1, "Parte da semana."],
+    [2, "Parte do dia."],
   ]),
-  q("presente", "Qual presente você daria?", [
-    ["pochacco", "Uma bola, ou algo para brincar junto."],
-    ["kuromi", "Algo meio sombrio, mas fofo."],
-    ["gudetama", "Um travesseiro. Todo mundo precisa de um."],
-    ["melody", "Algo que eu fiz à mão, com um bilhete carinhoso."],
+  pergunta("b1", "bondade", "Você tem um doce e um amigo não tem nenhum. Você…", [
+    [-2, "Como escondid{a}."],
+    [-1, "Dou uma mordida para ele."],
+    [1, "Divido ao meio."],
+    [2, "Dou inteiro."],
   ]),
-  q("viagem", "Numa viagem, você…", [
-    ["kiki", "Quer ir até o lugar mais longe possível."],
-    ["pompompurin", "Quer um hotel com cama boa e café da manhã."],
-    ["badtz", "Reclama da viagem inteira, mas adora."],
-    ["cinnamoroll", "Fica encantad{a} com o céu e as nuvens."],
+  pergunta("b2", "bondade", "Alguém da escola está sozinho. Você…", [
+    [-2, "Não é comigo."],
+    [-1, "Sorrio de longe."],
+    [1, "Chamo para brincar."],
+    [2, "Viro a companhia favorita dessa pessoa."],
   ]),
-  q("raiva", "Quando você fica com raiva, você…", [
-    ["lala", "Choro um pouquinho e depois passa."],
-    ["cinnamoroll", "Fico em silêncio e vou embora."],
-    ["kitty", "Respiro fundo e tento conversar."],
-    ["kuromi", "Escrevo o nome da pessoa no meu caderno."],
+  pergunta("b3", "bondade", "Você ganha um prêmio num jogo em grupo. Você…", [
+    [-2, "Fico com ele, eu que ganhei."],
+    [-1, "Fico, mas deixo os outros verem."],
+    [1, "Divido com o grupo."],
+    [2, "Dou para quem ficou mais triste por perder."],
   ]),
-  q("fds", "Seu fim de semana ideal é…", [
-    ["kitty", "Com muitos amigos e muita gente em volta."],
-    ["pochacco", "Correndo, jogando, praticando esporte."],
-    ["melody", "Em família, com tudo tranquilo e gostoso."],
-    ["chococat", "Numa livraria ou num museu, descobrindo coisas."],
+  pergunta("l1", "lideranca", "Numa brincadeira em grupo, você…", [
+    [-2, "Faço o que os outros decidirem."],
+    [-1, "Dou uma ideia baixinho."],
+    [1, "Sugiro as regras."],
+    [2, "Invento a brincadeira e mando nas regras."],
   ]),
-  q("manha", "Como é a sua manhã?", [
-    ["kitty", "Acordo cedo e já mando bom-dia para todo mundo."],
-    ["keroppi", "Pulo da cama pront{a} para sair."],
-    ["gudetama", "Desligo o despertador cinco vezes. Levantar para quê?"],
-    ["lala", "Fico um tempinho na cama lembrando do sonho que tive."],
+  pergunta("l2", "lideranca", "Se você tivesse um clube, você seria…", [
+    [-2, "Um membro tranquilo."],
+    [-1, "Quem ajuda a presidência."],
+    [1, "Vice-presidente."],
+    [2, "Presidente, claro."],
   ]),
-  q("celular", "O que mais tem no seu celular?", [
-    ["melody", "Fotos da família e mensagens carinhosas."],
-    ["pompompurin", "Vídeos de comida e um alarme de soneca."],
-    ["chococat", "Notícias, curiosidades e mil abas abertas."],
-    ["kiki", "Ideias anotadas que um dia vou colocar em prática."],
-  ]),
-  q("insonia", "Uma noite sem sono. O que você faz?", [
-    ["kuromi", "Escrevo no diário tudo o que me irritou no dia."],
-    ["cinnamoroll", "Faço um chocolate quente e fico olhando as nuvens passarem na frente da lua."],
-    ["gudetama", "Fico deitad{a} no escuro, sem vontade de nada."],
-    ["kiki", "Olho as estrelas e imagino como seria viajar até elas."],
-  ]),
-  q("escola", "Na escola, você era quem…", [
-    ["badtz", "Fazia piada na hora errada e ia parar na diretoria."],
-    ["pochacco", "Só pensava no recreio e na aula de educação física."],
-    ["chococat", "Sabia a resposta antes de o professor terminar a pergunta."],
-    ["lala", "Desenhava nas margens do caderno a aula inteira."],
-  ]),
-  q("problema", "Um amigo está com um problema. Você…", [
-    ["kitty", "Levo um docinho e fico do lado até melhorar."],
-    ["cinnamoroll", "Escuto em silêncio, com toda a paciência."],
-    ["gudetama", "Deito do lado e a gente fica desanimad{a} junto."],
-    ["chococat", "Pesquiso tudo sobre o assunto e trago uma solução."],
-  ]),
-  q("domingo", "Domingo à tarde, você está…", [
-    ["pompompurin", "No sofá, com um pudim e uma manta."],
-    ["badtz", "Bolando um plano para dominar a segunda-feira."],
-    ["lala", "Escrevendo um poema ou pintando alguma coisa."],
-    ["kiki", "Desmontando alguma coisa para entender como funciona."],
-  ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["kuromi", "Que descubram o quanto eu sou fof{a}."],
-    ["pochacco", "Ficar parad{a} sem nada para fazer."],
-    ["gudetama", "Ter que me esforçar."],
-    ["lala", "Ver as pessoas que eu amo tristes."],
-  ]),
-  q("misterio", "Aparece um mistério para resolver. Você…", [
-    ["melody", "Pergunto com educação até alguém contar."],
-    ["keroppi", "Chamo a turma e saímos investigando."],
-    ["chococat", "Já sei a resposta, só estava esperando alguém perguntar."],
-    ["kiki", "Invento uma teoria maluca e saio testando."],
+  pergunta("l3", "lideranca", "Quando o grupo não sabe o que fazer, você…", [
+    [-2, "Espero alguém resolver."],
+    [-1, "Dou uma sugestão tímida."],
+    [1, "Proponho algo e pergunto o que acham."],
+    [2, "Decido por todo mundo."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  kitty: [0, 2, 1, 1, 2, 0],
+  melody: [-1, 1, 1, -1, 1, -1],
+  kuromi: [2, 0, 1, -1, -1, 1],
+  cinnamoroll: [-1, -1, 1, 0, 1, -1],
+  pompompurin: [-1, 1, 0, -2, 1, -1],
+  keroppi: [2, 2, 1, 0, 1, 1],
+  pochacco: [2, 1, 0, -1, 0, 0],
+  badtz: [1, 0, -1, -2, -1, 2],
+  gudetama: [-2, -2, -1, -2, 0, -2],
+  chococat: [0, 1, -2, 1, 0, 0],
+  lala: [-1, -1, 2, 0, 1, 0],
+  kiki: [1, -1, -1, 1, 0, 1],
+};
 
 export const SANRIO: TesteDef = {
   id: "sanrio",
@@ -306,9 +283,9 @@ export const SANRIO: TesteDef = {
   usaGenero: true,
   categorias: SANRIO_CATEGORIAS,
   aviso: "Não tem relação com a Sanrio. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(SANRIO_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(SANRIO_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, SANRIO_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

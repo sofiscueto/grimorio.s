@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const GOL = "golden", GAT = "gatopreto", PRO = "protetor", SON = "sonhador", BRI = "brincalhao", INT = "intenso";
 
 /** Ilustrações já salvas em public/images/testes/romance/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["golden", "gatopreto", "protetor", "sonhador", "brincalhao", "intenso"]);
 const dinamica = fabricaResultado("romance", IMAGENS);
 
 export const ROMANCE_CATEGORIAS = [

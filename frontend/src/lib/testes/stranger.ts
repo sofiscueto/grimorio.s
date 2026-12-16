@@ -1,12 +1,13 @@
 /**
  * Teste "Quem você seria em Stranger Things?". Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa ter visto a série): 25 perguntas × 5 opções.
- * São 25 personagens (a turma, os mais velhos, as famílias e o laboratório), e as combinações de cada pergunta
- * foram montadas para que cada um apareça exatamente 5 vezes.
+ * São 25 personagens (os amigos, os mais velhos, as famílias e o laboratório).
+ * Formato de perfil (ver perfil.ts): 18 perguntas sobre o jeito de quem responde, sem nada da história, e o resultado é o personagem
+ * com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const ONZ = "onze", MIK = "mike", DUS = "dustin", LUC = "lucas", WIL = "will", MAX = "max", STE = "steve", NAN = "nancy", ROB = "robin", EDD = "eddie";
 const JON = "jonathan", JOY = "joyce", HOP = "hopper", MUR = "murray", ERI = "erica", BIL = "billy", KAR = "karen", BOB = "bob";
@@ -23,12 +24,6 @@ const PERSONAGENS = new Set<string>([
 ]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/stranger/personagens/${key}.webp` : undefined);
 
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
-
 const p = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({
   key,
   name,
@@ -42,16 +37,16 @@ const p = (key: string, name: string, sub: string, color: string, description: s
 
 export const STRANGER_CATEGORIAS: Categoria[] = [
   p(ONZ, "Onze", "Poucas palavras e uma força enorme", "#e0457b", "Você fala pouco, sente muito e tem uma força que nem você sabe o tamanho. Ainda está descobrindo o mundo do seu jeito, e quando alguém mexe com quem você ama, ninguém segura."),
-  p(MIK, "Mike", "O coração que mantém o grupo junto", "#3d6fd1", "Você é o centro da turma: organiza, chama todo mundo e não deixa ninguém para trás. Intens{a} e apaixonad{a}, defende os amigos com unhas e dentes, mesmo quando é teimos{a}."),
+  p(MIK, "Mike", "O coração que mantém o grupo junto", "#3d6fd1", "Você é o centro do grupo: organiza, chama todo mundo e não deixa ninguém para trás. Intens{a} e apaixonad{a}, defende os amigos com unhas e dentes, mesmo quando é teimos{a}."),
   p(DUS, "Dustin", "Curiosidade, ciência e muito carisma", "#e08a1e", "Você é curiosidade pura: quer entender como tudo funciona e ainda faz todo mundo rir no caminho. Otimista e sem vergonha de ser quem é, faz amizade até com quem ninguém esperava."),
-  p(LUC, "Lucas", "O pé no chão que protege a turma", "#3f9d5a", "Você é a voz da razão: desconfia do plano maluco, mas vai junto para proteger todo mundo. Prátic{a}, corajos{a} e leal, prefere a verdade dura a uma ilusão bonita."),
+  p(LUC, "Lucas", "O pé no chão que protege os amigos", "#3f9d5a", "Você é a voz da razão: desconfia do plano maluco, mas vai junto para proteger todo mundo. Prátic{a}, corajos{a} e leal, prefere a verdade dura a uma ilusão bonita."),
   p(WIL, "Will", "Sensível, artista e mais forte do que parece", "#7a5cc8", "Você é quiet{a}, sensível e chei{a} de imaginação. Sente as coisas antes de todo mundo e se expressa melhor desenhando do que falando, e já aguentou mais do que muita gente aguentaria."),
   p(MAX, "Max", "Independente, sarcástica e de coração guardado", "#d9482b", "Você é independente, dur{a} na queda e tem resposta afiada para tudo. Não gosta de mostrar quando está mal, mas quem conquista a sua confiança ganha alguém leal para a vida inteira."),
-  p(STE, "Steve", "De popular a babá oficial da turma", "#c9a227", "Você tem um coração bem maior do que a primeira impressão mostra. Aprendeu com os próprios erros, cuida dos mais novos como se fossem seus e encara qualquer perigo com o cabelo impecável."),
+  p(STE, "Steve", "De popular a babá oficial do grupo", "#c9a227", "Você tem um coração bem maior do que a primeira impressão mostra. Aprendeu com os próprios erros, cuida dos mais novos como se fossem seus e encara qualquer perigo com o cabelo impecável."),
   p(NAN, "Nancy", "A investigadora que não larga a verdade", "#b5254f", "Você é determinação: quando quer descobrir alguma coisa, não para até chegar na verdade. Organizad{a}, corajos{a} e muito competente, não aceita que ninguém te subestime."),
   p(ROB, "Robin", "Fala sem parar e decifra qualquer código", "#2a9db0", "Você pensa rápido, fala mais rápido ainda e tem um humor que conquista qualquer um. Inteligente e autêntic{a}, decifra o que ninguém entende e é a amizade mais divertida que alguém pode ter."),
   p(EDD, "Eddie", "O excluído com orgulho e coração de ouro", "#4a4a5a", "Você não liga para o que a escola acha de você e acolhe todo mundo que se sente diferente. Barulhent{a}, dramátic{a} e generos{a}, descobre na hora certa que é bem mais corajos{a} do que pensava."),
-  p(JON, "Jonathan", "O fotógrafo quieto que protege a família", "#5a7a9a", "Você é na sua, observa o mundo pela lente e não faz questão de se enturmar. Por trás do jeito fechado existe alguém leal, sensível e capaz de tudo pela família."),
+  p(JON, "Jonathan", "O fotógrafo quieto que protege a família", "#5a7a9a", "Você é na sua, observa o mundo pela lente e não faz questão de fazer parte de grupinho. Por trás do jeito fechado existe alguém leal, sensível e capaz de tudo pela família."),
   p(JOY, "Joyce", "A mãe que nunca desiste", "#6b8a3a", "Você é aquela pessoa que todo mundo chama de exagerad{a} até perceber que tinha razão. Intuitiv{a}, incansável e [protetora|protetor|protetore], não desiste de quem ama nem quando o mundo inteiro manda parar."),
   p(HOP, "Hopper", "O xerife durão de coração mole", "#8a6a3a", "Você parece ranzinza, mal-humorad{a} e sem paciência, mas é só a casca. Por dentro existe alguém que protege quem ama com tudo o que tem, de preferência depois de um café."),
   p(MUR, "Murray", "O investigador que já sabia de tudo", "#7a5a2a", "Você desconfia da versão oficial de qualquer história e quase sempre está cert{a}. Diret{a} até demais, inteligente e chei{a} de manias, enxerga o que os outros preferem ignorar."),
@@ -62,195 +57,158 @@ export const STRANGER_CATEGORIAS: Categoria[] = [
   p(ALE, "Alexei", "O cientista que só queria uma raspadinha", "#d94a4a", "Você encontra alegria nas coisas simples: um doce, um parque de diversões, uma boa companhia. Inteligente e sem pose nenhuma, conquista as pessoas sem nem perceber."),
   p(CHR, "Chrissy", "A popular que esconde o que sente", "#3a8a5a", "Você é simpátic{a}, gentil com todo mundo e parece ter a vida perfeita. Por dentro guarda mais coisa do que mostra, e quem olha com atenção encontra alguém doce e sincer{a}."),
   p(HOL, "Holly", "A caçula que vive nas histórias", "#5a8ac8", "Você tem uma imaginação sem fim e enxerga magia onde ninguém vê. Parece pequen{a} perto de todo mundo, mas percebe tudo e é bem mais corajos{a} do que parece."),
-  p(DER, "Derek", "O provocador que esconde um lado bom", "#4a6ac8", "Você adora provocar, fazer piada na hora errada e ver no que dá. Parece implicante, mas por trás da marra existe alguém que só quer um lugar na turma."),
+  p(DER, "Derek", "O provocador que esconde um lado bom", "#4a6ac8", "Você adora provocar, fazer piada na hora errada e ver no que dá. Parece implicante, mas por trás da marra existe alguém que só quer um lugar no grupo."),
   p(BRE, "Brenner", "O homem que controla o laboratório", "#5a5a6a", "Você é estratégia e controle. Enxerga o potencial das pessoas antes delas mesmas, gosta de ter cada detalhe nas mãos e não costuma aceitar um não como resposta."),
   p(OWE, "Owens", "O médico que escolheu o lado certo", "#6a8aa8", "Você é prátic{a}, inteligente e tem um humor seco que alivia qualquer tensão. Já fez parte de coisas com as quais não concorda, mas sabe a hora de fazer o certo."),
   p(VEC, "Vecna", "A mente que quer mudar o mundo", "#6a2a3a", "Você enxerga a falsidade das pessoas de longe e não tem paciência para regras que não fazem sentido. Solitári{a}, brilhante e intens{a}, sonha com um mundo organizado do seu jeito."),
 ];
 
+/** 18 perguntas sobre o jeito de quem responde, 3 por traço, sem nada da história. */
 export const STRANGER_PERGUNTAS: Pergunta[] = [
-  q("grupo", "Num grupo de amigos, qual é o seu papel?", [
-    ["onze", "Falo pouco, mas quando mexem com os meus, sou a primeira pessoa a reagir."],
-    ["nancy", "Quem descobre a verdade quando todo mundo prefere não ver."],
-    ["dustin", "Quem tem as ideias mais malucas e explica cada uma por vinte minutos."],
-    ["lucas", "Quem pergunta se isso é mesmo uma boa ideia."],
-    ["bob", "Quem resolve com calma o enigma que travou todo mundo."],
+  pergunta("o1", "ousadia", "Seus amigos querem pedalar até uma fábrica abandonada à noite. Você…", [
+    [-2, "Fico em casa e peço para me ligarem quando voltarem."],
+    [-1, "Vou, mas fico na bicicleta, pront{a} para fugir."],
+    [1, "Vou e entro com uma lanterna."],
+    [2, "Vou na frente."],
   ]),
-  q("frase", "Qual destas frases você diria?", [
-    ["eddie", "Os esquisitos são os mais interessantes."],
-    ["steve", "Eu não sou [a mais esperta|o mais esperto|e mais esperte], mas eu fico."],
-    ["mike", "Amigo não mente."],
-    ["hopper", "Manhã é para café e reflexão."],
-    ["erica", "Eu ajudo. Mas o que eu ganho com isso?"],
+  pergunta("o2", "ousadia", "Um adulto diz para você não se meter em algo estranho. Você…", [
+    [-2, "Obedeço."],
+    [-1, "Obedeço, mas fico curios{a}."],
+    [1, "Investigo escondido, com cuidado."],
+    [2, "Me meto na hora."],
   ]),
-  q("noite", "Sexta à noite em casa. O que você faz?", [
-    ["mike", "Chamo os amigos para jogar algo que dure a madrugada toda."],
-    ["robin", "Maratono filmes antigos e comento cada cena."],
-    ["will", "Desenho, de fone, sem ver o tempo passar."],
-    ["karen", "Banho de banheira, uma taça de vinho e um livro de romance."],
-    ["jonathan", "Fico sozinh{a} ouvindo um disco e mexendo nas minhas fotos."],
+  pergunta("o3", "ousadia", "Num parque de diversões, você vai primeiro…", [
+    [-2, "No carrossel."],
+    [-1, "Na roda-gigante."],
+    [1, "No carrinho bate-bate."],
+    [2, "Na montanha-russa mais alta."],
   ]),
-  q("apoio", "Um amigo está com medo de algo. Você…", [
-    ["steve", "Digo que vou junto e que nada vai acontecer com ele."],
-    ["joyce", "Acredito nele, mesmo que o resto do mundo ache loucura."],
-    ["nancy", "Ajudo a descobrir o que está por trás desse medo."],
-    ["alexei", "Levo ele para comer alguma coisa gostosa até o medo passar."],
-    ["bob", "Conto de quando eu também tive medo e como eu superei."],
+  pergunta("s1", "social", "Sábado à tarde. Você está…", [
+    [-2, "Sozinh{a} no quarto, com fones."],
+    [-1, "Na casa de um amigo, só os dois."],
+    [1, "No fliperama com o grupo."],
+    [2, "No shopping, encontrando gente o tempo todo."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["dustin", "Que meus amigos sigam em frente e me deixem para trás."],
-    ["eddie", "Fugir quando deveria ter ficado."],
-    ["will", "Que ninguém entenda o que se passa dentro de mim."],
-    ["max", "Que eu mesm{a} me afunde e não consiga sair."],
-    ["chrissy", "Que descubram que eu não sou tão perfeit{a} quanto pareço."],
+  pergunta("s2", "social", "Numa festa, você…", [
+    [-2, "Não vou."],
+    [-1, "Fico num canto com quem eu conheço."],
+    [1, "Converso e danço um pouco."],
+    [2, "Estou no meio da pista."],
   ]),
-  q("critica", "Qual crítica você mais ouve?", [
-    ["dustin", "Você não para de falar."],
-    ["robin", "Você fala rápido demais quando fica nervos{a}."],
-    ["murray", "Você vê conspiração em tudo."],
-    ["hopper", "Você é ranzinza demais."],
-    ["erica", "Você tem resposta para tudo, e nem sempre educada."],
+  pergunta("s3", "social", "Quanto tempo você aguenta sem falar com ninguém?", [
+    [-2, "Dias, tranquil{a}."],
+    [-1, "Um dia inteiro, de boa."],
+    [1, "Algumas horas, no máximo."],
+    [2, "Dez minutos."],
   ]),
-  q("amizade", "O que você oferece numa amizade?", [
-    ["lucas", "Lealdade e bom senso, mesmo quando ninguém quer ouvir."],
-    ["onze", "Tudo. Quem me acolhe tem a minha vida."],
-    ["max", "Pouca gente entra. Quem entra, eu protejo."],
-    ["steve", "Carona, conselho ruim e muito cuidado."],
-    ["alexei", "Alegria simples e companhia para qualquer bobagem."],
+  pergunta("c1", "coracao", "Um filme triste na TV. Você…", [
+    [-2, "Troco de canal."],
+    [-1, "Assisto sem me abalar."],
+    [1, "Fico com um nó na garganta."],
+    [2, "Choro do começo ao fim."],
   ]),
-  q("festa", "Você está numa festa. Onde te encontram?", [
-    ["robin", "Fazendo um comentário irônico sobre a festa."],
-    ["max", "Perto da porta, pront{a} para ir embora quando quiser."],
-    ["billy", "No centro de tudo, chamando atenção sem fazer esforço."],
-    ["chrissy", "Animando a festa e puxando conversa com quem está sozinho no canto."],
-    ["jonathan", "Eu nem fui. Fiquei em casa, e tudo bem."],
+  pergunta("c2", "coracao", "Para decidir em quem confiar, você usa…", [
+    [-2, "Provas."],
+    [-1, "O que a pessoa já fez, mais do que o que sinto."],
+    [1, "O que eu sinto, conferindo com os fatos."],
+    [2, "A intuição, sempre."],
   ]),
-  q("escola", "Na escola, como você era (ou é)?", [
-    ["will", "Na minha, no fundo da sala, desenhando no caderno."],
-    ["mike", "No clube mais nerd da escola, e com orgulho."],
-    ["steve", "Popular no começo. Depois, alguém melhor."],
-    ["nancy", "[Primeira|Primeiro|Primeire] da turma e escrevendo para o jornal."],
-    ["derek", "Quem faz piada na hora errada e vive na diretoria."],
+  pergunta("c3", "coracao", "Quando algo te deixa feliz, as pessoas…", [
+    [-2, "Nem percebem."],
+    [-1, "Percebem um sorriso."],
+    [1, "Percebem pela empolgação."],
+    [2, "Ficam sabendo pelo bairro inteiro."],
   ]),
-  q("ferias", "Férias de verão. O que você faz?", [
-    ["onze", "Tento viver coisas normais pela primeira vez."],
-    ["steve", "Arrumo um emprego qualquer e cuido da molecada."],
-    ["karen", "Fico na beira da piscina sonhando com uma vida mais emocionante."],
-    ["billy", "Trabalho de salva-vidas, de óculos escuros, sem pressa nenhuma."],
-    ["holly", "Invento um mundo de faz de conta no quintal."],
+  pergunta("r1", "ordem", "Você vai montar uma campanha de RPG com os amigos. Você…", [
+    [-2, "Invento tudo na hora."],
+    [-1, "Tenho uma ideia geral e improviso."],
+    [1, "Preparo a história e os mapas antes."],
+    [2, "Tenho fichas, mapas e regras escritas para tudo."],
   ]),
-  q("perigo", "Algo estranho acontece na sua cidade. Você…", [
-    ["dustin", "Monto um plano e acordo todo mundo pelo rádio."],
-    ["nancy", "Investigo até descobrir quem está escondendo o quê."],
-    ["murray", "Já sabia. Avisei todo mundo e ninguém acreditou."],
-    ["joyce", "Viro a casa de cabeça para baixo até encontrar uma resposta."],
-    ["hopper", "Pego a lanterna e vou na frente."],
+  pergunta("r2", "ordem", "Sua mochila da escola é…", [
+    [-2, "Um buraco negro."],
+    [-1, "Bagunçada, mas sei onde está o que importa."],
+    [1, "Arrumada."],
+    [2, "Organizada por cor e matéria."],
   ]),
-  q("talento", "Qual é o seu talento?", [
-    ["will", "Perceber quando algo não está certo antes de todo mundo."],
-    ["onze", "Fazer o impossível quando alguém que amo está em perigo."],
-    ["eddie", "Contar uma história que prende todo mundo."],
-    ["brenner", "Enxergar o potencial que a pessoa ainda nem sabe que tem."],
-    ["vecna", "Descobrir o ponto fraco de qualquer pessoa."],
+  pergunta("r3", "ordem", "Um plano para salvar o dia. Você prefere…", [
+    [-2, "Ir sem plano e ver no que dá."],
+    [-1, "Um plano simples, ajustando no caminho."],
+    [1, "Um plano com algumas etapas."],
+    [2, "Um plano detalhado, com rota de fuga."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["lucas", "Quero ser aceit{a} por todo mundo."],
-    ["robin", "Penso demais em voz alta."],
-    ["eddie", "Faço drama até das coisas pequenas."],
-    ["billy", "Desconto nos outros o que dói em mim."],
-    ["derek", "Provoco os outros só para ver no que dá."],
+  pergunta("b1", "bondade", "Um colega está sendo zoado no corredor. Você…", [
+    [-2, "Não é problema meu."],
+    [-1, "Fico com pena, mas não me meto."],
+    [1, "Vou falar com ele depois."],
+    [2, "Entro no meio e defendo."],
   ]),
-  q("musica", "Qual música toca enquanto você anda pela rua?", [
-    ["robin", "Algo que ninguém conhece e eu adoro explicar."],
-    ["will", "Algo triste e bonito."],
-    ["eddie", "Algo pesado e barulhento."],
-    ["lucas", "Algo que todo mundo canta junto."],
-    ["jonathan", "Um punk antigo que eu gravei numa fita para alguém."],
+  pergunta("b2", "bondade", "Você tem a última ficha do fliperama. Você…", [
+    [-2, "Jogo eu."],
+    [-1, "Jogo e deixo alguém assistir."],
+    [1, "Jogamos em dupla."],
+    [2, "Dou para quem ainda não jogou."],
   ]),
-  q("presente", "Que presente você mais gostaria de ganhar?", [
-    ["nancy", "Uma pista para uma história que ninguém contou."],
-    ["holly", "Um livro de contos de fadas cheio de ilustrações."],
-    ["erica", "Dinheiro. Simples e prático."],
-    ["onze", "Uma tarde inteira comendo besteira com quem eu amo."],
-    ["alexei", "Um ursinho de pelúcia ganho num parque de diversões."],
+  pergunta("b3", "bondade", "Você erra e alguém leva a culpa. Você…", [
+    [-2, "Fico quiet{a}. Sorte minha."],
+    [-1, "Fico quiet{a}, mas me sinto mal."],
+    [1, "Conto depois, em particular."],
+    [2, "Assumo na hora, na frente de todo mundo."],
   ]),
-  q("trabalho", "Qual seria o seu trabalho?", [
-    ["owens", "Médic{a}, de jaleco e com um café na mão."],
-    ["brenner", "Chefe de um laboratório secreto, com tudo sob o meu controle."],
-    ["murray", "[Investigadora|Investigador|Investigadore] por conta própria, com uma parede cheia de recortes."],
-    ["bob", "Consertando aparelhos numa loja de eletrônicos."],
-    ["joyce", "Qualquer um, contanto que pague as contas e eu chegue cedo em casa."],
+  pergunta("l1", "lideranca", "No grupo de amigos, quem decide o programa?", [
+    [-2, "Os outros. Eu vou junto."],
+    [-1, "Dou sugestões, mas não insisto."],
+    [1, "Eu, mas pergunto o que acham."],
+    [2, "Eu, e pronto."],
   ]),
-  q("comida", "Qual é a sua comida preferida?", [
-    ["alexei", "Raspadinha de cereja. Nada se compara."],
-    ["hopper", "Café preto e rosquinha."],
-    ["derek", "Salgadinho de pacote, na frente do videogame."],
-    ["karen", "Um jantar caprichado, com a família toda na mesa."],
-    ["vecna", "Nenhuma. Comida é só uma distração."],
+  pergunta("l2", "lideranca", "Numa emergência, você…", [
+    [-2, "Espero alguém dizer o que fazer."],
+    [-1, "Ajudo quem tomou a frente."],
+    [1, "Organizo quem está perto de mim."],
+    [2, "Assumo o comando de tudo."],
   ]),
-  q("objeto", "Que objeto você sempre leva com você?", [
-    ["jonathan", "Uma câmera."],
-    ["max", "Um walkman com a minha fita preferida."],
-    ["mike", "Um walkie-talkie, para nunca perder contato."],
-    ["holly", "Um bichinho de pelúcia que eu tenho desde pequen{a}."],
-    ["owens", "Uma maleta com tudo o que alguém pode precisar numa emergência."],
-  ]),
-  q("raiva", "Quando fica com raiva, você…", [
-    ["billy", "Explodo. Quem estiver perto que se cuide."],
-    ["max", "Coloco o fone e saio sem falar nada."],
-    ["erica", "Solto uma frase tão afiada que a pessoa fica sem reação."],
-    ["brenner", "Não levanto a voz. Só deixo claro quem manda."],
-    ["chrissy", "Engulo e sorrio, mesmo morrendo por dentro."],
-  ]),
-  q("familia", "Qual é o seu papel na família?", [
-    ["joyce", "Quem atravessaria qualquer coisa por quem ama."],
-    ["karen", "Quem mantém a casa funcionando sem ninguém agradecer."],
-    ["holly", "A pessoa mais nova, que todo mundo esquece, mas que percebe tudo."],
-    ["mike", "Quem some no porão com os amigos e só aparece para jantar."],
-    ["lucas", "Quem vive implicando com os irmãos, mas defende quando precisa."],
-  ]),
-  q("segredo", "Qual é o seu segredo?", [
-    ["chrissy", "Por trás do sorriso, estou mais cansad{a} do que todo mundo imagina."],
-    ["vecna", "Acho a maioria das pessoas falsa e previsível."],
-    ["derek", "No fundo, eu queria ser amig{a} de quem eu provoco."],
-    ["bob", "Eu era [a|o|e] nerd da escola, e tenho orgulho disso até hoje."],
-    ["murray", "Falo mais línguas do que você imagina."],
-  ]),
-  q("regras", "Qual é a sua relação com regras?", [
-    ["brenner", "Regras existem para quem obedece. Quem cria as regras sou eu."],
-    ["owens", "Sigo, mas sei a hora certa de quebrar por uma boa causa."],
-    ["hopper", "Eu sou a lei por aqui, mas faço do meu jeito."],
-    ["erica", "Regra boa é a que vem com contrato e pagamento."],
-    ["vecna", "O mundo é preso a regras inúteis. Eu quero outra ordem."],
-  ]),
-  q("shopping", "No shopping, onde te encontram?", [
-    ["dustin", "Na sorveteria, conversando com quem trabalha lá."],
-    ["alexei", "No parque de diversões do estacionamento, tentando ganhar um prêmio."],
-    ["chrissy", "Experimentando roupas com as amigas."],
-    ["jonathan", "Na loja de revelação de fotos."],
-    ["billy", "Encostad{a} no carro, no estacionamento, esperando alguém."],
-  ]),
-  q("poder", "Se pudesse ter um poder, qual seria?", [
-    ["holly", "Entrar dentro das histórias que eu leio."],
-    ["vecna", "Entrar na mente das pessoas."],
-    ["owens", "Curar qualquer pessoa."],
-    ["karen", "Voltar no tempo e fazer escolhas diferentes."],
-    ["brenner", "Saber tudo o que as pessoas escondem."],
-  ]),
-  q("conselho", "Que conselho você daria?", [
-    ["joyce", "Nunca desista de quem você ama, mesmo quando ninguém acredita."],
-    ["bob", "Encare o medo de frente, que ele encolhe."],
-    ["murray", "Desconfie sempre da versão oficial."],
-    ["derek", "Quem parece o pior da turma às vezes só precisa de um amigo."],
-    ["owens", "Faça o certo, mesmo que seja tarde."],
+  pergunta("l3", "lideranca", "O que você acha de ser responsável por outras pessoas?", [
+    [-2, "Prefiro não ser."],
+    [-1, "Aceito se não tiver outro jeito."],
+    [1, "Gosto, se for em dupla."],
+    [2, "Nasci para isso."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  onze: [2, -2, 2, -1, 1, 0],
+  mike: [1, 1, 2, 0, 1, 2],
+  dustin: [1, 2, 1, -1, 1, 0],
+  lucas: [-1, 0, -1, 1, 1, 0],
+  will: [-1, -2, 2, 0, 1, -1],
+  max: [1, -1, -1, -1, 0, 0],
+  steve: [1, 1, 0, -1, 2, 0],
+  nancy: [2, 0, -1, 2, 1, 1],
+  robin: [0, 2, 0, -1, 1, -1],
+  eddie: [1, 2, 1, -2, 1, 0],
+  jonathan: [0, -2, 1, 0, 1, -1],
+  joyce: [2, 0, 2, -1, 2, 1],
+  hopper: [1, -1, 1, -1, 1, 2],
+  murray: [0, -1, -2, 1, 0, 0],
+  erica: [1, 1, -1, 1, -1, 1],
+  billy: [2, 1, 1, -2, -2, 1],
+  karen: [-1, 1, 2, 1, 1, -1],
+  bob: [-1, 1, 1, 1, 2, -1],
+  alexei: [-1, 1, 1, -1, 0, -2],
+  chrissy: [-1, 2, 1, 1, 0, 0],
+  holly: [0, -1, 2, -2, 1, -2],
+  derek: [2, 1, -1, -2, -1, 0],
+  brenner: [0, -1, -2, 2, -2, 2],
+  owens: [0, 0, -1, 1, 2, 1],
+  vecna: [1, -2, -2, 2, -2, 2],
+};
 
 export const STRANGER: TesteDef = {
   id: "stranger",
   titulo: "Stranger Things",
   pergunta: "Quem você seria em Stranger Things?",
-  descricao: "A turma de Hawkins, os mais velhos, as famílias e até o laboratório: descubra com quem você mais se parece entre 25 personagens.",
+  descricao: "Os amigos de Hawkins, os mais velhos, as famílias e até o laboratório: descubra com quem você mais se parece entre 25 personagens.",
   emoji: "",
   cor: "#d62f2f",
   formato: "categorias",
@@ -258,9 +216,9 @@ export const STRANGER: TesteDef = {
   usaGenero: true,
   categorias: STRANGER_CATEGORIAS,
   aviso: "Não tem relação com a Netflix nem com os criadores da série. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(STRANGER_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(STRANGER_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, STRANGER_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

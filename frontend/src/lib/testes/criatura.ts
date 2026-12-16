@@ -10,7 +10,7 @@ import { calcularSimples, fabricaResultado, perguntaSimples as q } from "./simpl
 const VAM = "vampiro", LOB = "lobisomem", BRU = "bruxa", FAN = "fantasma", FAD = "fada", SER = "sereia", DEM = "demonio", ANJ = "anjo";
 
 /** Ilustrações já salvas em public/images/testes/criatura/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["vampiro", "lobisomem", "bruxa", "fantasma", "fada", "sereia", "demonio", "anjo"]);
 const criatura = fabricaResultado("criatura", IMAGENS);
 
 export const CRIATURA_CATEGORIAS = [
@@ -93,7 +93,7 @@ export const CRIATURA_PERGUNTAS: Pergunta[] = [
     [ANJ, "Uma pena branca, para dar sorte."],
   ]),
   q("festa", "Numa festa, você é…", [
-    [LOB, "Quem protege a turma."],
+    [LOB, "Quem protege os amigos."],
     [FAN, "Quem ninguém viu chegar."],
     [FAD, "Quem espalha glitter."],
     [DEM, "Quem começa a confusão."],

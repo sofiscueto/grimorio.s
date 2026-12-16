@@ -1,11 +1,11 @@
 /**
  * Teste "Qual é a sua linguagem do amor?" — 8 expressões do amor.
  * Formato "pares": cada pergunta coloca duas expressões diferentes frente a frente;
- * cada par aparece 2 vezes (28 pares × 2 = 56 perguntas). Frases originais.
+ * cada par aparece 1 vez por rodada (28 perguntas), com frases sorteadas entre as 14 de cada expressão. Frases originais.
  * A pergunta é sempre: "Eu me sinto mais amad{a} quando a pessoa que eu amo…"
  */
 
-import type { TesteDef } from "./comum";
+import { embaralhar, type TesteDef } from "./comum";
 
 export type AmorKey = "afeto" | "tempo" | "conexao" | "palavras" | "presentes" | "acoes" | "crescimento" | "intelecto";
 
@@ -186,17 +186,18 @@ export const AMOR_CATEGORIAS: AmorCategoria[] = [
 
 export interface AmorPergunta { a: { key: AmorKey; text: string }; b: { key: AmorKey; text: string } }
 
-/** Monta as 56 perguntas: cada par de expressões 2 vezes, cada frase usada uma vez, ordem embaralhada. */
+/** Monta as 28 perguntas: cada par de expressões 1 vez, frases sorteadas sem repetir, ordem embaralhada. */
 export function montarPerguntasAmor(rand: () => number = Math.random): AmorPergunta[] {
   const used: Record<string, number> = {};
   const cats = AMOR_CATEGORIAS;
   const out: AmorPergunta[] = [];
-  for (let r = 0; r < 2; r++)
+  const sorteadas = Object.fromEntries(cats.map((c) => [c.key, embaralhar(c.frases, rand)])) as Record<string, string[]>;
+  for (let r = 0; r < 1; r++)
     for (let i = 0; i < cats.length; i++)
       for (let j = i + 1; j < cats.length; j++) {
         let [x, y] = [cats[i], cats[j]];
         if (rand() < 0.5) [x, y] = [y, x];
-        const pick = (c: AmorCategoria) => ({ key: c.key, text: c.frases[(used[c.key] = (used[c.key] ?? -1) + 1)] });
+        const pick = (c: AmorCategoria) => ({ key: c.key, text: sorteadas[c.key][(used[c.key] = (used[c.key] ?? -1) + 1)] });
         out.push({ a: pick(x), b: pick(y) });
       }
   for (let i = out.length - 1; i > 0; i--) {
@@ -206,7 +207,7 @@ export function montarPerguntasAmor(rand: () => number = Math.random): AmorPergu
   return out;
 }
 
-/** Porcentagem de cada expressão (cada uma aparece 14 vezes; total = 56 respostas). */
+/** Porcentagem de cada expressão (cada uma aparece 7 vezes; total = 28 respostas). */
 export function calcularAmor(escolhas: AmorKey[]): { result: AmorKey; second: AmorKey; scores: Record<AmorKey, number> } {
   const pts = Object.fromEntries(AMOR_CATEGORIAS.map((c) => [c.key, 0])) as Record<AmorKey, number>;
   escolhas.forEach((k) => pts[k]++);
@@ -236,7 +237,7 @@ export const AMOR: TesteDef = {
   id: "amor",
   titulo: "Linguagem do amor",
   pergunta: "Qual é a sua linguagem do amor?",
-  descricao: "56 duplas de gestos de carinho. Em cada uma, escolha o que mais faz você se sentir amado(a). No fim, as 8 expressões do amor em ordem.",
+  descricao: "28 duplas de gestos de carinho. Em cada uma, escolha o que mais faz você se sentir amado(a). No fim, as 8 expressões do amor em ordem.",
   emoji: "💞",
   cor: "#e8608a",
   formato: "pares",

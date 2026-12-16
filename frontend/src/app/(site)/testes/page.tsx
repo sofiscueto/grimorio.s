@@ -11,7 +11,7 @@ import type { Person, QuizResult } from "@/types";
 
 export const metadata: Metadata = { title: "Testes" };
 
-/** Todos os testes do Grimório num lugar só (aberto a visitantes). Quem entrou vê quantos da turma já fizeram cada um. */
+/** Todos os testes do Grimório num lugar só (aberto a visitantes). Quem entrou vê quantos dos seus amigos já fizeram cada um. */
 export default async function TestesPage() {
   const session = await readSession();
   if (session === "offline") return <OfflineNotice />;

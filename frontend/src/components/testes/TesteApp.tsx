@@ -18,7 +18,7 @@ import { SectionTitle } from "../Ornament";
 import TesteRunner from "./TesteRunner";
 import TesteEscolha from "./TesteEscolha";
 import TesteResultado from "./TesteResultado";
-import TesteTurma from "./TesteTurma";
+import TesteAmigos from "./TesteAmigos";
 import TesteFundo, { temCapa } from "./TesteFundo";
 import Simbolo from "./Simbolo";
 import ResultadosGuia from "./ResultadosGuia";
@@ -33,7 +33,7 @@ interface Props {
   initialCurrentId: number | null;
 }
 
-/** Página de um teste: escolhe a pessoa (como no MeioApp), faz o teste, mostra o resultado e a turma. */
+/** Página de um teste: escolhe a pessoa (como no MeioApp), faz o teste, mostra o resultado e os amigos. */
 export default function TesteApp({ testeId, people, initialResults, initialCurrentId }: Props) {
   const def = TESTES[testeId];
   const [results, setResults] = useState<Record<number, TesteResult>>(() => Object.fromEntries(initialResults.map((r) => [r.person_id, r.result])));
@@ -197,7 +197,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
       <section className="relative px-5 md:px-8 pb-12">
         <div className="mx-auto max-w-6xl">
           <SectionTitle title="Você e seus amigos" subtitle={`O resultado de cada um em "${def.titulo}".`} accentClass="text-(--tc)" />
-          <TesteTurma
+          <TesteAmigos
             def={def}
             people={people}
             results={results}

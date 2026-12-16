@@ -1,11 +1,12 @@
 /**
  * Teste "Qual animatrônico de FNAF você seria?" (Five Nights at Freddy's). Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa ter jogado): 16 perguntas × 4 opções, em tom de terror divertido.
- * São 8 personagens, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 8 personagens. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const FRE = "freddy", BON = "bonnie", CHI = "chica", FOX = "foxy", GOL = "golden", SPR = "springtrap", MAR = "marionete", BAB = "baby";
 
@@ -15,12 +16,6 @@ const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/fnaf/${key}.
 /** Recortes dos personagens (sem fundo) em public/images/testes/fnaf/personagens/<key>.webp. */
 const PERSONAGENS = new Set<string>(["baby", "bonnie", "chica", "foxy", "freddy", "golden", "marionete", "springtrap"]);
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/fnaf/personagens/${key}.webp` : undefined);
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const FNAF_CATEGORIAS: Categoria[] = [
   {
@@ -105,104 +100,93 @@ export const FNAF_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const FNAF_PERGUNTAS: Pergunta[] = [
-  q("festa", "Numa festa, onde você está?", [
-    ["freddy", "No centro, puxando o parabéns e cuidando para tudo andar."],
-    ["golden", "Ninguém sabe. Apareço na foto e ninguém lembra de ter me visto."],
-    ["bonnie", "Perto do som, escolhendo a próxima música."],
-    ["foxy", "Num canto isolado, com a turma que não se encaixa."],
+  pergunta("o1", "ousadia", "Você fica sozinh{a} num lugar escuro e grande à noite. Você…", [
+    [-2, "Procuro a saída mais próxima."],
+    [-1, "Fico parad{a} até alguém chegar."],
+    [1, "Acendo a lanterna e dou uma volta."],
+    [2, "Exploro cada canto."],
   ]),
-  q("presente", "Que presente você daria?", [
-    ["bonnie", "Uma playlist feita especialmente para a pessoa."],
-    ["baby", "Algo chamativo, que todo mundo vai notar."],
-    ["foxy", "Uma aventura: um passeio que ela nunca faria por conta própria."],
-    ["marionete", "Algo que a pessoa vai guardar para sempre."],
+  pergunta("o2", "ousadia", "Uma porta com uma placa \"proibida a entrada\". Você…", [
+    [-2, "Respeito a placa."],
+    [-1, "Fico curios{a}, mas não entro."],
+    [1, "Espio pela fresta."],
+    [2, "Entro."],
   ]),
-  q("noite", "São três da manhã e você está acordad{a}. Por quê?", [
-    ["bonnie", "Tocando algo baixinho, sem querer acordar ninguém."],
-    ["springtrap", "Porque eu nunca durmo direito."],
-    ["chica", "Porque bateu fome e eu fui cozinhar."],
-    ["golden", "Ninguém sabe. Nem eu."],
+  pergunta("s1", "social", "Numa festa de aniversário, você…", [
+    [-2, "Fico longe da bagunça."],
+    [-1, "Fico perto de quem conheço."],
+    [1, "Brinco com todo mundo."],
+    [2, "Sou quem anima a festa."],
   ]),
-  q("plano", "Você precisa resolver um problema difícil. Qual é o seu plano?", [
-    ["springtrap", "Paciência. Espero o momento certo, por quanto tempo for."],
-    ["foxy", "Vou direto, rápido, antes que alguém me impeça."],
-    ["baby", "Convenço alguém a fazer por mim, com muito charme."],
-    ["chica", "Resolvo com cuidado e boa vontade."],
+  pergunta("s2", "social", "Seu fim de semana ideal é…", [
+    [-2, "Sozinh{a}, sem ver ninguém."],
+    [-1, "Com uma pessoa só."],
+    [1, "Com amigos."],
+    [2, "Num lugar lotado."],
   ]),
-  q("talento", "Qual é o seu talento?", [
-    ["chica", "Cozinhar para muita gente e deixar todo mundo feliz."],
-    ["marionete", "Perceber quando alguém está triste, mesmo de longe."],
-    ["foxy", "Correr riscos sem pensar duas vezes."],
-    ["springtrap", "Resistir. Sobrevivo a qualquer coisa."],
+  pergunta("c1", "coracao", "Alguém está triste perto de você. Você…", [
+    [-2, "Não percebo, ou finjo não perceber."],
+    [-1, "Pergunto se precisa de algo."],
+    [1, "Fico do lado da pessoa."],
+    [2, "Sinto junto, como se fosse comigo."],
   ]),
-  q("escola", "Como você era na escola?", [
-    ["foxy", "Quem matava aula e tinha as melhores histórias."],
-    ["bonnie", "Quem tocava algum instrumento e falava pouco."],
-    ["springtrap", "Quem ninguém queria irritar."],
-    ["freddy", "Representante de turma, claro."],
+  pergunta("c2", "coracao", "Quando você decide, pesa mais…", [
+    [-2, "O que é vantajoso."],
+    [-1, "A lógica."],
+    [1, "O que eu sinto."],
+    [2, "O coração, sempre."],
   ]),
-  q("grupo", "No seu grupo, você é quem…", [
-    ["foxy", "Vive afastad{a}, mas aparece quando precisam."],
-    ["baby", "Quer sempre ser o centro das atenções."],
-    ["golden", "É meio misterios{a} e ninguém conhece direito."],
-    ["marionete", "Cuida dos mais novos sem eles perceberem."],
+  pergunta("r1", "ordem", "Seu plano para uma noite longa é…", [
+    [-2, "Nenhum."],
+    [-1, "Ver como fica."],
+    [1, "Ter uma ideia do que fazer."],
+    [2, "Tudo cronometrado."],
   ]),
-  q("fds", "Como é o seu fim de semana?", [
-    ["baby", "Num lugar cheio de luz, de cor e de gente olhando."],
-    ["springtrap", "Num lugar abandonado, explorando."],
-    ["bonnie", "Ensaiando com a banda."],
-    ["golden", "Sumid{a}. Volto na segunda."],
+  pergunta("r2", "ordem", "Quando alguma coisa dá errado, você…", [
+    [-2, "Reajo na hora, do jeito que der."],
+    [-1, "Improviso."],
+    [1, "Volto ao plano e ajusto."],
+    [2, "Já tinha previsto e tenho a saída pronta."],
   ]),
-  q("medo", "Qual é o seu medo?", [
-    ["golden", "Ser esquecid{a} de vez."],
-    ["freddy", "Decepcionar quem conta comigo."],
-    ["springtrap", "Ficar pres{a} num lugar para sempre."],
-    ["baby", "Ser substituíd{a} por algo mais novo."],
+  pergunta("b1", "bondade", "Você e outra pessoa estão presos, e só uma pode sair. Você…", [
+    [-2, "Saio."],
+    [-1, "Proponho sortear."],
+    [1, "Deixo a pessoa decidir."],
+    [2, "Deixo a pessoa sair."],
   ]),
-  q("raiva", "Quando você fica com raiva, você…", [
-    ["chica", "Desconto na comida. Cozinho com força."],
-    ["freddy", "Mantenho a pose em público, desabafo depois."],
-    ["golden", "Desapareço por um tempo."],
-    ["baby", "Sorrio e começo a planejar."],
+  pergunta("b2", "bondade", "Uma criança está perdida. Você…", [
+    [-2, "Não é problema meu."],
+    [-1, "Aviso um segurança."],
+    [1, "Fico com ela até acharem os pais."],
+    [2, "Procuro os pais pessoalmente, até achar."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["springtrap", "Guardo rancor por décadas."],
-    ["bonnie", "Fico de mau humor quando me tiram do meu espaço."],
-    ["marionete", "Me preocupo demais com todo mundo."],
-    ["freddy", "Quero agradar todo mundo."],
+  pergunta("l1", "lideranca", "No grupo, você é quem…", [
+    [-2, "Fica no fundo."],
+    [-1, "Ajuda sem aparecer."],
+    [1, "Dá as ideias."],
+    [2, "Comanda o show."],
   ]),
-  q("casa", "Como é a sua casa?", [
-    ["golden", "Antiga, cheia de objetos que ninguém sabe de onde vieram."],
-    ["chica", "Com uma cozinha enorme, sempre cheirando a comida."],
-    ["marionete", "Cheia de presentes que eu guardo para os outros."],
-    ["bonnie", "Com um canto só para os meus instrumentos."],
-  ]),
-  q("musica", "Qual música te representa?", [
-    ["marionete", "Uma caixinha de música, triste e bonita."],
-    ["chica", "Algo animado para cantar na cozinha."],
-    ["baby", "Um som de circo, alegre e meio assustador."],
-    ["bonnie", "Rock com um solo de guitarra bem longo."],
-  ]),
-  q("elogio", "Qual elogio te toca?", [
-    ["marionete", "Você cuida de todo mundo, mesmo sem ninguém ver."],
-    ["golden", "Você é um mistério fascinante."],
-    ["freddy", "Você é a pessoa que mantém todo mundo unido."],
-    ["foxy", "Você tem coragem de verdade."],
-  ]),
-  q("frase", "Qual destas frases é sua?", [
-    ["baby", "Olha para mim."],
-    ["foxy", "Ninguém me chama, mas eu vou assim mesmo."],
-    ["freddy", "O show tem que continuar."],
-    ["chica", "Já comeu?"],
-  ]),
-  q("trabalho", "Como você é no trabalho?", [
-    ["freddy", "Quem coordena tudo e põe ordem."],
-    ["marionete", "Quem cuida para ninguém se machucar."],
-    ["chica", "Quem cuida da parte que alimenta todo mundo."],
-    ["springtrap", "Quem fica até o fim do expediente, e além."],
+  pergunta("l2", "lideranca", "Para você, estar no controle é…", [
+    [-2, "Desconfortável."],
+    [-1, "Algo que eu evito."],
+    [1, "Bom, de vez em quando."],
+    [2, "Essencial."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  freddy: [0, 2, 0, 1, 1, 2],
+  bonnie: [1, -2, 1, -2, 0, -1],
+  chica: [-1, 1, 1, 0, 2, 0],
+  foxy: [2, -1, 0, -2, 0, 0],
+  golden: [-1, -2, -1, -1, -1, -1],
+  springtrap: [1, -2, -2, 2, -2, 0],
+  marionete: [-1, -1, 2, 1, 2, 0],
+  baby: [1, 1, -2, 2, -2, 2],
+};
 
 export const FNAF: TesteDef = {
   id: "fnaf",
@@ -216,9 +200,9 @@ export const FNAF: TesteDef = {
   usaGenero: true,
   categorias: FNAF_CATEGORIAS,
   aviso: "Não tem relação com Scott Cawthon nem com a franquia Five Nights at Freddy's. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(FNAF_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(FNAF_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, FNAF_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

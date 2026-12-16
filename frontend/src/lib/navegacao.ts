@@ -56,6 +56,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Mitologia nórdica", href: "/testes/nordica", sub: "Qual deus nórdico seria o seu patrono?", cor: "#4a6a9a" },
       { titulo: "Mundos estranhos", href: "/testes/stopmotion", sub: "Coraline, Jack, Noiva Cadáver e mais", cor: "#4a5a8a" },
       { titulo: "Star Wars", href: "/testes/starwars", sub: "Quem você seria em Star Wars?", cor: "#e0c040" },
+      { titulo: "Game of Thrones", href: "/testes/got", sub: "Quem você seria em Game of Thrones?", cor: "#b08a3e" },
     ],
   },
   {
@@ -111,7 +112,6 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Red flag e green flag", href: "/testes/flags", sub: "Uma de cada, todo mundo tem", cor: "#d9342b" },
       { titulo: "Trope romântico", href: "/testes/trope", sub: "Qual história de amor tem a sua cara?", cor: "#d6297a" },
       { titulo: "Dinâmica no romance", href: "/testes/romance", sub: "Golden retriever ou gato preto?", cor: "#e0607a" },
-      { titulo: "Alma gêmea fictícia", href: "/testes/almagemea", sub: "Quem seria o seu par nos universos do site?", cor: "#b3365a" },
     ],
   },
   {

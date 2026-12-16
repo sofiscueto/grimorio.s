@@ -11,7 +11,7 @@ const INI = "inimigos", AMI = "amigos", GRU = "grumpy", SLO = "slowburn";
 const FAK = "fakedating", SEG = "segundachance", PRO = "proibido", PRI = "primeiravista";
 
 /** Ilustrações já salvas em public/images/testes/trope/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["inimigos", "amigos", "grumpy", "slowburn", "fakedating", "segundachance", "proibido", "primeiravista"]);
 const trope = fabricaResultado("trope", IMAGENS);
 
 export const TROPE_CATEGORIAS = [

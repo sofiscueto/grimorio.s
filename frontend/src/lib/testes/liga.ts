@@ -1,11 +1,12 @@
 /**
  * Teste "Qual herói da Liga da Justiça você seria?" (universo DC). Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa conhecer os filmes): 16 perguntas × 4 opções.
- * São 8 heróis, e as combinações de cada pergunta foram montadas para que cada um apareça exatamente 8 vezes.
+ * São 8 heróis. Formato de perfil (ver perfil.ts): 12 perguntas sobre o jeito de quem responde, sem nada da história,
+ * e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const SUP = "superman", BAT = "batman", MAR = "maravilha", FLA = "flash", LAN = "lanterna", AQU = "aquaman", CIB = "ciborgue", CAC = "cacador";
 
@@ -17,12 +18,6 @@ const PERSONAGENS = new Set<string>(["superman", "batman", "maravilha", "flash",
 const personagem = (key: string) => (PERSONAGENS.has(key) ? `/images/testes/liga/personagens/${key}.webp` : undefined);
 /** Agachados ou de lado ficam pequenos no mesmo espaço: aumentam. */
 const ESCALA: Record<string, number> = { flash: 1.4, maravilha: 1.3 };
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
-});
 
 export const LIGA_CATEGORIAS: Categoria[] = [
   {
@@ -115,104 +110,93 @@ export const LIGA_CATEGORIAS: Categoria[] = [
   },
 ];
 
+/** 12 perguntas sobre o jeito de quem responde, 2 por traço, sem nada da história. */
 export const LIGA_PERGUNTAS: Pergunta[] = [
-  q("grupo", "Num trabalho em grupo, você é quem…", [
-    ["superman", "Faz a sua parte e ainda ajuda quem ficou para trás, sem alarde."],
-    ["flash", "Termina primeiro e depois fica fazendo piada enquanto espera."],
-    ["batman", "Já tem um plano B, C e D, e não confia no plano dos outros."],
-    ["maravilha", "Fala a verdade para o grupo, mesmo quando incomoda."],
+  pergunta("o1", "ousadia", "Você recebe um convite para algo que nunca fez. Você…", [
+    [-2, "Recuso. Prefiro o que conheço."],
+    [-1, "Peço tempo para pensar."],
+    [1, "Aceito, com um pouco de medo."],
+    [2, "Aceito antes de terminarem de explicar."],
   ]),
-  q("dia-livre", "Um dia livre. Como ele é?", [
-    ["maravilha", "Conhecendo um lugar e uma cultura que eu não conhecia."],
-    ["cacador", "Observando as pessoas na rua e tentando entendê-las."],
-    ["flash", "Chego atrasad{a} em tudo, mesmo acordando cedo."],
-    ["ciborgue", "Jogando videogame e mexendo em algum aparelho."],
+  pergunta("o2", "ousadia", "Num lugar alto, com uma vista incrível na beirada. Você…", [
+    [-2, "Fico longe da beirada."],
+    [-1, "Olho de longe."],
+    [1, "Chego perto, segurando em algo."],
+    [2, "Sento com as pernas para fora."],
   ]),
-  q("problema", "Um problema grande aparece. O que você faz?", [
-    ["lanterna", "Me jogo de cabeça, confiando que vou dar um jeito."],
-    ["cacador", "Observo em silêncio até entender o que está por trás."],
-    ["aquaman", "Resolvo do meu jeito, sem pedir licença."],
-    ["ciborgue", "Pesquiso tudo e procuro uma solução técnica."],
+  pergunta("s1", "social", "Depois do trabalho, você…", [
+    [-2, "Vou direto para casa, sozinh{a}."],
+    [-1, "Encontro uma pessoa."],
+    [1, "Saio com o grupo."],
+    [2, "Saio com o grupo e conheço mais gente."],
   ]),
-  q("frase", "Qual destas frases é a sua cara?", [
-    ["lanterna", "Medo? Não conheço."],
-    ["cacador", "Às vezes me sinto de outro planeta."],
-    ["aquaman", "Não pedi para ter esse papel, mas vou fazer direito."],
-    ["ciborgue", "Ainda estou descobrindo quem eu sou."],
+  pergunta("s2", "social", "Falar em público é…", [
+    [-2, "Meu pior pesadelo."],
+    [-1, "Algo que eu faço se precisar."],
+    [1, "Tranquilo."],
+    [2, "Um prazer."],
   ]),
-  q("sexta", "Sexta à noite. Onde você está?", [
-    ["superman", "Jantando na casa dos meus pais."],
-    ["aquaman", "Num bar à beira-mar, rindo alto com estranhos."],
-    ["batman", "Numa festa por obrigação, pensando em outra coisa."],
-    ["lanterna", "Fazendo alguma coisa arriscada que eu não deveria."],
+  pergunta("c1", "coracao", "Numa decisão difícil, você ouve…", [
+    [-2, "A lógica."],
+    [-1, "Mais a lógica."],
+    [1, "Mais o coração."],
+    [2, "O coração."],
   ]),
-  q("motiva", "O que te motiva?", [
-    ["batman", "Garantir que ninguém passe pelo que eu passei."],
-    ["cacador", "Encontrar um lugar onde eu pertença."],
-    ["flash", "Consertar um erro do passado."],
-    ["aquaman", "Proteger o lugar de onde eu vim."],
+  pergunta("c2", "coracao", "Uma notícia triste de um desconhecido. Você…", [
+    [-2, "Não me afeta."],
+    [-1, "Sinto, mas sigo o dia."],
+    [1, "Fico pensando nisso por horas."],
+    [2, "Fico mal como se fosse comigo."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["maravilha", "Às vezes sou diret{a} demais com quem não está preparado."],
-    ["cacador", "Me isolo e acho que ninguém me entende."],
-    ["flash", "Faço tudo rápido demais, até as decisões."],
-    ["ciborgue", "Às vezes me sinto mais máquina do que gente."],
+  pergunta("r1", "ordem", "Uma viagem em grupo. Você…", [
+    [-2, "Decido tudo na hora."],
+    [-1, "Vejo o básico antes."],
+    [1, "Monto um roteiro."],
+    [2, "Tenho roteiro, reservas e plano de emergência."],
   ]),
-  q("sonho", "Qual seria a sua vida ideal?", [
-    ["maravilha", "Um mundo em que ninguém precise lutar."],
-    ["cacador", "Uma família de novo, num lugar tranquilo."],
-    ["flash", "Ter tempo para tudo, finalmente."],
-    ["ciborgue", "Ser vist{a} pelo que eu sou, e não pelo que me falta."],
+  pergunta("r2", "ordem", "Sua mesa de trabalho é…", [
+    [-2, "Uma bagunça."],
+    [-1, "Meio bagunçada."],
+    [1, "Arrumada."],
+    [2, "Impecável."],
   ]),
-  q("amigo", "Que tipo de amig{a} você é?", [
-    ["superman", "Quem sempre aparece quando você liga."],
-    ["ciborgue", "Quem resolve o seu problema com o computador e com a vida."],
-    ["maravilha", "Quem te defende de todo mundo e depois te dá um sermão."],
-    ["lanterna", "Quem te arrasta para as melhores histórias da sua vida."],
+  pergunta("b1", "bondade", "Você encontra uma carteira cheia de dinheiro. Você…", [
+    [-2, "Fico com ela."],
+    [-1, "Fico com o dinheiro e devolvo os documentos."],
+    [1, "Devolvo tudo."],
+    [2, "Devolvo tudo e ainda levo até a casa da pessoa."],
   ]),
-  q("discussao", "No meio de uma discussão, você…", [
-    ["superman", "Tento acalmar os ânimos e encontrar um meio-termo."],
-    ["ciborgue", "Mostro os dados e deixo que eles falem."],
-    ["maravilha", "Digo o que penso com firmeza e respeito."],
-    ["lanterna", "Discuto até o fim, e quase sempre acho que ganhei."],
+  pergunta("b2", "bondade", "Seu tempo livre é…", [
+    [-2, "Só meu."],
+    [-1, "Meu, com algumas exceções."],
+    [1, "Parte dele vai para ajudar alguém."],
+    [2, "Quase todo para os outros."],
   ]),
-  q("irrita", "O que mais te irrita?", [
-    ["batman", "Gente despreparada."],
-    ["cacador", "Gente que mente para quem ama."],
-    ["flash", "Esperar. Qualquer fila."],
-    ["aquaman", "Gente que não respeita a natureza."],
+  pergunta("l1", "lideranca", "Numa crise, você…", [
+    [-2, "Sigo as instruções."],
+    [-1, "Ajudo quem está coordenando."],
+    [1, "Organizo uma parte."],
+    [2, "Assumo tudo."],
   ]),
-  q("regras", "O que você pensa das regras?", [
-    ["superman", "Sigo, porque acredito que elas existem por um bom motivo."],
-    ["flash", "Sigo, mas às vezes corro na frente delas."],
-    ["batman", "Sigo as minhas. São mais rígidas que as de vocês."],
-    ["maravilha", "Respeito, mas a justiça vem antes de qualquer regra."],
-  ]),
-  q("critica", "Alguém te critica. Você…", [
-    ["superman", "Agradeço com sinceridade e tento melhorar."],
-    ["flash", "Faço uma piada para disfarçar que doeu."],
-    ["batman", "Analiso se a pessoa tem razão. Raramente tem."],
-    ["maravilha", "Escuto com atenção e respondo com honestidade."],
-  ]),
-  q("viagem", "Numa viagem, você é quem…", [
-    ["superman", "Quer conhecer as cidadezinhas do interior."],
-    ["aquaman", "Só quer saber de praia e mar aberto."],
-    ["batman", "Planejou tudo, inclusive as rotas de fuga."],
-    ["lanterna", "Quer pilotar, dirigir, saltar, voar."],
-  ]),
-  q("elogio", "Qual elogio te faz mais feliz?", [
-    ["lanterna", "Você não tem medo de nada."],
-    ["cacador", "Você entende as pessoas melhor do que elas mesmas."],
-    ["aquaman", "Você nasceu para liderar."],
-    ["ciborgue", "Você é muito mais do que imagina."],
-  ]),
-  q("medo", "Qual é o seu maior medo?", [
-    ["superman", "Não estar lá na hora em que alguém precisar."],
-    ["aquaman", "Não ser aceit{a} em nenhum dos lugares de onde vim."],
-    ["batman", "Perder mais alguém."],
-    ["lanterna", "Falhar quando todo mundo estava contando comigo."],
+  pergunta("l2", "lideranca", "Ser [a chefe|o chefe|e chefe] é…", [
+    [-2, "Uma coisa que eu nunca quero."],
+    [-1, "Algo que aceito se precisar."],
+    [1, "Algo que gosto, dividindo com alguém."],
+    [2, "Natural para mim."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  superman: [0, 2, 1, 1, 2, 1],
+  batman: [1, -2, -2, 2, 1, 2],
+  maravilha: [2, 0, 0, 1, 2, 1],
+  flash: [2, 2, 1, -2, 1, -1],
+  lanterna: [2, 1, 0, -2, 0, 1],
+  aquaman: [2, 1, 1, -1, 0, 2],
+  ciborgue: [-1, -1, -2, 2, 0, -2],
+  cacador: [-1, -2, 1, 0, 2, 0],
+};
 
 export const LIGA: TesteDef = {
   id: "liga",
@@ -226,9 +210,9 @@ export const LIGA: TesteDef = {
   usaGenero: true,
   categorias: LIGA_CATEGORIAS,
   aviso: "Não tem relação com a DC Comics nem com a Warner Bros. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(LIGA_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(LIGA_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, LIGA_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

@@ -18,7 +18,7 @@ import Ornament, { SectionTitle } from "../Ornament";
 import { SchoolEmblem } from "./HouseCrest";
 import HogwartsProfile from "./HogwartsProfile";
 import HogwartsOfficialForm from "./HogwartsOfficialForm";
-import HogwartsTurma from "./HogwartsTurma";
+import HogwartsAmigos from "./HogwartsAmigos";
 import SortingCeremony from "./SortingCeremony";
 import WandCeremony from "./WandCeremony";
 import PatronusCeremony from "./PatronusCeremony";
@@ -261,7 +261,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
             titleClass="font-serif text-4xl font-medium sm:text-5xl"
             accentClass="text-gold"
           />
-          <HogwartsTurma
+          <HogwartsAmigos
             people={people}
             results={results}
             onSelect={(id) => {

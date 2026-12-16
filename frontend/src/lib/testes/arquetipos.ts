@@ -44,7 +44,7 @@ export const ARQUETIPOS_CATEGORIAS: Categoria[] = [
 
 export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
   q("grupo", "Num grupo novo, como você costuma se encaixar?", [
-    ["comum", "Me enturmo fácil. Sou gente como a gente."],
+    ["comum", "Faço amizade fácil. Sou gente como a gente."],
     ["mago", "Observo e, quando falo, mudo o rumo da conversa."],
     ["cuidador", "Percebo quem está sem graça e puxo para perto."],
     ["criador", "Proponho alguma coisa para a gente fazer junto."],

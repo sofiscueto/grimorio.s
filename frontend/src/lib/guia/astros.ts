@@ -1,7 +1,7 @@
 /**
  * Guia dos Astros: o que aparece na página de cada signo (/astros/signos/<key>) e de cada ponto do mapa
  * (/astros/posicoes/<key>). Textos escritos para o site, em linguagem simples, sem prometer nada: astrologia
- * aqui é para se conhecer e brincar com a turma.
+ * aqui é para se conhecer e brincar com os amigos.
  */
 
 import type { PointKey } from "../astro";

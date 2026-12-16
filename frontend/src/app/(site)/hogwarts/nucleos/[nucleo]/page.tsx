@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GuiaPagina, { Bloco, Lado, NaTurma } from "@/components/guia/GuiaPagina";
+import GuiaPagina, { Bloco, Lado, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { GUIA_NUCLEOS } from "@/lib/guia/hogwarts";
-import { turmaHogwarts } from "@/lib/guia/hogwarts-turma";
+import { amigosHogwarts } from "@/lib/guia/hogwarts-amigos";
 import { TRAIT_NOMES } from "@/lib/guia/hogwarts-nomes";
 import { CORES, coreImage, slug } from "@/lib/hogwarts";
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: c ? `${c.name} · Hogwarts` : "Hogwarts" };
 }
 
-/** Um núcleo de varinha: como ele é, com quem combina e quem da turma tem um. */
+/** Um núcleo de varinha: como ele é, com quem combina e quem dos seus amigos tem um. */
 export default async function NucleoPage({ params }: Props) {
   const { nucleo } = await params;
   const c = achar(nucleo);
@@ -27,7 +27,7 @@ export default async function NucleoPage({ params }: Props) {
   const i = CORES.indexOf(c);
   const anterior = CORES[(i + CORES.length - 1) % CORES.length];
   const proximo = CORES[(i + 1) % CORES.length];
-  const turma = await turmaHogwarts((r) => (slug(r.wand?.core ?? "") === nucleo ? (r.wand?.wood ? `madeira de ${r.wand.wood}` : "") : false));
+  const amigos = await amigosHogwarts((r) => (slug(r.wand?.core ?? "") === nucleo ? (r.wand?.wood ? `madeira de ${r.wand.wood}` : "") : false));
 
   return (
     <GuiaPagina
@@ -52,7 +52,7 @@ export default async function NucleoPage({ params }: Props) {
       <Bloco titulo="Curiosidade" cor={COR}>
         <p>{guia.curiosidade}</p>
       </Bloco>
-      <NaTurma titulo="Na sua turma" pessoas={turma} vazio="Ninguém da sua turma tem uma varinha com esse núcleo ainda." voltarPara={`/hogwarts/nucleos/${nucleo}`} cor={COR} />
+      <EntreAmigos titulo="Entre você e seus amigos" pessoas={amigos} vazio="Ninguém entre você e seus amigos tem uma varinha com esse núcleo ainda." voltarPara={`/hogwarts/nucleos/${nucleo}`} cor={COR} />
     </GuiaPagina>
   );
 }

@@ -48,7 +48,7 @@ export const FUTEBOL: TesteDef = {
   id: "futebol",
   titulo: "Time de futebol",
   pergunta: "Qual é o seu time do coração?",
-  descricao: "Escolha o seu time e veja para quem torce cada pessoa da turma.",
+  descricao: "Escolha o seu time e veja para quem torce cada um dos seus amigos.",
   emoji: "",
   cor: "#2f8a3a",
   formato: "categorias",

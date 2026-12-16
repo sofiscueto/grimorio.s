@@ -32,7 +32,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-/** Página de um cálculo do grupo Místico: o resultado de cada pessoa, uma calculadora para qualquer data e a turma lado a lado. */
+/** Página de um cálculo do grupo Místico: o resultado de cada pessoa, uma calculadora para qualquer data e os amigos lado a lado. */
 export default function MisticoApp({ id, people, initialCurrentId, children }: Props) {
   const def = MISTICOS[id];
   const [currentId, setCurrentId] = useState<number | null>(() => (people ? pessoaInicial(people, initialCurrentId) : null));
@@ -92,7 +92,7 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
         <section className="relative px-5 pb-12 md:px-8">
           <div className="mx-auto max-w-6xl">
             <SectionTitle title="Você e seus amigos" subtitle={id === "horas" ? "Quem nasceu numa data ou hora com números repetidos ou espelhados." : `"${def.titulo}" de cada um, lado a lado.`} accentClass="text-(--tc)" />
-            <Turma id={id} people={people} onSelect={(pid) => {
+            <Amigos id={id} people={people} onSelect={(pid) => {
               select(pid);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }} />
@@ -203,7 +203,7 @@ function ConsultaHora() {
   );
 }
 
-/** Uma linha curta com o resultado de cada pessoa, para a turma. */
+/** Uma linha curta com o resultado de cada pessoa, para a lista de amigos. */
 function resumo(id: MisticoId, p: Person): { titulo: string; sub?: string; cor?: string } | null {
   const data = dataDeNascimento(p.birth_info);
   if (!data) return null;
@@ -223,7 +223,7 @@ function resumo(id: MisticoId, p: Person): { titulo: string; sub?: string; cor?:
   return d.length ? { titulo: d[0].titulo, sub: d.slice(1).map((x) => x.titulo).join(" · ") || undefined } : null;
 }
 
-function Turma({ id, people, onSelect }: { id: MisticoId; people: Person[]; onSelect: (id: number) => void }) {
+function Amigos({ id, people, onSelect }: { id: MisticoId; people: Person[]; onSelect: (id: number) => void }) {
   const linhas = people.map((p) => ({ p, r: resumo(id, p) }));
   const com = linhas.filter((l) => l.r);
   const sem = linhas.filter((l) => !l.r).map((l) => l.p.name);

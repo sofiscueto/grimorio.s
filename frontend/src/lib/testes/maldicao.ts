@@ -16,7 +16,7 @@ const B_SOR = "b-sorte", B_ENC = "b-encanto", B_CUR = "b-cura", B_SAB = "b-sabed
 const B_VOZ = "b-voz", B_JUV = "b-juventude", B_ANI = "b-animais", B_COR = "b-coragem";
 
 /** Ilustrações já salvas em public/images/testes/maldicao/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["m-sono", "m-verdade", "m-sorte", "m-esquecimento", "m-espelho", "m-pressa", "m-solidao", "m-sentir", "b-sorte", "b-encanto", "b-cura", "b-sabedoria", "b-voz", "b-juventude", "b-animais", "b-coragem"]);
 const item = fabricaResultado("maldicao", IMAGENS);
 
 const ESCURO = "#5a2a6a", CLARO = "#e0b040";

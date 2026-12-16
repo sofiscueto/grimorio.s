@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: isTesteId(id) ? TESTES[id].titulo : "Testes" };
 }
 
-/** Um teste: visitantes veem a apresentação (TesteConvite); quem entrou faz o teste e vê a turma (TesteApp). */
+/** Um teste: visitantes veem a apresentação (TesteConvite); quem entrou faz o teste e vê os amigos (TesteApp). */
 export default async function TestePage({ params }: Props) {
   const { id } = await params;
   if (!isTesteId(id)) notFound();

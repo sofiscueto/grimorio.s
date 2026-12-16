@@ -1,12 +1,12 @@
 /**
  * Teste "Qual personagem Disney você seria?". Formato "categorias".
- * Perguntas originais sobre o jeito de ser (não precisa conhecer os filmes): 53 perguntas × 4 opções.
- * São 53 personagens (princesas, príncipes, as irmãs da Ariel, as irmãs de Mulan II, os trigêmeos de Valente e mais), e as combinações de cada
- * pergunta foram montadas para que cada um apareça exatamente 4 vezes.
+ * São 53 personagens (princesas, príncipes, as irmãs da Ariel, as irmãs de Mulan II, os trigêmeos de Valente e mais).
+ * Formato de perfil (ver perfil.ts): 18 perguntas sobre o jeito de quem responde, e o resultado é o personagem com o perfil mais parecido.
  * Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
-import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
+import type { Categoria, Pergunta, TesteDef } from "./comum";
+import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "./perfil";
 
 const TODOS = [
   "branca", "cinderela", "aurora", "ariel", "bela", "jasmine", "pocahontas", "mulan", "tiana", "rapunzel", "merida", "moana",
@@ -32,12 +32,6 @@ const cat = (key: string, name: string, sub: string, color: string, description:
   emoji: "",
   color,
   description,
-});
-
-const q = (id: string, text: string, ops: [string, string][]): Pergunta => ({
-  id,
-  text,
-  options: ops.map(([k, label]) => ({ label, pesos: { [k]: 1 } })),
 });
 
 export const DISNEY_CATEGORIAS: Categoria[] = [
@@ -149,326 +143,174 @@ export const DISNEY_CATEGORIAS: Categoria[] = [
     "Você é esperteza silenciosa e bom humor. Fica de olho em tudo, sabe onde estão escondidos os doces e faz todo mundo rir com as caretas mais absurdas."),
 ];
 
+/** 18 perguntas sobre o jeito de quem responde, 3 por traço, sem nada dos filmes. */
 export const DISNEY_PERGUNTAS: Pergunta[] = [
-  q("manha", "Como começa a sua manhã?", [
-    ["branca", "Cantarolando e abrindo a janela, mesmo com a casa bagunçada."],
-    ["cinderela", "Cedo, resolvendo as obrigações antes de todo mundo acordar."],
-    ["bela", "Com um livro e um café, antes de falar com qualquer pessoa."],
-    ["kuzco", "Só depois do meio-dia, e com alguém trazendo o café na cama."],
+  pergunta("o1", "ousadia", "Um mapa antigo aponta para algo além do horizonte. Você…", [
+    [-2, "Guardo o mapa numa gaveta. Aqui está bom."],
+    [-1, "Penso nisso por um bom tempo antes de decidir."],
+    [1, "Vou, mas com alguém que conheça o caminho."],
+    [2, "Parto amanhã cedo, sem pensar duas vezes."],
   ]),
-  q("frase", "Qual destas frases é a sua cara?", [
-    ["merida", "Eu decido o meu próprio destino."],
-    ["mulan", "Não quero decepcionar a minha família."],
-    ["moana", "Sinto que tem algo maior me chamando."],
-    ["hans", "Quem chega por último precisa ser o mais esperto."],
+  pergunta("o2", "ousadia", "Alguém diz que uma coisa é impossível. Você…", [
+    [-2, "Acredito. Se dizem, deve ser verdade."],
+    [-1, "Fico com a pulga atrás da orelha, mas deixo para lá."],
+    [1, "Pesquiso para ver se é mesmo."],
+    [2, "Tento só para provar que dá."],
   ]),
-  q("sonho", "Qual é o seu sonho?", [
-    ["tiana", "Abrir o meu próprio negócio e ver ele dar certo."],
-    ["jasmine", "Escolher a minha vida sem ninguém decidir por mim."],
-    ["hercules", "Encontrar o lugar onde eu me encaixo de verdade."],
-    ["vanellope", "Correr, ganhar e provar que eu não sou um erro."],
+  pergunta("o3", "ousadia", "Aparece uma porta trancada que ninguém sabe aonde leva. Você…", [
+    [-2, "Passo longe dela."],
+    [-1, "Fico curios{a}, mas não mexo."],
+    [1, "Procuro a chave com calma."],
+    [2, "Dou um jeito de abrir hoje mesmo."],
   ]),
-  q("musica", "Quando você canta sozinh{a}, sobre o que é a música?", [
-    ["aurora", "Sobre alguém que eu ainda vou conhecer."],
-    ["ariel", "Sobre um mundo que não é o meu."],
-    ["giselle", "Sobre o amor verdadeiro, de preferência com plateia de passarinhos."],
-    ["naveen", "Qualquer uma, desde que dê para dançar."],
+  pergunta("s1", "social", "Um baile no castelo hoje à noite. Você…", [
+    [-2, "Fico em casa. Baile não é para mim."],
+    [-1, "Vou, mas fico num canto com uma pessoa só."],
+    [1, "Danço e converso com quem aparecer."],
+    [2, "Sou a última pessoa a sair da pista."],
   ]),
-  q("talento", "Qual é o seu talento?", [
-    ["rapunzel", "Fazer arte com qualquer coisa: parede, papel, tecido."],
-    ["pocahontas", "Fazer dois lados que não se entendem conversarem."],
-    ["isabel", "Consertar e inventar coisas com o que tiver à mão."],
-    ["merida", "Acertar o alvo de primeira."],
+  pergunta("s2", "social", "Chega alguém novo na vila. Você…", [
+    [-2, "Espero que a pessoa venha falar comigo, se vier."],
+    [-1, "Cumprimento de longe."],
+    [1, "Vou me apresentar no mesmo dia."],
+    [2, "Em uma semana já apresentei a pessoa para todo mundo."],
   ]),
-  q("ajudar", "Alguém precisa de ajuda. Você…", [
-    ["branca", "Ofereço abrigo, comida e carinho."],
-    ["anna", "Vou correndo, sem nem pensar no frio que vai fazer."],
-    ["kristoff", "Ajudo reclamando um pouco, mas ajudo até o fim."],
-    ["sofia", "Ajudo e ainda tento entender o que levou a pessoa até ali."],
+  pergunta("s3", "social", "Depois de um dia cheio, o que te recarrega?", [
+    [-2, "Silêncio total, sem ninguém por perto."],
+    [-1, "Uma conversa tranquila com quem eu gosto."],
+    [1, "Um jantar animado com amigos."],
+    [2, "Mais gente, mais música, mais festa."],
   ]),
-  q("regras", "O que você faz com uma regra que não faz sentido?", [
-    ["ariel", "Quebro, e depois lido com as consequências."],
-    ["bela", "Questiono, e leio tudo sobre ela."],
-    ["tingting", "Sigo do mesmo jeito: regra é regra."],
-    ["melody", "Obedeço na frente de todo mundo e, escondid{a}, faço do meu jeito."],
+  pergunta("c1", "coracao", "Para escolher um caminho, você ouve…", [
+    [-2, "A lógica, e só ela."],
+    [-1, "Mais a cabeça, com um pouco de coração."],
+    [1, "Mais o coração, com um pouco de cabeça."],
+    [2, "O coração, sempre."],
   ]),
-  q("coragem", "Quando você foi mais corajos{a}?", [
-    ["mulan", "Quando tomei o lugar de alguém da família."],
-    ["phillip", "Quando enfrentei algo muito maior que eu por alguém que amo."],
-    ["arthur", "Quando fiz algo que ninguém achava que eu, logo eu, conseguiria."],
-    ["elena", "Quando assumi uma responsabilidade cedo demais e não fugi dela."],
+  pergunta("c2", "coracao", "Uma música triste começa a tocar. Você…", [
+    [-2, "Troco de música."],
+    [-1, "Escuto, mas não me abala."],
+    [1, "Fico pensativ{a} um tempo."],
+    [2, "Choro e não tenho vergonha nenhuma."],
   ]),
-  q("presente", "Qual presente você mais gostaria de ganhar?", [
-    ["bela", "Uma biblioteca."],
-    ["moana", "Um barco, ou uma passagem só de ida."],
-    ["nancy", "Uma tiara, luvas de renda e um vestido com muito brilho. Ou tudo junto."],
-    ["harris", "Uma caixa enorme de doces, sem precisar dividir com ninguém."],
+  pergunta("c3", "coracao", "Você se apaixona por alguém que acabou de conhecer. Você…", [
+    [-2, "Paixão em um dia? Não existe."],
+    [-1, "Espero conhecer melhor antes de sentir qualquer coisa."],
+    [1, "Deixo acontecer, mas com os pés no chão."],
+    [2, "Já estou imaginando o resto da vida."],
   ]),
-  q("aventura", "Uma aventura aparece de surpresa. Você…", [
-    ["jasmine", "Fujo de casa por uma noite, e sem arrependimento."],
-    ["eric", "Pego o barco e saio para o mar, com ou sem previsão do tempo."],
-    ["eilonwy", "Vou, falando o caminho inteiro e dando bronca em quem anda devagar."],
-    ["flynn", "Vou, desde que no final tenha alguma recompensa."],
+  pergunta("r1", "ordem", "Uma viagem longa amanhã. Sua mala…", [
+    [-2, "Ainda nem existe. Faço na hora."],
+    [-1, "Jogo algumas coisas lá dentro hoje à noite."],
+    [1, "Já está pronta, com uma lista conferida."],
+    [2, "Está pronta há uma semana, com roteiro hora a hora."],
   ]),
-  q("conflito", "Numa briga, você…", [
-    ["pocahontas", "Procuro entender os dois lados."],
-    ["megara", "Solto uma ironia e saio antes que vejam que eu me magoei."],
-    ["adam", "Grito primeiro, me arrependo depois e peço desculpas do meu jeito."],
-    ["aquata", "Acalmo os ânimos, porque alguém precisa ser a pessoa sensata."],
+  pergunta("r2", "ordem", "Como é o seu quarto?", [
+    [-2, "Um caos que só eu entendo."],
+    [-1, "Meio bagunçado, mas eu acho as coisas."],
+    [1, "Arrumado na maior parte do tempo."],
+    [2, "Cada coisa no seu lugar, sempre."],
   ]),
-  q("elogio", "Qual elogio mais combina com você?", [
-    ["rapunzel", "Você transborda vida."],
-    ["cinderela", "Você é forte sem precisar parecer forte."],
-    ["elsa", "Você é muito mais forte do que imagina."],
-    ["florian", "Você é romântic{a} como nos filmes antigos."],
+  pergunta("r3", "ordem", "Você tem um sonho grande. Como chega lá?", [
+    [-2, "Vou vivendo e vejo onde a vida me leva."],
+    [-1, "Tenho uma ideia geral e vou ajustando."],
+    [1, "Faço um plano com algumas etapas."],
+    [2, "Tenho cada passo anotado, com prazo."],
   ]),
-  q("lugar", "Onde você mais gosta de estar?", [
-    ["pocahontas", "No meio da mata, ouvindo o vento."],
-    ["kristoff", "Nas montanhas, longe de gente, com o meu bicho de estimação."],
-    ["kida", "Num lugar antigo, cheio de história e segredos para decifrar."],
-    ["attina", "Em casa, com a família toda reunida e eu organizando a bagunça."],
+  pergunta("b1", "bondade", "Você encontra um baú de ouro. Você…", [
+    [-2, "Fica todo comigo. Eu que achei."],
+    [-1, "Fico com a maior parte e divido um pouco."],
+    [1, "Divido igual com quem estava junto."],
+    [2, "Dou quase tudo para quem precisa mais."],
   ]),
-  q("trabalho", "Como você é no trabalho?", [
-    ["cinderela", "Aguento tudo com paciência, sem reclamar."],
-    ["tiana", "Dou o máximo, sempre com um objetivo na cabeça."],
-    ["naveen", "Trabalho? Prefiro chamar de oportunidade de conhecer pessoas."],
-    ["hans", "Faço tudo certinho e espero a minha chance de subir."],
+  pergunta("b2", "bondade", "Alguém que te tratou mal precisa da sua ajuda. Você…", [
+    [-2, "Que se vire."],
+    [-1, "Ajudo, mas faço questão de lembrar o que a pessoa fez."],
+    [1, "Ajudo e deixo o passado para trás."],
+    [2, "Ajudo na hora e ainda pergunto se está tudo bem."],
   ]),
-  q("medo", "Qual é o seu medo?", [
-    ["aurora", "Perder o que nem cheguei a viver."],
-    ["moana", "Ficar pres{a} no mesmo lugar a vida inteira."],
-    ["elsa", "Machucar quem eu amo sem querer."],
-    ["raya", "Confiar em alguém e ser traíd{a} de novo."],
+  pergunta("b3", "bondade", "Sobrou o último pedaço de bolo. Você…", [
+    [-2, "Como antes que alguém veja."],
+    [-1, "Pergunto se alguém quer, torcendo para dizerem não."],
+    [1, "Divido ao meio com quem estiver perto."],
+    [2, "Guardo para quem ainda não comeu."],
   ]),
-  q("festa", "Numa festa, você…", [
-    ["tiana", "Está na cozinha, preparando a comida."],
-    ["rapunzel", "Está dançando com todo mundo, sem parar."],
-    ["amber", "Está no centro, com a roupa mais bonita da noite."],
-    ["adella", "Está conversando com todo mundo e já fez cinco amizades novas."],
+  pergunta("l1", "lideranca", "O reino precisa de alguém para tomar uma decisão. Você…", [
+    [-2, "Espero que outra pessoa decida."],
+    [-1, "Dou minha opinião se me perguntarem."],
+    [1, "Proponho uma saída e chamo os outros para conversar."],
+    [2, "Decido e assumo a responsabilidade."],
   ]),
-  q("amigos", "Que tipo de amig{a} você é?", [
-    ["anna", "Apareço na sua porta sem avisar, com chocolate e um plano."],
-    ["james", "Pego no seu pé, mas defendo você de todo mundo."],
-    ["aquata", "Escuto, aconselho e guardo segredo."],
-    ["su", "Sempre tenho um lanche na bolsa para dividir."],
+  pergunta("l2", "lideranca", "Num trabalho em grupo, você costuma…", [
+    [-2, "Fazer a parte que me derem."],
+    [-1, "Ajudar quem está organizando."],
+    [1, "Dividir as tarefas junto com o grupo."],
+    [2, "Organizar tudo e cobrar cada um."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
-    ["merida", "Sou teimos{a} até o fim."],
-    ["kuzco", "Acho que o mundo gira em volta de mim (e às vezes gira mesmo)."],
-    ["edward", "Me admiro um pouco demais no espelho."],
-    ["alana", "Passo tempo demais me arrumando."],
-  ]),
-  q("domingo", "Como é o seu domingo ideal?", [
-    ["branca", "Casa cheia, comida no fogo e todo mundo junto."],
-    ["hubert", "Aprontando alguma coisa com os meus irmãos e fugindo antes de alguém descobrir."],
-    ["melody", "Na praia, procurando conchas e imaginando o que tem lá no fundo."],
-    ["isabel", "Na oficina, desmontando alguma coisa só para ver como funciona."],
-  ]),
-  q("viagem", "Para onde você viajaria agora?", [
-    ["jasmine", "Para qualquer lugar que eu nunca vi, de preferência voando."],
-    ["kida", "Para ruínas perdidas, com um mapa antigo na mão."],
-    ["eric", "Para o mar aberto, sem destino certo."],
-    ["hercules", "Para a Grécia, ver os templos e as estátuas de perto."],
-  ]),
-  q("estilo", "Qual é o seu estilo?", [
-    ["nancy", "Quanto mais brilho, laço e plumas, melhor. Básico é sem graça."],
-    ["amber", "Sempre impecável e combinando da cabeça aos pés."],
-    ["megara", "Simples, elegante e um pouco misterios{a}."],
-    ["vanellope", "Moletom, tênis e um enfeite no cabelo feito por mim."],
-  ]),
-  q("segredo", "Você tem um segredo. O que faz com ele?", [
-    ["elsa", "Guardo a sete chaves, mesmo que isso me afaste das pessoas."],
-    ["aladdin", "Escondo quem eu sou de verdade até ter coragem de contar."],
-    ["flynn", "Até o meu nome verdadeiro é segredo."],
-    ["andrina", "Conto, mas em forma de piada, e ninguém leva a sério."],
-  ]),
-  q("lideranca", "Te colocam para liderar um grupo. Você…", [
-    ["moana", "Assumo, mesmo com medo, porque alguém precisa ir."],
-    ["elena", "Escuto todo mundo e decido do jeito mais justo."],
-    ["attina", "Organizo tudo e cuido para que ninguém se perca."],
-    ["arthur", "Fico nervos{a}, mas aprendo rápido e faço dar certo."],
-  ]),
-  q("amor", "Como você demonstra amor?", [
-    ["aurora", "Com olhares e músicas, de um jeito bem romântico."],
-    ["anna", "Me jogando na frente de quem amo, sem pensar duas vezes."],
-    ["florian", "Com uma serenata, se precisar."],
-    ["mei", "Arriscando tudo para ficar com quem eu escolhi."],
-  ]),
-  q("bicho", "Qual bicho combinaria com você?", [
-    ["rapunzel", "Um camaleão que me acompanha em tudo."],
-    ["hamish", "Um urso, desde que não seja a minha mãe."],
-    ["raya", "Um bicho gigante e fofo que me leva para qualquer lugar."],
-    ["sofia", "Um coelho que me conta tudo o que acontece no castelo."],
-  ]),
-  q("baile", "Você vai a um baile. Qual é o seu momento?", [
-    ["cinderela", "Chegar sem ninguém saber quem eu sou, brilhar e sumir antes de descobrirem."],
-    ["encantado", "Procurar a pessoa que me encantou, nem que precise rodar o reino inteiro."],
-    ["arista", "Dançar com todo mundo e me apaixonar umas três vezes."],
-    ["adam", "Ficar nervos{a} no começo e, no fim, não querer que acabe."],
-  ]),
-  q("espelho", "O que você vê no espelho?", [
-    ["alana", "Alguém que merece ser admirad{a}."],
-    ["edward", "Um rosto que o reino inteiro deveria conhecer."],
-    ["mulan", "Alguém que ainda está descobrindo quem é."],
-    ["kuzco", "A pessoa mais importante do dia."],
-  ]),
-  q("irmaos", "Como você é com irmãos ou primos?", [
-    ["harris", "Somos um time: um apronta, o outro distrai, o outro foge."],
-    ["james", "Pego no pé, mas sou o primeiro a defender."],
-    ["attina", "Cuido de todo mundo, como se fosse responsável por todos."],
-    ["anna", "Faço de tudo para ficar perto, mesmo quando me afastam."],
-  ]),
-  q("encrenca", "Você se meteu numa encrenca. E agora?", [
-    ["flynn", "Uso o charme e uma boa desculpa para escapar."],
-    ["aladdin", "Improviso, pulo de telhado em telhado e dou um jeito."],
-    ["vanellope", "Saio dela por um atalho que ninguém conhecia."],
-    ["eilonwy", "Já estou dando bronca em quem me meteu nela."],
-  ]),
-  q("vitoria", "Você conquistou algo importante. Como comemora?", [
-    ["hercules", "Com todo mundo vendo: finalmente sou reconhecid{a}."],
-    ["naveen", "Com uma festa que vai até de manhã."],
-    ["nancy", "Com um discurso dramático e uma reverência elegante."],
-    ["tiana", "Agradeço, comemoro rapidinho e já penso no próximo passo."],
-  ]),
-  q("mudanca", "Sua vida muda de repente. Você…", [
-    ["sofia", "Estranho no começo, mas vou aprendendo e fazendo amigos."],
-    ["giselle", "Acho tudo maravilhoso, mesmo quando ninguém entende o meu jeito."],
-    ["arthur", "Descubro que eu era capaz de muito mais do que pensava."],
-    ["kida", "Luto para que a minha história e a do meu povo não se percam."],
-  ]),
-  q("confianca", "O que é preciso para você confiar em alguém?", [
-    ["raya", "Tempo, provas e um pouco de coragem da minha parte."],
-    ["megara", "Muito. Já me decepcionei demais."],
-    ["elsa", "Que a pessoa me aceite inteir{a}, inclusive o que eu escondo."],
-    ["hans", "Confio pouco, observo muito e só mostro o que eu quero."],
-  ]),
-  q("mar", "O que o mar significa para você?", [
-    ["ariel", "Tudo o que eu quero conhecer está do outro lado."],
-    ["melody", "Um segredo da minha família que eu preciso descobrir."],
-    ["eric", "Liberdade, vento no rosto e horizonte."],
-    ["aquata", "Casa, calma e o lugar onde eu penso melhor."],
-  ]),
-  q("comida", "Qual comida tem a sua cara?", [
-    ["su", "Qualquer uma, desde que tenha bastante. Comida é felicidade."],
-    ["kuzco", "Um banquete preparado só para mim."],
-    ["hamish", "Bolo, de preferência o que estava guardado para a visita."],
-    ["branca", "Torta caseira, feita com carinho para todo mundo."],
-  ]),
-  q("conselho", "Que conselho você daria?", [
-    ["pocahontas", "Escute com o coração, não só com os ouvidos."],
-    ["elena", "Quem lidera serve, não manda."],
-    ["mei", "Não deixe ninguém escolher o seu amor por você."],
-    ["tingting", "Siga a etiqueta: ela existe por um motivo."],
-  ]),
-  q("humor", "Qual é o seu tipo de humor?", [
-    ["andrina", "Ironia fina, que nem todo mundo percebe."],
-    ["megara", "Seco e afiado, para manter as pessoas a uma certa distância."],
-    ["vanellope", "Pegadinha e apelido para todo mundo."],
-    ["hubert", "Careta e língua de fora, até no meio da bronca."],
-  ]),
-  q("estudo", "Como você aprende algo novo?", [
-    ["bela", "Lendo tudo o que encontrar sobre o assunto."],
-    ["isabel", "Testando, errando e anotando cada resultado."],
-    ["arthur", "Com alguém sábio me ensinando, mesmo que de um jeito estranho."],
-    ["kida", "Decifrando escritas antigas que ninguém mais sabe ler."],
-  ]),
-  q("fuga", "Você precisa fugir de algo. Como?", [
-    ["aladdin", "Correndo pelos telhados com um amigo do lado."],
-    ["flynn", "Pela janela, com um sorriso e uma piada."],
-    ["jasmine", "Disfarçad{a}, no meio do mercado, para ver como é a vida lá fora."],
-    ["mulan", "Cortando o cabelo e indo embora antes do amanhecer."],
-  ]),
-  q("magia", "Se você tivesse um poder, qual seria?", [
-    ["eilonwy", "Uma luz mágica que me guia no escuro."],
-    ["giselle", "Chamar os animais para me ajudarem na faxina."],
-    ["sofia", "Um amuleto que me ajuda quando eu mais preciso."],
-    ["naveen", "Ter charme suficiente para sair de qualquer enrascada."],
-  ]),
-  q("pressao", "Esperam muito de você. Como reage?", [
-    ["elena", "Respiro fundo e dou conta, mesmo sendo cedo demais."],
-    ["hercules", "Treino até ficar à altura."],
-    ["phillip", "Enfrento até o meu pai, se for preciso, para fazer o que acredito."],
-    ["merida", "Digo na cara que não vou ser o que querem que eu seja."],
-  ]),
-  q("conquista", "Como você conquistaria alguém?", [
-    ["florian", "Cantando debaixo da janela."],
-    ["encantado", "Com um baile em grande estilo e convite para o reino inteiro."],
-    ["edward", "Com uma entrada triunfal e uma música sobre mim mesm{a}."],
-    ["adella", "Com muita conversa, risada e piscadinha."],
-  ]),
-  q("grupo", "Num grupo grande de amigos, qual é o seu papel?", [
-    ["attina", "Quem organiza e dá as ordens."],
-    ["andrina", "Quem faz todo mundo rir com um comentário afiado."],
-    ["adella", "Quem sabe de todas as novidades."],
-    ["arista", "Quem se apaixona por alguém novo toda semana."],
-  ]),
-  q("beleza", "O que é beleza para você?", [
-    ["alana", "Cuidar de si com capricho, todo dia."],
-    ["amber", "Ser elegante, mesmo quando ninguém está olhando."],
-    ["adam", "Algo que está por dentro, e que eu demorei para entender."],
-    ["aurora", "Um dia de sol, flores e uma música no ar."],
-  ]),
-  q("neve", "Está nevando lá fora. Você…", [
-    ["kristoff", "Pego o trenó: é o meu dia favorito."],
-    ["hans", "Ofereço ajuda e casacos para todo mundo, e ganho a confiança de todos."],
-    ["james", "Começo uma guerra de bola de neve e ataco primeiro."],
-    ["tingting", "Fico em casa, com chá e a roupa bem arrumada."],
-  ]),
-  q("dragao", "Aparece um dragão. Você…", [
-    ["phillip", "Pego o escudo e a espada e vou de frente."],
-    ["raya", "Já estou procurando um dragão para ser meu aliado."],
-    ["eilonwy", "Tento resolver com muita conversa e um pouco de magia."],
-    ["encantado", "Protejo quem está comigo, sem perder a calma."],
-  ]),
-  q("caixa", "Te dão uma caixa cheia de peças. Você…", [
-    ["isabel", "Monto uma máquina que ninguém pediu, mas todo mundo usa."],
-    ["nancy", "Transformo tudo em acessórios para a festa de hoje."],
-    ["su", "Uso a caixa de mesa e faço um piquenique."],
-    ["melody", "Faço um baú para guardar os meus tesouros do mar."],
-  ]),
-  q("coracao", "O que faz o seu coração bater mais forte?", [
-    ["mei", "Amor de verdade, mesmo que a família ainda não aprove."],
-    ["ariel", "Descobrir algo que ninguém me mostrou."],
-    ["giselle", "Ver um casal apaixonado (e eu choro sempre)."],
-    ["eric", "Uma voz que eu nunca esqueci."],
-  ]),
-  q("desejo", "Um gênio te dá um desejo. Qual você pede?", [
-    ["aladdin", "Uso para libertar o gênio, porque é o certo."],
-    ["edward", "Uma estátua minha no centro do reino."],
-    ["alana", "Nunca mais ter um fio de cabelo fora do lugar."],
-    ["amber", "Ser a pessoa mais admirada de todos os bailes."],
-  ]),
-  q("animar", "Você está para baixo. O que te anima?", [
-    ["su", "Um prato de bolinho quentinho."],
-    ["arista", "Uma música romântica e alguém para dançar."],
-    ["adella", "Uma conversa bem longa com quem eu gosto."],
-    ["andrina", "Rir de mim mesm{a}, porque drama demais cansa."],
-  ]),
-  q("tradicao", "Como você lida com as tradições da família?", [
-    ["tingting", "Sigo à risca e tenho orgulho delas."],
-    ["mei", "Respeito, mas não abro mão do que eu sinto."],
-    ["adam", "Vivi pres{a} a elas e só aprendi o que importa do jeito difícil."],
-    ["florian", "Adoro, principalmente as mais românticas."],
-  ]),
-  q("promessa", "Você fez uma promessa. Como cumpre?", [
-    ["encantado", "Vou até o fim do reino, se for preciso."],
-    ["arista", "Cumpro, se eu não me distrair com alguém interessante no caminho."],
-    ["phillip", "Cumpro, mesmo que precise atravessar uma floresta de espinhos."],
-    ["aquata", "Com calma, sem alarde, mas sem falhar."],
-  ]),
-  q("bolo", "Tem um bolo esfriando na janela da cozinha. Você…", [
-    ["harris", "Distraio quem está na cozinha enquanto os outros pegam."],
-    ["hubert", "Pego o bolo e saio correndo."],
-    ["hamish", "Fico de vigia e aviso se alguém estiver vindo."],
-    ["kristoff", "Pergunto se dá para dividir um pedaço com o meu bicho de estimação."],
-  ]),
-  q("sono", "Hora de dormir, mas você está sem sono. O que faz?", [
-    ["harris", "Pulo da cama e acordo os outros para a próxima travessura."],
-    ["hubert", "Fico planejando a bagunça de amanhã."],
-    ["hamish", "Desço escondid{a} até a cozinha atrás de doce."],
-    ["james", "Leio quadrinhos com uma lanterna debaixo do cobertor."],
+  pergunta("l3", "lideranca", "Numa aventura, você prefere ser…", [
+    [-2, "Quem segue o grupo."],
+    [-1, "O braço direito de quem lidera."],
+    [1, "Quem divide o comando com alguém."],
+    [2, "Quem vai na frente mostrando o caminho."],
   ]),
 ];
+
+/** Perfil de cada personagem: [ousadia, social, coração, ordem, bondade, liderança], de -2 a 2 (ver perfil.ts). */
+const PERFIS: Record<string, Perfil> = {
+  branca: [-1, 1, 2, 1, 2, -1],
+  cinderela: [-1, 0, 1, 1, 2, -2],
+  aurora: [-1, -1, 2, 0, 1, -1],
+  ariel: [2, 1, 2, -2, 0, 0],
+  bela: [1, -1, 0, 1, 1, 0],
+  jasmine: [2, 0, 0, -1, 0, 2],
+  pocahontas: [1, 0, 2, -1, 2, 1],
+  mulan: [2, -1, 0, 0, 2, 1],
+  tiana: [0, 0, -1, 2, 1, 2],
+  rapunzel: [1, 1, 1, -2, 1, -1],
+  merida: [2, 0, 0, -2, 0, 1],
+  moana: [2, 1, 1, 0, 1, 2],
+  elsa: [0, -2, -1, 2, 1, 1],
+  anna: [2, 2, 2, -1, 2, 0],
+  kristoff: [1, -2, -1, 0, 1, -1],
+  raya: [2, -1, -2, 1, 0, 2],
+  kida: [2, 0, 0, 1, 2, 2],
+  megara: [0, 0, -2, -1, 0, 0],
+  hercules: [2, 1, 1, 0, 2, 0],
+  aladdin: [2, 1, 1, -2, 1, 0],
+  eric: [2, 1, 1, -1, 1, 0],
+  adam: [1, -1, 0, 1, -1, 2],
+  flynn: [2, 1, -1, -2, -1, 0],
+  naveen: [1, 2, 1, -2, 0, 0],
+  hans: [1, 1, -2, 2, -2, 2],
+  phillip: [2, 0, 2, 0, 1, 1],
+  florian: [0, 1, 2, 1, 1, 0],
+  encantado: [1, 0, 1, 2, 1, 1],
+  edward: [1, 2, 0, 0, 0, 2],
+  james: [1, 2, 0, -2, 0, 1],
+  amber: [0, 2, -1, 1, -1, 1],
+  sofia: [0, 1, 1, 1, 2, 0],
+  elena: [2, 1, 0, 1, 1, 2],
+  isabel: [1, -1, -2, 0, 1, -1],
+  vanellope: [2, 1, 0, -2, 0, 1],
+  nancy: [0, 2, 2, 0, 0, 1],
+  giselle: [0, 2, 2, 0, 2, 0],
+  eilonwy: [2, 2, 0, -1, 1, 1],
+  arthur: [-1, -1, 0, 0, 2, 0],
+  kuzco: [0, 1, -1, -1, -2, 2],
+  melody: [2, 0, 1, -1, 0, -1],
+  attina: [0, -1, -1, 2, 1, 2],
+  aquata: [-1, 0, 1, 1, 2, 1],
+  andrina: [0, 1, -2, -1, 0, 0],
+  arista: [1, 2, 2, -1, 0, -1],
+  adella: [0, 2, 0, 0, 1, -1],
+  alana: [-1, 1, 0, 2, 0, 0],
+  mei: [1, 0, 2, 0, 1, 0],
+  tingting: [-1, 0, -1, 2, 0, 1],
+  su: [-1, 1, 0, -1, 2, -2],
+  harris: [2, 1, 0, -2, -1, 1],
+  hubert: [1, 0, -1, -2, -1, -1],
+  hamish: [0, -1, 0, -1, -1, -2],
+};
 
 export const DISNEY: TesteDef = {
   id: "disney",
@@ -482,9 +324,9 @@ export const DISNEY: TesteDef = {
   usaGenero: true,
   categorias: DISNEY_CATEGORIAS,
   aviso: "Não tem relação com a Disney. Os personagens pertencem aos seus donos.",
-  montar: (rand) => montarCategorias(DISNEY_PERGUNTAS, rand),
+  montar: (rand) => montarPerfil(DISNEY_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularCategorias(escolhas, DISNEY_CATEGORIAS.map((c) => c.key));
+    const { result, second, scores } = calcularPerfil(escolhas, PERFIS);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

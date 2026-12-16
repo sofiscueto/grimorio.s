@@ -19,7 +19,7 @@ export interface ItemCatalogo {
   grupo: Grupo;
   /** Mundos principais e testes com capa: aparecem com a imagem do cenário. */
   imagem?: string;
-  /** Teste guardado no backend (para contar quantos da turma já fizeram). */
+  /** Teste guardado no backend (para contar quantos dos seus amigos já fizeram). */
   quiz?: QuizKind;
   /** Texto do rodapé do cartão, quando não é "Fazer o teste" nem "Entrar em…". */
   acao?: string;

@@ -12,7 +12,7 @@
 import type { Gender } from "@/lib/semideuses";
 
 /** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
-export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete", "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "almagemea", "estacao", "flor", "pedra", "cor", "perfume", "criatura", "poder", "elemento", "maldicao", "stopmotion", "starwars"] as const;
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete", "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "estacao", "flor", "pedra", "cor", "perfume", "criatura", "poder", "elemento", "maldicao", "stopmotion", "starwars", "got"] as const;
 export type TesteId = (typeof TESTE_IDS)[number];
 
 export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);
@@ -118,6 +118,19 @@ export function embaralhar<T>(list: T[], rand: () => number = Math.random): T[] 
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+/**
+ * Testes de escala longos: cada rodada usa só `porChave` frases de cada item (o item é a chave dos pesos da frase),
+ * sorteadas, e embaralha a ordem. Assim o teste fica mais curto e cada item continua com o mesmo número de frases.
+ */
+export function amostrarPorChave(perguntas: Pergunta[], porChave: number, rand: () => number = Math.random): Pergunta[] {
+  const grupos = new Map<string, Pergunta[]>();
+  for (const q of perguntas) {
+    const k = Object.keys(q.options[0]?.pesos ?? {})[0] ?? "";
+    grupos.set(k, [...(grupos.get(k) ?? []), q]);
+  }
+  return embaralhar([...grupos.values()].flatMap((g) => embaralhar(g, rand).slice(0, porChave)), rand);
 }
 
 /** Formato "categorias": embaralha a ordem das perguntas e das opções. */
