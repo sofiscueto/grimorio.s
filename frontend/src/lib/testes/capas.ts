@@ -15,7 +15,7 @@ export const INDISPONIVEIS = new Set<TesteId>([
 ]);
 
 /** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */
-export const MISTICOS_INDISPONIVEIS = new Set<string>(["arcano", "numerologia", "chines", "horas"]);
+export const MISTICOS_INDISPONIVEIS = new Set<string>([]);
 
 /** Endereço de um teste ou cálculo místico indisponível (/testes/<id>, /mistico/<id> ou uma página dentro deles)? */
 export function hrefIndisponivel(href: string): boolean {
