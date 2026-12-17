@@ -150,34 +150,6 @@ export default function AmigosApp({ user, initialPeople, initialAmizades }: { us
           </Reveal>
         )}
 
-        {/* Você */}
-        <Reveal className="mt-14">
-          <span id="voce" className="block scroll-mt-28" />
-          <SectionTitle title="Você" subtitle="É essa pessoa que faz os seus testes e que os seus amigos veem." />
-          {eu ? (
-            <Cartao>
-              <PessoaLinha p={eu} foto={user.avatar_url} detalhe={username ? `@${username}` : eu.relation}>
-                <BotaoIcone rotulo="Editar meus dados" onClick={() => setEditor(eu.id)}>
-                  <Pencil className="h-4 w-4" />
-                </BotaoIcone>
-              </PessoaLinha>
-            </Cartao>
-          ) : (
-            <Cartao>
-              <p className="text-ink">Sua conta ainda não tem uma pessoa marcada como você.</p>
-              <p className="mt-1 text-sm text-mute">Crie a sua, ou, se você já está na lista de baixo, toque em &quot;Sou eu&quot;.</p>
-              <button
-                type="button"
-                onClick={() => setEditor("eu")}
-                className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-violet px-5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 cursor-pointer"
-              >
-                <UserPlus className="h-4 w-4" />
-                Criar a minha pessoa
-              </button>
-            </Cartao>
-          )}
-        </Reveal>
-
         {/* Pessoas da conta */}
         <Reveal className="mt-14">
           <SectionTitle title="Pessoas na sua conta" subtitle="Quem não tem conta no Grimório (ex.: alguém da família). Você faz os testes por elas." />

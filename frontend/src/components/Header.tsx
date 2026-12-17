@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BookOpen, ChevronDown, Compass, House, LogIn, Menu, Users, X } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Compass, House, LogIn, Menu, X } from "lucide-react";
 import type { User } from "@/types";
 import { loginHref } from "@/lib/constants";
 import { GUIA_NAV, MUNDOS_NAV, mundoAtual } from "@/lib/navegacao";
@@ -134,11 +134,6 @@ export default function Header({ user }: { user: User | null }) {
             >
               Guia
             </Gatilho>
-            {user && (
-              <LinkTopo href="/amigos" ativo={pathname === "/amigos"} icone={<Users className="h-4 w-4" />} onMouseEnter={sair}>
-                Amigos
-              </LinkTopo>
-            )}
           </nav>
 
           <AnimatePresence>
@@ -198,17 +193,11 @@ export default function Header({ user }: { user: User | null }) {
             className="md:hidden max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-ink/10"
           >
             <div className="px-5 py-4">
-              <div className="mb-5 grid grid-cols-2 gap-2">
+              <div className="mb-5">
                 <Link href="/" className="flex items-center justify-center gap-2 rounded-full bg-ink/10 py-2.5 text-sm font-semibold text-ink">
                   <House className="h-4 w-4" />
                   Início
                 </Link>
-                {user && (
-                  <Link href="/amigos" className="flex items-center justify-center gap-2 rounded-full bg-ink/10 py-2.5 text-sm font-semibold text-ink">
-                    <Users className="h-4 w-4" />
-                    Amigos
-                  </Link>
-                )}
               </div>
               <div className="mb-5 flex items-center justify-between rounded-full bg-ink/10 py-1 pl-4 pr-1 min-[360px]:hidden">
                 <span className="text-sm font-semibold text-ink">Tema</span>

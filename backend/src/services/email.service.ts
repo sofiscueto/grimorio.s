@@ -95,7 +95,7 @@ const fundo = (cor: string) => `background-color:${cor};background-image:linear-
 
 /**
  * Texto que mantém a cor no Gmail do iPhone: o Gmail inverte as cores e estas duas camadas (screen + difference)
- * desfazem a inversão. Nos outros programas de e-mail, as classes não fazem nada (o seletor "u + .body" só existe no Gmail).
+ * desfazem a inversão. Só para texto claro em fundo escuro: no botão lilás (texto escuro) a camada apagava o texto. Nos outros programas de e-mail, as classes não fazem nada (o seletor "u + .body" só existe no Gmail).
  */
 const firme = (html: string) => `<div class="gm-a"><div class="gm-b">${html}</div></div>`;
 
@@ -111,7 +111,7 @@ function montar(m: Modelo): string {
     ? `<tr><td style="padding:0 0 18px;font-family:${SANS};font-size:15px;line-height:1.6;color:${TEXTO};text-align:center">${firme(esc(m.fechamento))}</td></tr>`
     : "";
   const parar = m.parar
-    ? `<br><a href="${esc(m.parar)}" style="color:${APAGADO};text-decoration:underline">Parar de receber estes avisos</a> &middot; <a href="${esc(env.SITE_URL)}/amigos#avisos" style="color:${APAGADO};text-decoration:underline">Ajustar no perfil</a>`
+    ? `<br><a href="${esc(m.parar)}" style="color:${APAGADO};text-decoration:underline">Parar de receber estes avisos</a> &middot; <a href="${esc(env.SITE_URL)}/configuracoes#avisos" style="color:${APAGADO};text-decoration:underline">Ajustar nas configurações</a>`
     : "";
   return `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${esc(m.titulo)}</title>
@@ -125,7 +125,7 @@ u + .body .gm-b { background:#000; mix-blend-mode:difference; }
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${FUNDO}" style="${fundo(FUNDO)}">
 <tr><td align="center" style="padding:36px 16px">
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">
-  <tr><td align="center" style="padding:0 0 8px"><img src="cid:estrela" width="88" height="88" alt="Grimório" style="display:block;border:0"></td></tr>
+  <tr><td align="center" style="padding:0 0 8px"><img src="cid:estrela" width="88" height="88" alt="Grimório" style="display:block;margin:0 auto;border:0"></td></tr>
   <tr><td align="center" style="padding:0 0 24px;font-family:${SERIF};font-size:15px;letter-spacing:4px;text-transform:uppercase;color:${LILAS}">${firme("Grimório")}</td></tr>
   <tr><td bgcolor="${CARTAO}" style="${fundo(CARTAO)}border:1px solid #33245a;border-radius:24px;padding:36px 32px">
    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -136,7 +136,7 @@ u + .body .gm-b { background:#000; mix-blend-mode:difference; }
     <tr><td align="center" style="padding:8px 0 4px">
      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
       <td align="center" bgcolor="${LILAS}" style="${fundo(LILAS)}border-radius:999px">
-       <a href="${esc(m.botao.link)}" style="display:block;padding:16px 40px;font-family:${SANS};font-size:16px;font-weight:bold;color:${FUNDO};text-decoration:none;border-radius:999px">${firme(esc(m.botao.texto))}</a>
+       <a href="${esc(m.botao.link)}" style="display:block;padding:16px 40px;font-family:${SANS};font-size:16px;font-weight:bold;color:${FUNDO};text-decoration:none;border-radius:999px">${esc(m.botao.texto)}</a>
       </td></tr></table>
     </td></tr>
    </table>

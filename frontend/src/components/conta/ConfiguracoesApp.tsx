@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useCallback, useState, type FormEvent, type ReactNode } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import { AtSign, Bell, Camera, Check, KeyRound, Loader2, LogOut, Mail, Pencil, UserRound } from "lucide-react";
@@ -55,9 +54,10 @@ export default function ConfiguracoesApp({ user, eu: euInicial }: { user: User; 
   }
 
   async function salvarDados(input: PersonInput) {
-    if (!eu) return;
-    const atualizada = await api.updatePerson(eu.id, input);
+    // conta sem a pessoa "você" ainda: cria e já marca como você
+    const atualizada = eu ? await api.updatePerson(eu.id, input) : await api.markSelf((await api.createPerson(input)).id);
     setEu(atualizada);
+    if (!eu) avisarNotificacoes();
     setEditandoDados(false);
     toast("success", "Seus dados foram salvos");
   }
@@ -68,25 +68,27 @@ export default function ConfiguracoesApp({ user, eu: euInicial }: { user: User; 
       <div className="relative mx-auto max-w-3xl px-5 pb-20 pt-28 md:px-8 md:pt-32">
         <Reveal className="text-center">
           <h1 className="font-serif text-5xl font-medium leading-[1.05] sm:text-6xl">Configurações</h1>
-          <p className="mx-auto mt-4 max-w-xl text-mute">A sua foto, o seu nome, o seu @, os seus dados de nascimento, os avisos e a senha.</p>
+          <p className="mx-auto mt-4 max-w-xl text-mute">Tudo da sua conta, num lugar só.</p>
         </Reveal>
 
         {/* Perfil: foto, nome e @ */}
         <Secao id="perfil" titulo="Perfil">
-          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+          {/* só a foto aqui em cima: nome e @ vêm logo abaixo, cada um com o seu botão */}
+          <div className="flex items-center gap-4">
             <button type="button" onClick={() => setFotoAberta(true)} aria-label="Trocar a foto de perfil" className="group relative flex-none rounded-full cursor-pointer">
-              <Avatar url={conta.avatar_url} nome={conta.name} px={88} />
-              <span className="absolute -bottom-0.5 -right-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-violet text-white ring-2 ring-surface transition-transform group-hover:scale-110">
-                <Camera className="h-4 w-4" />
+              <Avatar url={conta.avatar_url} nome={conta.name} px={72} />
+              <span className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-violet text-white ring-2 ring-surface transition-transform group-hover:scale-110">
+                <Camera className="h-3.5 w-3.5" />
               </span>
             </button>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-serif text-2xl leading-tight text-ink">{conta.name}</p>
-              <p className="truncate text-sm text-mute">{conta.username ? `@${conta.username}` : "Sem nome de usuário ainda"}</p>
-              <button type="button" onClick={() => setFotoAberta(true)} className="mt-1 text-sm font-semibold text-violet hover:underline cursor-pointer">
-                {conta.avatar_url ? "Trocar a foto" : "Colocar uma foto"}
-              </button>
+              <p className="font-semibold text-ink">Foto de perfil</p>
+              <p className="text-sm text-mute">{conta.avatar_url ? "Uma foto sua ou uma imagem do site." : "Ainda sem foto."}</p>
             </div>
+            {/* no celular, tocar na foto já abre; o botão só aparece onde sobra espaço */}
+            <span className="hidden sm:block">
+              <BotaoEditar rotulo={conta.avatar_url ? "Trocar" : "Colocar"} onClick={() => setFotoAberta(true)} />
+            </span>
           </div>
 
           <Linha>
@@ -117,16 +119,13 @@ export default function ConfiguracoesApp({ user, eu: euInicial }: { user: User; 
         {/* Seus dados: a pessoa "você" (nascimento, nome completo, mapa) */}
         <Secao id="dados" titulo="Seus dados" texto="Nascimento, nome completo e mapa astral. É o que os testes do Místico e dos Astros usam.">
           {eu ? (
-            <Item icone={<UserRound className="h-4 w-4" />} rotulo={eu.name} valor={eu.birth_info ? mascaraData(eu.birth_info) : "Sem data de nascimento ainda"}>
+            <Item icone={<UserRound className="h-4 w-4" />} rotulo="Nascimento" valor={eu.birth_info ? mascaraData(eu.birth_info) : "Ainda sem data de nascimento"}>
               <BotaoEditar onClick={() => setEditandoDados(true)} />
             </Item>
           ) : (
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="min-w-0 flex-1 text-sm text-mute">Sua conta ainda não tem uma pessoa marcada como você.</p>
-              <Link href="/amigos#voce" className="inline-flex h-9 items-center rounded-full bg-violet px-4 text-sm font-semibold text-white">
-                Marcar quem é você
-              </Link>
-            </div>
+            <Item icone={<UserRound className="h-4 w-4" />} rotulo="Nascimento" valor="Ainda sem os seus dados">
+              <BotaoEditar rotulo="Preencher" onClick={() => setEditandoDados(true)} />
+            </Item>
           )}
         </Secao>
 
@@ -168,7 +167,9 @@ export default function ConfiguracoesApp({ user, eu: euInicial }: { user: User; 
         {fotoAberta && <FotoPerfil user={conta} onClose={fecharFoto} onSalvo={atualizar} />}
       </AnimatePresence>
       <AnimatePresence>
-        {editandoDados && eu && <PersonEditor person={eu} onClose={fecharDados} onSave={salvarDados} onDelete={async () => undefined} />}
+        {editandoDados && (
+          <PersonEditor person={eu} novo={{ nome: conta.name, eu: true }} onClose={fecharDados} onSave={salvarDados} onDelete={async () => undefined} />
+        )}
       </AnimatePresence>
     </main>
   );
