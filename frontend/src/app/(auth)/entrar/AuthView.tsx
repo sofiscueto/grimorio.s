@@ -11,6 +11,7 @@ import WaveText from "@/components/WaveText";
 import { SITE_TAGLINE } from "@/lib/brand";
 import { usernameDisponivel } from "@/lib/api";
 import { limparUsername, regraUsername } from "@/lib/username";
+import { PASSWORD_RULES } from "@/lib/senha";
 import { forgotAction, loginAction, registerAction, resetAction, type AuthState } from "../actions";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -20,13 +21,6 @@ export type Mode = "entrar" | "criar" | "esqueci";
 const FIELD =
   "h-12 w-full rounded-2xl border border-white/15 bg-white/[0.05] pl-11 pr-4 text-[0.9375rem] text-white placeholder:text-white/40 outline-none transition-[border-color,box-shadow] hover:border-white/25 focus:border-[#a98bff] focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgb(169_139_255/0.25)]";
 
-/** Regras de senha mostradas ao vivo (mesmo padrão do FAS; o backend confere as mesmas). */
-const PASSWORD_RULES = [
-  { label: "8 caracteres ou mais", test: (s: string) => s.length >= 8 },
-  { label: "Uma letra maiúscula", test: (s: string) => /[A-Z]/.test(s) },
-  { label: "Uma letra minúscula", test: (s: string) => /[a-z]/.test(s) },
-  { label: "Um número ou símbolo", test: (s: string) => /[^A-Za-z]/.test(s) },
-];
 
 /**
  * `useActionState` sem o reset automático do React 19 (igual ao useActionForm da Locadora): o envio passa por

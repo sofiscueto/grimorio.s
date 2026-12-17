@@ -53,7 +53,7 @@ export default function TesteAmigos({ def, people, results, onSelect }: Props) {
         </GradeResultados>
       )}
 
-      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 flex flex-wrap justify-center gap-3 [&>*]:w-full sm:[&>*]:w-[calc((100%-0.75rem)/2)] lg:[&>*]:w-[calc((100%-1.5rem)/3)]">
         {done.map((p, i) => {
           const r = results[p.id];
           const main = categoriaDe(def, r.result);

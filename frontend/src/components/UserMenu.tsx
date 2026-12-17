@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { AtSign, LogOut, Users } from "lucide-react";
+import { AtSign, LogOut, Settings, Users } from "lucide-react";
 import type { User } from "@/types";
 import { logoutAction } from "@/app/(auth)/actions";
 import Avatar from "./Avatar";
@@ -59,7 +59,7 @@ export default function UserMenu({ user, accent }: { user: User; accent: string 
               <div className="min-w-0">
               <p className="font-serif text-xl leading-tight">{user.name}</p>
               <p className="truncate text-xs text-white/50">{user.username ? `@${user.username}` : user.email}</p>
-              <Link href="/amigos#usuario" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#c9b2ff] hover:underline">
+              <Link href="/configuracoes#perfil" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#c9b2ff] hover:underline">
                 <AtSign className="h-3.5 w-3.5" />
                 {user.username ? "Editar nome de usuário" : "Escolher meu nome de usuário"}
               </Link>
@@ -74,6 +74,15 @@ export default function UserMenu({ user, accent }: { user: User; accent: string 
             >
               <Users className="h-4 w-4" />
               Amigos e pessoas
+            </Link>
+            <Link
+              href="/configuracoes"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <Settings className="h-4 w-4" />
+              Configurações
             </Link>
             <form action={logoutAction}>
             <button

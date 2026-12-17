@@ -143,8 +143,8 @@ function SemData({ person }: { person: Person }) {
     <p className="text-center text-mute">
       Não achei a data de nascimento de {person.name}
       {person.birth_info ? ` em "${person.birth_info}"` : ""}. Escreva no formato dd/mm/aaaa em{" "}
-      <Link href="/astros" className="font-semibold text-(--tc) hover:underline">
-        Astros › Editar pessoa
+      <Link href={person.is_self ? "/configuracoes#dados" : "/astros"} className="font-semibold text-(--tc) hover:underline">
+        {person.is_self ? "Configurações › Seus dados" : "Astros › Editar pessoa"}
       </Link>
       .
     </p>
@@ -158,8 +158,8 @@ function Calculadora({ id }: { id: MisticoId }) {
   const data = dataDeNascimento(valor);
   return (
     <div className="rounded-[28px] bg-glass p-6 ring-1 ring-glass-line backdrop-blur-xl sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">Calcular para outra data</p>
-      <div className={`mt-4 grid gap-3 ${id === "numerologia" ? "sm:grid-cols-[12rem_minmax(0,1fr)]" : "sm:max-w-xs"}`}>
+      <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-mute">Calcular para outra data</p>
+      <div className={`mx-auto mt-4 grid gap-3 ${id === "numerologia" ? "max-w-2xl sm:grid-cols-[12rem_minmax(0,1fr)]" : "max-w-xs"}`}>
         <label className="grid gap-1.5">
           <span className="text-[0.8125rem] text-mute">Data de nascimento</span>
           <input type="date" min="1900-01-01" max="2100-12-31" value={valor} onChange={(e) => setValor(e.target.value)} className={field} />
@@ -230,7 +230,7 @@ function Amigos({ id, people, onSelect }: { id: MisticoId; people: Person[]; onS
   return (
     <div>
       {com.length > 0 && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-wrap justify-center gap-3 [&>*]:w-full sm:[&>*]:w-[calc((100%-0.75rem)/2)] lg:[&>*]:w-[calc((100%-1.5rem)/3)]">
           {com.map(({ p, r }) => (
             <button
               key={p.id}

@@ -63,6 +63,7 @@ export function enviarAvatar(foto: File) {
   return request<User>("/auth/avatar", { method: "POST", body });
 }
 
+export const setNome = (name: string) => request<User>("/auth/nome", jsonInit("PUT", { name }));
 export const setEmailAvisos = (ligado: boolean) => request<User>("/auth/preferencias", jsonInit("PUT", { email_avisos: ligado }));
 /** Pede amizade pelo nome de usuário. "accepted" quando a outra pessoa já tinha pedido (vira amizade na hora). */
 export const requestFriend = (username: string) => request<{ status: "pending" | "accepted" }>("/friends", jsonInit("POST", { username }));

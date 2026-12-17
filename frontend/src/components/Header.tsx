@@ -323,12 +323,12 @@ function ItemPainel({ href, ativo, cor, children }: { href: string; ativo?: bool
 
 /**
  * Painel "Mundos": só nomes, em ordem alfabética (descendo por coluna). Universos, o grupo maior, em cima, em
- * 3 colunas no tablet e 5 no computador; embaixo, os outros grupos repartidos em 3 ou 4 colunas, um grupo
- * podendo continuar na coluna seguinte. Assim o painel fica largo e baixo; se a tela for baixa demais,
- * ele rola por dentro (max-h no painel), em vez de ficar cortado.
+ * 3 colunas no tablet e 5 no computador; embaixo, os outros grupos lado a lado, cada um inteiro com seu título.
+ * Assim o painel fica largo e baixo; se a tela for baixa demais, ele rola por dentro (max-h), em vez de cortar.
  */
 function PainelMundos({ atual }: { atual?: string }) {
   const [universos, ...outros] = MUNDOS_NAV;
+  const maiorGrupo = Math.max(...outros.map((g) => g.itens.length));
   return (
     <div>
       <Rotulo>{universos.titulo}</Rotulo>
@@ -339,22 +339,23 @@ function PainelMundos({ atual }: { atual?: string }) {
           </ItemPainel>
         ))}
       </ul>
-      <div className="mt-5 columns-3 gap-x-6 border-t border-ink/10 pt-5 lg:columns-4">
-        {outros.map((g) => (
-          <div key={g.titulo} className="mb-4">
-            {/* o título nunca fica sozinho no pé de uma coluna */}
-            <div className="break-after-avoid">
+      <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-5 md:grid-cols-3 lg:grid-cols-5">
+        {outros.map((g) => {
+          // o maior grupo (Personalidade) ocupa a linha toda no tablet e duas colunas no computador, para o painel ficar baixo
+          const largo = g.itens.length === maiorGrupo;
+          return (
+            <div key={g.titulo} className={largo ? "col-span-2 md:col-span-3 lg:col-span-2" : ""}>
               <Rotulo>{g.titulo}</Rotulo>
+              <ul className={largo ? "columns-2 gap-x-6 md:columns-3 lg:columns-2" : ""}>
+                {g.itens.map((m) => (
+                  <ItemPainel key={m.href} href={m.href} ativo={m.href === atual} cor={m.cor}>
+                    {m.titulo}
+                  </ItemPainel>
+                ))}
+              </ul>
             </div>
-            <ul>
-              {g.itens.map((m) => (
-                <ItemPainel key={m.href} href={m.href} ativo={m.href === atual} cor={m.cor}>
-                  {m.titulo}
-                </ItemPainel>
-              ))}
-            </ul>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <div className="mt-5 flex justify-end border-t border-ink/10 pt-4 text-sm">
         <Link href="/#catalogo" className="inline-flex items-center gap-1.5 font-semibold text-ink/80 hover:text-ink">

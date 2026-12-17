@@ -140,7 +140,7 @@ export default function Notificacoes({ accent }: { accent: string }) {
             ) : (
               <ul className="grid grid-cols-[minmax(0,1fr)] gap-1">
                 {dados.semUsername && (
-                  <Tarefa href="/amigos#usuario" icone={<AtSign className="h-4 w-4" />} titulo="Escolha o seu nome de usuário" texto="É por ele que os seus amigos te acham." onClick={() => setOpen(false)} />
+                  <Tarefa href="/configuracoes#perfil" icone={<AtSign className="h-4 w-4" />} titulo="Escolha o seu nome de usuário" texto="É por ele que os seus amigos te acham." onClick={() => setOpen(false)} />
                 )}
                 {dados.semPessoa && (
                   <Tarefa href="/amigos#voce" icone={<UserRound className="h-4 w-4" />} titulo="Marque quem é você" texto="É essa pessoa que faz os seus testes e que os amigos veem." onClick={() => setOpen(false)} />

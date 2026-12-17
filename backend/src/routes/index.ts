@@ -31,6 +31,8 @@ router.put("/auth/username", authController.setUsername);
 router.put("/auth/avatar", authController.setAvatarDoSite);
 router.post("/auth/avatar", fotoRateLimiter, avatarUpload, authController.enviarAvatar);
 router.put("/auth/preferencias", authController.setPreferencias);
+router.put("/auth/nome", authController.setNome);
+router.put("/auth/senha", authRateLimiter, authController.mudarSenha);
 // Busca de contas pelo @ (para pedir amizade)
 router.get("/users/search", buscaRateLimiter, authController.buscar);
 

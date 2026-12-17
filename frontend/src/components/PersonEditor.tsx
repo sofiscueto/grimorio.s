@@ -7,6 +7,7 @@ import type { Person, PersonInput, Placements } from "@/types";
 import { POINTS, SIGNS, type PointKey } from "@/lib/astro";
 import { importChart } from "@/lib/api";
 import { LUNA_DISPONIVEL } from "@/lib/luna";
+import { mascaraData } from "@/lib/mistico/data";
 import { errorText, useFeedback } from "./Feedback";
 
 type Row = { sign: string; degree: string; retrograde: boolean };
@@ -37,8 +38,8 @@ interface Props {
   onClose: () => void;
   onSave: (input: PersonInput) => Promise<void>;
   onDelete: () => Promise<void>;
-  /** Pessoa nova: nome já preenchido e título do formulário (ex.: criar a pessoa "você"). */
-  novo?: { nome?: string; titulo?: string };
+  /** Pessoa nova: nome já preenchido e título do formulário (ex.: criar a pessoa "você", com eu: true). */
+  novo?: { nome?: string; titulo?: string; eu?: boolean };
 }
 
 const field =
@@ -47,7 +48,7 @@ const field =
 export default function PersonEditor({ person, onClose, onSave, onDelete, novo }: Props) {
   const [name, setName] = useState(person?.name ?? novo?.nome ?? "");
   const [relation, setRelation] = useState(person?.relation ?? "");
-  const [birth, setBirth] = useState(person?.birth_info ?? "");
+  const [birth, setBirth] = useState(mascaraData(person?.birth_info ?? ""));
   const [birthName, setBirthName] = useState(person?.birth_name ?? "");
   const [rows, setRows] = useState<Rows>(() => toRows(person?.placements ?? {}));
   // o mapa astral é opcional: fica recolhido, e já aberto se a pessoa tiver alguma posição salva
@@ -57,6 +58,8 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
   const [importMsg, setImportMsg] = useState("Mande os prints da lista de posições do Astrolink. Confira antes de salvar.");
   const { toast } = useFeedback();
   const nameRef = useRef<HTMLInputElement>(null);
+  // a pessoa é a própria conta: o formulário fala com ela ("Seu nome") e não pergunta "quem é"
+  const eu = person?.is_self ?? novo?.eu ?? false;
 
   useEffect(() => {
     nameRef.current?.focus();
@@ -123,7 +126,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
           <h2 id="editor-title" className="font-serif text-2xl text-ink">
-            {person ? "Editar pessoa" : (novo?.titulo ?? "Nova pessoa")}
+            {eu ? "Seus dados" : person ? "Editar pessoa" : (novo?.titulo ?? "Nova pessoa")}
           </h2>
           <button type="button" onClick={onClose} aria-label="Fechar" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-2 cursor-pointer">
             <X className="h-5 w-5" />
@@ -133,19 +136,21 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
         <div className="overflow-y-auto px-5 py-5 sm:px-7">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5 sm:col-span-2">
-              <span className="text-[0.8125rem] text-mute">Nome</span>
+              <span className="text-[0.8125rem] text-mute">{eu ? "Seu nome" : "Nome"}</span>
               <input ref={nameRef} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="off" className={field} />
             </label>
-            <label className="grid gap-1.5">
-              <span className="text-[0.8125rem] text-mute">Quem é (ex.: amiga, namorado, mãe)</span>
-              <input value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={60} autoComplete="off" className={field} />
-            </label>
-            <label className="grid gap-1.5">
-              <span className="text-[0.8125rem] text-mute">Nascimento (opcional: data, hora e cidade)</span>
-              <input value={birth} onChange={(e) => setBirth(e.target.value)} maxLength={160} autoComplete="off" placeholder="12/03/1998, 14:30, São Paulo" className={field} />
+            {!eu && (
+              <label className="grid gap-1.5">
+                <span className="text-[0.8125rem] text-mute">Quem é (ex.: amiga, namorado, mãe)</span>
+                <input value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={60} autoComplete="off" className={field} />
+              </label>
+            )}
+            <label className={`grid gap-1.5 ${eu ? "sm:col-span-2" : ""}`}>
+              <span className="text-[0.8125rem] text-mute">{eu ? "Quando você nasceu" : "Nascimento"} (opcional: data, hora e cidade)</span>
+              <input value={birth} onChange={(e) => setBirth(mascaraData(e.target.value))} maxLength={160} autoComplete="off" inputMode="text" placeholder="12/03/1998, 14:30, São Paulo" className={field} />
             </label>
             <label className="grid gap-1.5 sm:col-span-2">
-              <span className="text-[0.8125rem] text-mute">Nome completo de nascimento (opcional, para a Numerologia)</span>
+              <span className="text-[0.8125rem] text-mute">{eu ? "Seu nome completo de nascimento" : "Nome completo de nascimento"} (opcional, para a Numerologia)</span>
               <input value={birthName} onChange={(e) => setBirthName(e.target.value)} maxLength={160} autoComplete="off" className={field} />
             </label>
           </div>
@@ -158,7 +163,7 @@ export default function PersonEditor({ person, onClose, onSave, onDelete, novo }
             className="mt-6 flex w-full items-center justify-between gap-3 rounded-2xl bg-surface-2/70 px-4 py-3 text-left transition-colors hover:bg-surface-2 cursor-pointer"
           >
             <span>
-              <span className="block text-sm font-semibold text-ink">Mapa astral (opcional)</span>
+              <span className="block text-sm font-semibold text-ink">{eu ? "Seu mapa astral" : "Mapa astral"} (opcional)</span>
               <span className="block text-[0.8125rem] text-mute">Signo, ascendente, lua e as outras posições. Dá para preencher depois.</span>
             </span>
             <ChevronDown className={`h-5 w-5 flex-none text-mute transition-transform ${mapaAberto ? "rotate-180" : ""}`} />

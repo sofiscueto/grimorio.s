@@ -126,6 +126,39 @@ export async function resetAction(_prev: AuthState, formData: FormData): Promise
   redirect("/");
 }
 
+export interface SenhaState {
+  error?: string;
+  errors?: Record<string, string>;
+  ok?: boolean;
+}
+
+/**
+ * Trocar a senha em Configurações (precisa da atual). O backend derruba as sessões dos outros aparelhos e devolve
+ * uma sessão nova, que fica guardada aqui: este aparelho continua logado.
+ */
+export async function mudarSenhaAction(_prev: SenhaState, formData: FormData): Promise<SenhaState> {
+  const password = String(formData.get("password") ?? "");
+  if (password !== String(formData.get("confirm") ?? "")) {
+    return { error: "As senhas não são iguais.", errors: { confirm: "As senhas não são iguais" } };
+  }
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!token) return { error: "Sua sessão acabou. Entre de novo." };
+  try {
+    const res = await fetch(`${BACKEND_URL}/auth/senha`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...(await ipDoVisitante()) },
+      body: JSON.stringify({ atual: String(formData.get("atual") ?? ""), password }),
+      cache: "no-store",
+    });
+    const json: RespostaAuth = await res.json().catch(() => ({}));
+    if (!res.ok) return { error: json.message ?? "Não deu certo. Tente de novo.", errors: json.errors };
+    if (json.data?.token) await guardarSessao(json.data.token);
+    return { ok: true };
+  } catch {
+    return { error: SEM_SERVIDOR };
+  }
+}
+
 export async function logoutAction() {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;

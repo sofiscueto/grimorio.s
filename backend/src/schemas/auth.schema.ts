@@ -51,6 +51,11 @@ export const resetToken = z.string().trim().regex(/^[A-Za-z0-9_-]{43}$/, "link i
 
 export const resetSchema = z.object({ token: resetToken, password: passwordRule });
 
+/** Trocar a senha estando logada: a atual (só confere, por isso sem a regra) e a nova. */
+export const mudarSenhaSchema = z.object({ atual: z.string().min(1).max(200), password: passwordRule });
+
+export const nomeSchema = z.object({ name: z.string().trim().min(1).max(80) });
+
 /** Foto do site: só caminhos de imagem dentro de /images (ou null para tirar a foto). */
 export const avatarSiteSchema = z.object({
   imagem: z

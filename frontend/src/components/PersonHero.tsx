@@ -204,7 +204,7 @@ function ProfileCard({ person, onEdit }: { person: Person; onEdit: () => void })
       ) : (
         <button type="button" onClick={onEdit} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#b79bff] hover:text-[#cbb6ff] cursor-pointer">
           <PencilLine className="h-4 w-4" />
-          Editar pessoa
+          {person.is_self ? "Editar meus dados" : "Editar pessoa"}
         </button>
       )}
     </motion.div>

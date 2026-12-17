@@ -136,6 +136,27 @@ export async function trocarSenha(token: string, password: string) {
   return { token: signToken({ sub: user!.id, email: user!.email, ver: user!.token_version }), user: toPublic(user!) };
 }
 
+/**
+ * Trocar a senha estando logada (Configurações): precisa da senha atual. Como no link do e-mail, o token_version sobe
+ * e as sessões dos outros aparelhos caem; a deste aparelho continua com o token novo que volta daqui.
+ */
+export async function mudarSenha(id: number, atual: string, nova: string) {
+  const user = await db<UserRow>("users").where({ id }).first();
+  if (!user) throw ApiError.unauthorized("Conta não encontrada. Entre de novo.");
+  if (!(await comparePassword(atual, user.password_hash))) throw ApiError.badRequest("A senha atual não confere.");
+  if (await comparePassword(nova, user.password_hash)) throw ApiError.badRequest("A senha nova é igual à atual.");
+  await db("users").where({ id }).update({ password_hash: await hashPassword(nova), token_version: db.raw("token_version + 1") });
+  esquecerVersao(id);
+  const novo = (await db<UserRow>("users").where({ id }).first())!;
+  return { token: signToken({ sub: novo.id, email: novo.email, ver: novo.token_version }), user: toPublic(novo) };
+}
+
+/** Troca o nome da conta (o que aparece no menu e para os amigos na busca). */
+export async function setNome(id: number, name: string): Promise<PublicUser> {
+  await db("users").where({ id }).update({ name });
+  return getUser(id);
+}
+
 /** Imagens do site que podem virar foto: só caminhos de /images, sem subir de pasta, em formatos de imagem. */
 export const IMAGEM_DO_SITE = /^\/images\/(?!.*\.\.)[a-z0-9][a-z0-9/_.-]{0,250}\.(webp|png|jpg|jpeg)$/;
 

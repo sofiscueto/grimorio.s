@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import * as authService from "../services/auth.service";
 import { parseOrThrow } from "../utils/validation";
-import { authLabels, avatarSiteSchema, buscaSchema, forgotSchema, loginSchema, pararSchema, preferenciasSchema, registerSchema, resetSchema, resetToken, username as usernameRule, usernameSchema } from "../schemas/auth.schema";
+import { authLabels, avatarSiteSchema, mudarSenhaSchema, nomeSchema, buscaSchema, forgotSchema, loginSchema, pararSchema, preferenciasSchema, registerSchema, resetSchema, resetToken, username as usernameRule, usernameSchema } from "../schemas/auth.schema";
 import { ApiError } from "../utils/ApiError";
 import { pareceImagem } from "../middlewares/upload.middleware";
 import { enviarAvatar as enviarAvatarCloudinary } from "../services/cloudinary.service";
@@ -33,6 +33,17 @@ export async function usernameDisponivel(req: Request, res: Response) {
 export async function setUsername(req: Request, res: Response) {
   const data = parseOrThrow(usernameSchema, req.body, authLabels);
   res.json({ success: true, data: await authService.setUsername(userId(req), data.username) });
+}
+
+/** Trocar a senha estando logada (pede a atual). Devolve a sessão nova. */
+export async function mudarSenha(req: Request, res: Response) {
+  const data = parseOrThrow(mudarSenhaSchema, req.body, { ...authLabels, atual: "Senha atual", password: "Senha nova" });
+  res.json({ success: true, data: await authService.mudarSenha(userId(req), data.atual, data.password) });
+}
+
+export async function setNome(req: Request, res: Response) {
+  const data = parseOrThrow(nomeSchema, req.body, authLabels);
+  res.json({ success: true, data: await authService.setNome(userId(req), data.name) });
 }
 
 export async function me(req: Request, res: Response) {
