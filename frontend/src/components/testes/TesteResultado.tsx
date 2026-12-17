@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Loader2, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
 import type { Person } from "@/types";
 import { genderize, type Gender } from "@/lib/semideuses";
-import { categoriaDe, entreDe, nomeDaEscolha, polosDoResultado, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
+import { categoriaDe, entreDe, hrefTeste, nomeDaEscolha, polosDoResultado, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
 import { useCategoriaComTime } from "@/lib/times";
 import Simbolo, { temPersonagem } from "./Simbolo";
 
@@ -77,7 +77,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
         {main.sub && <p className="relative mt-1 font-serif text-xl italic text-ink/80">{g(main.sub)}</p>}
         <p className="relative mx-auto mt-4 max-w-md text-ink/85">{g(main.description)}</p>
         {!escolha && (
-        <Link href={`/testes/${def.id}/${main.key}`} className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: main.color }}>
+        <Link href={hrefTeste(def.id, main.key)} className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: main.color }}>
           Tudo sobre {main.name}: fortes, desafios e quem dos seus amigos tirou
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
@@ -89,7 +89,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
               {second.name}
             </p>
             <p className="mt-2 text-sm text-ink/85">{g(second.description)}</p>
-            <Link href={`/testes/${def.id}/${second.key}`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: second.color }}>
+            <Link href={hrefTeste(def.id, second.key)} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline" style={{ color: second.color }}>
               Tudo sobre {second.name}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>

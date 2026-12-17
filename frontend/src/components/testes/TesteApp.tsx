@@ -10,7 +10,7 @@ import type { Person, QuizResult } from "@/types";
 import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import type { Gender } from "@/lib/semideuses";
-import { AVISO_FA, TESTES, categoriaDe, nomeDaEscolha, type Opcao, type TesteId, type TesteResult } from "@/lib/testes";
+import { AVISO_FA, TESTES, categoriaDe, voltarDoTeste, nomeDaEscolha, type Opcao, type TesteId, type TesteResult } from "@/lib/testes";
 import PeoplePicker from "../PeoplePicker";
 import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
@@ -107,9 +107,9 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
       <section className="relative overflow-hidden">
         <TesteFundo def={def} />
         <div className={`relative mx-auto flex max-w-5xl flex-col items-center px-5 pt-28 text-center md:px-8 md:pt-32 ${temCapa(def) ? "dark pb-56" : "pb-40"}`}>
-          <Link href="/testes" className="inline-flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink">
+          <Link href={voltarDoTeste(def.id).href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink">
             <ArrowLeft className="h-4 w-4" />
-            Todos os testes
+            {voltarDoTeste(def.id).texto}
           </Link>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-(--tc)">{def.titulo}</p>

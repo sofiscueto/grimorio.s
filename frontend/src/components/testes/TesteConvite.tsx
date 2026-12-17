@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Info, LogIn } from "lucide-react";
 import { loginHref } from "@/lib/constants";
-import { AVISO_FA, type TesteDef } from "@/lib/testes";
+import { AVISO_FA, hrefTeste, voltarDoTeste, type TesteDef } from "@/lib/testes";
 import { SectionTitle } from "../Ornament";
 import TesteFundo, { temCapa } from "./TesteFundo";
 import ResultadosGuia from "./ResultadosGuia";
@@ -15,7 +15,7 @@ const FORMATOS: Record<TesteDef["formato"], string> = {
 
 /** Apresentação de um teste para visitantes: como funciona, os resultados possíveis e o convite para entrar. */
 export default function TesteConvite({ def }: { def: TesteDef }) {
-  const href = `/testes/${def.id}`;
+  const href = hrefTeste(def.id);
   const perguntas = def.montar().length;
 
   return (
@@ -24,9 +24,9 @@ export default function TesteConvite({ def }: { def: TesteDef }) {
         <TesteFundo def={def} />
         {/* com capa: texto claro sobre a imagem e mais espaço embaixo, onde a imagem some no fundo da página */}
         <div className={`relative mx-auto flex max-w-4xl flex-col items-center px-5 pt-28 text-center md:px-8 md:pt-32 ${temCapa(def) ? "dark pb-44" : "pb-16"}`}>
-          <Link href="/testes" className="inline-flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink">
+          <Link href={voltarDoTeste(def.id).href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink">
             <ArrowLeft className="h-4 w-4" />
-            Todos os testes
+            {voltarDoTeste(def.id).texto}
           </Link>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em]" style={{ color: def.cor }}>
             {def.titulo}

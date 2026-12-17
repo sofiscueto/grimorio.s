@@ -14,13 +14,13 @@ import { CORES, HOUSES, HOUSE_ORDER, WOODS, coreImage, patronusImage, slug, wand
 import { PATRONO_FORMAS } from "@/lib/patronos";
 import { GODS, genderizeAmbos } from "@/lib/semideuses";
 import { SIGNOS } from "@/lib/signos";
-import { CAPAS, INDISPONIVEIS, TESTES_LISTA, resultadosDe } from "@/lib/testes";
+import { CAPAS, DENTRO_DE_MUNDO, INDISPONIVEIS, TESTES_LISTA, resultadosDe } from "@/lib/testes";
 
 export const metadata: Metadata = { title: "Guia" };
 
 /** Testes com página de resultados (os de escolha direta, como o time do coração, não têm). */
 // só os testes prontos (INDISPONIVEIS fica de fora até ficar pronto)
-const COM_GUIA = TESTES_LISTA.filter((t) => !t.escolha && !INDISPONIVEIS.has(t.id));
+const COM_GUIA = TESTES_LISTA.filter((t) => !t.escolha && !INDISPONIVEIS.has(t.id) && !DENTRO_DE_MUNDO[t.id]);
 const ASTROS = "#a68cff", HOGWARTS = "#d9b24a", MEIO = "#e0ab4a";
 const TESTES_GUIA = new Map<string, (typeof COM_GUIA)[number]>(COM_GUIA.map((t) => [`/testes/${t.id}`, t]));
 

@@ -11,15 +11,35 @@ import type { TesteId } from "./comum";
  * apagados com "Em breve" no catálogo e no menu, e a página deles não abre. Quando um ficar pronto, tire daqui.
  */
 export const INDISPONIVEIS = new Set<TesteId>([
-  // onda 4: falta o medalhão de cada personagem e a capa
+  // onda 4: falta o medalhão de cada personagem (a capa é o fundo de Hogwarts)
   "hp-personagem",
 ]);
 
 /** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */
 export const MISTICOS_INDISPONIVEIS = new Set<string>([]);
 
+/**
+ * Testes que moram dentro de um mundo (ex.: os de Harry Potter ficam em /hogwarts): não aparecem soltos no catálogo
+ * nem no menu, e /testes/<id> leva para o endereço daqui.
+ */
+export const DENTRO_DE_MUNDO: Partial<Record<TesteId, { href: string; mundo: { href: string; texto: string } }>> = {
+  "hp-personagem": { href: "/hogwarts/personagem", mundo: { href: "/hogwarts", texto: "Hogwarts" } },
+};
+
+/** Endereço da página de um teste (e, com `resultado`, da página daquele resultado). */
+export function hrefTeste(id: TesteId, resultado?: string): string {
+  const base = DENTRO_DE_MUNDO[id]?.href ?? `/testes/${id}`;
+  return resultado ? `${base}/${resultado}` : base;
+}
+
+/** Para onde o "voltar" do topo de um teste leva: o mundo dele ou a lista de todos os testes. */
+export const voltarDoTeste = (id: TesteId) => DENTRO_DE_MUNDO[id]?.mundo ?? { href: "/testes", texto: "Todos os testes" };
+
 /** Endereço de um teste ou cálculo místico indisponível (/testes/<id>, /mistico/<id> ou uma página dentro deles)? */
 export function hrefIndisponivel(href: string): boolean {
+  for (const [id, d] of Object.entries(DENTRO_DE_MUNDO)) {
+    if (d && (href === d.href || href.startsWith(`${d.href}/`))) return INDISPONIVEIS.has(id as TesteId);
+  }
   const t = href.match(/^\/testes\/([^/?#]+)/);
   if (t) return INDISPONIVEIS.has(t[1] as TesteId);
   const m = href.match(/^\/mistico\/([^/?#]+)/);
@@ -29,6 +49,8 @@ export function hrefIndisponivel(href: string): boolean {
 export type Capa = { desktop: string; mobile?: string } | { desktop?: string; mobile: string };
 
 export const CAPAS: Partial<Record<TesteId, Capa>> = {
+  // Testes de Harry Potter (dentro de /hogwarts): sem capa própria, usam o fundo de Hogwarts.
+  "hp-personagem": { desktop: "/images/hogwarts-bg.webp", mobile: "/images/hogwarts-bg-mobile.webp" },
   narnia: { desktop: "/images/testes/narnia-bg.webp", mobile: "/images/testes/narnia-bg-mobile.webp" },
   avatar: { desktop: "/images/testes/avatar-bg.webp", mobile: "/images/testes/avatar-bg-mobile.webp" },
   fadas: { desktop: "/images/testes/fadas-bg.webp", mobile: "/images/testes/fadas-bg-mobile.webp" },

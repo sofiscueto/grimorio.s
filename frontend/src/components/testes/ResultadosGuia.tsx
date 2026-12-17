@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { genderizeAmbos } from "@/lib/semideuses";
-import { resultadosDe, type TesteDef } from "@/lib/testes";
+import { hrefTeste, resultadosDe, type TesteDef } from "@/lib/testes";
 import Simbolo, { temPersonagem } from "./Simbolo";
 import GradeResultados from "./GradeResultados";
 
@@ -12,7 +12,7 @@ export default function ResultadosGuia({ def }: { def: TesteDef }) {
       {resultados.map((c) => (
         <Link
           key={c.key}
-          href={`/testes/${def.id}/${c.key}`}
+          href={hrefTeste(def.id, c.key)}
           className={`rounded-2xl bg-glass px-4 ${temPersonagem(c, 88) ? "pt-10" : "pt-5"} pb-5 text-center ring-1 ring-glass-line backdrop-blur-xl transition-transform hover:-translate-y-1`}
           style={{ boxShadow: `inset 0 3px 0 ${c.color}` }}
         >

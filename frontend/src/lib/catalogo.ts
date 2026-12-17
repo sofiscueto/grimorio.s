@@ -6,7 +6,7 @@
 import type { QuizKind } from "@/types";
 import { MUNDO_BY_KEY } from "./mundos";
 import { MISTICOS_LISTA } from "./mistico";
-import { CAPAS, INDISPONIVEIS, MISTICOS_INDISPONIVEIS, TESTES_LISTA, type Grupo } from "./testes";
+import { CAPAS, DENTRO_DE_MUNDO, INDISPONIVEIS, MISTICOS_INDISPONIVEIS, TESTES_LISTA, type Grupo } from "./testes";
 
 export interface ItemCatalogo {
   key: string;
@@ -36,7 +36,8 @@ const TODOS: ItemCatalogo[] = [
   mundo("hogwarts", "universo", "🏰", "hogwarts"),
   mundo("meio", "universo", "⚡", "semideus"),
   mundo("astros", "personalidade", "🌙"),
-  ...TESTES_LISTA.map((t) => ({
+  // testes que moram dentro de um mundo (os de Harry Potter, em /hogwarts) aparecem só lá
+  ...TESTES_LISTA.filter((t) => !DENTRO_DE_MUNDO[t.id]).map((t) => ({
     key: t.id,
     href: `/testes/${t.id}`,
     titulo: t.titulo,

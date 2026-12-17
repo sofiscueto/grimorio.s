@@ -5,8 +5,55 @@ import HouseCrest from "../hogwarts/HouseCrest";
 import { CabecalhoSecao, GradeLadrilhos, Ladrilho } from "./Ladrilhos";
 import { CORES, HOUSES, HOUSE_ORDER, WOODS, coreImage, patronusImage, slug, wandImage } from "@/lib/hogwarts";
 import { PATRONO_FORMAS } from "@/lib/patronos";
+import { hrefIndisponivel } from "@/lib/testes/capas";
 
 const OURO = "#d9b24a";
+
+/** Os testes que moram dentro de Hogwarts (além de casa, varinha e patrono). Ao criar outro, acrescente aqui. */
+const TESTES_HOGWARTS = [
+  { href: "/hogwarts/personagem", titulo: "Personagem", pergunta: "Qual personagem de Harry Potter você seria?", texto: "306 personagens dos livros, dos filmes, da peça e dos jogos." },
+];
+
+/** Cartões dos testes de Hogwarts; os que ainda não estão prontos aparecem apagados, com "Em breve". */
+export function TestesHogwarts() {
+  return (
+    <div>
+      <CabecalhoSecao titulo="Mais testes" texto="Além de casa, varinha e patrono: quem você seria nessa história." tamanho="pequeno" />
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {TESTES_HOGWARTS.map((t) => {
+          const emBreve = hrefIndisponivel(t.href);
+          const corpo = (
+            <>
+              <span className="text-xs font-semibold uppercase tracking-[0.22em]" style={{ color: OURO }}>
+                {t.titulo}
+              </span>
+              <span className="mt-1 block font-serif text-2xl font-semibold leading-tight text-ink">{t.pergunta}</span>
+              <span className="mt-2 block text-sm text-mute">{t.texto}</span>
+              <span className="mt-4 flex items-center justify-between text-sm font-semibold text-mute">
+                {emBreve ? "Em breve" : "Fazer o teste"}
+                {!emBreve && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" style={{ color: OURO }} />}
+              </span>
+            </>
+          );
+          const classe = "group block h-full rounded-2xl bg-glass p-5 text-left ring-1 ring-glass-line backdrop-blur-xl";
+          return (
+            <li key={t.href}>
+              {emBreve ? (
+                <div aria-disabled className={`${classe} cursor-not-allowed opacity-50 select-none`}>
+                  {corpo}
+                </div>
+              ) : (
+                <Link href={t.href} className={`${classe} transition-transform duration-300 hover:-translate-y-1`} style={{ boxShadow: `inset 0 3px 0 ${OURO}` }}>
+                  {corpo}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 /** As quatro casas, cada uma levando à sua página. */
 export function GradeCasas({ comTitulo = true }: { comTitulo?: boolean }) {
@@ -88,6 +135,7 @@ export default function GradeHogwarts({ titulo = "Guia de Hogwarts" }: { titulo?
           accentClass="text-gold"
         />
         <GradeCasas />
+        <TestesHogwarts />
         <GradeVarinhas />
         <AmostraPatronos />
       </div>
