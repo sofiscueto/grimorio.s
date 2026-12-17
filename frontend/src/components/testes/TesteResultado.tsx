@@ -28,6 +28,15 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
   const main = useCategoriaComTime(def, categoriaDe(def, result.result), result);
   const second = categoriaDe(def, result.second);
   const entre = entreDe(def, result);
+  // testes de perfil: o terceiro mais parecido, pela % (sem o 1º e o 2º)
+  const terceiro = def.tresMelhores
+    ? categoriaDe(
+        def,
+        Object.entries(result.scores)
+          .filter(([k]) => k !== result.result && k !== result.second)
+          .sort((a, b) => b[1] - a[1])[0]?.[0],
+      )
+    : undefined;
   const polos = def.eixos ? polosDoResultado(def, result.result) : [];
   const isEspecial = !!def.especiais?.some((c) => c.key === result.result);
   const gender = (result.extra?.genero as Gender | undefined) ?? "f";
@@ -40,7 +49,8 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
   // Testes de dois resultados (Red flag e green flag): uma lista de barras para cada resultado
   const listas = def.par
     ? def.par.grupos.map((keys, i) => ({ titulo: def.par!.rotulos[i], itens: ranquear(def.categorias.filter((c) => keys.includes(c.key))) }))
-    : [{ titulo: undefined, itens: ranquear(def.categorias) }];
+    : // testes de perfil têm centenas de resultados: só os 10 mais parecidos
+      [{ titulo: undefined, itens: def.tresMelhores ? ranquear(def.categorias).slice(0, 10) : ranquear(def.categorias) }];
 
   return (
     <motion.div
@@ -106,6 +116,18 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
               </span>
             ))}
           </p>
+        ) : def.tresMelhores && second ? (
+          <p className="relative mt-4 text-sm text-mute">
+            Também combina com{" "}
+            {[second, terceiro].filter((c): c is Categoria => !!c).map((c, i) => (
+              <span key={c.key}>
+                {i > 0 && " e "}
+                <Link href={hrefTeste(def.id, c.key)} className="font-semibold hover:underline" style={{ color: c.color }}>
+                  {c.name}
+                </Link>
+              </span>
+            ))}
+          </p>
         ) : second && !escolha && (
           <p className="relative mt-4 text-sm text-mute">
             {def.eixos ? "Tipo vizinho" : isEspecial ? "O mais forte" : "Em segundo lugar"}:{" "}
@@ -164,7 +186,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
       {/* Porcentagens */}
       {!escolha && (
       <div className="rounded-[28px] bg-glass p-6 ring-1 ring-glass-line backdrop-blur-xl sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">{def.eixos ? `Os ${NUMEROS[def.eixos.length] ?? def.eixos.length} eixos` : "Como ficou cada um"}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-mute">{def.eixos ? `Os ${NUMEROS[def.eixos.length] ?? def.eixos.length} eixos` : def.tresMelhores ? "Os 10 mais parecidos com você" : "Como ficou cada um"}</p>
         {def.eixos ? (
           <div className="mt-6 grid gap-6">
             {def.eixos.map(([a, b], i) => {

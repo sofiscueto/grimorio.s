@@ -16,7 +16,10 @@ import { ANIMAIS_FANTASTICOS, CRIANCA_AMALDICOADA } from "./hp/personagens-6";
 import { LEGACY, MYSTERY } from "./hp/personagens-7";
 import { FAMILIA_ESTENDIDA } from "./hp/personagens-8";
 
-/** Medalhões já salvos em public/images/testes/hp-personagem/<key>.webp. Ao salvar um novo, acrescente aqui. */
+/**
+ * Medalhões já salvos em public/images/testes/hp-personagem/<key>.webp. Ao salvar um novo, acrescente aqui.
+ * Voldemort tem duas fotos: acrescente "voldemort-antes" e "voldemort-depois" (aparecem lado a lado no resultado).
+ */
 const IMAGENS = new Set<string>([]);
 
 export const HP_PERSONAGENS = [
@@ -200,8 +203,9 @@ export const HP_PERSONAGEM: TesteDef = {
   grupo: "universo",
   usaGenero: true,
   categorias,
+  tresMelhores: true,
   aviso:
-    "Projeto de fã, sem relação com a Warner Bros., com J.K. Rowling ou com os jogos. Os personagens pertencem aos seus donos.",
+    "Não tem relação com a Warner Bros., com J.K. Rowling nem com os jogos. Os personagens pertencem aos seus donos.",
   montar: (rand) => montarPerfil(HP_PERSONAGEM_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
     const { result, second, scores } = calcularPerfil(escolhas, perfis);

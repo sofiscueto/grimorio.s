@@ -51,7 +51,7 @@ function Cartao({ item, className, style, children }: { item: ItemCatalogo; clas
   );
 }
 
-function CatalogoCard({ item, rodape }: { item: ItemCatalogo; rodape?: string }) {
+export function CatalogoCard({ item, rodape }: { item: ItemCatalogo; rodape?: string }) {
   const footer = (
     <p className="relative mt-5 flex items-center justify-between gap-3 text-sm">
       <span className={item.imagem ? "text-white/70" : "text-mute"}>

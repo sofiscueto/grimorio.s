@@ -16,7 +16,7 @@ import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
 import Ornament, { SectionTitle } from "../Ornament";
 import { SchoolEmblem } from "./HouseCrest";
-import HogwartsProfile from "./HogwartsProfile";
+import HogwartsProfile, { type TestesHogwarts } from "./HogwartsProfile";
 import HogwartsOfficialForm from "./HogwartsOfficialForm";
 import HogwartsAmigos from "./HogwartsAmigos";
 import SortingCeremony from "./SortingCeremony";
@@ -30,9 +30,11 @@ interface Props {
   people: Person[];
   initialResults: QuizResult<HogwartsResult>[];
   initialCurrentId: number | null;
+  /** Personagem e família de cada pessoa (testes de Hogwarts). */
+  testes?: TestesHogwarts;
 }
 
-export default function HogwartsApp({ people, initialResults, initialCurrentId }: Props) {
+export default function HogwartsApp({ people, initialResults, initialCurrentId, testes }: Props) {
   const [results, setResults] = useState<Record<number, HogwartsResult>>(() =>
     Object.fromEntries(initialResults.map((r) => [r.person_id, r.result]))
   );
@@ -198,6 +200,8 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId }
                   onPet={savePet}
                   onRemove={remove}
                   somenteLeitura={amigo}
+                  personagem={testes?.personagem === null ? null : testes?.personagem?.[current.id]}
+                  familia={testes?.familia === null ? null : testes?.familia?.[current.id]}
                 />
               ) : amigo ? (
                 <AindaNaoFez person={current} oQue="a Seleção" />

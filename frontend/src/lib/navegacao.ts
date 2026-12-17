@@ -25,6 +25,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
     titulo: "Universos",
     itens: [
       { titulo: "Hogwarts", href: "/hogwarts", sub: "Casa, varinha e patrono", cor: "#d9b24a", imagem: "/images/hogwarts-bg.webp" },
+      { titulo: "Animações", href: "/animacoes", sub: "Pixar e DreamWorks", cor: "#3a8fd0" },
       { titulo: "Meio-Sangue", href: "/meio-sangue", sub: "Quem é seu parente divino?", cor: "#e0ab4a", imagem: "/images/meio-sangue-bg.webp" },
       { titulo: "Nárnia", href: "/testes/narnia", sub: "Qual irmão Pevensie você seria?", cor: "#e0a526" },
       { titulo: "Avatar", href: "/testes/avatar", sub: "Qual elemento você dobraria?", cor: "#7a5cf0" },

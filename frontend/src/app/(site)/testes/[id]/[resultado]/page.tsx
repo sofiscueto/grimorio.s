@@ -17,6 +17,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ResultadoPage({ params }: Props) {
   const { id, resultado } = await params;
   if (!isTesteId(id)) notFound();
-  if (DENTRO_DE_MUNDO[id]) redirect(hrefTeste(id, resultado));
+  if (DENTRO_DE_MUNDO[id]?.href) redirect(hrefTeste(id, resultado));
   return <PaginaResultado id={id} resultado={resultado} />;
 }

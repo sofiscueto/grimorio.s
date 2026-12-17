@@ -60,6 +60,7 @@ export const r = (
 
 /** Transforma a lista no que o teste e o guia usam. `imagens` = medalhões já salvos na pasta. */
 export function montarResultados(lista: ResultadoHP[], pasta: string, imagens: Set<string>) {
+  const dupla = (key: string) => imagens.has(`${key}-antes`) && imagens.has(`${key}-depois`);
   const categorias: Categoria[] = lista.map((x) => {
     const casa = x.casa ? CASA[x.casa] : SEM_CASA;
     return {
@@ -68,7 +69,9 @@ export function montarResultados(lista: ResultadoHP[], pasta: string, imagens: S
       sub: x.sub,
       emoji: "",
       color: casa.cor,
-      imagem: imagens.has(x.key) ? `/images/testes/${pasta}/${x.key}.webp` : casa.brasao,
+      imagem: dupla(x.key) ? `/images/testes/${pasta}/${x.key}-antes.webp` : imagens.has(x.key) ? `/images/testes/${pasta}/${x.key}.webp` : casa.brasao,
+      // duas fotos (ex.: voldemort-antes e voldemort-depois): aparecem lado a lado no resultado
+      imagemDepois: dupla(x.key) ? `/images/testes/${pasta}/${x.key}-depois.webp` : undefined,
       description: x.description,
     };
   });

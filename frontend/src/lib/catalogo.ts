@@ -36,6 +36,18 @@ const TODOS: ItemCatalogo[] = [
   mundo("hogwarts", "universo", "🏰", "hogwarts"),
   mundo("meio", "universo", "⚡", "semideus"),
   mundo("astros", "personalidade", "🌙"),
+  // os filmes da Pixar e da DreamWorks ficam dentro de /animacoes
+  {
+    key: "animacoes",
+    href: "/animacoes",
+    titulo: "Animações",
+    pergunta: "Qual personagem de animação você seria?",
+    descricao: "Um teste para cada filme da Pixar e da DreamWorks: Toy Story, Shrek, Kung Fu Panda, Divertida Mente e muitos outros.",
+    emoji: "",
+    cor: "#3a8fd0",
+    grupo: "universo",
+    acao: "Ver os filmes",
+  },
   // testes que moram dentro de um mundo (os de Harry Potter, em /hogwarts) aparecem só lá
   ...TESTES_LISTA.filter((t) => !DENTRO_DE_MUNDO[t.id]).map((t) => ({
     key: t.id,

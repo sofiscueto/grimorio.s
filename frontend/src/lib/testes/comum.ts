@@ -10,9 +10,10 @@
  */
 
 import type { Gender } from "@/lib/semideuses";
+import { FILMES_DREAMWORKS, FILMES_PIXAR } from "./animacoes/lista";
 
 /** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
-export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete", "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "estacao", "flor", "pedra", "cor", "perfume", "criatura", "poder", "elemento", "maldicao", "stopmotion", "starwars", "got", "hp-personagem"] as const;
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete", "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "estacao", "flor", "pedra", "cor", "perfume", "criatura", "poder", "elemento", "maldicao", "stopmotion", "starwars", "got", "hp-personagem", "hp-familia", ...FILMES_PIXAR, ...FILMES_DREAMWORKS] as const;
 export type TesteId = (typeof TESTE_IDS)[number];
 
 export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);
@@ -34,6 +35,11 @@ export interface Categoria {
   personagem?: string;
   /** Aumenta o recorte (ex.: 1.4 para quem está agachado ou de lado, que fica pequeno no mesmo espaço). */
   personagemEscala?: number;
+  /**
+   * Segunda foto, para quem muda muito ao longo da história (ex.: Tom Riddle jovem e Voldemort): em tamanho grande as
+   * duas aparecem lado a lado (`imagem` → `imagemDepois`); em tamanho pequeno, só esta.
+   */
+  imagemDepois?: string;
   /** A imagem é um brasão sem fundo: aparece inteira (sem recorte redondo). */
   brasao?: boolean;
   /** Sem ilustração, aparece no lugar da inicial (ex.: o número romano de uma carta, a letra de um polo). */
@@ -107,6 +113,8 @@ export interface TesteDef {
   par?: { rotulos: [string, string]; grupos: [string[], string[]] };
   /** Segunda parte do aviso de fã (depois de "Projeto de fã, feito por diversão e sem fins comerciais."). */
   aviso: string;
+  /** Testes com muitos resultados (perfil): o resultado mostra "também combina com" o 2º e o 3º mais parecidos. */
+  tresMelhores?: boolean;
   montar: (rand?: () => number) => Pergunta[];
   calcular: (escolhas: Opcao[], gender?: Gender) => TesteResult;
 }

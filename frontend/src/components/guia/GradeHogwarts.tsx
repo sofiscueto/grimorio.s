@@ -12,6 +12,7 @@ const OURO = "#d9b24a";
 /** Os testes que moram dentro de Hogwarts (além de casa, varinha e patrono). Ao criar outro, acrescente aqui. */
 const TESTES_HOGWARTS = [
   { href: "/hogwarts/personagem", titulo: "Personagem", pergunta: "Qual personagem de Harry Potter você seria?", texto: "306 personagens dos livros, dos filmes, da peça e dos jogos." },
+  { href: "/hogwarts/familia", titulo: "Família", pergunta: "Qual família bruxa você seria?", texto: "40 famílias, dos Weasley aos Malfoy, pelo jeito como você vive em casa." },
 ];
 
 /** Cartões dos testes de Hogwarts; os que ainda não estão prontos aparecem apagados, com "Em breve". */

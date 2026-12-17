@@ -30,6 +30,21 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** Ícone fino de reserva enquanto o mascote não tem ilustração. */
 const PET_ICONS: Record<string, LucideIcon> = { Coruja: Bird, Gato: Cat, Rato: Rat };
 
+/** Resultado de um teste de Hogwarts (personagem, família), resumido no servidor para o cartão. */
+export interface ResumoTeste {
+  nome: string;
+  sub?: string;
+  imagem?: string;
+  cor: string;
+  href: string;
+}
+
+/** Por pessoa; null quando o teste ainda está "Em breve" (o quadro não aparece). */
+export interface TestesHogwarts {
+  personagem: Record<number, ResumoTeste> | null;
+  familia: Record<number, ResumoTeste> | null;
+}
+
 interface Props {
   person: Person;
   result: HogwartsResult;
@@ -41,9 +56,12 @@ interface Props {
   onRemove: () => Promise<void>;
   /** Perfil de um amigo: só ver (sem refazer, editar, apagar nem trocar o mascote). */
   somenteLeitura?: boolean;
+  /** Resultado nos testes de personagem e família: undefined = ainda não fez; null = teste ainda "Em breve" (some). */
+  personagem?: ResumoTeste | null;
+  familia?: ResumoTeste | null;
 }
 
-export default function HogwartsProfile({ person, result, onSorting, onWand, onPatronus, onOfficial, onPet, onRemove, somenteLeitura = false }: Props) {
+export default function HogwartsProfile({ person, result, onSorting, onWand, onPatronus, onOfficial, onPet, onRemove, somenteLeitura = false, personagem, familia }: Props) {
   const house = HOUSES[result.house];
   const wand = result.wand ?? {};
   const hasWand = !!(wand.wood || wand.core);
@@ -205,8 +223,57 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
             )}
           </div>
         </div>
+
+        {/* Personagem e família (aparecem quando os testes saem do "Em breve") */}
+        {(personagem !== null || familia !== null) && (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {personagem !== null && (
+              <QuadroTeste rotulo="Personagem" resumo={personagem} fazer="/hogwarts/personagem" convite="Quem você seria na história?" somenteLeitura={somenteLeitura} />
+            )}
+            {familia !== null && (
+              <QuadroTeste rotulo="Família" resumo={familia} fazer="/hogwarts/familia" convite="De qual família bruxa você seria?" somenteLeitura={somenteLeitura} />
+            )}
+          </div>
+        )}
       </div>
     </motion.div>
+  );
+}
+
+/** Quadro do personagem ou da família: o resultado (levando à página dele) ou o convite para fazer o teste. */
+function QuadroTeste({ rotulo, resumo, fazer, convite, somenteLeitura }: { rotulo: string; resumo?: ResumoTeste; fazer: string; convite: string; somenteLeitura: boolean }) {
+  return (
+    <div className="flex items-center gap-4 rounded-2xl bg-surface-2/60 p-5 ring-1 ring-gold/20">
+      <span className="relative h-20 w-20 flex-none overflow-hidden rounded-full ring-2 ring-gold/50" style={resumo ? { boxShadow: `0 10px 30px -12px ${resumo.cor}` } : undefined}>
+        {resumo?.imagem ? (
+          <Image src={resumo.imagem} alt="" fill sizes="80px" className="object-cover" />
+        ) : (
+          <span className="flex h-full w-full items-center justify-center bg-gold/10">
+            <Sparkles className="h-7 w-7 text-gold/70" strokeWidth={1.5} />
+          </span>
+        )}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mute">{rotulo}</p>
+        {resumo ? (
+          <>
+            <Link href={resumo.href} className="block font-serif text-2xl leading-tight text-ink hover:underline">
+              {resumo.nome}
+            </Link>
+            {resumo.sub && <p className="mt-0.5 text-sm text-mute">{resumo.sub}</p>}
+          </>
+        ) : somenteLeitura ? (
+          <p className="font-serif text-xl text-ink">Ainda não fez.</p>
+        ) : (
+          <>
+            <p className="font-serif text-xl leading-tight text-ink">{convite}</p>
+            <Link href={fazer} className="mt-1 inline-block text-xs font-semibold uppercase tracking-[0.15em] text-gold hover:underline">
+              Fazer o teste ›
+            </Link>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 

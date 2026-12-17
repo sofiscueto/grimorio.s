@@ -25,6 +25,20 @@ export const temPersonagem = (c: Categoria, px: number) => !!(c.imagem && c.pers
  * Com recorte do personagem e tamanho grande, o personagem fica à direita, na frente só da borda do medalhão, para não esconder a ilustração.
  */
 export default function Simbolo({ c, px, className = "", semImagem = "inicial" }: { c: Categoria; px: number; className?: string; semImagem?: "inicial" | "nada" }) {
+  if (c.imagem && c.imagemDepois) {
+    // duas fotos (antes → depois): lado a lado em tamanho grande; pequeno, só a de depois
+    if (px < PX_PERSONAGEM) return <Simbolo c={{ ...c, imagem: c.imagemDepois, imagemDepois: undefined }} px={px} className={className} />;
+    const lado = Math.round(px * 0.86);
+    return (
+      <span className={`inline-flex flex-none items-center gap-1.5 ${className}`}>
+        <Image src={c.imagem} alt="" width={lado} height={lado} className="rounded-full object-cover" style={{ width: rem(lado), height: rem(lado) }} />
+        <span aria-hidden className="font-serif text-ink/60" style={{ fontSize: rem(Math.round(px * 0.2)) }}>
+          →
+        </span>
+        <Image src={c.imagemDepois} alt="" width={lado} height={lado} className="rounded-full object-cover" style={{ width: rem(lado), height: rem(lado) }} />
+      </span>
+    );
+  }
   if (c.imagem && temPersonagem(c, px)) {
     // a escala só alarga a caixa (personagem largo ou agachado não fica miúdo); a altura nunca passa do espaço reservado em cima
     const escala = c.personagemEscala ?? 1;

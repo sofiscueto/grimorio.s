@@ -1667,5 +1667,342 @@
    "lorcan": "Lorcan Scamander",
    "lysander": "Lysander Scamander"
   }
+ },
+ "hp-familia": {
+  "titulo": "Família bruxa",
+  "caminho": "/testes/hp-familia",
+  "resultados": {
+   "potter": "Potter",
+   "weasley": "Weasley",
+   "granger": "Granger",
+   "longbottom": "Longbottom",
+   "lovegood": "Lovegood",
+   "malfoy": "Malfoy",
+   "black": "Black",
+   "lestrange": "Lestrange",
+   "dumbledore": "Dumbledore",
+   "gaunt": "Gaunt",
+   "riddle": "Riddle",
+   "lupin-tonks": "Lupin e Tonks",
+   "diggory": "Diggory",
+   "delacour": "Delacour",
+   "prewett": "Prewett",
+   "crouch": "Crouch",
+   "bones": "Bones",
+   "patil": "Patil",
+   "creevey": "Creevey",
+   "greengrass": "Greengrass",
+   "nott": "Nott",
+   "parkinson": "Parkinson",
+   "zabini": "Zabini",
+   "crabbe-goyle": "Crabbe e Goyle",
+   "carrow": "Carrow",
+   "dursley": "Dursley",
+   "scamander": "Scamander",
+   "goldstein": "Goldstein",
+   "kowalski": "Kowalski",
+   "grindelwald": "Grindelwald",
+   "flamel": "Flamel",
+   "peverell": "Peverell",
+   "sallow": "Sallow",
+   "shacklebolt": "Shacklebolt",
+   "slughorn": "Slughorn",
+   "rosier": "Rosier",
+   "abbott": "Abbott",
+   "macmillan": "Macmillan",
+   "chang": "Chang",
+   "wood": "Wood"
+  }
+ },
+ "pixar-toystory": {
+  "titulo": "Toy Story",
+  "caminho": "/testes/pixar-toystory",
+  "resultados": {
+   "woody": "Woody",
+   "buzz": "Buzz Lightyear",
+   "jessie": "Jessie",
+   "garfinho": "Garfinho",
+   "lotso": "Lotso",
+   "rex": "Rex",
+   "cabeca-batata": "Sr. Cabeça de Batata",
+   "betty": "Betty",
+   "porquinho": "Porquinho"
+  }
+ },
+ "pixar-nemo": {
+  "titulo": "Procurando Nemo",
+  "caminho": "/testes/pixar-nemo",
+  "resultados": {
+   "nemo": "Nemo",
+   "dory": "Dory",
+   "marlin": "Marlin",
+   "crush": "Crush",
+   "guelra": "Guelra",
+   "hank": "Hank"
+  }
+ },
+ "pixar-monstros": {
+  "titulo": "Monstros S.A.",
+  "caminho": "/testes/pixar-monstros",
+  "resultados": {
+   "sulley": "Sulley",
+   "mike": "Mike Wazowski",
+   "boo": "Boo",
+   "randall": "Randall",
+   "roz": "Roz"
+  }
+ },
+ "pixar-incriveis": {
+  "titulo": "Os Incríveis",
+  "caminho": "/testes/pixar-incriveis",
+  "resultados": {
+   "sr-incrivel": "Sr. Incrível",
+   "elastica": "Mulher-Elástica",
+   "violeta": "Violeta",
+   "flecha": "Flecha",
+   "zeze": "Zezé",
+   "gelado": "Gelado",
+   "edna": "Edna Moda",
+   "sindrome": "Síndrome"
+  }
+ },
+ "pixar-ratatouille": {
+  "titulo": "Ratatouille",
+  "caminho": "/testes/pixar-ratatouille",
+  "resultados": {
+   "remy": "Remy",
+   "linguini": "Linguini",
+   "colette": "Colette",
+   "ego": "Anton Ego",
+   "emile": "Emile"
+  }
+ },
+ "pixar-up": {
+  "titulo": "Up: Altas Aventuras",
+  "caminho": "/testes/pixar-up",
+  "resultados": {
+   "carl": "Carl",
+   "ellie": "Ellie",
+   "russell": "Russell",
+   "dug": "Dug",
+   "kevin": "Kevin"
+  }
+ },
+ "pixar-walle": {
+  "titulo": "WALL-E",
+  "caminho": "/testes/pixar-walle",
+  "resultados": {
+   "walle": "WALL-E",
+   "eva": "EVA",
+   "mo": "M-O"
+  }
+ },
+ "pixar-viva": {
+  "titulo": "Viva: A Vida é uma Festa",
+  "caminho": "/testes/pixar-viva",
+  "resultados": {
+   "miguel": "Miguel",
+   "hector": "Héctor",
+   "imelda": "Mamá Imelda",
+   "ernesto": "Ernesto de la Cruz",
+   "dante": "Dante"
+  }
+ },
+ "pixar-carros": {
+  "titulo": "Carros",
+  "caminho": "/testes/pixar-carros",
+  "resultados": {
+   "mcqueen": "Relâmpago McQueen",
+   "mate": "Mate",
+   "sally": "Sally",
+   "doc": "Doc Hudson"
+  }
+ },
+ "pixar-inseto": {
+  "titulo": "Vida de Inseto",
+  "caminho": "/testes/pixar-inseto",
+  "resultados": {
+   "flik": "Flik",
+   "atta": "Princesa Atta",
+   "dot": "Dot",
+   "hopper": "Hopper"
+  }
+ },
+ "pixar-dinossauro": {
+  "titulo": "O Bom Dinossauro",
+  "caminho": "/testes/pixar-dinossauro",
+  "resultados": {
+   "arlo": "Arlo",
+   "spot": "Spot",
+   "butch": "Butch"
+  }
+ },
+ "pixar-luca": {
+  "titulo": "Luca",
+  "caminho": "/testes/pixar-luca",
+  "resultados": {
+   "luca": "Luca",
+   "alberto": "Alberto",
+   "giulia": "Giulia",
+   "ercole": "Ercole"
+  }
+ },
+ "pixar-elementos": {
+  "titulo": "Elementos",
+  "caminho": "/testes/pixar-elementos",
+  "resultados": {
+   "faisca": "Faísca",
+   "gota": "Gota",
+   "bernie": "Bernie",
+   "clod": "Clod"
+  }
+ },
+ "pixar-soul": {
+  "titulo": "Soul",
+  "caminho": "/testes/pixar-soul",
+  "resultados": {
+   "joe": "Joe Gardner",
+   "vinte-e-dois": "22",
+   "dorothea": "Dorothea"
+  }
+ },
+ "pixar-red": {
+  "titulo": "Red: Crescer é uma Fera",
+  "caminho": "/testes/pixar-red",
+  "resultados": {
+   "mei": "Mei",
+   "ming": "Ming",
+   "miriam": "Miriam",
+   "priya": "Priya",
+   "abby": "Abby"
+  }
+ },
+ "pixar-irmaos": {
+  "titulo": "Dois Irmãos",
+  "caminho": "/testes/pixar-irmaos",
+  "resultados": {
+   "ian": "Ian",
+   "barley": "Barley",
+   "laurel": "Laurel",
+   "manticora": "Manticora"
+  }
+ },
+ "dw-shrek": {
+  "titulo": "Shrek",
+  "caminho": "/testes/dw-shrek",
+  "resultados": {
+   "shrek": "Shrek",
+   "burro": "Burro",
+   "fiona": "Fiona",
+   "gato": "Gato de Botas",
+   "farquaad": "Lorde Farquaad",
+   "dragao": "Dragão",
+   "biscoito": "Biscoito",
+   "fada-madrinha": "Fada Madrinha"
+  }
+ },
+ "dw-dragao": {
+  "titulo": "Como Treinar o Seu Dragão",
+  "caminho": "/testes/dw-dragao",
+  "resultados": {
+   "soluco": "Soluço",
+   "astrid": "Astrid",
+   "perna-de-peixe": "Perna de Peixe",
+   "melequento": "Melequento",
+   "cabecadura": "Cabeçadura e Cabeçaquente",
+   "stoico": "Stoico",
+   "bocao": "Bocão",
+   "valka": "Valka",
+   "banguela": "Banguela",
+   "furia-da-luz": "Fúria da Luz",
+   "tempestade": "Tempestade",
+   "batatao": "Batatão",
+   "dente-de-anzol": "Dente-de-Anzol",
+   "arroto-vomito": "Arroto e Vômito",
+   "pula-nuvem": "Pula-Nuvem",
+   "quebra-cranio": "Quebra-Crânio"
+  }
+ },
+ "dw-kungfu": {
+  "titulo": "Kung Fu Panda",
+  "caminho": "/testes/dw-kungfu",
+  "resultados": {
+   "po": "Po",
+   "shifu": "Mestre Shifu",
+   "tigresa": "Tigresa",
+   "macaco": "Macaco",
+   "louva-a-deus": "Louva-a-Deus",
+   "garca": "Garça",
+   "viper": "Víbora",
+   "oogway": "Mestre Oogway",
+   "tai-lung": "Tai Lung",
+   "ping": "Sr. Ping"
+  }
+ },
+ "dw-madagascar": {
+  "titulo": "Madagascar",
+  "caminho": "/testes/dw-madagascar",
+  "resultados": {
+   "alex": "Alex",
+   "marty": "Marty",
+   "melman": "Melman",
+   "gloria": "Glória",
+   "julien": "Rei Julien",
+   "pinguins": "Pinguins",
+   "mort": "Mort",
+   "maurice": "Maurice"
+  }
+ },
+ "dw-croods": {
+  "titulo": "Os Croods",
+  "caminho": "/testes/dw-croods",
+  "resultados": {
+   "grug": "Grug",
+   "eep": "Eep",
+   "guy": "Guy",
+   "ugga": "Ugga",
+   "vovo": "Vovó",
+   "thunk": "Thunk"
+  }
+ },
+ "dw-gato": {
+  "titulo": "O Gato de Botas",
+  "caminho": "/testes/dw-gato",
+  "resultados": {
+   "gato-botas": "Gato de Botas",
+   "kitty": "Kitty Pata Mansa",
+   "perrito": "Perrito",
+   "lobo": "Lobo",
+   "cachinhos": "Cachinhos Dourados"
+  }
+ },
+ "dw-trolls": {
+  "titulo": "Trolls",
+  "caminho": "/testes/dw-trolls",
+  "resultados": {
+   "poppy": "Poppy",
+   "tronco": "Tronco",
+   "guy-diamante": "Guy Diamante",
+   "bridget": "Bridget"
+  }
+ },
+ "dw-megamente": {
+  "titulo": "Megamente",
+  "caminho": "/testes/dw-megamente",
+  "resultados": {
+   "megamente": "Megamente",
+   "roxanne": "Roxanne",
+   "metro-man": "Metro Man",
+   "criado": "Criado"
+  }
+ },
+ "dw-robo": {
+  "titulo": "Robô Selvagem",
+  "caminho": "/testes/dw-robo",
+  "resultados": {
+   "roz": "Roz",
+   "bico-brilhante": "Bico-Brilhante",
+   "fink": "Fink"
+  }
  }
 }

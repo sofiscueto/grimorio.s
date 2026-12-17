@@ -16,6 +16,6 @@ export default async function TestePage({ params }: Props) {
   const { id } = await params;
   if (!isTesteId(id)) notFound();
   // teste que mora dentro de um mundo: o endereço dele é lá
-  if (DENTRO_DE_MUNDO[id]) redirect(hrefTeste(id));
+  if (DENTRO_DE_MUNDO[id]?.href) redirect(hrefTeste(id));
   return <PaginaTeste id={id} />;
 }

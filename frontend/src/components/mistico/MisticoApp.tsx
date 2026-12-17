@@ -11,6 +11,7 @@ import { AVISO_MISTICO, MISTICOS, type MisticoId } from "@/lib/mistico";
 import { arcanoDeNascimento } from "@/lib/mistico/arcano";
 import { signoChines } from "@/lib/mistico/chines";
 import { dataDeNascimento, horaDeNascimento } from "@/lib/mistico/data";
+import { buscarAngelical } from "@/lib/mistico/angelicais";
 import { buscarHora, destaquesDoNascimento } from "@/lib/mistico/horas";
 import { caminhoDeVida, numerosDoNome } from "@/lib/mistico/numerologia";
 import PeoplePicker from "../PeoplePicker";
@@ -85,6 +86,7 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
             </div>
           )}
           {id !== "horas" && <Calculadora id={id} />}
+          {id === "numerologia" && <ConsultaAngelical />}
         </div>
       </section>
 
@@ -198,6 +200,32 @@ function ConsultaHora() {
           </motion.div>
         ) : (
           <p className="mt-5 text-sm text-mute">Essa não é uma hora ou data repetida ou espelhada. Veja a lista lá embaixo.</p>
+        ))}
+    </div>
+  );
+}
+
+/** "Viu um número repetido?": o recado do número angelical digitado (111, 444, 1111…). */
+function ConsultaAngelical() {
+  const [texto, setTexto] = useState("");
+  const achado = texto.trim() ? buscarAngelical(texto) : undefined;
+  return (
+    <div className="rounded-[28px] bg-glass p-6 text-center ring-1 ring-glass-line backdrop-blur-xl sm:p-8">
+      <p className="font-serif text-2xl text-ink">Viu um número repetido?</p>
+      <p className="mx-auto mt-1 max-w-md text-sm text-mute">No relógio, na placa do carro, no troco: digite o número e veja o recado.</p>
+      <label className="mx-auto mt-4 grid max-w-xs gap-1.5 text-left">
+        <span className="text-[0.8125rem] text-mute">Número (444, 777, 1111…)</span>
+        <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={8} inputMode="numeric" placeholder="444" autoComplete="off" className={`${field} text-center font-serif text-2xl`} />
+      </label>
+      {texto.trim() &&
+        (achado ? (
+          <motion.div key={achado.numero} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6">
+            <p className="font-serif text-5xl font-semibold tabular-nums text-(--tc)">{achado.numero}</p>
+            <p className="mt-2 font-serif text-2xl text-ink">{achado.titulo}</p>
+            <p className="mx-auto mt-3 max-w-md text-lg text-ink/90">{achado.texto}</p>
+          </motion.div>
+        ) : (
+          <p className="mt-5 text-sm text-mute">Esse número não está na lista de números angelicais. Veja todos lá embaixo.</p>
         ))}
     </div>
   );

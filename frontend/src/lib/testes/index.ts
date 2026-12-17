@@ -73,6 +73,8 @@ import { STOPMOTION } from "./stopmotion";
 import { STARWARS } from "./starwars";
 import { GOT } from "./got";
 import { HP_PERSONAGEM } from "./hp-personagem";
+import { HP_FAMILIA } from "./hp-familia";
+import { TESTES_FILMES } from "./animacoes";
 
 export * from "./comum";
 export { OUTRO, nomeDaEscolha } from "./escolha";
@@ -146,6 +148,9 @@ export const TESTES: Record<TesteId, TesteDef> = {
   starwars: STARWARS,
   got: GOT,
   "hp-personagem": HP_PERSONAGEM,
+  "hp-familia": HP_FAMILIA,
+  // filmes da Pixar e da DreamWorks (animacoes/)
+  ...TESTES_FILMES,
 };
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);

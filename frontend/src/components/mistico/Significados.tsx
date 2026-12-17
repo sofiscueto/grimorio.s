@@ -1,4 +1,5 @@
 import type { MisticoId } from "@/lib/mistico";
+import { NUMEROS_ANGELICAIS } from "@/lib/mistico/angelicais";
 import { ANIMAIS, ELEMENTOS } from "@/lib/mistico/chines";
 import { HORAS_ESPECIAIS, TIPOS_HORA } from "@/lib/mistico/horas";
 import { NUMEROS } from "@/lib/mistico/numerologia";
@@ -11,6 +12,7 @@ export default function Significados({ id }: { id: MisticoId }) {
 
   if (id === "numerologia")
     return (
+      <div className="grid gap-10">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {NUMEROS.map((n) => (
           <div key={n.numero} className="rounded-2xl bg-glass p-5 ring-1 ring-glass-line backdrop-blur-xl" style={{ boxShadow: `inset 0 3px 0 ${n.cor}` }}>
@@ -24,6 +26,22 @@ export default function Significados({ id }: { id: MisticoId }) {
             <p className="mt-2 text-sm text-ink/85">{n.texto}</p>
           </div>
         ))}
+      </div>
+      <div>
+        <h3 className="mb-1 font-serif text-2xl text-ink">Números angelicais</h3>
+        <p className="mb-4 text-sm text-mute">Sequências repetidas que aparecem no dia a dia e o recado que a numerologia popular vê em cada uma.</p>
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {NUMEROS_ANGELICAIS.map((a) => (
+            <li key={a.numero} className="rounded-2xl bg-glass px-4 py-3 ring-1 ring-glass-line backdrop-blur-xl">
+              <p className="flex items-baseline gap-3">
+                <span className="flex-none font-serif text-xl font-semibold tabular-nums text-(--tc)">{a.numero}</span>
+                <span className="font-serif text-lg text-ink">{a.titulo}</span>
+              </p>
+              <p className="mt-1 text-sm text-ink/85">{a.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
       </div>
     );
 
