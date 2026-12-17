@@ -6,8 +6,9 @@ import * as claudeController from "../controllers/claude.controller";
 import * as quizController from "../controllers/quiz.controller";
 import * as friendController from "../controllers/friend.controller";
 import * as notificationController from "../controllers/notification.controller";
-import { amizadeRateLimiter, authRateLimiter, buscaRateLimiter, fotoRateLimiter, claudeRateLimiter, consultaRateLimiter, forgotEmailRateLimiter, loginEmailRateLimiter } from "../middlewares/rateLimit.middleware";
-import { avatarUpload, chartImagesUpload } from "../middlewares/upload.middleware";
+import * as timeController from "../controllers/time.controller";
+import { amizadeRateLimiter, authRateLimiter, buscaRateLimiter, fotoRateLimiter, timeRateLimiter, claudeRateLimiter, consultaRateLimiter, forgotEmailRateLimiter, loginEmailRateLimiter } from "../middlewares/rateLimit.middleware";
+import { avatarUpload, brasaoUpload, chartImagesUpload } from "../middlewares/upload.middleware";
 import { authMiddleware } from "../middlewares/auth.middleware";
 
 const router = Router();
@@ -50,6 +51,14 @@ router.delete("/friends/:id", friendController.remove);
 
 // Central de notificações (pedidos de amizade e o que falta na conta)
 router.get("/notifications", notificationController.list);
+
+// Times adicionados pelas pessoas (futebol e basquete): listar, adicionar e, para quem cuida do site, aprovar
+router.get("/times", timeController.listar);
+router.get("/times/pendentes", timeController.pendentes);
+router.get("/times/:id", timeController.buscar);
+router.post("/times", timeRateLimiter, brasaoUpload, timeController.adicionar);
+router.post("/times/:id/aprovar", timeController.aprovar);
+router.delete("/times/:id", timeController.remover);
 
 router.get("/readings", readingController.list);
 router.post("/readings", readingController.create);

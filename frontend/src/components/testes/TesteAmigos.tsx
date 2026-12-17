@@ -6,6 +6,7 @@ import { genderize, genderizeAmbos, type Gender } from "@/lib/semideuses";
 import { OUTRO, categoriaDe, entreDe, nomeDaEscolha, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
 import Simbolo, { temPersonagem } from "./Simbolo";
 import GradeResultados from "./GradeResultados";
+import { useCategoriaComTime } from "@/lib/times";
 
 interface Props {
   def: TesteDef;
@@ -54,50 +55,54 @@ export default function TesteAmigos({ def, people, results, onSelect }: Props) {
       )}
 
       <div className="mt-6 flex flex-wrap justify-center gap-3 [&>*]:w-full sm:[&>*]:w-[calc((100%-0.75rem)/2)] lg:[&>*]:w-[calc((100%-1.5rem)/3)]">
-        {done.map((p, i) => {
-          const r = results[p.id];
-          const main = categoriaDe(def, r.result);
-          if (!main) return null;
-          const entre = entreDe(def, r);
-          const extra = def.par
-            ? `${def.par.rotulos[1]}: ${categoriaDe(def, r.second)?.name ?? ""}`
-            : def.escolha
-            ? main.key === OUTRO ? undefined : main.sub
-            : def.eixos
-            ? main.sub
-            : entre.length > 1
-              ? `Entre ${entre.map((c) => c.name).join(" e ")}`
-              : r.scores[r.result] != null
-                ? `${r.scores[r.result]}%`
-                : categoriaDe(def, r.second)?.name;
-          return (
-            <motion.button
-              key={p.id}
-              type="button"
-              onClick={() => onSelect(p.id)}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: i * 0.05 }}
-              className="group flex items-center gap-4 rounded-2xl bg-surface/70 p-4 text-left ring-1 ring-line transition-all hover:-translate-y-0.5 cursor-pointer"
-              style={{ borderLeft: `4px solid ${main.color}` }}
-            >
-              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full text-2xl" style={{ background: `${main.color}1f` }}>
-                <Simbolo c={main} px={48} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold text-ink">{p.name}</p>
-                <p className="font-serif text-lg leading-tight" style={{ color: main.color }}>
-                  {nomeDaEscolha(main, r)}
-                </p>
-                {extra && <p className="truncate text-xs text-mute">{genderize(extra, (r.extra?.genero as Gender) ?? "f")}</p>}
-              </div>
-            </motion.button>
-          );
-        })}
+        {done.map((p, i) => (
+          <CartaoAmigo key={p.id} def={def} p={p} r={results[p.id]} i={i} onSelect={onSelect} />
+        ))}
       </div>
 
       {missing.length > 0 && <p className="mt-5 text-center text-sm text-mute">Ainda não fizeram: {missing.map((p) => p.name).join(", ")}.</p>}
     </div>
+  );
+}
+
+/** O cartão de uma pessoa que já fez o teste (componente próprio por causa do brasão dos times adicionados). */
+function CartaoAmigo({ def, p, r, i, onSelect }: { def: TesteDef; p: Person; r: TesteResult; i: number; onSelect: (id: number) => void }) {
+  // time adicionado pelas pessoas: o brasão e a cor dele no lugar de "Outro time"
+  const main = useCategoriaComTime(def, categoriaDe(def, r.result), r);
+  if (!main) return null;
+  const entre = entreDe(def, r);
+  const extra = def.par
+    ? `${def.par.rotulos[1]}: ${categoriaDe(def, r.second)?.name ?? ""}`
+    : def.escolha
+    ? main.key === OUTRO ? undefined : main.sub
+    : def.eixos
+    ? main.sub
+    : entre.length > 1
+      ? `Entre ${entre.map((c) => c.name).join(" e ")}`
+      : r.scores[r.result] != null
+        ? `${r.scores[r.result]}%`
+        : categoriaDe(def, r.second)?.name;
+  return (
+    <motion.button
+      type="button"
+      onClick={() => onSelect(p.id)}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ delay: i * 0.05 }}
+      className="group flex items-center gap-4 rounded-2xl bg-surface/70 p-4 text-left ring-1 ring-line transition-all hover:-translate-y-0.5 cursor-pointer"
+      style={{ borderLeft: `4px solid ${main.color}` }}
+    >
+      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full text-2xl" style={{ background: main.brasao ? "transparent" : `${main.color}1f` }}>
+        <Simbolo c={main} px={48} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold text-ink">{p.name}</p>
+        <p className="font-serif text-lg leading-tight" style={{ color: main.color }}>
+          {nomeDaEscolha(main, r)}
+        </p>
+        {extra && <p className="truncate text-xs text-mute">{genderize(extra, (r.extra?.genero as Gender) ?? "f")}</p>}
+      </div>
+    </motion.button>
   );
 }

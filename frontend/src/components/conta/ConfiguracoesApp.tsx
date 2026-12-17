@@ -2,8 +2,9 @@
 
 import { useActionState, useCallback, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
-import { AtSign, Bell, Camera, Check, KeyRound, Loader2, LogOut, Mail, Pencil, UserRound } from "lucide-react";
+import { AtSign, Bell, Camera, Check, KeyRound, Loader2, LogOut, Mail, Pencil, Shield, UserRound } from "lucide-react";
 import type { Person, PersonInput, User } from "@/types";
 import * as api from "@/lib/api";
 import { PASSWORD_RULES } from "@/lib/senha";
@@ -128,6 +129,17 @@ export default function ConfiguracoesApp({ user, eu: euInicial }: { user: User; 
             </Item>
           )}
         </Secao>
+
+        {/* Só para quem cuida do site: os times adicionados pelas pessoas esperando aprovação */}
+        {conta.admin && (
+          <Secao id="times" titulo="Times adicionados" texto="Times de futebol e basquete que as pessoas adicionaram. Só entram na lista de todo mundo depois que você aprovar.">
+            <Item icone={<Shield className="h-4 w-4" />} rotulo="Aprovar times" valor="Veja o nome e o brasão de cada um antes de aprovar.">
+              <Link href="/configuracoes/times" className="inline-flex h-9 flex-none items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-violet ring-1 ring-violet/40 hover:bg-violet/10">
+                Abrir
+              </Link>
+            </Item>
+          </Secao>
+        )}
 
         {/* Avisos por e-mail */}
         <Secao id="avisos" titulo="Avisos por e-mail" texto="Pedidos de amizade, amizades aceitas e quando um amigo faz um teste que você também fez.">

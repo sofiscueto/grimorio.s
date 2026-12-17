@@ -32,3 +32,35 @@ export function pareceImagem(b: Buffer): boolean {
   const heic = b.subarray(4, 8).toString("ascii") === "ftyp" && /^(heic|heix|hevc|mif1|msf1|heim|heis)$/.test(b.subarray(8, 12).toString("ascii"));
   return jpg || png || gif || webp || heic;
 }
+
+/** Brasão de time: PNG ou WebP (os formatos que guardam fundo transparente), até 2 MB, em memória. */
+export const brasaoUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_AVATAR_MB * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    if (["image/png", "image/webp"].includes(file.mimetype)) cb(null, true);
+    else cb(ApiError.badRequest("O brasão precisa ser uma imagem PNG ou WebP sem fundo."));
+  },
+}).single("brasao");
+
+/**
+ * O arquivo é um PNG ou WebP com canal de transparência? (só lendo o cabeçalho; não confere se o fundo foi mesmo
+ * tirado: isso o site confere no navegador, olhando os cantos da imagem.)
+ * PNG: tipo de cor 4 ou 6 (com alfa) ou um bloco tRNS antes dos dados. WebP: VP8X com a marca de alfa, ou VP8L com alfa.
+ */
+export function temTransparencia(b: Buffer): boolean {
+  const png = b.length > 33 && b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (png) {
+    if (b[25] === 4 || b[25] === 6) return true;
+    const idat = b.indexOf("IDAT");
+    const trns = b.indexOf("tRNS");
+    return trns > 0 && (idat < 0 || trns < idat);
+  }
+  const webp = b.length > 30 && b.subarray(0, 4).toString("ascii") === "RIFF" && b.subarray(8, 12).toString("ascii") === "WEBP";
+  if (webp) {
+    const tipo = b.subarray(12, 16).toString("ascii");
+    if (tipo === "VP8X") return (b[20] & 0x10) !== 0;
+    if (tipo === "VP8L") return ((b.readUInt32LE(21) >> 28) & 1) === 1;
+  }
+  return false;
+}

@@ -11,7 +11,8 @@ import type { TesteId } from "./comum";
  * apagados com "Em breve" no catálogo e no menu, e a página deles não abre. Quando um ficar pronto, tire daqui.
  */
 export const INDISPONIVEIS = new Set<TesteId>([
-  "futebol", "basquete",
+  // onda 4: falta o medalhão de cada personagem e a capa
+  "hp-personagem",
 ]);
 
 /** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */

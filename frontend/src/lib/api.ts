@@ -1,4 +1,4 @@
-import type { Amizades, ContaEncontrada, Notificacoes, ApiResponse, Person, PersonInput, Placements, QuizKind, QuizResult, Reading, User } from "@/types";
+import type { Amizades, ContaEncontrada, Notificacoes, ApiResponse, Person, PersonInput, Placements, QuizKind, QuizResult, Reading, TimeAdicionado, TimePendente, User } from "@/types";
 
 /**
  * Chamadas feitas pelo navegador. Vão para /api (rota do próprio site), que acrescenta o token da sessão
@@ -73,6 +73,24 @@ export const setUsername = (username: string) => request<User>("/auth/username",
 export const acceptFriend = (id: number) => request<void>(`/friends/${id}/accept`, { method: "POST" });
 /** Recusa um pedido, cancela um pedido enviado ou desfaz a amizade. */
 export const removeFriend = (id: number) => request<void>(`/friends/${id}`, { method: "DELETE" });
+
+/** Times adicionados de um esporte: os aprovados e os que esta conta adicionou (ainda esperando). */
+export const listarTimes = (esporte: TimeAdicionado["esporte"]) => request<TimeAdicionado[]>(`/times?esporte=${esporte}`);
+/** Um time pelo id (para o brasão de um resultado salvo). */
+export const buscarTime = (id: number) => request<TimeAdicionado>(`/times/${id}`);
+
+/** Adiciona um time (o brasão precisa ser PNG ou WebP sem fundo). Ele entra na fila de aprovação. */
+export function adicionarTime(dados: { esporte: TimeAdicionado["esporte"]; nome: string; sigla: string; cidade: string; cor: string }, brasao: File) {
+  const body = new FormData();
+  for (const [k, v] of Object.entries(dados)) body.append(k, v);
+  body.append("brasao", brasao);
+  return request<TimeAdicionado>("/times", { method: "POST", body });
+}
+
+/** Só para quem cuida do site: a fila de aprovação, aprovar e recusar (ou tirar do site). */
+export const timesPendentes = () => request<TimePendente[]>("/times/pendentes");
+export const aprovarTime = (id: number) => request<void>(`/times/${id}/aprovar`, { method: "POST" });
+export const removerTime = (id: number) => request<void>(`/times/${id}`, { method: "DELETE" });
 
 export const createReading = (body: { question: string; answer: string; person_ids: number[] }) =>
   request<Reading>("/readings", jsonInit("POST", body));

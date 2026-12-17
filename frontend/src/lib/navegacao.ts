@@ -96,7 +96,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
     titulo: "Esportes",
     itens: [
       { titulo: "Time de futebol", href: "/testes/futebol", sub: "Qual é o seu time do coração?", cor: "#2f8a3a" },
-      { titulo: "Time da NBA", href: "/testes/basquete", sub: "Qual é o seu time da NBA?", cor: "#d9581f" },
+      { titulo: "Time de basquete", href: "/testes/basquete", sub: "Qual é o seu time de basquete?", cor: "#d9581f" },
     ],
   },
   {

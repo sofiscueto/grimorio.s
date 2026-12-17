@@ -7,6 +7,7 @@ import type { TesteId } from "../testes";
 import { GUIA_ONDA3 } from "./testes-onda3";
 import { GUIA_SCREAM } from "./scream";
 import { GUIA_BRIDGERTON } from "./bridgerton";
+import { GUIA_HP_PERSONAGEM } from "../testes/hp-personagem";
 
 export interface GuiaResultado {
   fortes: string[];
@@ -2277,6 +2278,7 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
     },
   },
   scream: GUIA_SCREAM,
+  "hp-personagem": GUIA_HP_PERSONAGEM,
   barbie: {
     estereotipada: { fortes: ["Otimismo", "Gentileza", "Capacidade de se reinventar"], desafios: ["Medo de não ser perfeita", "Crises de identidade"], diaADia: "Começa o dia sorrindo, faz todos se sentirem bem-vindos e descobre que não precisa ser perfeita para ser incrível." },
     presidente: { fortes: ["Liderança", "Responsabilidade", "Visão"], desafios: ["Cobrar demais de si", "Querer controlar tudo"], diaADia: "Organiza, decide e lidera com firmeza, sempre pensando no bem de todo mundo." },

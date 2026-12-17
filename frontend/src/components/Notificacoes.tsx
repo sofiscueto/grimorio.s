@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { AtSign, Bell, Check, Loader2, UserRound, X } from "lucide-react";
+import { AtSign, Bell, Check, Loader2, Shield, UserRound, X } from "lucide-react";
 import type { Contato, Notificacoes as Dados } from "@/types";
 import * as api from "@/lib/api";
 import { errorText, useFeedback } from "./Feedback";
@@ -88,7 +88,7 @@ export default function Notificacoes({ accent }: { accent: string }) {
     }
   }
 
-  const tarefas = dados ? Number(dados.semUsername) + Number(dados.semPessoa) : 0;
+  const tarefas = dados ? Number(dados.semUsername) + Number(dados.semPessoa) + Number(dados.timesParaAprovar > 0) : 0;
   const total = (dados?.pedidos.length ?? 0) + tarefas;
 
   return (
@@ -144,6 +144,15 @@ export default function Notificacoes({ accent }: { accent: string }) {
                 )}
                 {dados.semPessoa && (
                   <Tarefa href="/configuracoes#dados" icone={<UserRound className="h-4 w-4" />} titulo="Marque quem é você" texto="É essa pessoa que faz os seus testes e que os amigos veem." onClick={() => setOpen(false)} />
+                )}
+                {dados.timesParaAprovar > 0 && (
+                  <Tarefa
+                    href="/configuracoes/times"
+                    icone={<Shield className="h-4 w-4" />}
+                    titulo={dados.timesParaAprovar === 1 ? "1 time para aprovar" : `${dados.timesParaAprovar} times para aprovar`}
+                    texto="Times que as pessoas adicionaram e esperam a sua aprovação."
+                    onClick={() => setOpen(false)}
+                  />
                 )}
                 {dados.pedidos.map((c) => (
                   <li key={c.id} className="flex items-center gap-3 rounded-xl px-3 py-2.5">

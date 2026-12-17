@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { Check, X } from "lucide-react";
-import type { Person } from "@/types";
-import { OUTRO, type Opcao, type TesteDef } from "@/lib/testes";
+import { useEffect, useState } from "react";
+import { Check, Plus, Search, X } from "lucide-react";
+import type { Person, TimeAdicionado } from "@/types";
+import * as api from "@/lib/api";
+import { OUTRO, type Categoria, type Opcao, type TesteDef } from "@/lib/testes";
+import { categoriaDoTime } from "@/lib/times";
 import Simbolo from "./Simbolo";
+import AdicionarTime, { comparavel } from "./AdicionarTime";
 
 interface Props {
   def: TesteDef;
@@ -13,18 +16,55 @@ interface Props {
   onComplete: (chosen: Opcao[]) => void;
 }
 
+/** Um item da grade: a categoria e a opção que ela gera ao ser escolhida. */
+interface Item {
+  c: Categoria;
+  opcao: Opcao;
+  /** Time adicionado que ainda espera aprovação (só quem adicionou vê). */
+  esperando?: boolean;
+}
+
 /**
  * Testes de escolha direta (ex.: o time do coração): em vez de perguntas, uma grade com todas as opções.
  * A opção "outro" abre um campo para digitar o nome, que vai no label da opção (calcularEscolha guarda em extra.nome).
+ * Nos testes de time (escolha.times), no lugar do "outro" vêm os times adicionados pelas pessoas, uma busca e o
+ * cartão "Adicionar time".
  */
 export default function TesteEscolha({ def, person, onCancel, onComplete }: Props) {
   const [q] = useState(() => def.montar()[0]);
   const [outro, setOutro] = useState<string | null>(null);
   const nome = outro?.trim() ?? "";
+  const esporte = def.escolha?.times;
+  const [adicionados, setAdicionados] = useState<TimeAdicionado[]>([]);
+  const [busca, setBusca] = useState("");
+  const [adicionando, setAdicionando] = useState(false);
 
-  function escolher(o: Opcao) {
-    if (o.pesos[OUTRO]) setOutro("");
-    else onComplete([o]);
+  useEffect(() => {
+    if (!esporte) return;
+    let vivo = true;
+    api
+      .listarTimes(esporte)
+      .then((lista) => vivo && setAdicionados(lista))
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, [esporte]);
+
+  const opcaoDoTime = (t: TimeAdicionado): Opcao => ({ label: t.nome, pesos: { [OUTRO]: 1 }, extra: { time: String(t.id) } });
+
+  const fixos: Item[] = q.options
+    .map((o) => ({ c: def.categorias.find((cat) => o.pesos[cat.key])!, opcao: o }))
+    .filter((i) => !(esporte && i.c.key === OUTRO));
+  const itens: Item[] = esporte
+    ? [...fixos, ...adicionados.map((t) => ({ c: categoriaDoTime(t), opcao: opcaoDoTime(t), esperando: !t.aprovado }))]
+    : fixos;
+  const termo = comparavel(busca);
+  const visiveis = termo ? itens.filter((i) => comparavel(`${i.c.name} ${i.c.sub ?? ""} ${i.c.sigla ?? ""}`).includes(termo)) : itens;
+
+  function escolher(i: Item) {
+    if (!esporte && i.c.key === OUTRO) setOutro("");
+    else onComplete([i.opcao]);
   }
 
   return (
@@ -48,31 +88,85 @@ export default function TesteEscolha({ def, person, onCancel, onComplete }: Prop
         {person.name}, {q.text.charAt(0).toLowerCase() + q.text.slice(1)}
       </h3>
 
-      <div className="mt-7 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {q.options.map((o) => {
-          const c = def.categorias.find((cat) => o.pesos[cat.key])!;
-          const ativo = outro !== null && c.key === OUTRO;
+      {esporte && (
+        <label className="relative mt-6 block">
+          <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" />
+          <input
+            type="search"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Procurar o time"
+            aria-label="Procurar o time"
+            className="h-11 w-full rounded-full bg-surface pl-11 pr-5 text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-(--tc)"
+          />
+        </label>
+      )}
+
+      <div className={`${esporte ? "mt-4" : "mt-7"} grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3`}>
+        {visiveis.map((i) => {
+          const ativo = outro !== null && i.c.key === OUTRO;
           return (
             <button
-              key={c.key}
+              key={i.c.key}
               type="button"
-              onClick={() => escolher(o)}
+              onClick={() => escolher(i)}
               className={`group flex items-center gap-3 rounded-2xl p-3 text-left transition-all cursor-pointer ${
                 ativo ? "bg-(--tc)/15 ring-2 ring-(--tc)" : "bg-surface/70 ring-1 ring-line hover:-translate-y-0.5 hover:ring-(--tc)/60"
               }`}
-              style={{ borderLeft: `4px solid ${c.color}` }}
+              style={{ borderLeft: `4px solid ${i.c.color}` }}
             >
-              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full" style={{ background: `${c.color}1f` }}>
-                <Simbolo c={c} px={44} />
+              <span
+                className="flex h-11 w-11 flex-none items-center justify-center rounded-full"
+                style={{ background: i.c.brasao ? "transparent" : `${i.c.color}1f` }}
+              >
+                <Simbolo c={i.c} px={44} />
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-semibold text-ink">{c.name}</span>
-                {c.sub && <span className="block truncate text-xs text-mute">{c.sub}</span>}
+                <span className="block truncate font-semibold text-ink">{i.c.name}</span>
+                {i.esperando ? (
+                  <span className="block truncate text-xs text-(--tc)">Esperando aprovação</span>
+                ) : (
+                  i.c.sub && <span className="block truncate text-xs text-mute">{i.c.sub}</span>
+                )}
               </span>
             </button>
           );
         })}
+
+        {esporte && !adicionando && (
+          <button
+            type="button"
+            onClick={() => setAdicionando(true)}
+            className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-line p-3 text-left transition-all hover:-translate-y-0.5 hover:border-(--tc)/60 cursor-pointer"
+          >
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-(--tc)/15 text-(--tc)">
+              <Plus className="h-5 w-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-semibold text-ink">Adicionar time</span>
+              <span className="block truncate text-xs text-mute">O seu não está na lista?</span>
+            </span>
+          </button>
+        )}
       </div>
+
+      {esporte && termo && visiveis.length === 0 && (
+        <p className="mt-4 text-center text-sm text-mute">Nenhum time com esse nome. Que tal adicionar?</p>
+      )}
+
+      {esporte && adicionando && (
+        <AdicionarTime
+          esporte={esporte}
+          cor={def.cor}
+          nomes={itens.map((i) => i.c.name)}
+          onCancelar={() => setAdicionando(false)}
+          onPronto={(t) => {
+            setAdicionados((lista) => [...lista, t]);
+            setAdicionando(false);
+            onComplete([opcaoDoTime(t)]);
+          }}
+        />
+      )}
 
       {outro !== null && (
         <form

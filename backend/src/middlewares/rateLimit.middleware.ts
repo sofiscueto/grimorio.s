@@ -86,3 +86,13 @@ export const fotoRateLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, message: "Muitas fotos enviadas seguidas. Tente de novo mais tarde." },
 });
+
+/** Adicionar times: até 10 por dia por conta (cada um vai para a fila de aprovação). */
+export const timeRateLimiter = rateLimit({
+  windowMs: 24 * 60 * 60 * 1000,
+  max: 10,
+  keyGenerator: (req) => `user:${req.user?.sub ?? "?"}`,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: "Muitos times adicionados hoje. Tente de novo amanhã." },
+});

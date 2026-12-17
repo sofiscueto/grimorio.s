@@ -1,13 +1,16 @@
 /**
- * "Qual é o seu time da NBA?": sem perguntas, a pessoa escolhe o time (formato de escolha direta).
- * Os 30 times da liga, das duas conferências. Sem escudos: cada time aparece com a sua cor e a sigla.
+ * "Qual é o seu time de basquete?": sem perguntas, a pessoa escolhe o time (formato de escolha direta).
+ * Os 30 times da liga, das duas conferências. Time que não está na lista (de outra liga, do Brasil...), a pessoa
+ * adiciona com nome e brasão sem fundo: depois de aprovado, aparece para todo mundo (ver escolha.ts e futebol.ts).
  */
 
 import type { Categoria, TesteDef } from "./comum";
-import { calcularEscolha, montarEscolha } from "./escolha";
+import { OUTRO, calcularEscolha, montarEscolha } from "./escolha";
 
-/** Ilustrações já salvas em public/images/testes/basquete/<key>.webp. Ao salvar uma nova, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+/** Brasões sem fundo já salvos em public/images/testes/basquete/<key>.webp. Ao salvar uma nova, acrescente aqui. */
+const IMAGENS = new Set<string>([
+  "blazers", "bucks", "bulls", "cavaliers", "celtics", "clippers", "grizzlies", "hawks", "heat", "hornets", "jazz", "kings", "knicks", "lakers", "magic", "mavericks", "nets", "nuggets", "pacers", "pelicans", "pistons", "raptors", "rockets", "sixers", "spurs", "suns", "thunder", "timberwolves", "warriors", "wizards",
+]);
 
 const time = (key: string, name: string, sigla: string, sub: string, color: string): Categoria => ({
   key,
@@ -18,6 +21,7 @@ const time = (key: string, name: string, sigla: string, sub: string, color: stri
   color,
   description: `${sub.split(" · ")[1]}, ${sub.split(" · ")[0]}.`,
   imagem: IMAGENS.has(key) ? `/images/testes/basquete/${key}.webp` : undefined,
+  brasao: IMAGENS.has(key),
 });
 
 const L = "Conferência Leste", O = "Conferência Oeste";
@@ -55,20 +59,22 @@ export const BASQUETE_CATEGORIAS: Categoria[] = [
   time("kings", "Sacramento Kings", "SAC", `${O} · Sacramento`, "#8a5ac0"),
   time("spurs", "San Antonio Spurs", "SAS", `${O} · San Antonio`, "#c4ced4"),
   time("jazz", "Utah Jazz", "UTA", `${O} · Salt Lake City`, "#7a5ac0"),
+  // Times adicionados pelas pessoas (e resultados antigos sem time): não aparece na grade, ver TesteEscolha
+  { key: OUTRO, name: "Outro time", sigla: "?", sub: "O time do seu coração", emoji: "", color: "#8a9a6a", description: "Time de outra liga ou de outro país: o que vale é o coração." },
 ];
 
 export const BASQUETE: TesteDef = {
   id: "basquete",
-  titulo: "Time da NBA",
-  pergunta: "Qual é o seu time da NBA?",
+  titulo: "Time de basquete",
+  pergunta: "Qual é o seu time de basquete?",
   descricao: "Escolha o seu time e veja para quem seus amigos torcem.",
   emoji: "",
   cor: "#d9581f",
   formato: "categorias",
   grupo: "esportes",
-  escolha: { botao: "Escolher o time", refazer: "Trocar de time" },
+  escolha: { botao: "Escolher o time", refazer: "Trocar de time", times: "basquete" },
   categorias: BASQUETE_CATEGORIAS,
-  aviso: "Não tem relação com a NBA nem com nenhum time. Os nomes, escudos e cores pertencem aos seus donos; aqui é só brincadeira entre amigos.",
-  montar: () => montarEscolha(BASQUETE_CATEGORIAS, "Qual é o seu time da NBA?"),
+  aviso: "Não tem relação com a NBA, com outras ligas nem com nenhum time. Os nomes, escudos e cores pertencem aos seus donos; aqui é só brincadeira entre amigos.",
+  montar: () => montarEscolha(BASQUETE_CATEGORIAS, "Qual é o seu time de basquete?"),
   calcular: (escolhas) => calcularEscolha(escolhas),
 };

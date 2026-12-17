@@ -16,16 +16,21 @@ export interface PublicUser {
   avatar_url: string | null;
   /** Receber e-mails de aviso (pedidos de amizade e resultados dos amigos). */
   email_avisos: boolean;
+  /** Pode aprovar os times adicionados pelas pessoas (ADMIN_USERNAMES). */
+  admin: boolean;
 }
 
-interface UserRow extends Omit<PublicUser, "email_avisos"> {
+interface UserRow extends Omit<PublicUser, "email_avisos" | "admin"> {
   email_avisos: number | boolean;
   password_hash: string;
   token_version: number;
   created_at: Date;
 }
 
-const toPublic = (u: UserRow): PublicUser => ({ id: u.id, name: u.name, username: u.username, email: u.email, avatar_url: u.avatar_url, email_avisos: Boolean(u.email_avisos) });
+const toPublic = (u: UserRow): PublicUser => ({ id: u.id, name: u.name, username: u.username, email: u.email, avatar_url: u.avatar_url, email_avisos: Boolean(u.email_avisos), admin: ehAdmin(u.username) });
+
+/** A conta aprova os times adicionados? (nome de usuário em ADMIN_USERNAMES) */
+export const ehAdmin = (username: string | null) => !!username && env.ADMIN_USERNAMES.includes(username.toLowerCase());
 
 const EM_USO = { username: "Nome de usuário: já está em uso, escolha outro" };
 
@@ -62,7 +67,7 @@ export async function register(name: string, username: string, email: string, pa
     return newId;
   });
 
-  const user: PublicUser = { id, name, username, email, avatar_url: null, email_avisos: true };
+  const user: PublicUser = { id, name, username, email, avatar_url: null, email_avisos: true, admin: ehAdmin(username) };
   return { token: signToken({ sub: id, email, ver: 0 }), user };
 }
 

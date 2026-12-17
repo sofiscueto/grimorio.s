@@ -30,6 +30,12 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
 
+  // Contas que aprovam os times adicionados pelas pessoas: nomes de usuário (sem o @), separados por vírgula.
+  ADMIN_USERNAMES: z
+    .string()
+    .default("")
+    .transform((v) => v.split(",").map((s) => s.trim().replace(/^@/, "").toLowerCase()).filter(Boolean)),
+
   // Opcional: sem chave, as rotas do Claude respondem 503 e o resto da API segue normal.
   ANTHROPIC_API_KEY: z.string().optional(),
   ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),

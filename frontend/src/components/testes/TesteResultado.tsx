@@ -6,6 +6,7 @@ import { ArrowRight, Loader2, RotateCcw, Trash2, TriangleAlert } from "lucide-re
 import type { Person } from "@/types";
 import { genderize, type Gender } from "@/lib/semideuses";
 import { categoriaDe, entreDe, nomeDaEscolha, polosDoResultado, type Categoria, type TesteDef, type TesteResult } from "@/lib/testes";
+import { useCategoriaComTime } from "@/lib/times";
 import Simbolo, { temPersonagem } from "./Simbolo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -23,7 +24,8 @@ interface Props {
 
 /** Resultado de qualquer teste: a categoria vencedora, o segundo lugar e as porcentagens. */
 export default function TesteResultado({ def, person, result, onRetake, onRemove, unsaved }: Props) {
-  const main = categoriaDe(def, result.result);
+  // time adicionado pelas pessoas: o brasão, a cor e a cidade dele no lugar de "Outro time"
+  const main = useCategoriaComTime(def, categoriaDe(def, result.result), result);
   const second = categoriaDe(def, result.second);
   const entre = entreDe(def, result);
   const polos = def.eixos ? polosDoResultado(def, result.result) : [];
@@ -62,7 +64,7 @@ export default function TesteResultado({ def, person, result, onRetake, onRemove
               ? "relative mx-auto mt-10 flex justify-center"
               : "relative mx-auto mt-4 flex h-28 w-28 items-center justify-center rounded-full text-6xl"
           }
-          style={temPersonagem(main, 112) ? undefined : { background: `${main.color}22`, boxShadow: `inset 0 0 0 2px ${main.color}66` }}
+          style={temPersonagem(main, 112) || main.brasao ? undefined : { background: `${main.color}22`, boxShadow: `inset 0 0 0 2px ${main.color}66` }}
         >
           <Simbolo c={main} px={112} className="animate-bob motion-reduce:animate-none" />
         </motion.div>

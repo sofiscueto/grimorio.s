@@ -72,6 +72,7 @@ import { MALDICAO } from "./maldicao";
 import { STOPMOTION } from "./stopmotion";
 import { STARWARS } from "./starwars";
 import { GOT } from "./got";
+import { HP_PERSONAGEM } from "./hp-personagem";
 
 export * from "./comum";
 export { OUTRO, nomeDaEscolha } from "./escolha";
@@ -144,6 +145,7 @@ export const TESTES: Record<TesteId, TesteDef> = {
   stopmotion: STOPMOTION,
   starwars: STARWARS,
   got: GOT,
+  "hp-personagem": HP_PERSONAGEM,
 };
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);

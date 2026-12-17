@@ -85,6 +85,8 @@ export interface Notificacoes {
   semUsername: boolean;
   /** Conta sem a pessoa marcada como "você". */
   semPessoa: boolean;
+  /** Só para quem cuida do site: times adicionados esperando aprovação. */
+  timesParaAprovar: number;
 }
 
 export interface User {
@@ -97,6 +99,30 @@ export interface User {
   avatar_url: string | null;
   /** Recebe os e-mails de aviso (pedidos de amizade e resultados dos amigos). */
   email_avisos: boolean;
+  /** Cuida do site: aprova os times adicionados pelas pessoas. */
+  admin: boolean;
+}
+
+/** Um time adicionado por alguém nos testes de time do coração (futebol e basquete). */
+export interface TimeAdicionado {
+  id: number;
+  esporte: "futebol" | "basquete";
+  nome: string;
+  sigla: string | null;
+  cidade: string | null;
+  cor: string;
+  /** Brasão sem fundo, no Cloudinary (400x400, fundo transparente). */
+  brasao_url: string;
+  /** Já aprovado (aparece para todo mundo). Sem aprovação, só quem adicionou vê. */
+  aprovado: boolean;
+  /** Foi esta conta que adicionou. */
+  meu: boolean;
+}
+
+/** Na fila de aprovação: o time e quem adicionou. */
+export interface TimePendente extends TimeAdicionado {
+  autor: string | null;
+  criado_em: string;
 }
 
 /** Uma conta achada na busca de @. */

@@ -43,6 +43,10 @@ export default function Simbolo({ c, px, className = "", semImagem = "inicial" }
       </span>
     );
   }
+  if (c.imagem && c.brasao) {
+    // brasão sem fundo: inteiro, sem recorte redondo
+    return <Image src={c.imagem} alt="" width={px} height={px} className={`object-contain ${className}`} style={{ width: rem(px), height: rem(px) }} />;
+  }
   if (c.imagem) {
     return <Image src={c.imagem} alt="" width={px} height={px} className={`rounded-full object-cover ${className}`} style={{ width: rem(px), height: rem(px) }} />;
   }

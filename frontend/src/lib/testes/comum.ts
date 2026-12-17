@@ -12,7 +12,7 @@
 import type { Gender } from "@/lib/semideuses";
 
 /** Ids dos testes (curtos: a coluna quiz_results.quiz aceita até 30 caracteres). Iguais aos TESTES do backend. */
-export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete", "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "estacao", "flor", "pedra", "cor", "perfume", "criatura", "poder", "elemento", "maldicao", "stopmotion", "starwars", "got"] as const;
+export const TESTE_IDS = ["narnia", "avatar", "amor", "mbti", "fadas", "vorazes", "divergente", "terra-media", "winx", "cacadores", "dere", "poneis", "pokemon", "eneagrama", "descendentes", "crepusculo", "monster", "temperamentos", "emocoes", "vingadores", "xmen", "liga", "gotham", "stranger", "tvd", "originals", "bridgerton", "disney", "sanrio", "fnaf", "alinhamento", "estetica", "tarot", "scream", "barbie", "mitologia", "nordica", "bigfive", "disc", "arquetipos", "inteligencias", "virtudes", "pecados", "futebol", "basquete", "apego", "defesa", "sombra", "comunicacao", "conflito", "necessidades", "papel", "flags", "trope", "romance", "estacao", "flor", "pedra", "cor", "perfume", "criatura", "poder", "elemento", "maldicao", "stopmotion", "starwars", "got", "hp-personagem"] as const;
 export type TesteId = (typeof TESTE_IDS)[number];
 
 export const isTesteId = (value: string): value is TesteId => (TESTE_IDS as readonly string[]).includes(value);
@@ -34,6 +34,8 @@ export interface Categoria {
   personagem?: string;
   /** Aumenta o recorte (ex.: 1.4 para quem está agachado ou de lado, que fica pequeno no mesmo espaço). */
   personagemEscala?: number;
+  /** A imagem é um brasão sem fundo: aparece inteira (sem recorte redondo). */
+  brasao?: boolean;
   /** Sem ilustração, aparece no lugar da inicial (ex.: o número romano de uma carta, a letra de um polo). */
   sigla?: string;
   color: string;
@@ -45,6 +47,8 @@ export interface Opcao {
   label: string;
   /** Pontos que a opção soma para cada categoria (ou eixo, nos testes de escala). */
   pesos: Record<string, number>;
+  /** Detalhes que vão direto para o extra do resultado (ex.: o id de um time adicionado). */
+  extra?: Record<string, string>;
 }
 
 export interface Pergunta {
@@ -92,8 +96,10 @@ export interface TesteDef {
   /**
    * Sem perguntas: a pessoa escolhe o resultado direto (ex.: o time do coração). `botao` é o texto do botão de começar;
    * a categoria `outro`, se existir, abre um campo de texto e o nome digitado fica em extra.nome.
+   * `times`: no lugar do campo de texto, a pessoa pode adicionar o time (nome e brasão), que entra na lista depois
+   * de aprovado. O resultado fica como `outro`, com extra.nome e extra.time (o id do time adicionado).
    */
-  escolha?: { botao: string; refazer: string };
+  escolha?: { botao: string; refazer: string; times?: "futebol" | "basquete" };
   /**
    * Dois resultados de listas separadas (ex.: uma red flag e uma green flag): `result` sai da primeira lista e
    * `second` da segunda (ver calcularPar em simples.ts). `rotulos` são os títulos de cada um no resultado.
