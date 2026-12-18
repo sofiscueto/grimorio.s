@@ -56,7 +56,7 @@ const situacao = (id: string, text: string, ops: [string, string, string, string
 });
 
 export const DISC_PERGUNTAS: Pergunta[] = [
-  situacao("grupo", "Num trabalho em grupo, você…", [
+  situacao("grupo", "O professor pede um trabalho em grupo. Você é quem…", [
     "Assume a liderança e define o plano.",
     "Anima todo mundo e cuida da apresentação.",
     "Ajuda quem estiver com dificuldade.",
@@ -68,7 +68,7 @@ export const DISC_PERGUNTAS: Pergunta[] = [
     "Mantém a calma e acalma os outros.",
     "Analisa a causa antes de fazer qualquer coisa.",
   ]),
-  situacao("festa", "Numa festa, você é quem…", [
+  situacao("festa", "Numa comemoração do trabalho, você é quem…", [
     "Decide para onde o grupo vai depois.",
     "Conversa com todo mundo e faz amizades novas.",
     "Fica com os amigos de sempre, num canto tranquilo.",
@@ -92,13 +92,13 @@ export const DISC_PERGUNTAS: Pergunta[] = [
     "Cuida para que todo mundo esteja confortável.",
     "Faz o roteiro, com horários e orçamento.",
   ]),
-  situacao("irrita", "O que mais te irrita?", [
+  situacao("irrita", "O que te tira a paciência no trabalho ou na escola?", [
     "Gente lenta e indecisa.",
     "Ambiente parado e sem graça.",
     "Briga e clima pesado.",
     "Coisa malfeita.",
   ]),
-  situacao("elogio", "Qual elogio você mais gosta de ouvir?", [
+  situacao("elogio", "Qual destes comentários faria o seu dia?", [
     "Você é incrível para resolver as coisas.",
     "Você é a alegria do grupo.",
     "Você é uma pessoa em quem dá para confiar.",
@@ -146,7 +146,7 @@ export const DISC_PERGUNTAS: Pergunta[] = [
     "Ficar em casa com quem ama.",
     "Um hobby que exige capricho.",
   ]),
-  situacao("frase", "Qual frase combina com você?", [
+  situacao("frase", "O que você mais repete no dia a dia?", [
     "Deixa que eu resolvo.",
     "Vai ser divertido!",
     "Estou aqui para o que precisar.",

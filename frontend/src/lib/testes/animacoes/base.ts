@@ -55,7 +55,7 @@ export interface Filme {
 export const AVISO_PIXAR = "Não tem relação com a Disney nem com a Pixar. Os personagens pertencem aos seus donos.";
 export const AVISO_DREAMWORKS = "Não tem relação com a DreamWorks Animation. Os personagens pertencem aos seus donos.";
 
-export const PERGUNTAS_ANIMACAO: Pergunta[] = [
+const PERGUNTAS: Pergunta[] = [
   pergunta("o1", "ousadia", "Um caminho desconhecido aparece no meio da viagem. Você…", [
     [-2, "Sigo pelo caminho que conheço."],
     [-1, "Olho o mapa e só entro se parecer seguro."],
@@ -165,6 +165,9 @@ export const PERGUNTAS_ANIMACAO: Pergunta[] = [
     [2, "O capitão."],
   ]),
 ];
+
+/** As mesmas em todos os filmes: respondidas uma vez, podem ser aproveitadas nos outros (Pergunta.comum). */
+export const PERGUNTAS_ANIMACAO: Pergunta[] = PERGUNTAS.map((q) => ({ ...q, comum: `animacao:${q.id}` }));
 
 /** Monta o teste de um filme e as páginas dos resultados. */
 export function montarFilme(f: Filme): { def: TesteDef; guia: Record<string, GuiaResultado> } {

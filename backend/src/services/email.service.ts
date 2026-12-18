@@ -1,46 +1,51 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { env } from "../config/env";
-import { ESTRELA_PNG_BASE64 } from "../data/estrela";
 
 interface Email {
   to: string;
   subject: string;
   html: string;
   text: string;
-  /** Endereço "parar de receber" (vai também no cabeçalho List-Unsubscribe, que o Gmail mostra no topo). */
-  parar?: string;
+}
+
+/** EMAIL_FROM no formato do Brevo: "Nome <email>" ou só o e-mail. null se estiver vazio ou escrito errado. */
+export function remetente(from: string | undefined): { name: string; email: string } | null {
+  const m = from?.trim().match(/^(?:"?([^"<]*?)"?\s*<)?([^\s<>@]+@[^\s<>@]+\.[^\s<>@]+)>?$/);
+  return m ? { name: m[1] || "Grimório", email: m[2] } : null;
 }
 
 /**
- * Envia um e-mail pela API do Resend (POST /emails). Sem RESEND_API_KEY, em desenvolvimento só mostra no
- * terminal (para dar para testar o fluxo inteiro sem conta no Resend) e em produção avisa no log.
+ * Envia um e-mail pela API transacional do Brevo (POST /v3/smtp/email). Sem BREVO_API_KEY, em desenvolvimento só
+ * mostra no terminal (para dar para testar o fluxo inteiro sem conta no Brevo) e em produção avisa no log.
  * Nunca lança erro: quem chama não espera o envio.
  */
 export async function sendEmail(email: Email): Promise<void> {
-  if (!env.RESEND_API_KEY) {
-    if (env.NODE_ENV === "production") console.error("[email] RESEND_API_KEY não configurada: e-mail não enviado.");
-    else console.info(`[email] (sem RESEND_API_KEY, só no terminal) Para: ${email.to}\nAssunto: ${email.subject}\n${email.text}`);
+  if (!env.BREVO_API_KEY) {
+    if (env.NODE_ENV === "production") console.error("[email] BREVO_API_KEY não configurada: e-mail não enviado.");
+    else console.info(`[email] (sem BREVO_API_KEY, só no terminal) Para: ${email.to}\nAssunto: ${email.subject}\n${email.text}`);
+    return;
+  }
+  const sender = remetente(env.EMAIL_FROM);
+  if (!sender) {
+    console.error('[email] EMAIL_FROM vazio ou inválido (use: Grimório <voce@exemplo.com>): e-mail não enviado.');
     return;
   }
   try {
-    const res = await fetch("https://api.resend.com/emails", {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        from: env.EMAIL_FROM,
-        to: [email.to],
+        sender,
+        to: [{ email: email.to }],
         subject: email.subject,
-        html: email.html,
-        text: email.text,
-        // a estrela do topo vai dentro do e-mail (cid:estrela), não como link para o site
-        attachments: [{ filename: "estrela.png", content: ESTRELA_PNG_BASE64, content_id: "estrela", content_type: "image/png" }],
-        ...(email.parar ? { headers: { "List-Unsubscribe": `<${email.parar}>` } } : {}),
+        htmlContent: email.html,
+        textContent: email.text,
       }),
       signal: AbortSignal.timeout(15_000),
     });
-    if (!res.ok) console.error(`[email] Resend respondeu ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    if (!res.ok) console.error(`[email] Brevo respondeu ${res.status}: ${(await res.text()).slice(0, 300)}`);
   } catch (error) {
-    console.error("[email] falha ao falar com o Resend:", error);
+    console.error("[email] falha ao falar com o Brevo:", error);
   }
 }
 
@@ -99,7 +104,10 @@ const fundo = (cor: string) => `background-color:${cor};background-image:linear-
  */
 const firme = (html: string) => `<div class="gm-a"><div class="gm-b">${html}</div></div>`;
 
-/** Layout em tabelas com estilos na linha: o jeito que funciona no Gmail, Outlook e Apple Mail. */
+/**
+ * Layout em tabelas com estilos na linha: o jeito que funciona no Gmail, Outlook e Apple Mail.
+ * A estrela vem do site (frontend/public/images/email/estrela.png): o Brevo não aceita imagem embutida (cid).
+ */
 function montar(m: Modelo): string {
   const paragrafos = m.paragrafos
     .map((p) => `<p style="margin:0 0 14px;font-family:${SANS};font-size:16px;line-height:1.6;color:${TEXTO}">${esc(p)}</p>`)
@@ -125,7 +133,7 @@ u + .body .gm-b { background:#000; mix-blend-mode:difference; }
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${FUNDO}" style="${fundo(FUNDO)}">
 <tr><td align="center" style="padding:36px 16px">
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">
-  <tr><td align="center" style="padding:0 0 8px"><img src="cid:estrela" width="88" height="88" alt="Grimório" style="display:block;margin:0 auto;border:0"></td></tr>
+  <tr><td align="center" style="padding:0 0 8px"><img src="${esc(env.SITE_URL)}/images/email/estrela.png" width="88" height="88" alt="Grimório" style="display:block;margin:0 auto;border:0"></td></tr>
   <tr><td align="center" style="padding:0 0 24px;font-family:${SERIF};font-size:15px;letter-spacing:4px;text-transform:uppercase;color:${LILAS}">${firme("Grimório")}</td></tr>
   <tr><td bgcolor="${CARTAO}" style="${fundo(CARTAO)}border:1px solid #33245a;border-radius:24px;padding:36px 32px">
    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -152,7 +160,7 @@ function texto(m: Modelo): string {
   return [m.titulo, "", ...m.paragrafos, ...(m.destaque ? ["", m.destaque] : []), ...(m.fechamento ? ["", m.fechamento] : []), "", `${m.botao.texto}: ${m.botao.link}`, "", m.rodape, ...(m.parar ? [`Parar de receber estes avisos: ${m.parar}`] : [])].join("\n");
 }
 
-const pronto = (subject: string, m: Modelo) => ({ subject, html: montar(m), text: texto(m), parar: m.parar });
+const pronto = (subject: string, m: Modelo) => ({ subject, html: montar(m), text: texto(m) });
 
 const RODAPE_AVISO = "Você recebeu este aviso porque tem uma conta no Grimório.";
 

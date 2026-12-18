@@ -134,7 +134,7 @@ export const DERE_PERGUNTAS: Pergunta[] = [
     ["dandere", "Não consigo falar com gente que não conheço."],
     ["himedere", "Gosto de ser tratad{a} como prioridade."],
   ]),
-  q("festa", "Numa festa, você…", [
+  q("festa", "Num aniversário cheio de gente, você…", [
     ["kuudere", "Fico num canto, de braços cruzados, observando."],
     ["bakadere", "Derrubo uma bebida em alguém no primeiro minuto."],
     ["dandere", "Fico perto do único amigo que conheço."],

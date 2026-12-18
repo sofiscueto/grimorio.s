@@ -17,10 +17,11 @@ const envSchema = z.object({
   // Quem criar a conta com este e-mail herda os dados que já existiam antes das contas (pessoas sem dono).
   OWNER_EMAIL: z.string().trim().toLowerCase().email().optional().or(z.literal("").transform(() => undefined)),
 
-  // "Esqueci minha senha": e-mails pelo Resend. Sem chave, em desenvolvimento o link aparece no terminal do backend;
+  // "Esqueci minha senha": e-mails pela API transacional do Brevo. Sem chave, em desenvolvimento o link aparece no terminal do backend;
   // em produção o pedido é aceito, mas nenhum e-mail sai (e o erro fica no log).
-  RESEND_API_KEY: z.string().optional(),
-  EMAIL_FROM: z.string().default("Grimório <onboarding@resend.dev>"),
+  BREVO_API_KEY: z.string().trim().optional(),
+  // Remetente verificado no Brevo (Senders), "Nome <email>" ou só o e-mail.
+  EMAIL_FROM: z.string().optional(),
   // Endereço público do site, para montar o link do e-mail (sem barra no fim).
   SITE_URL: z.string().url().default("http://localhost:3000").transform((v) => v.replace(/\/+$/, "")),
 

@@ -10,6 +10,7 @@ import type { Person, QuizResult } from "@/types";
 import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import { GOD_BY_KEY, GODS, SCORED_GODS, type GodKey } from "@/lib/semideuses";
+import { apagarRascunhos, rascunhoMeio } from "@/lib/rascunhos";
 import PeoplePicker from "../PeoplePicker";
 import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
@@ -83,6 +84,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
     if (!ok) return;
     try {
       await api.deleteQuizResult(current.id, "semideus");
+      apagarRascunhos(rascunhoMeio(current.id));
       setResults((all) => {
         const next = { ...all };
         delete next[current.id];

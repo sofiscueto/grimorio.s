@@ -38,7 +38,7 @@ export const CRIATURA_PERGUNTAS: Pergunta[] = [
     [DEM, "Numa cobertura cheia de luzes vermelhas."],
     [ANJ, "Num lugar alto, perto das nuvens."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "O que você avisaria a quem fosse morar com você?", [
     [VAM, "Sou orgulhos{a} e um pouco fri{a}."],
     [BRU, "Guardo rancor (e tenho receita para isso)."],
     [FAD, "Faço travessuras demais."],
@@ -50,7 +50,7 @@ export const CRIATURA_PERGUNTAS: Pergunta[] = [
     [SER, "Encantador, mas difícil de segurar."],
     [ANJ, "Protetor e sempre presente."],
   ]),
-  q("medo", "Qual é o seu medo?", [
+  q("medo", "Qual seria a pior maldição para você?", [
     [VAM, "Ficar sozinh{a} para sempre."],
     [LOB, "Perder o controle."],
     [FAD, "Um mundo sem magia."],
@@ -74,7 +74,7 @@ export const CRIATURA_PERGUNTAS: Pergunta[] = [
     [SER, "Atraio a pessoa para longe e deixo ela [perdida|perdido|perdide]."],
     [DEM, "Faço uma proposta que ela não vai conseguir recusar."],
   ]),
-  q("lema", "O seu lema:", [
+  q("lema", "O que estaria escrito no seu brasão?", [
     [VAM, "\"A eternidade é muito tempo para ter pressa.\""],
     [LOB, "\"A matilha vem primeiro.\""],
     [DEM, "\"Regras foram feitas para serem quebradas.\""],
@@ -86,7 +86,7 @@ export const CRIATURA_PERGUNTAS: Pergunta[] = [
     [FAD, "Amanhecer."],
     [SER, "Pôr do sol no mar."],
   ]),
-  q("presente", "Que presente você daria?", [
+  q("presente", "Que objeto especial você deixaria com alguém que ama?", [
     [VAM, "Uma joia antiga de família."],
     [BRU, "Um amuleto feito por mim."],
     [SER, "Uma pérola."],

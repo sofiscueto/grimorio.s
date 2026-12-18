@@ -93,7 +93,7 @@ export const MBTI_FRASES: Pergunta[] = [
   par("ei4", "Festas me cansam", "Festas me animam", "E"),
   par("sn4", "Me misturo com todo mundo", "Me destaco", "N"),
   par("jp5", "Deixo as opções em aberto", "Me comprometo logo", "J"),
-  par("tf5", "Quero ser bo{a} em consertar coisas", "Quero ser bo{a} em ajudar pessoas", "F"),
+  par("tf5", "Quero ser [boa|bom|boe] em consertar coisas", "Quero ser [boa|bom|boe] em ajudar pessoas", "F"),
   par("ei5", "Falo mais", "Escuto mais", "I"),
   par("sn5", "Ao contar algo, digo o que aconteceu", "Ao contar algo, digo o que aquilo significou", "N"),
   par("jp6", "Faço as tarefas na hora", "Deixo para depois", "P"),

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, History, X } from "lucide-react";
+import { ArrowLeft, History, RotateCcw, X } from "lucide-react";
 import type { Person } from "@/types";
 import { GENDERS, genderize, type Gender } from "@/lib/semideuses";
 import type { Opcao, Pergunta, TesteDef } from "@/lib/testes";
+import { guardarComuns, lerComuns, rascunhoTeste, respostasConhecidas } from "@/lib/rascunhos";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
@@ -29,6 +30,8 @@ function readDraft(key: string): Draft | null {
 interface Props {
   def: TesteDef;
   person: Person;
+  /** A pessoa já tinha resultado: pergunta tudo de novo, sem oferecer as respostas de outros testes. */
+  refazendo?: boolean;
   onCancel: () => void;
   onComplete: (chosen: Opcao[], gender?: Gender) => void;
 }
@@ -37,14 +40,22 @@ interface Props {
  * Faz as perguntas de qualquer teste, uma a uma, e guarda o progresso neste aparelho (como o CeremonyRunner).
  * Mostra as opções conforme o formato: lista (categorias), duas cartas (pares) ou escala de 5 pontos.
  */
-export default function TesteRunner({ def, person, onCancel, onComplete }: Props) {
-  const storageKey = `teste-${def.id}-${person.id}`;
+export default function TesteRunner({ def, person, refazendo, onCancel, onComplete }: Props) {
+  const storageKey = rascunhoTeste(def.id, person.id);
   const [initial] = useState(() => readDraft(storageKey));
-  const [questions] = useState<Pergunta[]>(() => initial?.questions ?? def.montar());
+  const [questions, setQuestions] = useState<Pergunta[]>(() => initial?.questions ?? def.montar());
   const [answers, setAnswers] = useState<number[]>(() => initial?.answers ?? []);
   const [step, setStep] = useState(() => initial?.step ?? 0);
   const [gender, setGender] = useState<Gender | undefined>(() => initial?.gender);
-  const resumed = !!initial && initial.answers.length > 0;
+  const [resumed, setResumed] = useState(() => !!initial && initial.answers.length > 0);
+  const trocando = useRef(false);
+  /** Perguntas que a pessoa já respondeu em outro teste (a opção de cada uma; -1 = nova). Só no começo e só na primeira vez. */
+  const [conhecidas, setConhecidas] = useState<number[] | null>(() => {
+    if (refazendo || resumed) return null;
+    const comuns = lerComuns(person.id);
+    const achadas = respostasConhecidas(questions, comuns);
+    return achadas.some((i) => i >= 0) && (!def.usaGenero || comuns.gender) ? achadas : null;
+  });
   const askGender = def.usaGenero && !gender;
 
   useEffect(() => {
@@ -55,16 +66,47 @@ export default function TesteRunner({ def, person, onCancel, onComplete }: Props
   const q = questions[step];
 
   function choose(index: number) {
+    if (trocando.current) return; // toque duplo: a próxima pergunta já está vindo
+    trocando.current = true;
     const next = [...answers];
     next[step] = index;
     setAnswers(next);
     setTimeout(() => {
-      if (step + 1 < questions.length) setStep(step + 1);
-      else {
-        localStorage.removeItem(storageKey);
-        onComplete(questions.map((question, i) => question.options[next[i]]).filter(Boolean), gender);
-      }
+      if (step + 1 < questions.length) {
+        trocando.current = false;
+        setStep(step + 1);
+      } else terminar(questions, next, gender);
     }, 260);
+  }
+
+  function terminar(perguntas: Pergunta[], escolhas: number[], genero?: Gender) {
+    localStorage.removeItem(storageKey);
+    guardarComuns(person.id, perguntas, escolhas, genero);
+    onComplete(perguntas.map((question, i) => question.options[escolhas[i]]).filter(Boolean), genero);
+  }
+
+  /** Aproveita as respostas de outro teste: elas vão para o começo (dá para voltar e mudar) e só as novas são perguntadas. */
+  function aproveitar() {
+    if (!conhecidas) return;
+    const genero = def.usaGenero ? lerComuns(person.id).gender : undefined;
+    const pares = questions.map((question, i) => ({ question, escolha: conhecidas[i] }));
+    const prontas = pares.filter((p) => p.escolha >= 0);
+    const ordem = [...prontas, ...pares.filter((p) => p.escolha < 0)].map((p) => p.question);
+    const escolhas = prontas.map((p) => p.escolha);
+    if (prontas.length === questions.length) return terminar(ordem, escolhas, genero);
+    setQuestions(ordem);
+    setAnswers(escolhas);
+    setStep(prontas.length);
+    setGender(genero);
+    setConhecidas(null);
+  }
+
+  /** Joga fora o progresso guardado e começa com perguntas novas. */
+  function recomecar() {
+    setQuestions(def.montar());
+    setAnswers([]);
+    setStep(0);
+    setResumed(false);
   }
 
   const accent = { "--tc": def.cor } as React.CSSProperties;
@@ -75,10 +117,10 @@ export default function TesteRunner({ def, person, onCancel, onComplete }: Props
     <div className="flex items-center justify-between gap-3">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--tc)">
         {def.titulo}
-        {!askGender && ` · ${step + 1} de ${questions.length}`}
+        {!askGender && !conhecidas && ` · ${step + 1} de ${questions.length}`}
       </p>
       <div className="flex items-center gap-1">
-        {!askGender && step > 0 && (
+        {!askGender && !conhecidas && step > 0 && (
           <button type="button" onClick={() => setStep(step - 1)} className="inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm font-semibold text-mute hover:text-ink cursor-pointer">
             <ArrowLeft className="h-4 w-4" />
             Voltar
@@ -96,6 +138,35 @@ export default function TesteRunner({ def, person, onCancel, onComplete }: Props
       </div>
     </div>
   );
+
+  /* Já respondeu estas perguntas em outro teste: aproveitar ou responder de novo */
+  if (conhecidas) {
+    const n = conhecidas.filter((i) => i >= 0).length;
+    const todas = n === questions.length;
+    return (
+      <div className={shell} style={accent}>
+        {header}
+        <h3 className="mt-6 font-serif text-3xl text-ink sm:text-4xl">{person.name} já respondeu {todas ? "estas perguntas" : "parte destas perguntas"}</h3>
+        <p className="mt-2 max-w-xl text-mute">
+          {todas
+            ? "Foram as mesmas de outro teste. Dá para usar aquelas respostas e ver o resultado agora."
+            : `${n} das ${questions.length} foram as mesmas de outro teste. Dá para usar aquelas respostas e responder só as que faltam.`}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button type="button" onClick={aproveitar} className="inline-flex min-h-12 items-center rounded-full bg-(--tc) px-6 py-2 text-[0.9375rem] font-semibold text-white cursor-pointer">
+            {todas ? "Usar e ver o resultado" : "Usar as minhas respostas"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setConhecidas(null)}
+            className="inline-flex min-h-12 items-center rounded-full bg-surface/70 px-6 py-2 text-[0.9375rem] font-semibold text-ink ring-1 ring-line hover:ring-(--tc) cursor-pointer"
+          >
+            Responder tudo de novo
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   /* Antes de começar: como as frases em primeira pessoa devem falar com a pessoa */
   if (askGender) {
@@ -136,10 +207,16 @@ export default function TesteRunner({ def, person, onCancel, onComplete }: Props
       </div>
 
       {resumed && step === initial?.step && (
-        <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-(--tc)/12 px-3 py-1 text-xs font-semibold text-(--tc)">
-          <History className="h-3.5 w-3.5" />
-          Continuando de onde você parou
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-(--tc)/12 px-3 py-1 text-xs font-semibold text-(--tc)">
+            <History className="h-3.5 w-3.5" />
+            Continuando de onde você parou
+          </p>
+          <button type="button" onClick={recomecar} className="inline-flex items-center gap-1.5 py-1 text-xs font-semibold text-mute hover:text-ink cursor-pointer">
+            <RotateCcw className="h-3.5 w-3.5" />
+            Recomeçar do zero
+          </button>
+        </div>
       )}
 
       <AnimatePresence mode="wait">

@@ -70,7 +70,7 @@ export const STOPMOTION_PERGUNTAS: Pergunta[] = [
     [VFR, "Um experimento no sótão."],
     [KUB, "Conto histórias na praça."],
   ]),
-  q("frase", "Qual frase é sua?", [
+  q("frase", "Qual seria a sua fala mais famosa num filme?", [
     [JAC, "\"Tem que existir algo mais do que isso!\""],
     [PRU, "\"Ninguém mexe com quem eu amo.\""],
     [SPA, "\"Bora brincar?\""],
@@ -88,7 +88,7 @@ export const STOPMOTION_PERGUNTAS: Pergunta[] = [
     [DJ, "Vigiar pela janela a casa mais estranha da rua."],
     [COR, "Explorar a casa mais assustadora do bairro."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Qual destas trapalhadas é a sua cara?", [
     [VIC, "Fico nervos{a} e derrubo tudo."],
     [NEI, "Confio em todo mundo."],
     [CHO, "Digo que sou corajos{a} e saio correndo."],
@@ -124,19 +124,19 @@ export const STOPMOTION_PERGUNTAS: Pergunta[] = [
     [COR, "Vou investigar [sozinha|sozinho|sozinhe]."],
     [VIC, "Fico apavorad{a}, mas ajudo."],
   ]),
-  q("festa", "Numa festa, você…", [
+  q("festa", "Festa à fantasia! Você…", [
     [NEI, "Converso com todo mundo, principalmente com quem está sozinho."],
     [CHO, "Ataco os salgadinhos."],
     [WYB, "Apareço com uma fantasia esquisita."],
     [EMI, "Danço como se fosse a última vez."],
   ]),
-  q("irrita", "O que mais te irrita?", [
+  q("irrita", "O que faz o seu sangue ferver?", [
     [AGG, "Ser julgad{a} por ser diferente."],
     [JEN, "Gente que não pensa antes de agir."],
     [OUT, "Quando alguém não faz o que eu quero."],
     [VIT, "Regras sem sentido."],
   ]),
-  q("talento", "O seu talento:", [
+  q("talento", "Que habilidade te salvaria numa aventura?", [
     [VFR, "Ciência e invenções."],
     [KUB, "Contar histórias."],
     [JAC, "Animar uma multidão."],

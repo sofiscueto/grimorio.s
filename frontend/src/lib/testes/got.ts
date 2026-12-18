@@ -63,7 +63,7 @@ export const GOT_PERGUNTAS: Pergunta[] = [
     [1, "Vou e ajudo a montar o acampamento."],
     [2, "Vou na frente."],
   ]),
-  pergunta("o2", "ousadia", "Alguém poderoso te desafia na frente de todos. Você…", [
+  pergunta("o2", "ousadia", "Alguém com mais poder que você te provoca em público. Você…", [
     [-2, "Abaixo a cabeça e deixo passar."],
     [-1, "Respondo depois, em particular."],
     [1, "Respondo na hora, com educação."],

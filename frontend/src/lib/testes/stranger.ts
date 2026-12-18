@@ -89,7 +89,7 @@ export const STRANGER_PERGUNTAS: Pergunta[] = [
     [1, "No fliperama com o grupo."],
     [2, "No shopping, encontrando gente o tempo todo."],
   ]),
-  pergunta("s2", "social", "Numa festa, você…", [
+  pergunta("s2", "social", "É noite de baile na escola. Você…", [
     [-2, "Não vou."],
     [-1, "Fico num canto com quem eu conheço."],
     [1, "Converso e danço um pouco."],
@@ -155,7 +155,7 @@ export const STRANGER_PERGUNTAS: Pergunta[] = [
     [1, "Conto depois, em particular."],
     [2, "Assumo na hora, na frente de todo mundo."],
   ]),
-  pergunta("l1", "lideranca", "No grupo de amigos, quem decide o programa?", [
+  pergunta("l1", "lideranca", "Sábado com a turma. Quem escolhe o que fazer?", [
     [-2, "Os outros. Eu vou junto."],
     [-1, "Dou sugestões, mas não insisto."],
     [1, "Eu, mas pergunto o que acham."],

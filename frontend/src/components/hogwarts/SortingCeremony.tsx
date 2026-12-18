@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import type { Person } from "@/types";
 import { HOUSES, computeHouse, drawSorting, type House } from "@/lib/hogwarts";
+import { rascunhoSelecao } from "@/lib/rascunhos";
 import CeremonyRunner from "./CeremonyRunner";
 import HouseCrest from "./HouseCrest";
 import SaveStatus, { useAutoSave } from "./SaveStatus";
@@ -25,7 +26,7 @@ export default function SortingCeremony({ person, onClose, onSave }: Props) {
     return (
       <CeremonyRunner
         title="Seleção da casa"
-        storageKey={`hw-selecao-${person.id}`}
+        storageKey={rascunhoSelecao(person.id)}
         makeQuestions={() => drawSorting()}
         onCancel={onClose}
         onComplete={(chosen) => setResult(computeHouse(chosen))}

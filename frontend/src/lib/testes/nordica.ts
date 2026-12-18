@@ -46,13 +46,13 @@ export const NORDICA_CATEGORIAS: Categoria[] = [
 ];
 
 export const NORDICA_PERGUNTAS: Pergunta[] = [
-  q("lar", "Como é a sua casa ideal?", [
+  q("lar", "Você ganhou uma casa em qualquer lugar do mundo. Como ela é?", [
     ["freya", "Bonita, cheia de coisas de que eu gosto, e com espaço para receber."],
     ["skadi", "Isolada, no frio, longe de tudo."],
     ["frigg", "Aconchegante, onde todo mundo da família se encontra."],
     ["heimdall", "Num lugar alto, de onde eu vejo quem chega."],
   ]),
-  q("conflito", "Numa briga, você…", [
+  q("conflito", "Alguém te enfrenta de verdade. Você…", [
     ["odin", "Penso três jogadas à frente antes de responder."],
     ["tyr", "Defendo o que é justo, mesmo que eu perca algo com isso."],
     ["loki", "Mudo de lado no meio, só para ver o que acontece."],
@@ -64,31 +64,31 @@ export const NORDICA_PERGUNTAS: Pergunta[] = [
     ["tyr", "Tudo, desde que eu não precise quebrar a minha palavra."],
     ["baldr", "Perguntaria com gentileza a quem sabe."],
   ]),
-  q("amizade", "Como você é como amig{a}?", [
+  q("amizade", "Como os seus amigos te veem?", [
     ["loki", "Divertid{a} e imprevisível. Nunca é chato do meu lado."],
     ["hel", "Poucas pessoas chegam perto, mas quem chega fica."],
     ["freya", "Generos{a} e intens{a}."],
     ["baldr", "Quem todo mundo gosta, e ninguém sabe bem por quê."],
   ]),
-  q("grupo", "No seu grupo, você é quem…", [
+  q("grupo", "Se os seus amigos fossem uma aldeia, você seria quem…", [
     ["thor", "Resolve na força e protege todo mundo."],
     ["baldr", "Mantém a paz e é querid{a} por todos."],
     ["loki", "Causa os problemas e depois ajuda a resolver."],
     ["frigg", "Sabe o que vai acontecer, mas nem sempre conta."],
   ]),
-  q("frase", "Qual destas frases é sua?", [
+  q("frase", "Que frase você gravaria numa pedra?", [
     ["odin", "Sabedoria custa caro."],
     ["heimdall", "Eu vejo tudo."],
     ["freya", "Eu escolho quem fica do meu lado."],
     ["tyr", "Minha palavra vale mais que qualquer coisa."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "O que quem te ama aprendeu a perdoar em você?", [
     ["thor", "Esquento rápido e penso depois."],
     ["hel", "Pareço fri{a} demais."],
     ["freya", "Sou vaidos{a} e possessiv{a}."],
     ["heimdall", "Desconfio de tudo e de todos."],
   ]),
-  q("presente", "Que presente você daria?", [
+  q("presente", "É aniversário de alguém importante. O que você dá?", [
     ["thor", "Algo resistente, que dure para sempre."],
     ["skadi", "Uma aventura ao ar livre."],
     ["frigg", "Algo feito à mão, com amor."],
@@ -106,13 +106,13 @@ export const NORDICA_PERGUNTAS: Pergunta[] = [
     ["baldr", "Fico em casa, tranquil{a}, com quem eu amo."],
     ["hel", "Leio algo sombrio à luz de vela."],
   ]),
-  q("elogio", "Qual elogio te toca?", [
+  q("elogio", "Chegou um bilhete anônimo para você. O que você queria que estivesse escrito?", [
     ["loki", "Você é a pessoa mais esperta que eu conheço."],
     ["hel", "Você não tem medo do que os outros têm."],
     ["tyr", "Você é a pessoa mais honrada que eu conheço."],
     ["baldr", "Você ilumina qualquer lugar."],
   ]),
-  q("sonho", "Qual é o seu sonho?", [
+  q("sonho", "Como seria a vida perfeita para você?", [
     ["loki", "Que me aceitem como sou, com bagunça e tudo."],
     ["skadi", "Viver longe, livre, sem ninguém me dizer o que fazer."],
     ["frigg", "Proteger os meus de qualquer destino ruim."],
@@ -130,7 +130,7 @@ export const NORDICA_PERGUNTAS: Pergunta[] = [
     ["thor", "Quem defende todo mundo."],
     ["frigg", "Quem segura a família unida."],
   ]),
-  q("medo", "Qual é o seu medo?", [
+  q("medo", "Que destino você nunca aceitaria?", [
     ["odin", "Não conseguir impedir o fim, mesmo sabendo que ele vem."],
     ["hel", "Ser julgad{a} pela minha aparência."],
     ["freya", "Perder quem eu amo para sempre."],

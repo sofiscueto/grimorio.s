@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Sparkles, X } from "lucide-react";
 import type { Person } from "@/types";
+import { rascunhoMeio } from "@/lib/rascunhos";
 import {
   DETAILED_SCALE,
   GENDERS,
@@ -52,11 +53,9 @@ function shuffledOrder(seed: number): GodKey[] {
   return keys;
 }
 
-const draftKey = (personId: number) => `meio-rascunho-${personId}`;
-
 function loadDraft(personId: number): Draft | null {
   try {
-    const raw = localStorage.getItem(draftKey(personId));
+    const raw = localStorage.getItem(rascunhoMeio(personId));
     return raw ? (JSON.parse(raw) as Draft) : null;
   } catch {
     return null;
@@ -83,7 +82,7 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
 
   // Guarda o rascunho a cada resposta, para dar para parar e voltar depois
   useEffect(() => {
-    if (draft && stage === "capitulos") localStorage.setItem(draftKey(person.id), JSON.stringify(draft));
+    if (draft && stage === "capitulos") localStorage.setItem(rascunhoMeio(person.id), JSON.stringify(draft));
   }, [draft, stage, person.id]);
 
   const scores = useMemo(() => (draft ? computeScores(draft.answers, draft.method) : {}), [draft]);
@@ -131,7 +130,7 @@ export default function SemideusTest({ person, onCancel, onDone }: Props) {
     setBusy(true);
     try {
       await onDone({ parent: winner, scores, method: draft.method, tiebreak: tied.length > 1, hunter });
-      localStorage.removeItem(draftKey(person.id));
+      localStorage.removeItem(rascunhoMeio(person.id));
     } finally {
       setBusy(false);
     }

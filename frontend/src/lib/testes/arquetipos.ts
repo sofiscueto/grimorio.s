@@ -49,7 +49,7 @@ export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
     ["cuidador", "Percebo quem está sem graça e puxo para perto."],
     ["criador", "Proponho alguma coisa para a gente fazer junto."],
   ]),
-  q("legado", "Como você gostaria de ser lembrad{a}?", [
+  q("legado", "Daqui a cem anos, como você quer que falem de você?", [
     ["heroi", "Como alguém que não fugiu da luta."],
     ["sabio", "Como alguém que ajudou os outros a entenderem as coisas."],
     ["criador", "Por algo que eu fiz e que continua existindo."],
@@ -61,7 +61,7 @@ export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
     ["explorador", "Num lugar onde eu nunca estive."],
     ["rebelde", "Fazendo exatamente o que me disseram para não fazer."],
   ]),
-  q("festa", "Numa festa, você…", [
+  q("festa", "A festa está meio parada. Você…", [
     ["comum", "Converso com todo mundo, sem frescura."],
     ["bobo", "Começo a brincadeira que anima a festa."],
     ["heroi", "Resolvo o problema que apareceu, seja ele qual for."],
@@ -73,19 +73,19 @@ export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
     ["bobo", "Faço uma piada para aliviar, depois resolvo."],
     ["sabio", "Paro para entender a causa antes de agir."],
   ]),
-  q("frase", "Qual destas frases é sua?", [
+  q("frase", "Qual destas frases parece saída da sua boca?", [
     ["cuidador", "Já comeu? Precisa de alguma coisa?"],
     ["governante", "Deixa que eu resolvo."],
     ["bobo", "A vida é curta demais para ser séria."],
     ["mago", "Tudo pode mudar, se a gente souber como."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Em que você mais tropeça?", [
     ["inocente", "Ignoro problemas, achando que vão se resolver sozinhos."],
     ["governante", "Quero controlar tudo."],
     ["cuidador", "Esqueço de mim cuidando dos outros."],
     ["amante", "Me perco nas pessoas."],
   ]),
-  q("casa", "Como é a sua casa?", [
+  q("casa", "Que tipo de casa é a sua?", [
     ["inocente", "Clara, limpa e aconchegante."],
     ["mago", "Cheia de objetos com significado."],
     ["comum", "Prática, confortável e sem ostentação."],
@@ -109,7 +109,7 @@ export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
     ["rebelde", "Em algum lugar fora do comum."],
     ["bobo", "Onde tiver diversão e gente animada."],
   ]),
-  q("regras", "O que você pensa das regras?", [
+  q("regras", "Alguém te entrega uma lista de regras. O que passa pela sua cabeça?", [
     ["cuidador", "Sigo, se protegem as pessoas."],
     ["mago", "São só uma forma de ver o mundo. Existem outras."],
     ["explorador", "Me sufocam."],
@@ -121,13 +121,13 @@ export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
     ["criador", "Algo que eu mesm{a} fiz."],
     ["mago", "Uma experiência que mude a pessoa."],
   ]),
-  q("sonho", "Qual é o seu sonho?", [
+  q("sonho", "No fundo, o que você mais quer da vida?", [
     ["inocente", "Ser feliz, só isso."],
     ["governante", "Construir algo que dure e que eu possa comandar."],
     ["criador", "Criar algo que ninguém criou ainda."],
     ["sabio", "Entender como o mundo funciona."],
   ]),
-  q("conselho", "Que conselho você costuma dar?", [
+  q("conselho", "Um amigo está em dúvida. O que você diz primeiro?", [
     ["inocente", "Vai dar tudo certo, confia."],
     ["sabio", "Pensa bem antes de decidir."],
     ["comum", "Seja você mesm{a}, sem pose."],
@@ -145,7 +145,7 @@ export const ARQUETIPOS_PERGUNTAS: Pergunta[] = [
     ["cuidador", "Alguém que salva o outro com amor."],
     ["explorador", "Uma jornada a um lugar desconhecido."],
   ]),
-  q("elogio", "Qual elogio te toca?", [
+  q("elogio", "O que as pessoas te dizem depois de uma boa conversa?", [
     ["inocente", "Você é tão pur{a} de coração."],
     ["sabio", "Você sempre sabe o que dizer."],
     ["comum", "Você é gente boa demais."],

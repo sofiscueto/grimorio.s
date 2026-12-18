@@ -62,7 +62,7 @@ export const INTELIGENCIAS_FRASES: Pergunta[] = [
   frase("ip1", "Percebo o que as pessoas estão sentindo sem elas dizerem.", INT),
   frase("ip2", "As pessoas costumam me pedir conselhos.", INT),
   frase("ip3", "Gosto de trabalhar em grupo.", INT),
-  frase("ip4", "Sou bo{a} em resolver brigas entre amigos.", INT),
+  frase("ip4", "Sou [boa|bom|boe] em resolver brigas entre amigos.", INT),
   frase("ia1", "Sei bem quais são os meus pontos fortes e fracos.", INA),
   frase("ia2", "Preciso de um tempo sozinh{a} para pensar na vida.", INA),
   frase("ia3", "Gosto de escrever ou refletir sobre o que sinto.", INA),

@@ -61,6 +61,8 @@ export interface Pergunta {
   id: string;
   text: string;
   options: Opcao[];
+  /** Mesma pergunta, com as mesmas opções, em vários testes: quem já respondeu num deles pode aproveitar a resposta nos outros. */
+  comum?: string;
 }
 
 /** Formato salvo no backend (testeResultSchema). */

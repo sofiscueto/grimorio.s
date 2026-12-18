@@ -75,7 +75,7 @@ export const MALDICAO_PERGUNTAS: Pergunta[] = [
     [M_ESP, "Sumir de todas as fotos."],
     [M_PRE, "Nunca mais conseguir ficar paradinh{a}."],
   ]),
-  q("m-medo", "O que mais te assusta?", [
+  q("m-medo", "Qual destes pesadelos seria o pior?", [
     [M_SOR, "Perder tudo numa aposta."],
     [M_ESQ, "Esquecer quem eu amo."],
     [M_SOL, "A solidão."],
@@ -135,7 +135,7 @@ export const MALDICAO_PERGUNTAS: Pergunta[] = [
     [B_JUV, "Aproveitar cada fase como se fosse a primeira."],
     [B_COR, "Viver sem medo."],
   ]),
-  q("b-lugar", "Onde você se sente mais você?", [
+  q("b-lugar", "Domingo livre. Onde a gente te encontra?", [
     [B_ENC, "Numa festa cheia de gente."],
     [B_CUR, "Cuidando de alguém em casa."],
     [B_VOZ, "No palco ou num karaokê."],

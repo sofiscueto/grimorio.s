@@ -142,7 +142,7 @@ export const VINGADORES_PERGUNTAS: Pergunta[] = [
     [1, "Mais no que sinto, um pouco nos fatos."],
     [2, "No que o coração mandar."],
   ]),
-  pergunta("c2", "coracao", "Quando algo te emociona, você…", [
+  pergunta("c2", "coracao", "Uma notícia mexe muito com você. E aí?", [
     [-2, "Disfarço muito bem."],
     [-1, "Deixo passar em silêncio."],
     [1, "Comento com alguém."],

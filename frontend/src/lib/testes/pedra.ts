@@ -68,7 +68,7 @@ export const PEDRA_PERGUNTAS: Pergunta[] = [
     [QUA, "Um café fofo com flores."],
     [OPA, "Um lugar que eu nunca fui."],
   ]),
-  q("conflito", "Numa briga, você…", [
+  q("conflito", "Como você age num desentendimento com alguém querido?", [
     [RUB, "Defendo meu ponto com paixão."],
     [ESM, "Procuro um jeito de todo mundo sair bem."],
     [ONI, "Fico firme, sem levantar a voz."],
@@ -86,7 +86,7 @@ export const PEDRA_PERGUNTAS: Pergunta[] = [
     [QUA, "Ternura."],
     [ONI, "Firmeza."],
   ]),
-  q("noite", "Uma noite perfeita:", [
+  q("noite", "Que noite ficaria na sua memória?", [
     [AME, "Lua cheia e silêncio."],
     [ESM, "Jantar com a família."],
     [ONI, "Em casa, segur{a}, com quem eu amo."],

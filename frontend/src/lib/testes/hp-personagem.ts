@@ -165,7 +165,7 @@ export const HP_PERSONAGEM_PERGUNTAS: Pergunta[] = [
     [1, "Tento ajudar, com cuidado."],
     [2, "Levo para o quarto e cuido dela escondid{a}."],
   ]),
-  pergunta("l1", "lideranca", "Num trabalho em grupo, você costuma ser quem…", [
+  pergunta("l1", "lideranca", "Numa equipe de projeto, você é quem…", [
     [-2, "Faz a parte que pedirem."],
     [-1, "Ajuda e dá ideias quando perguntam."],
     [1, "Organiza as tarefas."],
@@ -177,7 +177,7 @@ export const HP_PERSONAGEM_PERGUNTAS: Pergunta[] = [
     [1, "Aceito se me escolherem."],
     [2, "Me candidato na hora."],
   ]),
-  pergunta("l3", "lideranca", "O grupo está perdido e com medo. Você…", [
+  pergunta("l3", "lideranca", "A luz apagou no meio do caminho e todos se assustaram. Você…", [
     [-2, "Fico perto de quem parece saber o caminho."],
     [-1, "Dou uma sugestão baixinho."],
     [1, "Acalmo todo mundo e proponho um plano."],

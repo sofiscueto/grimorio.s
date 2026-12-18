@@ -21,13 +21,13 @@ export const ESTACAO_CATEGORIAS = [
 ];
 
 export const ESTACAO_PERGUNTAS: Pergunta[] = [
-  q("manha", "Como é a sua manhã ideal?", [
+  q("manha", "Domingo, sem despertador. Como começa o seu dia?", [
     [PRI, "Janela aberta, passarinho cantando e flores na mesa."],
     [VER, "Acordar cedo e ir direto para a praia."],
     [OUT, "Café passado e um livro, sem pressa."],
     [INV, "Ficar debaixo do cobertor o máximo possível."],
   ]),
-  q("bebida", "Qual bebida é a sua cara?", [
+  q("bebida", "Você entrou num café. O que pede?", [
     [PRI, "Limonada com hortelã."],
     [VER, "Água de coco geladinha."],
     [OUT, "Chai com canela."],
@@ -81,13 +81,13 @@ export const ESTACAO_PERGUNTAS: Pergunta[] = [
     [OUT, "Marrom, vinho e mostarda."],
     [INV, "Branco, cinza e azul-marinho."],
   ]),
-  q("mudanca", "Como você lida com mudanças?", [
+  q("mudanca", "Cidade nova, vida nova. Como você reage?", [
     [PRI, "Vejo como um recomeço."],
     [VER, "Me jogo de cabeça."],
     [OUT, "Sinto saudade do que ficou, mas sigo."],
     [INV, "Preciso de um tempo para me recolher primeiro."],
   ]),
-  q("noite", "Uma noite perfeita:", [
+  q("noite", "Sábado à noite, sem nenhum compromisso. O que você faria?", [
     [PRI, "Jantar no jardim com luzinhas."],
     [VER, "Luau na praia."],
     [OUT, "Sopa, vinho e conversa boa."],

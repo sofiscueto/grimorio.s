@@ -96,7 +96,7 @@ export const ALINHAMENTO_PERGUNTAS: Pergunta[] = [
     "Pisa só se for rapidinho.",
     "Faz um piquenique bem no meio dela.",
   ]),
-  situacao("rotina", LEAL, "Sua rotina é…", [
+  situacao("rotina", LEAL, "Se alguém acompanhasse a sua rotina, diria que ela é…", [
     "Igual todos os dias, e eu gosto assim.",
     "Organizada, mas com espaço para surpresas.",
     "Rotina? Cada dia é um dia.",
@@ -112,7 +112,7 @@ export const ALINHAMENTO_PERGUNTAS: Pergunta[] = [
     "Entrega num lugar de achados e perdidos.",
     "Considera um presente do universo.",
   ]),
-  situacao("ultimo", BOM, "Sobrou o último pedaço de bolo. Você…", [
+  situacao("ultimo", BOM, "Só restou uma fatia de pizza. Você…", [
     "Oferece para os outros primeiro.",
     "Divide ao meio com alguém.",
     "Come rapidinho antes que alguém veja.",

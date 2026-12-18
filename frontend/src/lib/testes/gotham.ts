@@ -125,7 +125,7 @@ export const GOTHAM_PERGUNTAS: Pergunta[] = [
     [1, "Aposto uma boa parte."],
     [2, "Tudo."],
   ]),
-  pergunta("s1", "social", "Numa festa, você…", [
+  pergunta("s1", "social", "Te convidam para um baile de gala. Você…", [
     [-2, "Não vou."],
     [-1, "Fico num canto observando."],
     [1, "Converso com algumas pessoas."],

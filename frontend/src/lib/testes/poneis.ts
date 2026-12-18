@@ -126,7 +126,7 @@ export const PONEIS_PERGUNTAS: Pergunta[] = [
     [1, "Faço uma lista e vou cumprindo."],
     [2, "Tenho cronograma, lista e plano B."],
   ]),
-  pergunta("r2", "ordem", "Seu quarto é…", [
+  pergunta("r2", "ordem", "Visita surpresa! Como está o seu quarto?", [
     [-2, "Um caos."],
     [-1, "Meio bagunçado."],
     [1, "Arrumado."],

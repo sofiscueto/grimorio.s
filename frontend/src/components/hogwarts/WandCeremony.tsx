@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import type { Person } from "@/types";
 import { WAND_QUESTIONS, computeWand, coreHint, coreImage, wandImage, woodHint, type Wand } from "@/lib/hogwarts";
+import { rascunhoVarinha } from "@/lib/rascunhos";
 import CeremonyRunner from "./CeremonyRunner";
 import SaveStatus, { useAutoSave } from "./SaveStatus";
 import WandArt from "./WandArt";
@@ -25,7 +26,7 @@ export default function WandCeremony({ person, onClose, onSave }: Props) {
     return (
       <CeremonyRunner
         title="O artesão de varinhas"
-        storageKey={`hw-varinha-${person.id}`}
+        storageKey={rascunhoVarinha(person.id)}
         makeQuestions={() => WAND_QUESTIONS}
         onCancel={onClose}
         onComplete={(chosen) => setWand(computeWand(chosen))}

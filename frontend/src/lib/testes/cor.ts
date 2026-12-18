@@ -40,7 +40,7 @@ export const COR_PERGUNTAS: Pergunta[] = [
     [PRE, "Algo elegante e atemporal."],
     [BRA, "Um caderno em branco, cheio de possibilidades."],
   ]),
-  q("dia-ruim", "Num dia ruim, você…", [
+  q("dia-ruim", "Nada deu certo hoje. O que você faz?", [
     [VER, "Ponho para fora na hora."],
     [AMA, "Procuro qualquer motivo para rir."],
     [AZU, "Fico em silêncio até entender."],
@@ -60,7 +60,7 @@ export const COR_PERGUNTAS: Pergunta[] = [
     [AZU, "Paciência."],
     [ROX, "Intuição."],
   ]),
-  q("casa", "Como seria a sua casa?", [
+  q("casa", "Você vai decorar uma casa do zero. Como ela fica?", [
     [AMA, "Cheia de luz e janelas grandes."],
     [VRD, "Cheia de plantas."],
     [ROS, "Fofa, com almofadas por todo lado."],
@@ -79,7 +79,7 @@ export const COR_PERGUNTAS: Pergunta[] = [
     [ROX, "Algo etéreo e diferente."],
     [ROS, "Uma balada romântica."],
   ]),
-  q("frase", "Qual frase é sua?", [
+  q("frase", "Qual frase você estamparia numa camiseta?", [
     [VER, "\"Vai com medo mesmo.\""],
     [LAR, "\"Bora inventar alguma coisa?\""],
     [ROS, "\"Gentileza gera gentileza.\""],

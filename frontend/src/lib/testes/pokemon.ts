@@ -253,7 +253,7 @@ export const POKEMON_PERGUNTAS: Pergunta[] = [
     ["gelo", "Reservad{a} no começo, um amor depois que se abre."],
     ["sombrio", "Com cara de poucos amigos e um coração que eu não admito ter."],
   ]),
-  q("defeito", "Qual é o seu ponto fraco?", [
+  q("defeito", "O que mais te atrapalha no dia a dia?", [
     ["fogo", "Esquento rápido demais."],
     ["dragao", "Demoro a admitir que preciso de ajuda."],
     ["planta", "Me apego demais e sofro para deixar ir."],

@@ -149,7 +149,7 @@ export const ORIGINALS_CATEGORIAS: Categoria[] = [
     sub: "Ambição, charme e planos dentro de planos",
     emoji: "",
     color: "#6b2a2a",
-    description: "Você é ambição, elegância e estratégia. Gosta do que é bom, sabe ser encantador{a} quando quer e está sempre pensando três passos à frente. Guarda mágoas antigas e não esquece quem ficou te devendo.",
+    description: "Você é ambição, elegância e estratégia. Gosta do que é bom, sabe ser [encantadora|encantador|encantadore] quando quer e está sempre pensando três passos à frente. Guarda mágoas antigas e não esquece quem ficou te devendo.",
   },
   {
     key: SOP,

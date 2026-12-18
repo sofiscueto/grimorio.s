@@ -135,7 +135,7 @@ export const BARBIE_PERGUNTAS: Pergunta[] = [
     [ADV, "É impossível ganhar uma discussão de você."],
     [ALL, "Você é a pessoa mais confiável do grupo."],
   ]),
-  q("grupo", "Num grupo, você é quem…", [
+  q("grupo", "Toda turma tem os seus papéis. Você é quem…", [
     [PRE, "Toma as decisões e assume a responsabilidade."],
     [GLO, "Faz o discurso que muda a cabeça de todo mundo."],
     [ESQ, "Dá o conselho estranho que funciona."],
@@ -171,7 +171,7 @@ export const BARBIE_PERGUNTAS: Pergunta[] = [
     [ESQ, "Num lugar onde ninguém me julga."],
     [RUT, "Numa sala tranquila, com uma xícara de chá e tempo para conversar."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Se pudesse mudar uma coisa em você, o que seria?", [
     [PRE, "Acho que sempre tenho razão."],
     [GLO, "Me cobro demais e não descanso nunca."],
     [SAS, "Sou sincer{a} demais, às vezes sem dó."],
@@ -183,7 +183,7 @@ export const BARBIE_PERGUNTAS: Pergunta[] = [
     [PAT, "Ficar pres{a} numa rotina sem nenhuma novidade."],
     [ESQ, "Ser esquecid{a} num canto."],
   ]),
-  q("festa", "Numa festa, você…", [
+  q("festa", "A música aumentou e a pista encheu. Você é quem…", [
     [EST, "Organizou tudo e está dançando no meio."],
     [RUT, "Observa tudo com carinho e vai conversar com quem ficou de fora."],
     [RIV, "Desafia alguém para uma disputa de dança."],

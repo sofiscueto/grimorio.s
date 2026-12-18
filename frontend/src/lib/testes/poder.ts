@@ -57,13 +57,13 @@ export const PODER_PERGUNTAS: Pergunta[] = [
     [INV, "Espiar uma festa."],
     [ELE, "Garantir sol no dia da praia."],
   ]),
-  q("jeito", "Qual palavra te define?", [
+  q("jeito", "O que te guia na hora do aperto?", [
     [TEM, "Planejamento."],
     [CUR, "Cuidado."],
     [ILU, "Imaginação."],
     [PRE, "Intuição."],
   ]),
-  q("sonho", "Um sonho que você tem:", [
+  q("sonho", "Se um gênio te desse um desejo, qual seria?", [
     [TEL, "Entender o mundo sem precisar perguntar."],
     [CUR, "Que ninguém mais sofra."],
     [INV, "Passar despercebid{a} quando quiser."],
@@ -87,7 +87,7 @@ export const PODER_PERGUNTAS: Pergunta[] = [
     [INV, "Ser [exposta|exposto|exposte]."],
     [ELE, "Ficar sem energia."],
   ]),
-  q("frase", "Qual frase é sua?", [
+  q("frase", "O que você diria antes de usar o seu poder?", [
     [TEL, "\"Eu sei o que você está pensando.\""],
     [TEM, "\"Cada segundo importa.\""],
     [ELE, "\"Sou uma força da natureza.\""],

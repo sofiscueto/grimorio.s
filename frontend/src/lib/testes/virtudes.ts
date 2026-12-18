@@ -62,43 +62,43 @@ export const VIRTUDES_PERGUNTAS: Pergunta[] = [
     ["coragem", "O exemplo de alguém que não recuou."],
     ["fe", "Algo em que as pessoas possam continuar acreditando."],
   ]),
-  q("injustica", "Você presencia uma injustiça. O que faz?", [
+  q("injustica", "Uma regra injusta prejudica um colega. Como você reage?", [
     ["prudencia", "Penso na melhor forma de agir sem piorar as coisas."],
     ["temperanca", "Respiro fundo antes, para não agir de cabeça quente."],
     ["justica", "Exijo que seja corrigida."],
     ["coragem", "Me meto na hora, mesmo que sobre para mim."],
   ]),
-  q("conselho", "Que conselho você costuma dar?", [
+  q("conselho", "Que recado você deixaria para alguém mais novo?", [
     ["justica", "Trate os outros como gostaria de ser tratad{a}."],
     ["fe", "Confia no processo."],
     ["coragem", "Vai com medo mesmo."],
     ["temperanca", "Nada em excesso."],
   ]),
-  q("elogio", "Qual elogio te toca?", [
+  q("elogio", "Que agradecimento ficaria guardado no seu coração?", [
     ["temperanca", "Você é a pessoa mais equilibrada que eu conheço."],
     ["bondade", "Você tem um coração enorme."],
     ["fe", "A sua convicção me inspira."],
     ["esperanca", "Você sempre me faz acreditar que vai melhorar."],
   ]),
-  q("grupo", "No seu grupo, você é quem…", [
+  q("grupo", "Num momento difícil do grupo, você é quem…", [
     ["prudencia", "Pensa nas consequências antes de todo mundo."],
     ["esperanca", "Levanta o ânimo quando tudo parece perdido."],
     ["coragem", "Vai na frente quando ninguém quer ir."],
     ["temperanca", "Acalma os ânimos e evita exageros."],
   ]),
-  q("medo", "Qual é o seu medo?", [
+  q("medo", "Do que você mais quer fugir?", [
     ["prudencia", "Tomar uma decisão precipitada."],
     ["bondade", "Ferir alguém sem perceber."],
     ["justica", "Ser cúmplice de algo errado."],
     ["coragem", "Me arrepender de não ter tentado."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Até qualidade em excesso atrapalha. Qual é o seu exagero?", [
     ["prudencia", "Penso tanto que às vezes perco a hora."],
     ["bondade", "Não sei dizer não."],
     ["temperanca", "Fujo de qualquer intensidade."],
     ["esperanca", "Às vezes acredito demais e me decepciono."],
   ]),
-  q("frase", "Qual destas frases é sua?", [
+  q("frase", "Qual destas frases você colaria na geladeira?", [
     ["justica", "O certo é o certo, mesmo que ninguém esteja olhando."],
     ["esperanca", "Amanhã é outro dia."],
     ["coragem", "Se não for agora, quando?"],
@@ -110,7 +110,7 @@ export const VIRTUDES_PERGUNTAS: Pergunta[] = [
     ["justica", "Uma promessa cumprida."],
     ["temperanca", "Uma xícara de chá na temperatura certa."],
   ]),
-  q("crise", "Numa crise, você…", [
+  q("crise", "Deu tudo errado de uma vez só. Você…", [
     ["prudencia", "Analiso tudo com cuidado antes de agir."],
     ["bondade", "Cuido de quem está sofrendo mais."],
     ["temperanca", "Mantenho a calma para não piorar."],
@@ -164,7 +164,7 @@ export const VIRTUDES_PERGUNTAS: Pergunta[] = [
     [GRA, "Fico feliz por ter alguém novo por perto e digo isso."],
     [PAC, "Deixo a pessoa se adaptar no tempo dela."],
   ]),
-  q("presente", "Você ganha um presente de que não gostou. O que faz?", [
+  q("presente", "A sua tia te deu uma blusa horrível. E agora?", [
     [GEN, "Passo adiante para alguém que vai amar."],
     [HUM, "Não reclamo: quem sou eu para julgar um presente?"],
     [GRA, "Valorizo o gesto, que é o que importa de verdade."],

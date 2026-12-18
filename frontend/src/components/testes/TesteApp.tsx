@@ -2,7 +2,7 @@
 
 import AindaNaoFez from "../AindaNaoFez";
 import { ehAmigo, pessoaInicial } from "@/lib/pessoas";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Info } from "lucide-react";
@@ -11,6 +11,7 @@ import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import type { Gender } from "@/lib/semideuses";
 import { AVISO_FA, TESTES, categoriaDe, voltarDoTeste, nomeDaEscolha, type Opcao, type TesteId, type TesteResult } from "@/lib/testes";
+import { apagarRascunhos, rascunhoTeste } from "@/lib/rascunhos";
 import PeoplePicker from "../PeoplePicker";
 import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
@@ -43,6 +44,9 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
   const [pending, setPending] = useState<{ personId: number; result: TesteResult } | null>(null);
   const [saving, setSaving] = useState(false);
   const { toast, confirm } = useFeedback();
+  /** O último resultado de cada pessoa, mesmo depois de apagado: para saber que ela está refazendo e avisar se der o mesmo. */
+  const anteriores = useRef<Record<number, string>>({});
+  const [refeitos, setRefeitos] = useState<Set<number>>(new Set());
 
   const current = people.find((p) => p.id === currentId) ?? null;
   const unsaved = current && pending?.personId === current.id ? pending.result : undefined;
@@ -63,13 +67,21 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
       setPending(null);
       const name = people.find((p) => p.id === personId)?.name ?? "";
       const cat = categoriaDe(def, r.result);
-      toast("magic", `${name}: ${cat ? nomeDaEscolha(cat, r) : r.result}`, "O resultado ficou guardado no caderno.");
+      const igual = !def.escolha && anteriores.current[personId] === r.result;
+      toast("magic", `${name}: ${cat ? nomeDaEscolha(cat, r) : r.result}`, igual ? "Deu o mesmo de novo: as respostas continuam apontando para ele." : "O resultado ficou guardado no caderno.");
     } catch (error) {
       setPending({ personId, result: r });
       toast("error", "Não deu para salvar o resultado", errorText(error));
     } finally {
       setSaving(false);
     }
+  }
+
+  /** Abre o teste; com resultado (ou apagado há pouco), a pessoa está refazendo. */
+  function comecar() {
+    if (current && result) anteriores.current[current.id] = result.result;
+    if (current && anteriores.current[current.id]) setRefeitos((s) => new Set(s).add(current.id));
+    setTesting(true);
   }
 
   function finish(chosen: Opcao[], gender?: Gender) {
@@ -90,6 +102,8 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
     if (!ok) return;
     try {
       await api.deleteQuizResult(current.id, def.id);
+      apagarRascunhos(rascunhoTeste(def.id, current.id));
+      if (result) anteriores.current[current.id] = result.result;
       setResults((all) => {
         const next = { ...all };
         delete next[current.id];
@@ -150,7 +164,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
                   {def.escolha ? (
                     <TesteEscolha key={current.id} def={def} person={current} onCancel={() => setTesting(false)} onComplete={finish} />
                   ) : (
-                    <TesteRunner key={current.id} def={def} person={current} onCancel={() => setTesting(false)} onComplete={finish} />
+                    <TesteRunner key={current.id} def={def} person={current} refazendo={refeitos.has(current.id)} onCancel={() => setTesting(false)} onComplete={finish} />
                   )}
                 </motion.div>
               ) : result ? (
@@ -159,7 +173,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
                   def={def}
                   person={current}
                   result={result}
-                  onRetake={amigo ? undefined : () => setTesting(true)}
+                  onRetake={amigo ? undefined : comecar}
                   onRemove={unsaved || amigo ? undefined : remove}
                   unsaved={unsaved ? { saving, retry: () => save(current.id, unsaved) } : undefined}
                 />
@@ -179,7 +193,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
                   {!def.escolha && <p className="mx-auto mt-3 max-w-md text-mute">Dá para pausar no meio: o progresso fica salvo neste aparelho.</p>}
                   <button
                     type="button"
-                    onClick={() => setTesting(true)}
+                    onClick={comecar}
                     className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-(--tc) px-8 text-[0.9375rem] font-semibold text-white shadow-[0_10px_30px_-10px_var(--tc)] transition-transform hover:-translate-y-0.5 cursor-pointer"
                   >
                     {def.escolha?.botao ?? "Começar o teste"}

@@ -89,7 +89,7 @@ export const TERRA_MEDIA_PERGUNTAS: Pergunta[] = [
     ["mago", "Já sabia que iam me chamar. A mala está pronta."],
     ["anao", "Aceito se tiver algo para conquistar ou recuperar no fim."],
   ]),
-  q("talento", "No que você é bo{a} de verdade?", [
+  q("talento", "No que você é [boa|bom|boe] de verdade?", [
     ["hobbit", "Em fazer as pessoas se sentirem em casa."],
     ["homem", "Em liderar quando a coisa aperta."],
     ["elfo", "Em perceber detalhes e beleza que os outros não veem."],

@@ -51,13 +51,13 @@ export const PECADOS_PERGUNTAS: Pergunta[] = [
     ["luxuria", "Pago tudo. O momento valeu."],
     ["ira", "Reclamo da taxa de serviço."],
   ]),
-  q("elogio", "Qual elogio você mais gosta de ouvir?", [
+  q("elogio", "Que elogio te deixa se achando?", [
     ["orgulho", "Ninguém faz isso como você."],
     ["ira", "Você não leva desaforo para casa."],
     ["avareza", "Você sabe muito bem cuidar do seu dinheiro."],
     ["luxuria", "Você tem um charme irresistível."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Qual destas confissões é a sua?", [
     ["luxuria", "Não resisto a um prazer, mesmo que custe caro."],
     ["preguica", "Adio tudo."],
     ["ira", "Explodo rápido demais."],
@@ -87,7 +87,7 @@ export const PECADOS_PERGUNTAS: Pergunta[] = [
     ["luxuria", "Um dia de spa, perfume e roupa nova."],
     ["gula", "Uma cesta enorme de comidas especiais."],
   ]),
-  q("frase", "Qual destas frases é sua?", [
+  q("frase", "O que você já se pegou dizendo?", [
     ["ira", "Fala de novo para você ver."],
     ["preguica", "Amanhã eu faço."],
     ["gula", "Só mais um pedaço."],
@@ -105,7 +105,7 @@ export const PECADOS_PERGUNTAS: Pergunta[] = [
     ["gula", "Com um café da manhã enorme."],
     ["inveja", "Com alguém contando como foi o fim de semana incrível dele."],
   ]),
-  q("festa", "Numa festa, você…", [
+  q("festa", "Num casamento, você é quem…", [
     ["luxuria", "Dança com todo mundo e aproveita cada segundo."],
     ["inveja", "Repara em quem está mais bem vestido."],
     ["ira", "Briga com alguém que pisou no seu pé."],

@@ -87,13 +87,13 @@ export const STARWARS_PERGUNTAS: Pergunta[] = [
     [DIN, "O meu código."],
     [PAL, "Poder."],
   ]),
-  q("medo", "Qual é o seu maior medo?", [
+  q("medo", "O que poderia te levar para o lado sombrio?", [
     [LUK, "Ficar [presa|preso|prese] numa vida pequena."],
     [LEI, "Não conseguir defender quem depende de mim."],
     [YOD, "Ver alguém que eu ensinei se perder."],
     [VAD, "Perder quem eu amo."],
   ]),
-  q("cuida", "Como você cuida de quem ama?", [
+  q("cuida", "Alguém que você ama está em perigo. O que você faz?", [
     [OBI, "Ensino e protejo, mesmo de longe."],
     [PAD, "Luto por um mundo melhor para eles."],
     [FIN, "Volto para buscar, sempre."],
@@ -117,13 +117,13 @@ export const STARWARS_PERGUNTAS: Pergunta[] = [
     [YOD, "Sabedoria."],
     [GRO, "Colo."],
   ]),
-  q("frase-b", "Qual frase é a sua?", [
+  q("frase-b", "O que você diria antes de uma grande batalha?", [
     [OBI, "\"Calma: a pressa nunca ajudou ninguém.\""],
     [KYL, "\"Deixe o passado morrer.\""],
     [FIN, "\"Eu não vou deixar ninguém para trás.\""],
     [PAL, "\"Tudo está acontecendo como eu previ.\""],
   ]),
-  q("discussao", "Numa discussão, você…", [
+  q("discussao", "Alguém te desafia para um debate. Você…", [
     [LEI, "Tenho a resposta mais afiada da sala."],
     [HAN, "Faço piada e saio por cima."],
     [VAD, "Encerro com um silêncio que assusta."],
@@ -177,7 +177,7 @@ export const STARWARS_PERGUNTAS: Pergunta[] = [
     [YOD, "Com um conselho que muda tudo."],
     [REY, "Mostrando que dá para vir do nada e ir longe."],
   ]),
-  q("amor", "No amor, você é…", [
+  q("amor", "Como você fica quando se apaixona?", [
     [PAD, "Apaixonad{a} e leal, mesmo em segredo."],
     [KYL, "Intens{a} e complicad{a}."],
     [FIN, "Atrapalhad{a} e sincer{a}."],

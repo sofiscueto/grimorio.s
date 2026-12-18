@@ -42,7 +42,7 @@ export const PERFUME_PERGUNTAS: Pergunta[] = [
     [MAD, "Uma cabana na floresta."],
     [AMB, "Um mercado antigo cheio de especiarias."],
   ]),
-  q("encontro", "Um encontro perfeito:", [
+  q("encontro", "Primeiro encontro. Qual convite te ganha?", [
     [CIT, "Piquenique ao sol."],
     [AMB, "Jantar à luz de velas."],
     [GOU, "Confeitaria e cinema."],
@@ -78,7 +78,7 @@ export const PERFUME_PERGUNTAS: Pergunta[] = [
     [AMB, "Marrakech."],
     [AQU, "Uma ilha grega."],
   ]),
-  q("noite", "Uma noite perfeita:", [
+  q("noite", "Qual programa noturno te chama mais?", [
     [CIT, "Rooftop com drinks."],
     [MAD, "Fogueira e violão."],
     [AMB, "Uma festa elegante e misteriosa."],
@@ -90,7 +90,7 @@ export const PERFUME_PERGUNTAS: Pergunta[] = [
     [GOU, "Algo fofo e animado."],
     [AQU, "Um reggae tranquilo."],
   ]),
-  q("presente", "Que presente você daria?", [
+  q("presente", "Você vai visitar alguém e não quer chegar de mãos vazias. O que leva?", [
     [FLO, "Um buquê."],
     [MAD, "Uma vela de madeira e cedro."],
     [AMB, "Uma joia antiga."],

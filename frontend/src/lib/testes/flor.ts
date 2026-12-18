@@ -38,7 +38,7 @@ export const FLOR_PERGUNTAS: Pergunta[] = [
     [TUL, "Algo colorido e cheio de estilo."],
     [LOT, "Um livro que muda a forma de ver a vida."],
   ]),
-  q("festa", "Numa festa, você é quem…", [
+  q("festa", "Numa festa no jardim, você é quem…", [
     [ROS, "Chama atenção sem esforço."],
     [LIR, "Fica num canto elegante, conversando baixo."],
     [ORQ, "Chega por último, impecável."],
@@ -56,13 +56,13 @@ export const FLOR_PERGUNTAS: Pergunta[] = [
     [ORQ, "Com exigência: só para quem merece."],
     [MAR, "De um jeito simples e sincero."],
   ]),
-  q("lugar", "Onde você se sente em casa?", [
+  q("lugar", "Para onde você fugiria num fim de semana?", [
     [LIR, "Numa igreja antiga ou num museu vazio."],
     [LAV, "Num campo no interior."],
     [TUL, "Numa cidade cheia de arte."],
     [LOT, "Perto de um lago, ao amanhecer."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Toda flor tem um espinho. Qual é o seu?", [
     [ROS, "Sou intens{a} demais."],
     [LAV, "Evito conflito até não dar mais."],
     [ORQ, "Sou exigente."],
@@ -74,7 +74,7 @@ export const FLOR_PERGUNTAS: Pergunta[] = [
     [MAR, "Branco com miolo amarelo."],
     [TUL, "Vermelho-coral."],
   ]),
-  q("elogio", "Qual elogio te toca?", [
+  q("elogio", "O que escreveriam no cartão de um buquê para você?", [
     [ROS, "\"Você é inesquecível.\""],
     [GIR, "\"Você ilumina qualquer lugar.\""],
     [TUL, "\"Você tem um estilo único.\""],

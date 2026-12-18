@@ -64,13 +64,13 @@ export const MITOLOGIA_PERGUNTAS: Pergunta[] = [
     ["unicornio", "Num lugar intocado, que pouca gente conhece."],
     ["esfinge", "Numa biblioteca silenciosa, cheia de perguntas."],
   ]),
-  q("sonho", "Qual é o seu sonho?", [
+  q("sonho", "O que você pediria a uma estrela cadente?", [
     ["fenix", "Recomeçar quantas vezes for preciso e sair cada vez melhor."],
     ["hidra", "Ser capaz de fazer tudo, sem depender de ninguém."],
     ["pegaso", "Inspirar alguém a criar algo bonito."],
     ["kitsune", "Viver mil vidas diferentes numa só."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Qual é o seu lado mais difícil?", [
     ["fenix", "Às vezes, preciso queimar tudo para recomeçar."],
     ["kitsune", "Minto por diversão, só para ver no que dá."],
     ["unicornio", "Sou idealista e me decepciono fácil."],
@@ -100,7 +100,7 @@ export const MITOLOGIA_PERGUNTAS: Pergunta[] = [
     ["sereia", "Minhas memórias mais bonitas."],
     ["esfinge", "O que eu sei e ninguém mais sabe."],
   ]),
-  q("medo", "Qual é o seu medo?", [
+  q("medo", "O que te faria perder o sono?", [
     ["sereia", "Ser amad{a} só pela aparência."],
     ["esfinge", "Encontrar alguém mais esperto que eu."],
     ["unicornio", "Perder a minha inocência."],
@@ -112,7 +112,7 @@ export const MITOLOGIA_PERGUNTAS: Pergunta[] = [
     ["pegaso", "Você me inspira."],
     ["minotauro", "Por trás dessa força, você tem um bom coração."],
   ]),
-  q("conflito", "Numa briga, você…", [
+  q("conflito", "No meio de um conflito, você…", [
     ["fenix", "Perco tudo, e depois volto mais forte."],
     ["esfinge", "Faço uma pergunta que desmonta a pessoa."],
     ["grifo", "Fico entre os dois para ninguém se machucar."],
@@ -202,7 +202,7 @@ export const MITOLOGIA_PERGUNTAS: Pergunta[] = [
     [CER, "Rosno primeiro, para avisar."],
     [QUI, "Viro outra pessoa, e cada vez uma diferente."],
   ]),
-  q("admirar", "O que você mais admira em alguém?", [
+  q("admirar", "Que qualidade te conquista numa pessoa?", [
     [VAL, "Coragem de fazer o certo."],
     [HIP, "Educação e respeito."],
     [SAL, "Paciência e inteligência."],

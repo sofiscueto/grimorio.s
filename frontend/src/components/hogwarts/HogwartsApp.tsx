@@ -11,6 +11,7 @@ import type { Person, QuizResult } from "@/types";
 import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
 import { HOUSES, SORTING_SIZE, type HogwartsResult, type House, type Wand } from "@/lib/hogwarts";
+import { apagarRascunhos, rascunhoSelecao, rascunhoVarinha } from "@/lib/rascunhos";
 import PeoplePicker from "../PeoplePicker";
 import EmptyCaderno from "../EmptyCaderno";
 import { errorText, useFeedback } from "../Feedback";
@@ -83,6 +84,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId, 
     if (!ok) return;
     try {
       await api.deleteQuizResult(current.id, "hogwarts");
+      apagarRascunhos(rascunhoSelecao(current.id), rascunhoVarinha(current.id));
       setResults((all) => {
         const next = { ...all };
         delete next[current.id];

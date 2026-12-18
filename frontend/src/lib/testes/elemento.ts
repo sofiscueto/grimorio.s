@@ -36,7 +36,7 @@ export const ELEMENTO_PERGUNTAS: Pergunta[] = [
     [AR, "No alto de uma montanha, com vento no rosto."],
     [ETE, "Olhando as estrelas."],
   ]),
-  q("decisao", "Como você toma decisões?", [
+  q("decisao", "Duas opções boas e pouco tempo. Como você escolhe?", [
     [FOG, "No impulso."],
     [AGU, "Pelo que eu sinto."],
     [TER, "Com calma e segurança."],
@@ -50,7 +50,7 @@ export const ELEMENTO_PERGUNTAS: Pergunta[] = [
     [AR, "Quem traz ideia nova."],
     [ETE, "Quem fala do que ninguém fala."],
   ]),
-  q("raiva", "Quando você fica com raiva…", [
+  q("raiva", "Alguém passou dos limites com você. E agora?", [
     [FOG, "Explodo e logo passa."],
     [AGU, "Choro, e depois passa."],
     [TER, "Demoro, mas quando fico é para valer."],
@@ -64,14 +64,14 @@ export const ELEMENTO_PERGUNTAS: Pergunta[] = [
     [AR, "Qualquer hora com vento."],
     [ETE, "Madrugada."],
   ]),
-  q("medo", "O seu medo:", [
+  q("medo", "O que apagaria a sua luz?", [
     [FOG, "Uma vida morna."],
     [AGU, "Não ser compreendid{a}."],
     [TER, "Perder o chão."],
     [AR, "Ficar [presa|preso|prese]."],
     [ETE, "Uma vida sem sentido."],
   ]),
-  q("talento", "O seu talento:", [
+  q("talento", "O que você faz melhor do que quase todo mundo?", [
     [FOG, "Motivar."],
     [AGU, "Acolher."],
     [TER, "Construir."],
@@ -85,7 +85,7 @@ export const ELEMENTO_PERGUNTAS: Pergunta[] = [
     [AR, "Um móbile de vento."],
     [ETE, "Um cristal."],
   ]),
-  q("lema", "O seu lema:", [
+  q("lema", "Qual destas frases você levaria para a vida?", [
     [FOG, "\"Quem não arrisca, não petisca.\""],
     [AGU, "\"Água mole em pedra dura…\""],
     [TER, "\"Devagar se vai ao longe.\""],
@@ -99,7 +99,7 @@ export const ELEMENTO_PERGUNTAS: Pergunta[] = [
     [AR, "Encontra uma saída criativa."],
     [ETE, "Diz que tudo vai fazer sentido depois."],
   ]),
-  q("estacao", "Qual estação é a sua?", [
+  q("estacao", "Em que época do ano você se sente melhor?", [
     [FOG, "Verão."],
     [AGU, "Estação das chuvas."],
     [TER, "Outono."],

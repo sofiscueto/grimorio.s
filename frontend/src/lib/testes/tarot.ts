@@ -105,7 +105,7 @@ export const TAROT_PERGUNTAS: Pergunta[] = [
     ["enamorados", "Pensada para dividir com alguém."],
     ["justica", "Organizada, cada coisa no seu lugar."],
   ]),
-  q("defeito", "Qual é o seu defeito?", [
+  q("defeito", "Do que os outros mais reclamam em você?", [
     ["diabo", "Me apego demais a prazeres e a pessoas."],
     ["hierofante", "Sou tradicional demais e resisto ao novo."],
     ["lua", "Imagino coisas e me assusto com elas."],
@@ -141,7 +141,7 @@ export const TAROT_PERGUNTAS: Pergunta[] = [
     ["eremita", "Precisando de espaço, mesmo amando."],
     ["temperanca", "Equilibrad{a}. Dou e recebo na medida."],
   ]),
-  q("festa", "Numa festa, você…", [
+  q("festa", "Sexta à noite, festa na casa de alguém. Você…", [
     ["temperanca", "Bebo pouco, converso com todo mundo e vou embora no horário."],
     ["imperador", "Organizei, e está tudo saindo como planejado."],
     ["estrela", "Inspiro as pessoas com uma conversa sobre sonhos."],

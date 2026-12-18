@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, History, X, Zap } from "lucide-react";
 import type { Option, Question } from "@/lib/hogwarts";
@@ -41,6 +41,7 @@ export default function CeremonyRunner({ title, storageKey, makeQuestions, onCan
   const [answers, setAnswers] = useState<number[]>(() => initial?.answers ?? []);
   const [step, setStep] = useState(() => initial?.step ?? 0);
   const resumed = !!initial && initial.answers.length > 0;
+  const trocando = useRef(false);
 
   useEffect(() => {
     localStorage.setItem(storageKey, JSON.stringify({ questions, answers, step }));
@@ -50,12 +51,16 @@ export default function CeremonyRunner({ title, storageKey, makeQuestions, onCan
   const quick = q.kind === "relampago";
 
   function choose(index: number) {
+    if (trocando.current) return; // toque duplo: a próxima pergunta já está vindo
+    trocando.current = true;
     const next = [...answers];
     next[step] = index;
     setAnswers(next);
     setTimeout(() => {
-      if (step + 1 < questions.length) setStep(step + 1);
-      else {
+      if (step + 1 < questions.length) {
+        trocando.current = false;
+        setStep(step + 1);
+      } else {
         localStorage.removeItem(storageKey);
         onComplete(questions.map((question, i) => question.options[next[i]]).filter(Boolean));
       }
