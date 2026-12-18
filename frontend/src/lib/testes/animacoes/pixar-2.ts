@@ -8,7 +8,8 @@ export const CARROS: Filme = {
   filme: "Carros",
   cor: "#d0302b",
   descricao: "Relâmpago McQueen, Mate, Sally e Doc Hudson: descubra quem você seria em Radiator Springs.",
-  imagens: [],
+  imagens: ["mcqueen", "mate", "sally", "doc"],
+  recortes: true,
   personagens: [
     p("mcqueen", "Relâmpago McQueen", "#d0302b", "Velocidade é o meu nome", [2, 2, 0, -1, -1, 1],
       "Você é competitiv{a}, confiante e adora brilhar. No começo só pensa em vencer, mas descobre que amigos valem mais que qualquer troféu.",
