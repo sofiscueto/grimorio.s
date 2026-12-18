@@ -5,12 +5,10 @@
 
 export type Estudio = "pixar" | "dreamworks";
 
-/**
- * `capa`: acrescente quando salvar public/images/testes/animacoes-<estúdio>-bg.webp (sem ela, o cartão usa a cor).
- */
-export const ESTUDIOS: Record<Estudio, { nome: string; href: string; cor: string; texto: string; capa?: string }> = {
-  pixar: { nome: "Pixar", href: "/animacoes/pixar", cor: "#3a8fd0", texto: "Toy Story, Procurando Nemo, Os Incríveis, Up, Viva e mais." },
-  dreamworks: { nome: "DreamWorks", href: "/animacoes/dreamworks", cor: "#7aa83a", texto: "Shrek, Como Treinar o Seu Dragão, Kung Fu Panda, Madagascar e mais." },
+/** `capa`: public/images/testes/animacoes-<estúdio>-bg.webp (e -bg-mobile): cartão e topo da página do estúdio. */
+export const ESTUDIOS: Record<Estudio, { nome: string; href: string; cor: string; texto: string; capa: { desktop: string; mobile: string } }> = {
+  pixar: { nome: "Pixar", href: "/animacoes/pixar", cor: "#3a8fd0", texto: "Toy Story, Procurando Nemo, Os Incríveis, Up, Viva e mais.", capa: { desktop: "/images/testes/animacoes-pixar-bg.webp", mobile: "/images/testes/animacoes-pixar-bg-mobile.webp" } },
+  dreamworks: { nome: "DreamWorks", href: "/animacoes/dreamworks", cor: "#7aa83a", texto: "Shrek, Como Treinar o Seu Dragão, Kung Fu Panda, Madagascar e mais.", capa: { desktop: "/images/testes/animacoes-dreamworks-bg.webp", mobile: "/images/testes/animacoes-dreamworks-bg-mobile.webp" } },
 };
 
 export const FILMES_PIXAR = [

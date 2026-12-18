@@ -66,6 +66,31 @@ export function calcularPerfil(escolhas: Opcao[], perfis: Record<string, Perfil>
   return { result: ordem[0], second: ordem[1], scores };
 }
 
+const tamanho = (p: Perfil) => Math.sqrt(p.reduce((s, v) => s + v * v, 0));
+
+/**
+ * Como calcularPerfil, mas compara a direção dos perfis (quais traços são fortes e para que lado), não a distância.
+ * Pela distância, um personagem morno em tudo fica perto de quase todo mundo e sai na maioria das vezes; pela direção,
+ * não. Empate (um perfil é o outro mais intenso): vence o mais perto. A % vai de 0 (oposto) a 100 (mesma direção).
+ */
+export function calcularPerfilPorDirecao(escolhas: Opcao[], perfis: Record<string, Perfil>) {
+  const eu = perfilDasRespostas(escolhas);
+  const keys = Object.keys(perfis);
+  const semelhanca = Object.fromEntries(
+    keys.map((k) => {
+      const base = tamanho(eu) * tamanho(perfis[k]);
+      return [k, base ? perfis[k].reduce((s, v, i) => s + v * eu[i], 0) / base : 0];
+    }),
+  );
+  const dist = (k: string) => tamanho(perfis[k].map((v, i) => v - eu[i]) as Perfil);
+  const ordem = [...keys].sort((a, b) => {
+    const d = semelhanca[b] - semelhanca[a];
+    return Math.abs(d) > 1e-9 ? d : dist(a) - dist(b) || keys.indexOf(a) - keys.indexOf(b);
+  });
+  const scores = Object.fromEntries(keys.map((k) => [k, Math.round(((semelhanca[k] + 1) / 2) * 100)]));
+  return { result: ordem[0], second: ordem[1], scores };
+}
+
 /** Confere os perfis: valores de -2 a 2 e nenhum repetido (dois personagens iguais nunca sairiam os dois). */
 export function perfisRepetidos(categorias: Categoria[], perfis: Record<string, Perfil>): string[] {
   const vistos = new Map<string, string>();

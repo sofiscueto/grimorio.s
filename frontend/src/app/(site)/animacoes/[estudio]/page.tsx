@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Info } from "lucide-react";
 import { CatalogoCard } from "@/components/Catalogo";
+import FundoCapa from "@/components/FundoCapa";
 import { SectionTitle } from "@/components/Ornament";
 import { ESTUDIOS, FILMES_DREAMWORKS, FILMES_PIXAR, type Estudio } from "@/lib/testes/animacoes/lista";
 import { AVISO_FA, CAPAS, INDISPONIVEIS, TESTES, type TesteId } from "@/lib/testes";
@@ -30,14 +31,17 @@ export default async function EstudioPage({ params }: Props) {
 
   return (
     <main className="sky relative flex-grow overflow-hidden text-ink">
-      <section className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8 md:pt-32">
-        <div className="mb-4 text-center">
+      <section className="relative overflow-hidden">
+        <FundoCapa capa={e.capa} />
+        <div className="dark relative mx-auto max-w-6xl px-5 pb-64 pt-28 text-center md:px-8 md:pt-32">
           <Link href="/animacoes" className="inline-flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink">
             <ArrowLeft className="h-4 w-4" />
             Animações
           </Link>
+          <SectionTitle title={e.nome} subtitle={<span className="text-ink/90">Escolha um filme e descubra qual personagem você seria.</span>} titleClass="font-serif text-5xl font-medium sm:text-6xl" accentClass="text-mute" />
         </div>
-        <SectionTitle title={e.nome} subtitle="Escolha um filme e descubra qual personagem você seria." titleClass="font-serif text-5xl font-medium sm:text-6xl" accentClass="text-mute" />
+      </section>
+      <section className="relative mx-auto -mt-52 max-w-6xl px-5 pb-16 md:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filmes.map((id) => {
             const t = TESTES[id];

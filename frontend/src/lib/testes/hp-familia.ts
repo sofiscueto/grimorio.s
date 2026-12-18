@@ -4,12 +4,18 @@
  */
 
 import type { Pergunta, TesteDef } from "./comum";
-import { calcularPerfil, montarPerfil, pergunta } from "./perfil";
+import { calcularPerfilPorDirecao, montarPerfil, pergunta } from "./perfil";
 import { montarResultados } from "./hp/base";
 import { FAMILIAS } from "./hp/familias";
 
 /** Brasões de família já salvos em public/images/testes/hp-familia/<key>.webp. Ao salvar um novo, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>([
+  "abbott", "black", "bones", "carrow", "chang", "crabbe-goyle", "creevey", "crouch", "delacour", "diggory",
+  "dumbledore", "dursley", "flamel", "gaunt", "goldstein", "granger", "greengrass", "grindelwald", "kowalski",
+  "lestrange", "longbottom", "lovegood", "lupin-tonks", "macmillan", "malfoy", "nott", "parkinson", "patil",
+  "peverell", "potter", "prewett", "riddle", "rosier", "sallow", "scamander", "shacklebolt", "slughorn",
+  "weasley", "wood", "zabini",
+]);
 
 export const HP_FAMILIAS = FAMILIAS;
 
@@ -181,7 +187,7 @@ export const HP_FAMILIA: TesteDef = {
     "Não tem relação com a Warner Bros., com J.K. Rowling nem com os jogos. Os personagens pertencem aos seus donos.",
   montar: (rand) => montarPerfil(HP_FAMILIA_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {
-    const { result, second, scores } = calcularPerfil(escolhas, perfis);
+    const { result, second, scores } = calcularPerfilPorDirecao(escolhas, perfis);
     return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
   },
 };

@@ -7,17 +7,18 @@ import { ESTUDIOS, FILMES_DREAMWORKS, FILMES_PIXAR } from "./animacoes/lista";
  * Capa de cada teste (public/images/testes): aparece no cartão do catálogo e no topo da página do teste.
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
+/** Filmes com todos os medalhões: saem do "Em breve". Ao completar um, acrescente aqui. */
+const FILMES_PRONTOS = new Set<TesteId>(["pixar-monstros", "pixar-walle", "pixar-viva", "dw-gato", "dw-robo"]);
+
 /**
  * Testes ainda não prontos (sem imagens nos resultados, sem capa ou com nomes a revisar): aparecem
  * apagados com "Em breve" no catálogo e no menu, e a página deles não abre. Quando um ficar pronto, tire daqui.
  */
 export const INDISPONIVEIS = new Set<TesteId>([
-  // onda 4: falta o medalhão de cada personagem e o brasão de cada família (a capa é o fundo de Hogwarts)
+  // onda 4: falta a foto da maior parte dos personagens (a capa é o fundo de Hogwarts)
   "hp-personagem",
-  "hp-familia",
-  // onda 4: filmes da Pixar e da DreamWorks, falta o medalhão de cada personagem
-  ...FILMES_PIXAR,
-  ...FILMES_DREAMWORKS,
+  // onda 4: os filmes em que ainda falta o medalhão de algum personagem
+  ...[...FILMES_PIXAR, ...FILMES_DREAMWORKS].filter((f) => !FILMES_PRONTOS.has(f)),
 ]);
 
 /** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */
@@ -64,6 +65,7 @@ export const CAPAS: Partial<Record<TesteId, Capa>> = {
   // Testes de Harry Potter (dentro de /hogwarts): sem capa própria, usam o fundo de Hogwarts.
   "hp-personagem": { desktop: "/images/hogwarts-bg.webp", mobile: "/images/hogwarts-bg-mobile.webp" },
   "hp-familia": { desktop: "/images/hogwarts-bg.webp", mobile: "/images/hogwarts-bg-mobile.webp" },
+  ...Object.fromEntries([...FILMES_PIXAR, ...FILMES_DREAMWORKS].map((id) => [id, { desktop: `/images/testes/${id}-bg.webp`, mobile: `/images/testes/${id}-bg-mobile.webp` }])),
   narnia: { desktop: "/images/testes/narnia-bg.webp", mobile: "/images/testes/narnia-bg-mobile.webp" },
   avatar: { desktop: "/images/testes/avatar-bg.webp", mobile: "/images/testes/avatar-bg-mobile.webp" },
   fadas: { desktop: "/images/testes/fadas-bg.webp", mobile: "/images/testes/fadas-bg-mobile.webp" },

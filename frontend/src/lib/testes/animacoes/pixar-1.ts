@@ -105,7 +105,8 @@ export const MONSTROS: Filme = {
   filme: "Monstros S.A.",
   cor: "#5ab0e0",
   descricao: "Sulley, Mike, Boo e a turma de Monstrópolis: descubra qual monstro você seria.",
-  imagens: [],
+  imagens: ["boo", "mike", "randall", "roz", "sulley"],
+  recortes: true,
   personagens: [
     p("sulley", "Sulley", "#5ab0e0", "Grande, assustador e um amor", [0, 1, 2, 0, 2, 1],
       "Você impressiona por fora e é um doce por dentro. Protege quem é menor, tem um coração gigante e é capaz de mudar tudo quando percebe que algo está errado.",
@@ -264,7 +265,8 @@ export const WALLE: Filme = {
   filme: "WALL-E",
   cor: "#c98a3b",
   descricao: "WALL-E, EVA, M-O, o Capitão, John e Mary: descubra quem você seria, na Terra ou a bordo da Axiom.",
-  imagens: [],
+  imagens: ["capitao", "eva", "john", "mary", "mo", "walle"],
+  recortes: true,
   personagens: [
     p("walle", "WALL-E", "#c98a3b", "O romântico que coleciona tesouros", [1, -1, 2, -1, 2, -1],
       "Você é curios{a}, sensível e acha beleza nas coisas mais simples. Guarda pequenos tesouros e ama com o coração inteiro.",
@@ -305,7 +307,8 @@ export const VIVA: Filme = {
   filme: "Viva: A Vida é uma Festa",
   cor: "#e0482d",
   descricao: "Miguel, Héctor, Mamá Imelda, Ernesto de la Cruz e Dante: descubra quem você seria na Terra dos Mortos.",
-  imagens: [],
+  imagens: ["miguel", "hector", "imelda", "ernesto", "dante"],
+  recortes: true,
   personagens: [
     p("miguel", "Miguel", "#e0482d", "A música está no sangue", [2, 1, 2, -1, 1, 0],
       "Você tem um sonho que ninguém em casa entende e vai atrás dele custe o que custar. No caminho, descobre que família também é paixão.",

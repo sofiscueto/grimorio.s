@@ -10,7 +10,7 @@
 
 import type { Categoria, Pergunta, TesteDef, TesteId } from "../comum";
 import type { GuiaResultado } from "../../guia/testes";
-import { calcularPerfil, montarPerfil, pergunta, type Perfil } from "../perfil";
+import { calcularPerfilPorDirecao, montarPerfil, pergunta, type Perfil } from "../perfil";
 
 export interface PersonagemAnimacao {
   key: string;
@@ -50,6 +50,8 @@ export interface Filme {
   personagens: PersonagemAnimacao[];
   /** Medalhões já salvos em public/images/testes/<id>/<key>.webp. */
   imagens: string[];
+  /** Todos os de `imagens` têm também o recorte do personagem, em public/images/testes/<id>/personagens/<key>.webp. */
+  recortes?: boolean;
 }
 
 export const AVISO_PIXAR = "Não tem relação com a Disney nem com a Pixar. Os personagens pertencem aos seus donos.";
@@ -179,6 +181,7 @@ export function montarFilme(f: Filme): { def: TesteDef; guia: Record<string, Gui
     emoji: "",
     color: x.cor,
     imagem: imagens.has(x.key) ? `/images/testes/${f.id}/${x.key}.webp` : undefined,
+    personagem: f.recortes && imagens.has(x.key) ? `/images/testes/${f.id}/personagens/${x.key}.webp` : undefined,
     description: x.description,
   }));
   const perfis = Object.fromEntries(f.personagens.map((x) => [x.key, x.perfil])) as Record<string, Perfil>;
@@ -186,7 +189,8 @@ export function montarFilme(f: Filme): { def: TesteDef; guia: Record<string, Gui
   const def: TesteDef = {
     id: f.id,
     titulo: f.filme,
-    pergunta: `Qual personagem de ${f.filme} você seria?`,
+    // hífen que não quebra de linha (WALL-E)
+    pergunta: `Qual personagem de ${f.filme.replace(/-/g, "\u2011")} você seria?`,
     descricao: f.descricao,
     emoji: "",
     cor: f.cor,
@@ -197,7 +201,7 @@ export function montarFilme(f: Filme): { def: TesteDef; guia: Record<string, Gui
     aviso: f.estudio === "pixar" ? AVISO_PIXAR : AVISO_DREAMWORKS,
     montar: (rand) => montarPerfil(PERGUNTAS_ANIMACAO, rand),
     calcular: (escolhas, gender) => {
-      const { result, second, scores } = calcularPerfil(escolhas, perfis);
+      const { result, second, scores } = calcularPerfilPorDirecao(escolhas, perfis);
       return { result, second, scores, ...(gender ? { extra: { genero: gender } } : {}) };
     },
   };

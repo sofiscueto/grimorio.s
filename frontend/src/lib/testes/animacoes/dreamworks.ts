@@ -303,7 +303,8 @@ export const GATO: Filme = {
   filme: "O Gato de Botas",
   cor: "#d0a030",
   descricao: "Gato de Botas, Kitty Pata Mansa, Perrito, o Lobo e Cachinhos Dourados: descubra quem você seria.",
-  imagens: [],
+  imagens: ["cachinhos", "gato-botas", "kitty", "lobo", "perrito"],
+  recortes: true,
   personagens: [
     p("gato-botas", "Gato de Botas", "#d0a030", "O herói lendário", [2, 1, 1, -1, 1, 2],
       "Você é corajos{a}, charmos{a} e adora ser lenda. Aprende que a vida vale mais do que a fama.",
@@ -401,7 +402,8 @@ export const ROBO: Filme = {
   filme: "Robô Selvagem",
   cor: "#5a8a6a",
   descricao: "Roz, Bico-Brilhante e Fink: descubra quem você seria nessa ilha selvagem.",
-  imagens: [],
+  imagens: ["bico-brilhante", "fink", "roz"],
+  recortes: true,
   personagens: [
     p("roz", "Roz", "#5a8a6a", "Programada para ajudar", [0, -1, 1, 2, 2, 1],
       "Você é dedicad{a}, prátic{a} e aprende a amar além de qualquer programação. Cuida dos outros como ninguém.",

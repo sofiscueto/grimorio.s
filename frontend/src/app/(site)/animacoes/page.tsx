@@ -41,7 +41,7 @@ export default function AnimacoesPage() {
                 emoji: "",
                 cor: ESTUDIOS[e].cor,
                 grupo: "universo",
-                imagem: ESTUDIOS[e].capa,
+                imagem: ESTUDIOS[e].capa.desktop,
                 acao: "Ver os filmes",
               }}
             />
