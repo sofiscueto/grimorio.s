@@ -588,6 +588,56 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
       desafios: ["Ter a força subestimada pela doçura", "Esconder o que sente para não magoar"],
       diaADia: "Parece só fofura, mas é quem coloca limite quando alguém passa do ponto com um amigo.",
     },
+    gelo: {
+      fortes: ["Autocontrole", "Elegância", "Clareza sob pressão"],
+      desafios: ["Parecer distante", "Demorar a se abrir"],
+      diaADia: "Não perde a compostura nem no caos, escolhe bem as palavras e só mostra o lado mais doce para poucas pessoas.",
+    },
+    aco: {
+      fortes: ["Disciplina", "Resistência", "Confiabilidade"],
+      desafios: ["Rigidez", "Esconder quando está difícil"],
+      diaADia: "Chega na hora, cumpre o que promete e é quem segura as pontas quando o plano de todo mundo desmorona.",
+    },
+    voador: {
+      fortes: ["Liberdade", "Otimismo", "Visão ampla"],
+      desafios: ["Fugir da rotina", "Dificuldade com compromissos longos"],
+      diaADia: "Está sempre planejando a próxima viagem, topa mudar tudo de última hora e odeia sentir que está pres{a}.",
+    },
+    lutador: {
+      fortes: ["Determinação", "Senso de honra", "Superação"],
+      desafios: ["Não saber a hora de parar", "Transformar tudo em desafio"],
+      diaADia: "Treina até conseguir, não aceita atalho e é a primeira pessoa a se colocar na frente para defender alguém.",
+    },
+    inseto: {
+      fortes: ["Trabalho em equipe", "Atenção aos detalhes", "Capacidade de se transformar"],
+      desafios: ["Se sentir pequen{a} perto dos outros", "Se sobrecarregar de tarefas"],
+      diaADia: "Faz a parte que ninguém viu, junta o grupo para resolver e muda de fase na vida sem fazer alarde.",
+    },
+    normal: {
+      fortes: ["Versatilidade", "Simpatia", "Pé no chão"],
+      desafios: ["Se achar comum demais", "Dificuldade de escolher um caminho só"],
+      diaADia: "Conversa com qualquer pessoa, se vira em qualquer situação e gosta de prazeres simples, como um bom lanche e um cochilo.",
+    },
+    pedra: {
+      fortes: ["Firmeza", "Lealdade", "Resistência"],
+      desafios: ["Teimosia", "Dificuldade de mostrar fragilidade"],
+      diaADia: "Tem os mesmos amigos há anos, não muda de opinião por pressão e fica do lado de quem ama até a tempestade passar.",
+    },
+    venenoso: {
+      fortes: ["Sagacidade", "Sinceridade", "Instinto de proteção"],
+      desafios: ["Ironia que machuca", "Guardar rancor"],
+      diaADia: "Tem a resposta perfeita na hora certa, percebe gente falsa de longe e é um doce com os poucos em quem confia.",
+    },
+    terrestre: {
+      fortes: ["Praticidade", "Constância", "Força tranquila"],
+      desafios: ["Guardar tudo até explodir", "Desconfiar de ideias novas"],
+      diaADia: "Conserta o que quebrou, dá conselho que funciona e raramente se irrita, mas quando acontece todo mundo sente.",
+    },
+    sombrio: {
+      fortes: ["Astúcia", "Independência", "Coragem de ser diferente"],
+      desafios: ["Desconfiança", "Esconder os sentimentos atrás da pose"],
+      diaADia: "Não segue moda nem regra sem motivo, prefere a noite ao dia e finge que não se importa enquanto ajuda escondido.",
+    },
   },
   eneagrama: {
     tipo1: {

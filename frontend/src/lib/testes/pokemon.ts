@@ -1,16 +1,18 @@
 /**
  * Teste "Qual seria o seu tipo de Pokémon?" (universo de Pokémon). Formato "categorias".
- * Perguntas originais: 12 perguntas × 4 opções. São 8 tipos, e as combinações de cada pergunta foram montadas
+ * Perguntas originais: 18 perguntas × 6 opções. São os 18 tipos, e as combinações de cada pergunta foram montadas
  * para que cada tipo apareça exatamente 6 vezes. Palavras que mudam com o gênero vêm marcadas ({a}), ver genderize.
  */
 
 import { calcularCategorias, montarCategorias, type Categoria, type Pergunta, type TesteDef } from "./comum";
 
 const FOG = "fogo", AGU = "agua", PLA = "planta", ELE = "eletrico", PSI = "psiquico", FAN = "fantasma", DRA = "dragao", FAD = "fada";
+const GEL = "gelo", ACO = "aco", VOA = "voador", LUT = "lutador", INS = "inseto", NOR = "normal", PED = "pedra", VEN = "venenoso", TER = "terrestre", SOM = "sombrio";
 
 /** Ilustrações já salvas em public/images/testes/pokemon/<key>.webp. Ao salvar uma nova, acrescente aqui. */
 const IMAGENS = new Set<string>([
   "agua", "dragao", "eletrico", "fada", "fantasma", "fogo", "planta", "psiquico",
+  "gelo", "aco", "voador", "lutador", "inseto", "normal", "pedra", "venenoso", "terrestre", "sombrio",
 ]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/pokemon/${key}.webp` : undefined);
 
@@ -93,81 +95,243 @@ export const POKEMON_CATEGORIAS: Categoria[] = [
     color: "#e985a8",
     description: "Você é doçura com força escondida. [Encantadora|Encantador|Encantadore] à primeira vista, cuida de quem ama e enfrenta até os mais poderosos quando alguém precisa de proteção.",
   },
+  {
+    key: GEL,
+    imagem: imagem(GEL),
+    name: "Gelo",
+    sub: "Serenidade que brilha",
+    emoji: "",
+    color: "#7fc8c8",
+    description: "Você é calma, elegância e autocontrole. Parece distante à primeira vista, observa antes de se abrir e, para quem tem paciência de chegar perto, guarda um carinho raro e sincero.",
+  },
+  {
+    key: ACO,
+    imagem: imagem(ACO),
+    name: "Aço",
+    sub: "Firmeza que não enferruja",
+    emoji: "",
+    color: "#8a8aa8",
+    description: "Você é resistência, disciplina e palavra cumprida. Organizad{a} e confiável, aguenta a pressão sem reclamar, mas às vezes veste uma armadura tão boa que ninguém percebe quando você precisa de ajuda.",
+  },
+  {
+    key: VOA,
+    imagem: imagem(VOA),
+    name: "Voador",
+    sub: "Liberdade acima de tudo",
+    emoji: "",
+    color: "#9a8af0",
+    description: "Você é liberdade, leveza e curiosidade. Precisa de espaço, ama novidade e enxerga tudo lá de cima, mas pode bater asas quando a rotina aperta.",
+  },
+  {
+    key: LUT,
+    imagem: imagem(LUT),
+    name: "Lutador",
+    sub: "Garra que não desiste",
+    emoji: "",
+    color: "#c03028",
+    description: "Você é esforço, honra e superação. Cai, levanta e treina de novo, respeita quem joga limpo e defende quem precisa, mas tem dificuldade de descansar e de largar uma briga.",
+  },
+  {
+    key: INS,
+    imagem: imagem(INS),
+    name: "Inseto",
+    sub: "Pequenos passos, grandes mudanças",
+    emoji: "",
+    color: "#9aac1e",
+    description: "Você é trabalho em equipe, dedicação e transformação. Repara nos detalhes que ninguém vê, melhora um pouquinho por dia e, quando todos percebem, já virou outra pessoa.",
+  },
+  {
+    key: NOR,
+    imagem: imagem(NOR),
+    name: "Normal",
+    sub: "Simples do melhor jeito",
+    emoji: "",
+    color: "#a8a878",
+    description: "Você é versatilidade, simpatia e pé no chão. Se dá bem com todo mundo, aprende de tudo um pouco e prova que não precisa ser extravagante para ser especial.",
+  },
+  {
+    key: PED,
+    imagem: imagem(PED),
+    name: "Pedra",
+    sub: "Base que ninguém derruba",
+    emoji: "",
+    color: "#b8a038",
+    description: "Você é firmeza, lealdade e resistência. Não se abala fácil, defende o que acredita e está sempre no mesmo lugar para quem precisa, mas mudar de ideia não é o seu forte.",
+  },
+  {
+    key: VEN,
+    imagem: imagem(VEN),
+    name: "Venenoso",
+    sub: "Língua afiada, coração seletivo",
+    emoji: "",
+    color: "#a040a0",
+    description: "Você é sagacidade, sinceridade e ironia. Percebe a intenção por trás das palavras, não deixa qualquer um chegar perto e protege os seus com unhas, dentes e uma resposta na ponta da língua.",
+  },
+  {
+    key: TER,
+    imagem: imagem(TER),
+    name: "Terrestre",
+    sub: "Pés no chão, força por baixo",
+    emoji: "",
+    color: "#c9a24a",
+    description: "Você é praticidade, constância e força tranquila. Prefere fazer a falar, resolve com as próprias mãos e parece calm{a} até o dia em que o chão treme.",
+  },
+  {
+    key: SOM,
+    imagem: imagem(SOM),
+    name: "Sombrio",
+    sub: "Astúcia que joga do seu jeito",
+    emoji: "",
+    color: "#705848",
+    description: "Você é astúcia, independência e charme rebelde. Questiona as regras, joga do seu jeito e não liga para a fama de difícil, porque quem importa sabe o tamanho da sua lealdade.",
+  },
 ];
 
-// Cada pergunta usa 4 dos 8 tipos; os grupos se repetem duas vezes ao longo das 12 perguntas.
+// Cada pergunta usa 6 dos 18 tipos, e cada tipo aparece em 6 das 18 perguntas (assim todos têm a mesma chance).
 export const POKEMON_PERGUNTAS: Pergunta[] = [
   q("jornada", "Você vai começar algo totalmente novo amanhã. Como passa a noite anterior?", [
     ["fogo", "Ansios{a} de um jeito bom. Quero que amanhã chegue logo."],
     ["eletrico", "Sem conseguir parar quiet{a}, fazendo mil coisas ao mesmo tempo."],
     ["agua", "Tranquil{a}. Seja o que for, eu me adapto."],
     ["planta", "Preparando tudo com calma e indo dormir cedo."],
+    ["normal", "De boa, comendo algo gostoso e vendo uma série."],
+    ["voador", "Já imaginando todos os lugares aonde isso pode me levar."],
   ]),
   q("clima", "Qual destas situações te deixa de mau humor?", [
     ["agua", "Gente que complica o que é simples."],
     ["fada", "Grosseria gratuita com quem não fez nada."],
     ["eletrico", "Ficar parad{a} esperando sem poder fazer nada."],
     ["fantasma", "Gente que não entende uma piada mais ácida."],
+    ["gelo", "Gente que invade o meu espaço sem pedir."],
+    ["lutador", "Ver alguém ganhar trapaceando."],
   ]),
   q("lugar", "Onde você passaria uma tarde inteira sem ver o tempo passar?", [
     ["psiquico", "Num lugar silencioso, com meus próprios pensamentos."],
     ["fada", "Num lugar bonito, com alguém que eu gosto."],
     ["fantasma", "Num lugar antigo, cheio de histórias que ninguém conta."],
     ["dragao", "No alto de algum lugar, olhando tudo lá de cima."],
+    ["voador", "Numa estrada qualquer, sem destino certo."],
+    ["terrestre", "No quintal ou na oficina, mexendo em alguma coisa com as mãos."],
   ]),
   q("sonho", "Qual destes sonhos parece mais seu?", [
     ["psiquico", "Entender de verdade por que as pessoas são como são."],
     ["fada", "Fazer quem está perto de mim se sentir especial."],
     ["fantasma", "Ser uma lenda que ninguém conhece direito."],
     ["dragao", "Chegar num nível que poucos chegam."],
+    ["inseto", "Olhar para trás e ver o quanto eu me transformei."],
+    ["lutador", "Superar o meu próprio limite, de novo e de novo."],
   ]),
   q("batalha", "Numa competição, qual é o seu estilo?", [
     ["fogo", "Vou com tudo desde o começo."],
     ["fantasma", "Faço o adversário errar sozinho."],
     ["agua", "Me adapto ao que o outro faz."],
     ["psiquico", "Já pensei três jogadas à frente."],
+    ["pedra", "Aguento firme até o outro cansar."],
+    ["lutador", "Treinei muito para isso e confio no meu esforço."],
   ]),
   q("parceiro", "O que você procura numa pessoa para dividir a vida?", [
     ["agua", "Alguém fácil de conviver, que não faz drama."],
     ["fada", "Alguém carinhoso, que repara nos detalhes."],
     ["planta", "Alguém que fica, que cria raiz junto comigo."],
     ["dragao", "Alguém que me respeita e que está à minha altura."],
+    ["aco", "Alguém que cumpre o que promete."],
+    ["normal", "Alguém para rir das coisas simples do dia a dia."],
   ]),
   q("time", "Num trabalho em grupo, qual é a sua função?", [
     ["planta", "Cuidar para que ninguém fique sobrecarregado."],
     ["fada", "Manter o clima bom e o grupo unido."],
     ["eletrico", "Fazer as coisas andarem rápido."],
     ["dragao", "Assumir a parte mais difícil sozinh{a}."],
+    ["inseto", "Juntar a parte de cada um até tudo se encaixar."],
+    ["aco", "Organizar o plano e cobrar os prazos."],
   ]),
   q("amigos", "Como os seus amigos te descrevem?", [
     ["fogo", "Intens{a}: quando gosta, gosta muito."],
     ["dragao", "Orgulhos{a}, mas leal até o fim."],
     ["planta", "Calm{a} e [acolhedora|acolhedor|acolhedore], o porto seguro do grupo."],
     ["psiquico", "Na sua, mas parece ler a mente de todo mundo."],
+    ["gelo", "Reservad{a} no começo, um amor depois que se abre."],
+    ["sombrio", "Com cara de poucos amigos e um coração que eu não admito ter."],
   ]),
   q("defeito", "Qual é o seu ponto fraco?", [
     ["fogo", "Esquento rápido demais."],
     ["dragao", "Demoro a admitir que preciso de ajuda."],
     ["planta", "Me apego demais e sofro para deixar ir."],
     ["psiquico", "Penso tanto que esqueço de agir."],
+    ["venenoso", "Minha resposta sai mais afiada do que eu queria."],
+    ["pedra", "Sou teimos{a} e quase nunca mudo de ideia."],
   ]),
   q("cidade", "Que tipo de cidade combina com você?", [
     ["fogo", "Uma cidade quente, barulhenta e cheia de vida."],
     ["fantasma", "Uma cidade velha, com neblina e ruas tortas."],
     ["eletrico", "Uma cidade grande, que não dorme nunca."],
     ["psiquico", "Uma cidade pequena e silenciosa, onde dá para pensar."],
+    ["gelo", "Uma cidade fria, com neve, cafés e silêncio."],
+    ["voador", "Nenhuma fixa: hoje uma, amanhã outra."],
   ]),
   q("hobby", "Qual destes passatempos tem mais a sua cara?", [
     ["agua", "Qualquer coisa com os amigos, desde que seja tranquilo."],
     ["fada", "Fazer presentes à mão para quem eu gosto."],
     ["eletrico", "Jogos rápidos e competitivos."],
     ["fantasma", "Ler e assistir coisas de mistério e terror."],
+    ["normal", "Um pouco de tudo, sem ser especialista em nada."],
+    ["terrestre", "Plantar, construir ou consertar coisas."],
   ]),
   q("perigo", "Algo dá muito errado de repente. Qual é a sua reação?", [
     ["fogo", "Enfrento de frente, sem pensar duas vezes."],
     ["eletrico", "Reajo antes de todo mundo, no impulso."],
     ["agua", "Mantenho a calma e procuro uma saída."],
     ["planta", "Protejo primeiro quem está perto de mim."],
+    ["sombrio", "Procuro a saída que ninguém pensou, mesmo que quebre uma regra."],
+    ["venenoso", "Descubro rapidinho de quem foi a culpa."],
+  ]),
+  q("critica", "Alguém te critica na frente de todo mundo. O que você faz?", [
+    ["aco", "Escuto, separo o que é útil e sigo em frente."],
+    ["inseto", "Fico quiet{a}, mas uso aquilo para melhorar."],
+    ["pedra", "Não me abalo. Sei quem eu sou."],
+    ["venenoso", "Respondo com uma frase que a pessoa não vai esquecer."],
+    ["gelo", "Olho com calma, e o meu silêncio responde."],
+    ["normal", "Dou risada e mudo de assunto."],
+  ]),
+  q("poder", "Qual destas habilidades você escolheria?", [
+    ["terrestre", "Fazer o chão tremer com um passo."],
+    ["sombrio", "Me esconder em qualquer sombra."],
+    ["aco", "Ter um corpo que nada consegue ferir."],
+    ["inseto", "Me transformar numa versão mais forte de mim."],
+    ["voador", "Voar para onde eu quisesse."],
+    ["lutador", "Nunca ficar sem forças para continuar."],
+  ]),
+  q("confianca", "O que uma pessoa precisa fazer para ganhar a sua confiança?", [
+    ["pedra", "Ficar do meu lado quando tudo estiver difícil."],
+    ["venenoso", "Ser sincera, mesmo quando a verdade dói."],
+    ["terrestre", "Mostrar com atitudes, porque falar é fácil."],
+    ["sombrio", "Guardar um segredo meu e nunca usar contra mim."],
+    ["gelo", "Ter paciência e respeitar o meu tempo."],
+    ["voador", "Gostar de mim sem tentar me prender."],
+  ]),
+  q("semana", "Como é a sua semana ideal?", [
+    ["aco", "Bem planejada, com tudo feito no prazo."],
+    ["pedra", "Igual à anterior. Gosto da minha rotina."],
+    ["terrestre", "Produtiva, com algum projeto saindo do papel."],
+    ["inseto", "Cheia de pequenas tarefas, um avanço por dia."],
+    ["normal", "Leve, com tempo para comer bem e descansar."],
+    ["lutador", "Com um desafio novo para vencer."],
+  ]),
+  q("regra", "Você descobre uma regra que não faz sentido. E agora?", [
+    ["venenoso", "Aponto o absurdo com uma boa dose de ironia."],
+    ["sombrio", "Ignoro. Regra boba não é comigo."],
+    ["aco", "Cumpro, mas apresento um jeito melhor de fazer."],
+    ["terrestre", "Faço do jeito que funciona e pronto."],
+    ["normal", "Sigo sem me estressar, tem coisa pior."],
+    ["lutador", "Brigo para mudar, principalmente se for injusta."],
+  ]),
+  q("tesouro", "Você encontra um baú antigo. O que espera achar dentro?", [
+    ["inseto", "Uma coleção de coisinhas raras e cheias de detalhes."],
+    ["pedra", "Algo que atravessou séculos sem quebrar."],
+    ["venenoso", "Uma poção misteriosa com um aviso de perigo."],
+    ["sombrio", "Um segredo que alguém quis muito esconder."],
+    ["gelo", "Um cristal lindo, que nunca derrete."],
+    ["voador", "Um mapa para um lugar desconhecido."],
   ]),
 ];
 
@@ -175,13 +339,14 @@ export const POKEMON: TesteDef = {
   id: "pokemon",
   titulo: "Pokémon",
   pergunta: "Qual seria o seu tipo de Pokémon?",
-  descricao: "Fogo, Água, Planta, Elétrico, Psíquico, Fantasma, Dragão ou Fada: descubra qual tipo combina com a sua personalidade.",
+  descricao: "Fogo, Água, Planta, Fantasma, Gelo, Sombrio, Fada… São 18 tipos: descubra qual combina com a sua personalidade.",
   emoji: "",
   cor: "#e3350d",
   formato: "categorias",
   grupo: "universo",
   usaGenero: true,
   categorias: POKEMON_CATEGORIAS,
+  tresMelhores: true,
   aviso: "Não tem relação com a Nintendo, a Game Freak nem a The Pokémon Company. Pokémon pertence aos seus donos.",
   montar: (rand) => montarCategorias(POKEMON_PERGUNTAS, rand),
   calcular: (escolhas, gender) => {

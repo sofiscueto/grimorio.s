@@ -165,7 +165,17 @@
    "psiquico": "Psíquico",
    "fantasma": "Fantasma",
    "dragao": "Dragão",
-   "fada": "Fada"
+   "fada": "Fada",
+   "gelo": "Gelo",
+   "aco": "Aço",
+   "voador": "Voador",
+   "lutador": "Lutador",
+   "inseto": "Inseto",
+   "normal": "Normal",
+   "pedra": "Pedra",
+   "venenoso": "Venenoso",
+   "terrestre": "Terrestre",
+   "sombrio": "Sombrio"
   }
  },
  "descendentes": {
