@@ -8,7 +8,7 @@ import { ESTUDIOS, FILMES_DREAMWORKS, FILMES_PIXAR } from "./animacoes/lista";
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
 /** Filmes com todos os medalhões: saem do "Em breve". Ao completar um, acrescente aqui. */
-const FILMES_PRONTOS = new Set<TesteId>(["pixar-monstros", "pixar-walle", "pixar-viva", "pixar-carros", "dw-gato", "dw-robo"]);
+const FILMES_PRONTOS = new Set<TesteId>([]);
 
 /**
  * Testes ainda não prontos (sem imagens nos resultados, sem capa ou com nomes a revisar): aparecem

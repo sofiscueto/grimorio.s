@@ -1736,7 +1736,17 @@
    "rex": "Rex",
    "cabeca-batata": "Sr. Cabeça de Batata",
    "betty": "Betty",
-   "porquinho": "Porquinho"
+   "porquinho": "Porquinho",
+   "slinky": "Slinky",
+   "bala-no-alvo": "Bala no Alvo",
+   "aliens": "Os Aliens",
+   "sra-cabeca-batata": "Sra. Cabeça de Batata",
+   "sargento": "Sargento",
+   "ken": "Ken",
+   "mineiro": "Mineiro",
+   "gabby-gabby": "Gabby Gabby",
+   "duke-caboom": "Duke Caboom",
+   "sid": "Sid"
   }
  },
  "pixar-nemo": {
@@ -1748,7 +1758,14 @@
    "marlin": "Marlin",
    "crush": "Crush",
    "guelra": "Guelra",
-   "hank": "Hank"
+   "hank": "Hank",
+   "bruce": "Bruce",
+   "nigel": "Nigel",
+   "squirt": "Squirt",
+   "destiny": "Destiny",
+   "bailey": "Bailey",
+   "sr-raia": "Sr. Raia",
+   "darla": "Darla"
   }
  },
  "pixar-monstros": {
@@ -1759,7 +1776,11 @@
    "mike": "Mike Wazowski",
    "boo": "Boo",
    "randall": "Randall",
-   "roz": "Roz"
+   "roz": "Roz",
+   "celia": "Celia",
+   "waternoose": "Sr. Waternoose",
+   "abominavel": "Abominável Homem das Neves",
+   "fungus": "Fungus"
   }
  },
  "pixar-incriveis": {
@@ -1773,7 +1794,9 @@
    "zeze": "Zezé",
    "gelado": "Gelado",
    "edna": "Edna Moda",
-   "sindrome": "Síndrome"
+   "sindrome": "Síndrome",
+   "mirage": "Mirage",
+   "evelyn": "Evelyn Deavor"
   }
  },
  "pixar-ratatouille": {
@@ -1784,7 +1807,10 @@
    "linguini": "Linguini",
    "colette": "Colette",
    "ego": "Anton Ego",
-   "emile": "Emile"
+   "emile": "Emile",
+   "skinner": "Skinner",
+   "django": "Django",
+   "gusteau": "Gusteau"
   }
  },
  "pixar-up": {
@@ -1795,7 +1821,9 @@
    "ellie": "Ellie",
    "russell": "Russell",
    "dug": "Dug",
-   "kevin": "Kevin"
+   "kevin": "Kevin",
+   "muntz": "Charles Muntz",
+   "alpha": "Alpha"
   }
  },
  "pixar-walle": {
@@ -1807,7 +1835,8 @@
    "mo": "M-O",
    "capitao": "Capitão",
    "john": "John",
-   "mary": "Mary"
+   "mary": "Mary",
+   "auto": "AUTO"
   }
  },
  "pixar-viva": {
@@ -1818,7 +1847,9 @@
    "hector": "Héctor",
    "imelda": "Mamá Imelda",
    "ernesto": "Ernesto de la Cruz",
-   "dante": "Dante"
+   "dante": "Dante",
+   "abuelita": "Abuelita",
+   "mama-coco": "Mamá Coco"
   }
  },
  "pixar-carros": {
@@ -1828,7 +1859,22 @@
    "mcqueen": "Relâmpago McQueen",
    "mate": "Mate",
    "sally": "Sally",
-   "doc": "Doc Hudson"
+   "doc": "Doc Hudson",
+   "luigi": "Luigi",
+   "guido": "Guido",
+   "ramone": "Ramone",
+   "flo": "Flo",
+   "xerife": "Xerife",
+   "fillmore": "Fillmore",
+   "sargento-carros": "Sargento",
+   "lizzie": "Lizzie",
+   "red": "Red",
+   "mack": "Mack",
+   "chick-hicks": "Chick Hicks",
+   "rei": "O Rei",
+   "cruz": "Cruz Ramirez",
+   "jackson-storm": "Jackson Storm",
+   "francesco": "Francesco Bernoulli"
   }
  },
  "pixar-inseto": {
@@ -1838,7 +1884,18 @@
    "flik": "Flik",
    "atta": "Princesa Atta",
    "dot": "Dot",
-   "hopper": "Hopper"
+   "hopper": "Hopper",
+   "rainha": "Rainha",
+   "molt": "Molt",
+   "heimlich": "Heimlich",
+   "francis": "Francis",
+   "slim": "Slim",
+   "dim": "Dim",
+   "rosie": "Rosie",
+   "gypsy": "Gypsy",
+   "manny": "Manny",
+   "tuck-roll": "Tuck e Roll",
+   "pt-flea": "P.T. Flea"
   }
  },
  "pixar-dinossauro": {
@@ -1847,7 +1904,11 @@
   "resultados": {
    "arlo": "Arlo",
    "spot": "Spot",
-   "butch": "Butch"
+   "butch": "Butch",
+   "poppa": "Poppa",
+   "momma": "Momma",
+   "ramsey": "Ramsey",
+   "nash": "Nash"
   }
  },
  "pixar-luca": {
@@ -1857,7 +1918,11 @@
    "luca": "Luca",
    "alberto": "Alberto",
    "giulia": "Giulia",
-   "ercole": "Ercole"
+   "ercole": "Ercole",
+   "massimo": "Massimo",
+   "daniela": "Daniela",
+   "lorenzo": "Lorenzo",
+   "machiavelli": "Machiavelli"
   }
  },
  "pixar-elementos": {
@@ -1867,7 +1932,11 @@
    "faisca": "Faísca",
    "gota": "Gota",
    "bernie": "Bernie",
-   "clod": "Clod"
+   "clod": "Clod",
+   "cinder": "Cinder",
+   "brook": "Brook",
+   "gale": "Gale",
+   "fern": "Fern"
   }
  },
  "pixar-soul": {
@@ -1876,7 +1945,10 @@
   "resultados": {
    "joe": "Joe Gardner",
    "vinte-e-dois": "22",
-   "dorothea": "Dorothea"
+   "dorothea": "Dorothea",
+   "terry": "Terry",
+   "moonwind": "Moonwind",
+   "libba": "Libba"
   }
  },
  "pixar-red": {
@@ -1887,7 +1959,10 @@
    "ming": "Ming",
    "miriam": "Miriam",
    "priya": "Priya",
-   "abby": "Abby"
+   "abby": "Abby",
+   "tyler": "Tyler",
+   "jin": "Jin",
+   "vovo-wu": "Vovó Wu"
   }
  },
  "pixar-irmaos": {
@@ -1897,7 +1972,10 @@
    "ian": "Ian",
    "barley": "Barley",
    "laurel": "Laurel",
-   "manticora": "Manticora"
+   "manticora": "Manticora",
+   "wilden": "Wilden",
+   "colt": "Colt Bronco",
+   "blazey": "Blazey"
   }
  },
  "dw-shrek": {
@@ -1911,7 +1989,14 @@
    "farquaad": "Lorde Farquaad",
    "dragao": "Dragão",
    "biscoito": "Biscoito",
-   "fada-madrinha": "Fada Madrinha"
+   "fada-madrinha": "Fada Madrinha",
+   "encantado": "Príncipe Encantado",
+   "rei-harold": "Rei Harold",
+   "rainha-lillian": "Rainha Lillian",
+   "pinoquio": "Pinóquio",
+   "tres-porquinhos": "Três Porquinhos",
+   "lobo-mau": "Lobo Mau",
+   "rumpelstiltskin": "Rumpelstiltskin"
   }
  },
  "dw-dragao": {
@@ -1933,7 +2018,10 @@
    "dente-de-anzol": "Dente-de-Anzol",
    "arroto-vomito": "Arroto e Vômito",
    "pula-nuvem": "Pula-Nuvem",
-   "quebra-cranio": "Quebra-Crânio"
+   "quebra-cranio": "Quebra-Crânio",
+   "drago": "Drago Bludvist",
+   "grimmel": "Grimmel",
+   "eret": "Eret"
   }
  },
  "dw-kungfu": {
@@ -1949,7 +2037,11 @@
    "viper": "Víbora",
    "oogway": "Mestre Oogway",
    "tai-lung": "Tai Lung",
-   "ping": "Sr. Ping"
+   "ping": "Sr. Ping",
+   "shen": "Lorde Shen",
+   "kai": "Kai",
+   "li-shan": "Li Shan",
+   "zhen": "Zhen"
   }
  },
  "dw-madagascar": {
@@ -1963,7 +2055,11 @@
    "julien": "Rei Julien",
    "pinguins": "Pinguins",
    "mort": "Mort",
-   "maurice": "Maurice"
+   "maurice": "Maurice",
+   "dubois": "Capitã Chantel DuBois",
+   "gia": "Gia",
+   "vitaly": "Vitaly",
+   "stefano": "Stefano"
   }
  },
  "dw-croods": {
@@ -1975,7 +2071,10 @@
    "guy": "Guy",
    "ugga": "Ugga",
    "vovo": "Vovó",
-   "thunk": "Thunk"
+   "thunk": "Thunk",
+   "belt": "Belt",
+   "sandy": "Sandy",
+   "bettermans": "Os Betterman"
   }
  },
  "dw-gato": {
@@ -1986,7 +2085,10 @@
    "kitty": "Kitty Pata Mansa",
    "perrito": "Perrito",
    "lobo": "Lobo",
-   "cachinhos": "Cachinhos Dourados"
+   "cachinhos": "Cachinhos Dourados",
+   "humpty": "Humpty Dumpty",
+   "jack-horner": "Jack Horner",
+   "tres-ursos": "Os Três Ursos"
   }
  },
  "dw-trolls": {
@@ -1996,7 +2098,13 @@
    "poppy": "Poppy",
    "tronco": "Tronco",
    "guy-diamante": "Guy Diamante",
-   "bridget": "Bridget"
+   "bridget": "Bridget",
+   "rei-gristle": "Rei Gristle",
+   "chef": "Chef",
+   "biggie": "Biggie",
+   "cooper": "Cooper",
+   "barb": "Rainha Barb",
+   "creek": "Creek"
   }
  },
  "dw-megamente": {
@@ -2006,7 +2114,8 @@
    "megamente": "Megamente",
    "roxanne": "Roxanne",
    "metro-man": "Metro Man",
-   "criado": "Criado"
+   "criado": "Criado",
+   "titan": "Titan"
   }
  },
  "dw-robo": {
@@ -2015,7 +2124,10 @@
   "resultados": {
    "roz": "Roz",
    "bico-brilhante": "Bico-Brilhante",
-   "fink": "Fink"
+   "fink": "Fink",
+   "pinktail": "Pinktail",
+   "longneck": "Longneck",
+   "vontra": "Vontra"
   }
  }
 }
