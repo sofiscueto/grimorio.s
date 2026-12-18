@@ -5,7 +5,8 @@
  * A capa dos testes vem de CAPAS (lib/testes/capas.ts); aqui só vai imagem do que não é teste.
  */
 
-import { CAPAS, hrefIndisponivel } from "./testes/capas";
+import { MISTICOS } from "./mistico";
+import { CAPA_ANIMACOES, CAPAS, hrefIndisponivel } from "./testes/capas";
 import type { TesteId } from "./testes/comum";
 
 export interface ItemMundo {
@@ -25,7 +26,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
     titulo: "Universos",
     itens: [
       { titulo: "Hogwarts", href: "/hogwarts", sub: "Casa, varinha e patrono", cor: "#d9b24a", imagem: "/images/hogwarts-bg.webp" },
-      { titulo: "Animações", href: "/animacoes", sub: "Pixar e DreamWorks", cor: "#3a8fd0" },
+      { titulo: "Animações", href: "/animacoes", sub: "Pixar e DreamWorks", cor: "#3a8fd0", imagem: CAPA_ANIMACOES.desktop },
       { titulo: "Meio-Sangue", href: "/meio-sangue", sub: "Quem é seu parente divino?", cor: "#e0ab4a", imagem: "/images/meio-sangue-bg.webp" },
       { titulo: "Nárnia", href: "/testes/narnia", sub: "Qual irmão Pevensie você seria?", cor: "#e0a526" },
       { titulo: "Avatar", href: "/testes/avatar", sub: "Qual elemento você dobraria?", cor: "#7a5cf0" },
@@ -83,10 +84,10 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
     titulo: "Místico",
     itens: [
       { titulo: "Carta do Tarot", href: "/testes/tarot", sub: "Qual carta combina com você?", cor: "#7a5cc8" },
-      { titulo: "Arcano de nascimento", href: "/mistico/arcano", sub: "A carta da sua data de nascimento", cor: "#9a6cf0" },
-      { titulo: "Numerologia", href: "/mistico/numerologia", sub: "Caminho de vida e os números do nome", cor: "#c9a227" },
-      { titulo: "Astrologia chinesa", href: "/mistico/chines", sub: "Seu animal e elemento", cor: "#d9482b" },
-      { titulo: "Horas iguais", href: "/mistico/horas", sub: "O que quer dizer 11:11?", cor: "#5a9ae0" },
+      { titulo: "Arcano de nascimento", href: "/mistico/arcano", sub: "A carta da sua data de nascimento", cor: "#9a6cf0", imagem: MISTICOS.arcano.capa.desktop },
+      { titulo: "Numerologia", href: "/mistico/numerologia", sub: "Caminho de vida e os números do nome", cor: "#c9a227", imagem: MISTICOS.numerologia.capa.desktop },
+      { titulo: "Astrologia chinesa", href: "/mistico/chines", sub: "Seu animal e elemento", cor: "#d9482b", imagem: MISTICOS.chines.capa.desktop },
+      { titulo: "Horas iguais", href: "/mistico/horas", sub: "O que quer dizer 11:11?", cor: "#5a9ae0", imagem: MISTICOS.horas.capa.desktop },
       { titulo: "Criatura sobrenatural", href: "/testes/criatura", sub: "Qual criatura sobrenatural você seria?", cor: "#5a2a8a" },
       { titulo: "Poder mágico", href: "/testes/poder", sub: "Qual seria o seu poder mágico?", cor: "#4a5ab0" },
       { titulo: "Elemento espiritual", href: "/testes/elemento", sub: "Fogo, água, terra, ar ou éter?", cor: "#8a6cd0" },

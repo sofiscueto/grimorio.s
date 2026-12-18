@@ -155,7 +155,7 @@ export const TESTES: Record<TesteId, TesteDef> = {
 
 export const TESTES_LISTA: TesteDef[] = Object.values(TESTES);
 
-export { CAPAS, DENTRO_DE_MUNDO, INDISPONIVEIS, MISTICOS_INDISPONIVEIS, hrefIndisponivel, hrefTeste, voltarDoTeste, type Capa } from "./capas";
+export { CAPA_ANIMACOES, CAPAS, DENTRO_DE_MUNDO, INDISPONIVEIS, MISTICOS_INDISPONIVEIS, hrefIndisponivel, hrefTeste, voltarDoTeste, type Capa } from "./capas";
 
 /** Primeira parte do aviso de fã, igual ao README. */
 export const AVISO_FA = "Projeto de fã, feito por diversão e sem fins comerciais.";

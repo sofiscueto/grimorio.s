@@ -8,6 +8,7 @@ import type { DataNascimento, HoraNascimento } from "@/lib/mistico/data";
 import { destaquesDoNascimento } from "@/lib/mistico/horas";
 import { POSICOES, caminhoDeVida, numerosDoNome, significadoDe, type Posicao } from "@/lib/mistico/numerologia";
 import Simbolo from "../testes/Simbolo";
+import Medalhao from "./Medalhao";
 
 interface Props {
   id: MisticoId;
@@ -55,7 +56,7 @@ function Numero({ posicao, numero, conta, compacto }: { posicao: Posicao; numero
   if (!s) return null;
   return (
     <div className="rounded-2xl bg-surface/60 p-4 text-center ring-1 ring-line">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mute">{POSICOES[posicao].titulo}</p>
+      <p className={`font-semibold uppercase text-mute ${compacto ? "-mx-2 text-[0.625rem] tracking-[0.08em]" : "text-xs tracking-[0.2em]"}`}>{POSICOES[posicao].titulo}</p>
       <p className={`font-serif font-semibold leading-none ${compacto ? "mt-1 text-4xl" : "mt-2 text-6xl"}`} style={{ color: s.cor }}>
         {numero}
       </p>
@@ -95,6 +96,11 @@ function Chines({ data, compacto }: { data: DataNascimento; compacto?: boolean }
   const { animal, elemento, nome, anoLunar } = signoChines(data);
   return (
     <div className="text-center">
+      {/* o elemento, menor, encosta na borda do medalhão do animal */}
+      <span className="relative mx-auto mb-4 block w-fit">
+        <Medalhao de={animal} px={compacto ? 88 : 176} />
+        <Medalhao de={elemento} px={compacto ? 36 : 68} className="absolute -bottom-1 -right-3 ring-2 ring-bg" />
+      </span>
       <p className={`font-serif font-semibold ${compacto ? "text-2xl" : "text-5xl"}`} style={{ color: animal.color }}>
         {nome}
       </p>

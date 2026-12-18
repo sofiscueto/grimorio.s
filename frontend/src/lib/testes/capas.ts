@@ -57,6 +57,9 @@ export function hrefIndisponivel(href: string): boolean {
 
 export type Capa = { desktop: string; mobile?: string } | { desktop?: string; mobile: string };
 
+/** Capa do mundo Animações: cartão do catálogo, menu e topo de /animacoes. */
+export const CAPA_ANIMACOES = { desktop: "/images/animacoes-bg.webp", mobile: "/images/animacoes-bg-mobile.webp" };
+
 export const CAPAS: Partial<Record<TesteId, Capa>> = {
   // Testes de Harry Potter (dentro de /hogwarts): sem capa própria, usam o fundo de Hogwarts.
   "hp-personagem": { desktop: "/images/hogwarts-bg.webp", mobile: "/images/hogwarts-bg-mobile.webp" },

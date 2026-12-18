@@ -6,7 +6,7 @@
 import type { QuizKind } from "@/types";
 import { MUNDO_BY_KEY } from "./mundos";
 import { MISTICOS_LISTA } from "./mistico";
-import { CAPAS, DENTRO_DE_MUNDO, INDISPONIVEIS, MISTICOS_INDISPONIVEIS, TESTES_LISTA, type Grupo } from "./testes";
+import { CAPA_ANIMACOES, CAPAS, DENTRO_DE_MUNDO, INDISPONIVEIS, MISTICOS_INDISPONIVEIS, TESTES_LISTA, type Grupo } from "./testes";
 
 export interface ItemCatalogo {
   key: string;
@@ -46,6 +46,7 @@ const TODOS: ItemCatalogo[] = [
     emoji: "",
     cor: "#3a8fd0",
     grupo: "universo",
+    imagem: CAPA_ANIMACOES.desktop,
     acao: "Ver os filmes",
   },
   // testes que moram dentro de um mundo (os de Harry Potter, em /hogwarts) aparecem só lá
@@ -71,6 +72,7 @@ const TODOS: ItemCatalogo[] = [
     emoji: "",
     cor: m.cor,
     grupo: "mistico" as Grupo,
+    imagem: m.capa.desktop,
     acao: m.acao,
     indisponivel: MISTICOS_INDISPONIVEIS.has(m.id),
   })),

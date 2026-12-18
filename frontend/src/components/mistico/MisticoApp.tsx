@@ -9,14 +9,16 @@ import type { Person } from "@/types";
 import { loginHref, rememberPerson } from "@/lib/constants";
 import { AVISO_MISTICO, MISTICOS, type MisticoId } from "@/lib/mistico";
 import { arcanoDeNascimento } from "@/lib/mistico/arcano";
-import { signoChines } from "@/lib/mistico/chines";
+import { signoChines, type Animal } from "@/lib/mistico/chines";
 import { dataDeNascimento, horaDeNascimento } from "@/lib/mistico/data";
 import { buscarAngelical } from "@/lib/mistico/angelicais";
 import { buscarHora, destaquesDoNascimento } from "@/lib/mistico/horas";
 import { caminhoDeVida, numerosDoNome } from "@/lib/mistico/numerologia";
 import PeoplePicker from "../PeoplePicker";
 import EmptyCaderno from "../EmptyCaderno";
+import FundoCapa from "../FundoCapa";
 import { SectionTitle } from "../Ornament";
+import Medalhao from "./Medalhao";
 import ResultadoMistico from "./ResultadoMistico";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -47,16 +49,16 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
   return (
     <main className="sky relative flex-grow overflow-hidden text-ink" style={{ "--tc": def.cor } as React.CSSProperties}>
       <section className="relative overflow-hidden">
-        <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(ellipse 60% 55% at 50% 30%, ${def.cor}33, transparent 70%)` }} />
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 pb-12 pt-28 text-center md:px-8 md:pt-32">
+        <FundoCapa capa={def.capa} />
+        <div className="dark relative mx-auto flex max-w-5xl flex-col items-center px-5 pb-56 pt-28 text-center md:px-8 md:pt-32">
           <Link href="/testes#mistico" className="inline-flex items-center gap-1.5 text-sm font-semibold text-mute hover:text-ink">
             <ArrowLeft className="h-4 w-4" />
             Místico
           </Link>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
             <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-(--tc)">{def.titulo}</p>
-            <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.05] text-balance sm:text-6xl">{def.pergunta}</h1>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-mute">{def.descricao}</p>
+            <h1 className="mt-3 font-serif text-5xl font-medium leading-[1.05] text-ink text-balance sm:text-6xl">{def.pergunta}</h1>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-ink/85">{def.descricao}</p>
           </motion.div>
           {people && people.length > 0 && id !== "horas" && (
             <div className="mt-8 flex w-full justify-center">
@@ -66,7 +68,7 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
         </div>
       </section>
 
-      <section className="relative px-5 pb-16 md:px-8">
+      <section className="relative -mt-32 px-5 pb-16 md:px-8">
         <div className="mx-auto grid max-w-3xl gap-6">
           {id === "horas" ? (
             <ConsultaHora />
@@ -232,7 +234,7 @@ function ConsultaAngelical() {
 }
 
 /** Uma linha curta com o resultado de cada pessoa, para a lista de amigos. */
-function resumo(id: MisticoId, p: Person): { titulo: string; sub?: string; cor?: string } | null {
+function resumo(id: MisticoId, p: Person): { titulo: string; sub?: string; cor?: string; animal?: Animal } | null {
   const data = dataDeNascimento(p.birth_info);
   if (!data) return null;
   if (id === "arcano") {
@@ -245,7 +247,7 @@ function resumo(id: MisticoId, p: Person): { titulo: string; sub?: string; cor?:
   }
   if (id === "chines") {
     const s = signoChines(data);
-    return { titulo: s.nome, sub: `Ano lunar de ${s.anoLunar}`, cor: s.animal.color };
+    return { titulo: s.nome, sub: `Ano lunar de ${s.anoLunar}`, cor: s.animal.color, animal: s.animal };
   }
   const d = destaquesDoNascimento(data, horaDeNascimento(p.birth_info));
   return d.length ? { titulo: d[0].titulo, sub: d.slice(1).map((x) => x.titulo).join(" · ") || undefined } : null;
@@ -264,14 +266,17 @@ function Amigos({ id, people, onSelect }: { id: MisticoId; people: Person[]; onS
               key={p.id}
               type="button"
               onClick={() => onSelect(p.id)}
-              className="flex flex-col rounded-2xl bg-surface/70 p-4 text-left ring-1 ring-line transition-all hover:-translate-y-0.5 cursor-pointer"
+              className="flex items-center gap-3 rounded-2xl bg-surface/70 p-4 text-left ring-1 ring-line transition-all hover:-translate-y-0.5 cursor-pointer"
               style={{ borderLeft: `4px solid ${r!.cor ?? "var(--tc)"}` }}
             >
-              <span className="font-semibold text-ink">{p.name}</span>
-              <span className="font-serif text-lg leading-tight" style={{ color: r!.cor ?? "var(--tc)" }}>
-                {r!.titulo}
+              {r!.animal && <Medalhao de={r!.animal} px={52} />}
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-semibold text-ink">{p.name}</span>
+                <span className="font-serif text-lg leading-tight" style={{ color: r!.cor ?? "var(--tc)" }}>
+                  {r!.titulo}
+                </span>
+                {r!.sub && <span className="truncate text-xs text-mute">{r!.sub}</span>}
               </span>
-              {r!.sub && <span className="truncate text-xs text-mute">{r!.sub}</span>}
             </button>
           ))}
         </div>
