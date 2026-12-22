@@ -115,7 +115,8 @@ export const INSETO: Filme = {
   filme: "Vida de Inseto",
   cor: "#5aa84a",
   descricao: "Flik, Princesa Atta, Dot, Hopper e mais: descubra quem você seria na Ilha das Formigas.",
-  imagens: [],
+  imagens: ["flik", "atta", "dot", "hopper", "rainha", "molt", "heimlich", "francis", "slim", "dim", "rosie", "gypsy", "manny", "tuck-roll", "pt-flea"],
+  recortes: true,
   personagens: [
     p("flik", "Flik", "#5a8ad0", "O inventor que pensa diferente", [2, 1, 1, -2, 2, 1],
       "Você é criativ{a}, chei{a} de ideias e não se encaixa no jeito de sempre. Às vezes atrapalha, mas é quem salva todo mundo.",
