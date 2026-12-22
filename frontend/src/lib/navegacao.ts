@@ -59,6 +59,9 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Mundos estranhos", href: "/testes/stopmotion", sub: "Coraline, Jack, Noiva Cadáver e mais", cor: "#4a5a8a" },
       { titulo: "Star Wars", href: "/testes/starwars", sub: "Quem você seria em Star Wars?", cor: "#e0c040" },
       { titulo: "Game of Thrones", href: "/testes/got", sub: "Quem você seria em Game of Thrones?", cor: "#b08a3e" },
+      { titulo: "Ursinhos Carinhosos", href: "/testes/ursinhos", sub: "Qual Ursinho Carinhoso você seria?", cor: "#e86f9b" },
+      { titulo: "Wandinha", href: "/testes/wandinha", sub: "Quem você seria em Wandinha?", cor: "#5a5a7a" },
+      { titulo: "Cyberpunk", href: "/testes/cyberpunk", sub: "Quem você seria em Cyberpunk?", cor: "#e0d030" },
     ],
   },
   {
@@ -66,6 +69,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
     itens: [
       { titulo: "Astros", href: "/astros", sub: "O mapa astral de cada um", cor: "#a68cff", imagem: "/images/astros-bg.webp" },
       { titulo: "MBTI", href: "/testes/mbti", sub: "Qual é o seu tipo de personalidade?", cor: "#8e6cf0" },
+      { titulo: "Funções cognitivas", href: "/testes/mbti-cognitivo", sub: "Ni, Ne, Si, Se, Ti, Te, Fi e Fe: qual é a sua ordem?", cor: "#7a5cd6" },
       { titulo: "Linguagem do amor", href: "/testes/amor", sub: "Qual é a sua linguagem do amor?", cor: "#e8608a" },
       { titulo: "Dere", href: "/testes/dere", sub: "Qual é o seu tipo de dere?", cor: "#ff7eb6" },
       { titulo: "Eneagrama", href: "/testes/eneagrama", sub: "Qual é o seu tipo no Eneagrama?", cor: "#3aa89a" },

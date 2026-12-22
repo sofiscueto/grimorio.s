@@ -12,6 +12,10 @@ import { VORAZES } from "./vorazes";
 import { DIVERGENTE } from "./divergente";
 import { AMOR } from "./amor";
 import { MBTI } from "./mbti";
+import { MBTI_COGNITIVO } from "./mbti-cognitivo";
+import { URSINHOS } from "./ursinhos";
+import { WANDINHA } from "./wandinha";
+import { CYBERPUNK } from "./cyberpunk";
 import { TERRA_MEDIA } from "./terra-media";
 import { WINX } from "./winx";
 import { CACADORES } from "./cacadores";
@@ -105,6 +109,10 @@ export const TESTES: Record<TesteId, TesteDef> = {
   sanrio: SANRIO,
   fnaf: FNAF,
   mbti: MBTI,
+  "mbti-cognitivo": MBTI_COGNITIVO,
+  ursinhos: URSINHOS,
+  wandinha: WANDINHA,
+  cyberpunk: CYBERPUNK,
   amor: AMOR,
   dere: DERE,
   eneagrama: ENEAGRAMA,

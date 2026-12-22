@@ -8,13 +8,17 @@ import { ESTUDIOS, FILMES_DREAMWORKS, FILMES_PIXAR } from "./animacoes/lista";
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
 /** Filmes com todos os medalhões: saem do "Em breve". Ao completar um, acrescente aqui. */
-const FILMES_PRONTOS = new Set<TesteId>([]);
+const FILMES_PRONTOS = new Set<TesteId>(["pixar-inseto"]);
 
 /**
  * Testes ainda não prontos (sem imagens nos resultados, sem capa ou com nomes a revisar): aparecem
  * apagados com "Em breve" no catálogo e no menu, e a página deles não abre. Quando um ficar pronto, tire daqui.
  */
 export const INDISPONIVEIS = new Set<TesteId>([
+  // onda 5: faltam os medalhões e a capa
+  "ursinhos",
+  "wandinha",
+  "cyberpunk",
   // onda 4: falta a foto da maior parte dos personagens (a capa é o fundo de Hogwarts)
   "hp-personagem",
   // onda 4: os filmes em que ainda falta o medalhão de algum personagem
@@ -72,6 +76,7 @@ export const CAPAS: Partial<Record<TesteId, Capa>> = {
   vorazes: { desktop: "/images/testes/vorazes-bg.webp", mobile: "/images/testes/vorazes-bg-mobile.webp" },
   divergente: { desktop: "/images/testes/divergente-bg.webp", mobile: "/images/testes/divergente-bg-mobile.webp" },
   mbti: { desktop: "/images/testes/mbti-bg.webp", mobile: "/images/testes/mbti-bg-mobile.webp" },
+  "mbti-cognitivo": { desktop: "/images/testes/mbti-cognitivo-bg.webp", mobile: "/images/testes/mbti-cognitivo-bg-mobile.webp" },
   amor: { desktop: "/images/testes/amor-bg.webp", mobile: "/images/testes/amor-bg-mobile.webp" },
   "terra-media": { desktop: "/images/testes/terra-media-bg.webp", mobile: "/images/testes/terra-media-bg-mobile.webp" },
   winx: { desktop: "/images/testes/winx-bg.webp", mobile: "/images/testes/winx-bg-mobile.webp" },

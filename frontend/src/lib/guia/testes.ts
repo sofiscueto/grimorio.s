@@ -10,6 +10,8 @@ import { GUIA_BRIDGERTON } from "./bridgerton";
 import { GUIA_HP_PERSONAGEM } from "../testes/hp-personagem";
 import { GUIA_HP_FAMILIA } from "../testes/hp-familia";
 import { GUIA_FILMES } from "../testes/animacoes";
+import { GUIA_FUNCOES } from "../testes/mbti-cognitivo";
+import { GUIA_ONDA5 } from "./testes-onda5";
 
 export interface GuiaResultado {
   fortes: string[];
@@ -2427,4 +2429,9 @@ export const GUIA_TESTES: Record<TesteId, Record<string, GuiaResultado>> = {
   futebol: {},
   basquete: {},
   ...GUIA_ONDA3,
+  ...GUIA_ONDA5,
+  // preenchido logo abaixo: as 8 funções e os 16 tipos (os mesmos textos do MBTI)
+  "mbti-cognitivo": {},
 };
+
+GUIA_TESTES["mbti-cognitivo"] = { ...GUIA_FUNCOES, ...GUIA_TESTES.mbti };
