@@ -7,7 +7,7 @@ import { ESTUDIOS, FILMES_DREAMWORKS, FILMES_PIXAR } from "./animacoes/lista";
  * Capa de cada teste (public/images/testes): aparece no cartão do catálogo e no topo da página do teste.
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
-/** Filmes com todos os medalhões: saem do "Em breve". Ao completar um, acrescente aqui. */
+/** Filmes com todos os medalhões e recortes: saem do "Em breve". Ao completar um, acrescente aqui. */
 const FILMES_PRONTOS = new Set<TesteId>(["pixar-inseto"]);
 
 /**
@@ -16,12 +16,11 @@ const FILMES_PRONTOS = new Set<TesteId>(["pixar-inseto"]);
  */
 export const INDISPONIVEIS = new Set<TesteId>([
   // onda 5: faltam os medalhões e a capa
-  "ursinhos",
   "wandinha",
   "cyberpunk",
   // onda 4: falta a foto da maior parte dos personagens (a capa é o fundo de Hogwarts)
   "hp-personagem",
-  // onda 4: os filmes em que ainda falta o medalhão de algum personagem
+  // onda 4: os filmes em que ainda falta o medalhão ou o recorte de algum personagem
   ...[...FILMES_PIXAR, ...FILMES_DREAMWORKS].filter((f) => !FILMES_PRONTOS.has(f)),
 ]);
 
@@ -76,6 +75,7 @@ export const CAPAS: Partial<Record<TesteId, Capa>> = {
   vorazes: { desktop: "/images/testes/vorazes-bg.webp", mobile: "/images/testes/vorazes-bg-mobile.webp" },
   divergente: { desktop: "/images/testes/divergente-bg.webp", mobile: "/images/testes/divergente-bg-mobile.webp" },
   mbti: { desktop: "/images/testes/mbti-bg.webp", mobile: "/images/testes/mbti-bg-mobile.webp" },
+  ursinhos: { desktop: "/images/testes/ursinhos-bg.webp", mobile: "/images/testes/ursinhos-bg-mobile.webp" },
   "mbti-cognitivo": { desktop: "/images/testes/mbti-cognitivo-bg.webp", mobile: "/images/testes/mbti-cognitivo-bg-mobile.webp" },
   amor: { desktop: "/images/testes/amor-bg.webp", mobile: "/images/testes/amor-bg-mobile.webp" },
   "terra-media": { desktop: "/images/testes/terra-media-bg.webp", mobile: "/images/testes/terra-media-bg-mobile.webp" },

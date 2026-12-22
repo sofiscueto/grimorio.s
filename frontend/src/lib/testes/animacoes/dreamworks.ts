@@ -8,7 +8,7 @@ export const SHREK: Filme = {
   filme: "Shrek",
   cor: "#7aa83a",
   descricao: "Shrek, Burro, Fiona, Gato de Botas e mais: descubra quem você seria no reino de Tão Tão Distante.",
-  imagens: [],
+  imagens: ["shrek", "burro", "fiona", "gato", "farquaad", "dragao", "biscoito", "fada-madrinha", "encantado", "rei-harold", "rainha-lillian", "pinoquio", "tres-porquinhos", "lobo-mau", "rumpelstiltskin"],
   personagens: [
     p("shrek", "Shrek", "#7aa83a", "Ogros são como cebolas", [0, -2, 1, -1, 1, 0],
       "Você gosta do seu canto, desconfia de gente nova e finge ser mais dur{a} do que é. Quem passa pelas camadas descobre um coração enorme.",
@@ -94,7 +94,7 @@ export const DRAGAO: Filme = {
   filme: "Como Treinar o Seu Dragão",
   cor: "#3a4a6a",
   descricao: "Soluço, Astrid, Banguela e todos os vikings e dragões de Berk: descubra quem você seria.",
-  imagens: [],
+  imagens: ["soluco", "astrid", "perna-de-peixe", "melequento", "cabecadura", "stoico", "bocao", "valka", "banguela", "furia-da-luz", "tempestade", "batatao", "dente-de-anzol", "arroto-vomito", "pula-nuvem", "quebra-cranio", "drago", "grimmel", "eret"],
   personagens: [
     p("soluco", "Soluço", "#6a5a3a", "Pensar antes de lutar", [1, -1, 1, 0, 2, 1],
       "Você é diferente dos outros e encontra soluções onde ninguém procura. Prefere entender a destruir, e muda o mundo por isso.",
@@ -200,7 +200,7 @@ export const KUNGFU: Filme = {
   filme: "Kung Fu Panda",
   cor: "#d0a030",
   descricao: "Po, Mestre Shifu, Tigresa, os Cinco Furiosos e mais: descubra quem você seria no Vale da Paz.",
-  imagens: [],
+  imagens: ["po", "shifu", "tigresa", "macaco", "louva-a-deus", "garca", "viper", "oogway", "tai-lung", "ping", "shen", "kai", "li-shan", "zhen"],
   personagens: [
     p("po", "Po", "#2a2a2a", "O Dragão Guerreiro", [1, 2, 2, -2, 2, 0],
       "Você é entusiasmad{a}, engraçad{a} e não parece ser quem é. Mas acredita em si e descobre que não existe ingrediente secreto.",
@@ -281,7 +281,7 @@ export const MADAGASCAR: Filme = {
   filme: "Madagascar",
   cor: "#3aa8b0",
   descricao: "Alex, Marty, Melman, Glória, Rei Julien, os Pinguins e mais: descubra quem você seria.",
-  imagens: [],
+  imagens: ["alex", "marty", "melman", "gloria", "julien", "pinguins", "mort", "maurice", "dubois", "gia", "vitaly", "stefano"],
   personagens: [
     p("alex", "Alex", "#d0a030", "O rei de Nova York", [0, 2, 1, 0, 1, 1],
       "Você é carismátic{a}, adora atenção e brilha no palco. Às vezes é dramátic{a}, mas é leal aos amigos de sempre.",
@@ -352,7 +352,7 @@ export const CROODS: Filme = {
   filme: "Os Croods",
   cor: "#c0802b",
   descricao: "Grug, Eep, Guy, Ugga, Vovó, Thunk e mais: descubra quem você seria na família das cavernas.",
-  imagens: [],
+  imagens: ["grug", "eep", "guy", "ugga", "vovo", "thunk", "belt", "sandy", "bettermans"],
   personagens: [
     p("grug", "Grug", "#8a5a3a", "Sempre com medo, sempre protegendo", [-2, 0, 1, 1, 2, 2],
       "Você protege a família acima de tudo e tem medo do novo. Aos poucos descobre que dá para viver sem se esconder.",
@@ -408,8 +408,8 @@ export const GATO: Filme = {
   filme: "O Gato de Botas",
   cor: "#d0a030",
   descricao: "Gato de Botas, Kitty Pata Mansa, Perrito, o Lobo, Cachinhos Dourados e mais: descubra quem você seria.",
-  imagens: ["cachinhos", "gato-botas", "kitty", "lobo", "perrito"],
-  recortes: true,
+  imagens: ["gato-botas", "kitty", "perrito", "lobo", "cachinhos", "humpty", "jack-horner", "tres-ursos"],
+  recortes: ["gato-botas", "kitty", "perrito", "lobo", "cachinhos"],
   personagens: [
     p("gato-botas", "Gato de Botas", "#d0a030", "O herói lendário", [2, 1, 1, -1, 1, 2],
       "Você é corajos{a}, charmos{a} e adora ser lenda. Aprende que a vida vale mais do que a fama.",
@@ -460,7 +460,7 @@ export const TROLLS: Filme = {
   filme: "Trolls",
   cor: "#e85aa8",
   descricao: "Poppy, Tronco, Guy Diamante, Bridget e mais: descubra qual troll você seria.",
-  imagens: [],
+  imagens: ["poppy", "tronco", "guy-diamante", "bridget", "rei-gristle", "chef", "biggie", "cooper", "barb"],
   personagens: [
     p("poppy", "Poppy", "#e85aa8", "Abraço, canto e festa", [2, 2, 2, -1, 2, 2],
       "Você é otimista, alegre e acredita que tudo se resolve com carinho e música. Lidera com o coração e nunca desiste de ninguém.",
@@ -521,7 +521,7 @@ export const MEGAMENTE: Filme = {
   filme: "Megamente",
   cor: "#3a5ad0",
   descricao: "Megamente, Roxanne, Metro Man, Criado e mais: descubra quem você seria em Metro City.",
-  imagens: [],
+  imagens: ["megamente", "roxanne", "metro-man", "criado", "titan"],
   personagens: [
     p("megamente", "Megamente", "#3a5ad0", "O vilão que virou herói", [2, 1, 1, 1, -1, 2],
       "Você é genial, dramátic{a} e adora um grande plano. Descobre que pode escolher ser quem quiser.",
@@ -557,8 +557,8 @@ export const ROBO: Filme = {
   filme: "Robô Selvagem",
   cor: "#5a8a6a",
   descricao: "Roz, Bico-Brilhante, Fink e mais: descubra quem você seria nessa ilha selvagem.",
-  imagens: ["bico-brilhante", "fink", "roz"],
-  recortes: true,
+  imagens: ["roz", "bico-brilhante", "fink", "pinktail", "longneck", "vontra"],
+  recortes: ["roz", "bico-brilhante", "fink"],
   personagens: [
     p("roz", "Roz", "#5a8a6a", "Programada para ajudar", [0, -1, 1, 2, 2, 1],
       "Você é dedicad{a}, prátic{a} e aprende a amar além de qualquer programação. Cuida dos outros como ninguém.",

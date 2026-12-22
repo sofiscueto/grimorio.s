@@ -7,7 +7,7 @@ import type { Categoria, TesteDef } from "./comum";
 import { calcularEq, montarEq, perguntaEq } from "./equilibrado";
 
 /** Medalhões em public/images/testes/ursinhos/<key>.webp. Ao salvar um novo, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["ternura", "animada", "zangadinho", "soneca", "amorosa", "boa-sorte", "desejos", "aniversario", "melhor-amigo", "campeao", "raio-de-sol", "compartilha", "harmonia", "fiel", "vovo", "coracao-gelado"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/ursinhos/${key}.webp` : undefined);
 const c = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({ key, name, sub, emoji: "", color, description, imagem: imagem(key) });
 

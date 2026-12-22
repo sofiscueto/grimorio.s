@@ -50,8 +50,11 @@ export interface Filme {
   personagens: PersonagemAnimacao[];
   /** Medalhões já salvos em public/images/testes/<id>/<key>.webp. */
   imagens: string[];
-  /** Todos os de `imagens` têm também o recorte do personagem, em public/images/testes/<id>/personagens/<key>.webp. */
-  recortes?: boolean;
+  /**
+   * Recorte do personagem, em public/images/testes/<id>/personagens/<key>.webp: `true` = todos os de `imagens` têm;
+   * uma lista = só esses (quando os medalhões chegaram antes dos recortes).
+   */
+  recortes?: boolean | string[];
 }
 
 export const AVISO_PIXAR = "Não tem relação com a Disney nem com a Pixar. Os personagens pertencem aos seus donos.";
@@ -181,7 +184,7 @@ export function montarFilme(f: Filme): { def: TesteDef; guia: Record<string, Gui
     emoji: "",
     color: x.cor,
     imagem: imagens.has(x.key) ? `/images/testes/${f.id}/${x.key}.webp` : undefined,
-    personagem: f.recortes && imagens.has(x.key) ? `/images/testes/${f.id}/personagens/${x.key}.webp` : undefined,
+    personagem: imagens.has(x.key) && (f.recortes === true || (Array.isArray(f.recortes) && f.recortes.includes(x.key))) ?`/images/testes/${f.id}/personagens/${x.key}.webp` : undefined,
     description: x.description,
   }));
   const perfis = Object.fromEntries(f.personagens.map((x) => [x.key, x.perfil])) as Record<string, Perfil>;

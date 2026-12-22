@@ -8,8 +8,8 @@ export const CARROS: Filme = {
   filme: "Carros",
   cor: "#d0302b",
   descricao: "Relâmpago McQueen, Mate, Sally, Doc Hudson e mais: descubra quem você seria em Radiator Springs.",
-  imagens: ["mcqueen", "mate", "sally", "doc"],
-  recortes: true,
+  imagens: ["mcqueen", "mate", "sally", "doc", "luigi", "guido", "ramone", "flo", "xerife", "fillmore", "sargento-carros", "lizzie", "red", "mack", "chick-hicks", "rei", "cruz", "jackson-storm", "francesco"],
+  recortes: ["mcqueen", "mate", "sally", "doc"],
   personagens: [
     p("mcqueen", "Relâmpago McQueen", "#d0302b", "Velocidade é o meu nome", [2, 2, 0, -1, -1, 1],
       "Você é competitiv{a}, confiante e adora brilhar. No começo só pensa em vencer, mas descobre que amigos valem mais que qualquer troféu.",
@@ -202,7 +202,7 @@ export const DINOSSAURO: Filme = {
   filme: "O Bom Dinossauro",
   cor: "#5aa84a",
   descricao: "Arlo, Spot, Butch e mais: descubra quem você seria nessa jornada pelo velho oeste dos dinossauros.",
-  imagens: [],
+  imagens: ["arlo", "spot", "butch", "poppa", "momma", "ramsey", "nash"],
   personagens: [
     p("arlo", "Arlo", "#6fbf4a", "O medroso que deixou a marca", [-2, -1, 2, 0, 2, -1],
       "Você é sensível e tem medo de muita coisa, mas descobre uma coragem que nem sabia que tinha. Quando ama, enfrenta qualquer tempestade.",
@@ -248,7 +248,7 @@ export const LUCA: Filme = {
   filme: "Luca",
   cor: "#3aa8b0",
   descricao: "Luca, Alberto, Giulia, Ercole e mais: descubra quem você seria num verão na Riviera Italiana.",
-  imagens: [],
+  imagens: ["luca", "alberto", "giulia", "ercole", "massimo", "daniela", "lorenzo", "machiavelli"],
   personagens: [
     p("luca", "Luca", "#3aa8b0", "Curioso por um mundo novo", [-1, -1, 1, 0, 1, -1],
       "Você é curios{a}, [sonhadora|sonhador|sonhadore] e um pouco tímid{a}. Quer descobrir o mundo, mas precisa de um empurrãozinho para começar.",
@@ -299,7 +299,7 @@ export const ELEMENTOS: Filme = {
   filme: "Elementos",
   cor: "#e8743b",
   descricao: "Faísca, Gota, Bernie, Clod e mais: descubra qual elemento você seria em Cidade Elemento.",
-  imagens: [],
+  imagens: ["faisca", "gota", "bernie", "clod", "cinder", "brook", "gale", "fern"],
   personagens: [
     p("faisca", "Faísca", "#e8743b", "Temperamento de fogo", [1, 0, 2, 1, 1, 1],
       "Você é intens{a}, talentos{a} e explode quando é contrariad{a}. Carrega o peso das expectativas da família e está descobrindo o próprio caminho.",
@@ -350,7 +350,7 @@ export const SOUL: Filme = {
   filme: "Soul",
   cor: "#5a6fd6",
   descricao: "Joe Gardner, 22, Dorothea e mais: descubra quem você seria nessa jornada sobre o sentido da vida.",
-  imagens: [],
+  imagens: ["joe", "vinte-e-dois", "dorothea", "terry", "moonwind", "libba"],
   personagens: [
     p("joe", "Joe Gardner", "#3a4a8a", "A vida é jazz", [0, -1, 2, -1, 1, 0],
       "Você é apaixonad{a} pelo que faz e sonha com o grande momento. Está aprendendo que a vida também acontece nos pequenos detalhes.",
@@ -391,7 +391,7 @@ export const RED: Filme = {
   filme: "Red: Crescer é uma Fera",
   cor: "#d0302b",
   descricao: "Mei, Ming, Miriam, Priya, Abby e mais: descubra quem você seria nessa turma de Toronto.",
-  imagens: [],
+  imagens: ["mei", "ming", "miriam", "priya", "abby", "tyler", "jin", "vovo-wu"],
   personagens: [
     p("mei", "Mei", "#d0302b", "Uma panda vermelha e muita personalidade", [1, 2, 2, 1, 1, 1],
       "Você é intens{a}, dedicad{a} e cheia de opinião. Está aprendendo a ser você mesm{a} sem deixar de amar quem te criou.",
@@ -442,7 +442,7 @@ export const IRMAOS: Filme = {
   filme: "Dois Irmãos",
   cor: "#5a5ad0",
   descricao: "Ian, Barley, Laurel, a Manticora e mais: descubra quem você seria nessa jornada mágica.",
-  imagens: [],
+  imagens: ["ian", "barley", "laurel", "manticora", "wilden", "colt", "blazey"],
   personagens: [
     p("ian", "Ian", "#5a8ad0", "O tímido que precisa acreditar", [-2, -2, 1, 2, 1, -1],
       "Você é cuidados{a}, insegur{a} e faz listas para tudo. Tem mais coragem do que imagina e só precisa acreditar em si.",
