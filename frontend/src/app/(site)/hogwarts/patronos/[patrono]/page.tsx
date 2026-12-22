@@ -14,7 +14,8 @@ interface Props {
 
 const COR = "#8fb3ff";
 const FORMAS = [...PATRONO_FORMAS].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-const achar = (k: string) => FORMAS.find((f) => slug(f.name) === k);
+// endereços antigos (apelidos) continuam abrindo a forma
+const achar = (k: string) => FORMAS.find((f) => slug(f.name) === k || f.apelidos?.some((a) => slug(a) === k));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = achar((await params).patrono);

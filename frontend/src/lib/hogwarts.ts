@@ -96,170 +96,277 @@ export interface Question {
 
 /* ───────────────────────── Seleção ───────────────────────── */
 
+/**
+ * Resposta de cenário: 2 pontos para a casa principal e 1 para a secundária.
+ * Regra do banco (conferida em equilibrioSelecao): em cada pergunta, cada casa é principal em exatamente uma resposta
+ * e secundária em exatamente uma. Assim nenhuma casa sai na frente só por ter mais respostas.
+ */
+const op = (label: string, principal: House, secundaria: House): Option => ({ label, houses: { [principal]: 2, [secundaria]: 1 } });
+
 export const SORTING_POOL: Question[] = [
   {
     id: "trem",
     text: "Você acorda num trem que não para em nenhuma estação. O que faz primeiro?",
     options: [
-      { label: "Vou até a frente procurar quem está conduzindo.", houses: { [G]: 2, [S]: 1 } },
-      { label: "Observo os vagões, os passageiros e os detalhes da janela.", houses: { [C]: 2, [S]: 1 } },
-      { label: "Pergunto à pessoa do lado se ela está bem.", houses: { [L]: 2, [G]: 1 } },
-      { label: "Me acomodo. Uma hora ele vai parar onde precisa.", houses: { [L]: 1, [C]: 1 } },
+      op("Vou até a frente descobrir quem está conduzindo.", G, S),
+      op("Procuro a cabine mais confortável e me sento como se fosse minha.", S, C),
+      op("Observo os vagões, os passageiros e os detalhes da janela.", C, L),
+      op("Pergunto à pessoa do lado se ela está bem.", L, G),
     ],
   },
   {
     id: "tacas",
     text: "Quatro taças esperam numa mesa antiga. De qual você bebe?",
     options: [
-      { label: "A de prata, com um líquido que reflete estrelas.", houses: { [C]: 2, [S]: 1 } },
-      { label: "A caneca de barro, quente, com cheiro de canela.", houses: { [L]: 2, [C]: 1 } },
-      { label: "O cálice dourado que estala como fogueira.", houses: { [G]: 2, [L]: 1 } },
-      { label: "O frasco escuro, lacrado com cera e sem rótulo.", houses: { [S]: 2, [G]: 1 } },
+      op("O cálice dourado que estala como fogueira.", G, L),
+      op("O frasco escuro, lacrado com cera e sem rótulo.", S, G),
+      op("A de prata, com um líquido que reflete estrelas.", C, S),
+      op("A caneca de barro, quente, com cheiro de canela.", L, C),
     ],
   },
   {
     id: "floresta",
-    text: "Três trilhas se abrem numa floresta ao anoitecer. Qual você segue?",
+    text: "Quatro trilhas se abrem numa floresta ao anoitecer. Qual você segue?",
     options: [
-      { label: "A iluminada por vaga-lumes.", houses: { [L]: 2, [C]: 1 } },
-      { label: "A que desce até o barulho de água corrente.", houses: { [S]: 1, [C]: 2 } },
-      { label: "A coberta de mato, que ninguém usa há anos.", houses: { [G]: 2, [C]: 1 } },
-      { label: "A que tem pegadas frescas de alguém que passou há pouco.", houses: { [S]: 2, [G]: 1 } },
+      op("A coberta de mato, que ninguém usa há anos.", G, C),
+      op("A que tem pegadas frescas de alguém que passou há pouco.", S, L),
+      op("A que desce até o barulho de água corrente.", C, G),
+      op("A iluminada por vaga-lumes.", L, S),
     ],
   },
   {
     id: "caixa",
     text: "O que você guardaria numa caixa trancada?",
     options: [
-      { label: "Uma carta que nunca foi enviada.", houses: { [L]: 2, [C]: 1 } },
-      { label: "Uma chave que não abre nada que você conheça.", houses: { [C]: 2, [G]: 1 } },
-      { label: "Uma moeda antiga que vale uma fortuna.", houses: { [S]: 2, [L]: 1 } },
-      { label: "Um pequeno punhal com o seu nome gravado.", houses: { [G]: 2, [S]: 1 } },
+      op("Um pequeno punhal com o seu nome gravado.", G, S),
+      op("Uma moeda antiga que vale uma fortuna.", S, C),
+      op("Uma chave que não abre nada que você conheça.", C, L),
+      op("Uma carta que nunca foi enviada.", L, G),
     ],
   },
   {
     id: "insonia",
     text: "Noite sem sono. O que você acaba fazendo?",
     options: [
-      { label: "Leio até o céu clarear.", houses: { [C]: 2, [L]: 1 } },
-      { label: "Escrevo planos para os próximos meses.", houses: { [S]: 2, [C]: 1 } },
-      { label: "Mando mensagem para alguém que também está acordado.", houses: { [L]: 2, [G]: 1 } },
-      { label: "Saio para olhar o céu, mesmo no frio.", houses: { [G]: 2, [C]: 1 } },
+      op("Saio para olhar o céu, mesmo no frio.", G, L),
+      op("Escrevo planos para os próximos meses.", S, G),
+      op("Leio até o céu clarear.", C, S),
+      op("Mando mensagem para alguém que também está acordado.", L, C),
     ],
   },
   {
     id: "carteira",
     text: "Um desconhecido deixa cair a carteira e ninguém mais vê. Você…",
     options: [
-      { label: "Corro atrás dele na mesma hora.", houses: { [G]: 2, [L]: 1 } },
-      { label: "Devolvo, mas antes dou uma olhada em quem ele é.", houses: { [C]: 1, [S]: 2 } },
-      { label: "Deixo num lugar onde ele vai achar e observo de longe.", houses: { [C]: 2, [L]: 1 } },
-      { label: "Devolvo e puxo conversa; nunca se sabe.", houses: { [S]: 1, [L]: 1, [G]: 1 } },
+      op("Corro atrás dele na mesma hora.", G, C),
+      op("Devolvo e puxo conversa; nunca se sabe quem ele é.", S, L),
+      op("Reparo no que tem dentro para descobrir como achar o dono.", C, G),
+      op("Entrego no balcão mais próximo e espero ele voltar.", L, S),
     ],
   },
   {
     id: "poder",
     text: "Você pode ter um poder por um único dia. Qual?",
     options: [
-      { label: "Ouvir o que as pessoas pensam.", houses: { [S]: 2, [C]: 1 } },
-      { label: "Entender qualquer língua, viva ou morta.", houses: { [C]: 2, [L]: 1 } },
-      { label: "Curar qualquer ferida com um toque.", houses: { [L]: 2, [G]: 1 } },
-      { label: "Não sentir medo de nada.", houses: { [G]: 2, [S]: 1 } },
+      op("Não sentir medo de nada.", G, S),
+      op("Ouvir o que as pessoas pensam.", S, C),
+      op("Entender qualquer língua, viva ou morta.", C, L),
+      op("Curar qualquer ferida com um toque.", L, G),
     ],
   },
   {
     id: "festa",
     text: "Numa festa cheia, onde você está?",
     options: [
-      { label: "No meio da roda, contando uma história.", houses: { [G]: 2, [S]: 1 } },
-      { label: "Num canto, numa conversa longa e profunda.", houses: { [C]: 2, [L]: 1 } },
-      { label: "Na cozinha, ajudando e beliscando.", houses: { [L]: 2, [G]: 1 } },
-      { label: "Num lugar de onde dá para ver quem fala com quem.", houses: { [S]: 2, [C]: 1 } },
+      op("No meio da roda, contando uma história.", G, L),
+      op("Num lugar de onde dá para ver quem fala com quem.", S, G),
+      op("Num canto, numa conversa longa e profunda.", C, S),
+      op("Na cozinha, ajudando e beliscando.", L, C),
     ],
   },
   {
     id: "porta",
     text: "Quatro portas num corredor. Qual você abre?",
     options: [
-      { label: "A de madeira, com a maçaneta quente ao toque.", houses: { [G]: 2, [L]: 1 } },
-      { label: "A de pedra, coberta de símbolos que você não conhece.", houses: { [C]: 2, [G]: 1 } },
-      { label: "A de vidro escuro, que reflete o seu rosto.", houses: { [S]: 2, [C]: 1 } },
-      { label: "A pintada à mão, com um bilhete escrito \"entre\".", houses: { [L]: 2, [S]: 1 } },
+      op("A de madeira, com a maçaneta quente ao toque.", G, C),
+      op("A de vidro escuro, que reflete o seu rosto.", S, L),
+      op("A de pedra, coberta de símbolos que você não conhece.", C, G),
+      op("A pintada à mão, com um bilhete escrito \"entre\".", L, S),
     ],
   },
   {
     id: "prova",
     text: "Amanhã tem uma prova muito difícil. Hoje à noite você…",
     options: [
-      { label: "Estuda até tarde, e com prazer.", houses: { [C]: 2, [S]: 1 } },
-      { label: "Junta os amigos para estudarem juntos.", houses: { [L]: 2, [C]: 1 } },
-      { label: "Descobre o que o professor costuma cobrar.", houses: { [S]: 2, [C]: 1 } },
-      { label: "Dorme cedo e confia no que já sabe.", houses: { [G]: 2, [L]: 1 } },
+      op("Dorme cedo e confia no que já sabe.", G, S),
+      op("Descobre o que o professor costuma cobrar.", S, C),
+      op("Estuda até tarde, e com prazer.", C, L),
+      op("Junta os amigos para estudarem juntos.", L, G),
     ],
   },
   {
     id: "retrato",
     text: "Você vai posar para um retrato. Quem posa com você?",
     options: [
-      { label: "Um corvo, quieto no ombro.", houses: { [C]: 2, [S]: 1 } },
-      { label: "Um cachorro grande, deitado aos pés.", houses: { [L]: 2, [G]: 1 } },
-      { label: "Uma raposa, meio escondida atrás da cadeira.", houses: { [S]: 2, [C]: 1 } },
-      { label: "Um falcão, com as asas abertas.", houses: { [G]: 2, [S]: 1 } },
+      op("Um falcão, com as asas abertas.", G, L),
+      op("Uma raposa, meio escondida atrás da cadeira.", S, G),
+      op("Um corvo, quieto no ombro.", C, S),
+      op("Um cachorro grande, deitado aos pés.", L, C),
     ],
   },
   {
     id: "frase",
     text: "Qual destas frases sobre você mais te incomodaria?",
     options: [
-      { label: "\"Não dá para contar com você.\"", houses: { [L]: 2, [G]: 1 } },
-      { label: "\"Você é igual a todo mundo.\"", houses: { [S]: 2, [C]: 1 } },
-      { label: "\"Você fala sem pensar.\"", houses: { [C]: 2, [S]: 1 } },
-      { label: "\"Você sempre dá para trás.\"", houses: { [G]: 2, [L]: 1 } },
+      op("\"Você sempre dá para trás.\"", G, C),
+      op("\"Você é igual a todo mundo.\"", S, L),
+      op("\"Você fala sem pensar.\"", C, G),
+      op("\"Não dá para contar com você.\"", L, S),
     ],
   },
   {
     id: "livro",
     text: "Um livro trancado sussurra o seu nome. Você…",
     options: [
-      { label: "Abre de qualquer jeito.", houses: { [G]: 2, [C]: 1 } },
-      { label: "Pesquisa de onde ele veio antes de encostar.", houses: { [C]: 2, [L]: 1 } },
-      { label: "Leva para alguém de confiança dar uma olhada.", houses: { [L]: 2, [C]: 1 } },
-      { label: "Guarda com você e não conta para ninguém.", houses: { [S]: 2, [G]: 1 } },
+      op("Abre de qualquer jeito.", G, S),
+      op("Guarda com você e não conta para ninguém.", S, C),
+      op("Pesquisa de onde ele veio antes de encostar.", C, L),
+      op("Leva para alguém de confiança dar uma olhada.", L, G),
     ],
   },
   {
     id: "presente",
     text: "Qual presente você mais gostaria de ganhar?",
     options: [
-      { label: "Um mapa de um lugar que não aparece em mapa nenhum.", houses: { [G]: 2, [C]: 1 } },
-      { label: "Uma pena cuja tinta nunca acaba.", houses: { [C]: 2, [L]: 1 } },
-      { label: "Um anel que sempre te leva de volta para casa.", houses: { [L]: 2, [S]: 1 } },
-      { label: "Uma caixinha que guarda o segredo de qualquer pessoa.", houses: { [S]: 2, [C]: 1 } },
+      op("Um mapa de um lugar que não aparece em mapa nenhum.", G, L),
+      op("Uma caixinha que guarda o segredo de qualquer pessoa.", S, G),
+      op("Uma pena cuja tinta nunca acaba.", C, S),
+      op("Um anel que sempre te leva de volta para casa.", L, C),
     ],
   },
   {
     id: "quadro",
     text: "Muitos anos depois, um retrato seu fala com quem passa no corredor. O que ele diz?",
     options: [
-      { label: "\"Vá em frente. O medo passa.\"", houses: { [G]: 2, [L]: 1 } },
-      { label: "\"Já tentou olhar por outro ângulo?\"", houses: { [C]: 2, [S]: 1 } },
-      { label: "\"Já comeu hoje? Senta um pouco.\"", houses: { [L]: 2, [G]: 1 } },
-      { label: "\"Lembre de quem eu fui.\"", houses: { [S]: 2, [C]: 1 } },
+      op("\"Vá em frente. O medo passa.\"", G, C),
+      op("\"Lembre de quem eu fui.\"", S, L),
+      op("\"Já tentou olhar por outro ângulo?\"", C, G),
+      op("\"Já comeu hoje? Senta um pouco.\"", L, S),
     ],
   },
   {
     id: "jardim",
     text: "Num jardim encantado, qual planta você levaria para casa?",
     options: [
-      { label: "Uma que canta baixinho quando o sol nasce.", houses: { [L]: 2, [C]: 1 } },
-      { label: "Uma que muda de cor conforme o seu humor.", houses: { [C]: 2, [G]: 1 } },
-      { label: "Uma de espinhos prateados, que só floresce à noite.", houses: { [S]: 2, [C]: 1 } },
-      { label: "Uma que cresce na direção de qualquer perigo.", houses: { [G]: 2, [L]: 1 } },
+      op("Uma que cresce na direção de qualquer perigo.", G, S),
+      op("Uma de espinhos prateados, que só floresce à noite.", S, C),
+      op("Uma que muda de cor conforme o seu humor.", C, L),
+      op("Uma que canta baixinho quando o sol nasce.", L, G),
+    ],
+  },
+  {
+    id: "injustica",
+    text: "Um colega leva a culpa por algo que não fez. Você…",
+    options: [
+      op("Levanto a mão e digo a verdade, mesmo que sobre para mim.", G, L),
+      op("Espero o momento certo para mostrar quem foi, com provas.", S, G),
+      op("Junto as pistas até ficar impossível negar.", C, S),
+      op("Fico do lado dele até tudo se resolver.", L, C),
+    ],
+  },
+  {
+    id: "lideranca",
+    text: "O grupo precisa de alguém para comandar. O que acontece?",
+    options: [
+      op("Assumo antes que alguém pense duas vezes.", G, C),
+      op("Assumo, e já sei quem vai fazer o quê.", S, L),
+      op("Prefiro ser quem tem as ideias, não quem dá as ordens.", C, G),
+      op("Apoio quem for escolhido e faço a minha parte bem feita.", L, S),
+    ],
+  },
+  {
+    id: "erro",
+    text: "Você comete um erro grande na frente de todo mundo. E agora?",
+    options: [
+      op("Assumo na hora e encaro as consequências.", G, S),
+      op("Transformo aquilo em vantagem antes que alguém perceba.", S, C),
+      op("Entendo onde errei para nunca mais repetir.", C, L),
+      op("Peço desculpas a quem foi afetado e ajudo a consertar.", L, G),
+    ],
+  },
+  {
+    id: "lago",
+    text: "Algo brilha no fundo de um lago gelado. O que você faz?",
+    options: [
+      op("Mergulho para buscar.", G, L),
+      op("Convenço alguém que nada melhor a ir comigo, e fico com metade.", S, G),
+      op("Penso num feitiço ou num jeito de trazer sem me molhar.", C, S),
+      op("Chamo os amigos para buscarmos juntos, com segurança.", L, C),
+    ],
+  },
+  {
+    id: "fama",
+    text: "Daqui a cem anos, o que você quer que digam sobre você?",
+    options: [
+      op("Que fiz algo que ninguém teve coragem de fazer.", G, C),
+      op("Que cheguei mais longe do que todos esperavam.", S, L),
+      op("Que deixei uma descoberta que mudou o jeito de pensar.", C, G),
+      op("Que fui boa companhia e tratei todo mundo com justiça.", L, S),
+    ],
+  },
+  {
+    id: "regra",
+    text: "Uma regra da escola parece não fazer sentido. Você…",
+    options: [
+      op("Quebro, se for para ajudar alguém.", G, S),
+      op("Descubro a brecha e uso a meu favor.", S, C),
+      op("Quero saber por que ela existe antes de decidir.", C, L),
+      op("Sigo, mas converso com quem pode mudá-la.", L, G),
+    ],
+  },
+  {
+    id: "tarefa",
+    text: "Um trabalho em grupo vai mal e falta um dia. Qual é o seu papel?",
+    options: [
+      op("Tomo a frente e puxo o grupo para a reta final.", G, L),
+      op("Decido o que dá para entregar e deixo o resto de lado.", S, G),
+      op("Refaço a parte mais difícil do meu jeito, que é mais rápido.", C, S),
+      op("Viro a noite com quem precisar de ajuda.", L, C),
+    ],
+  },
+  {
+    id: "medo",
+    text: "Qual destes medos é o mais seu?",
+    options: [
+      op("Não fazer nada enquanto algo errado acontece.", G, C),
+      op("Passar pela vida sem deixar marca.", S, L),
+      op("Perder a cabeça e não conseguir mais pensar direito.", C, G),
+      op("Perder as pessoas que eu amo.", L, S),
+    ],
+  },
+  {
+    id: "duelo",
+    text: "Alguém te desafia para um duelo no corredor. Você…",
+    options: [
+      op("Aceito na hora.", G, S),
+      op("Aceito, mas escolho o lugar e a hora.", S, C),
+      op("Desarmo a pessoa com um feitiço que ela nunca viu.", C, L),
+      op("Tento resolver na conversa antes de sacar a varinha.", L, G),
+    ],
+  },
+  {
+    id: "viagem",
+    text: "Você ganhou uma viagem. Para onde vai?",
+    options: [
+      op("Para uma montanha que pouca gente escalou.", G, L),
+      op("Para a cidade onde estão as pessoas mais importantes do meio que eu quero.", S, G),
+      op("Para uma biblioteca antiga do outro lado do mundo.", C, S),
+      op("Para a casa de alguém querido que mora longe.", L, C),
     ],
   },
 ];
 
-/** Perguntas-relâmpago: duas opções, sem pensar muito. */
+/** Perguntas-relâmpago: duas opções, sem pensar muito. Cada casa aparece em exatamente uma das duas. */
 export const QUICKFIRE_POOL: Question[] = [
   { id: "fogo-gelo", kind: "relampago", text: "Fogo ou gelo?", options: [{ label: "Fogo", houses: { [G]: 1, [L]: 1 } }, { label: "Gelo", houses: { [S]: 1, [C]: 1 } }] },
   { id: "montanha-oceano", kind: "relampago", text: "Montanha ou oceano?", options: [{ label: "Montanha", houses: { [G]: 1, [C]: 1 } }, { label: "Oceano", houses: { [S]: 1, [L]: 1 } }] },
@@ -268,30 +375,85 @@ export const QUICKFIRE_POOL: Question[] = [
   { id: "lanterna-vela", kind: "relampago", text: "Lanterna ou vela?", options: [{ label: "Lanterna", houses: { [G]: 1, [S]: 1 } }, { label: "Vela", houses: { [C]: 1, [L]: 1 } }] },
   { id: "chave-cadeado", kind: "relampago", text: "Chave ou cadeado?", options: [{ label: "Chave", houses: { [G]: 1, [C]: 1 } }, { label: "Cadeado", houses: { [S]: 1, [L]: 1 } }] },
   { id: "trovao-garoa", kind: "relampago", text: "Trovão ou garoa?", options: [{ label: "Trovão", houses: { [G]: 1, [S]: 1 } }, { label: "Garoa", houses: { [L]: 1, [C]: 1 } }] },
+  { id: "cara-coroa", kind: "relampago", text: "Cara ou coroa?", options: [{ label: "Cara", houses: { [G]: 1, [L]: 1 } }, { label: "Coroa", houses: { [S]: 1, [C]: 1 } }] },
+  { id: "pergunta-resposta", kind: "relampago", text: "Pergunta ou resposta?", options: [{ label: "Pergunta", houses: { [C]: 1, [G]: 1 } }, { label: "Resposta", houses: { [S]: 1, [L]: 1 } }] },
+  { id: "estrada-trilha", kind: "relampago", text: "Estrada ou trilha?", options: [{ label: "Estrada", houses: { [S]: 1, [L]: 1 } }, { label: "Trilha", houses: { [G]: 1, [C]: 1 } }] },
 ];
 
-export const SORTING_SIZE = { scenarios: 7, quickfire: 3 };
+/**
+ * A última pergunta é sempre esta, como o Chapéu que leva em conta o que a pessoa quer.
+ * Vale 3 pontos e, em caso de empate, decide entre as casas empatadas.
+ */
+export const HAT_QUESTION: Question = {
+  id: "chapeu",
+  text: "O Chapéu Seletor hesita e cochicha: \"O que você quer que eu enxergue em você?\"",
+  options: [
+    { label: "A coragem de fazer o que é certo, mesmo com medo.", houses: { [G]: 3 } },
+    { label: "A vontade de chegar onde ninguém chegou.", houses: { [S]: 3 } },
+    { label: "Uma mente que nunca para de perguntar.", houses: { [C]: 3 } },
+    { label: "Um coração leal, que trata todo mundo com justiça.", houses: { [L]: 3 } },
+  ],
+};
 
-/** Sorteia as perguntas da seleção e embaralha as respostas. */
+export const SORTING_SIZE = { scenarios: 12, quickfire: 4, hat: 1 };
+export const SORTING_TOTAL = SORTING_SIZE.scenarios + SORTING_SIZE.quickfire + SORTING_SIZE.hat;
+
+/** Sorteia as perguntas da seleção e embaralha as respostas. O Chapéu fecha sempre. */
 export function drawSorting(rand: () => number = Math.random): Question[] {
   const pick = <T,>(list: T[], n: number) => shuffle(list, rand).slice(0, n);
   const scenarios = pick(SORTING_POOL, SORTING_SIZE.scenarios).map((q) => ({ ...q, options: shuffle(q.options, rand) }));
   const quick = pick(QUICKFIRE_POOL, SORTING_SIZE.quickfire);
-  // Relâmpagos espalhados no meio (posições 2, 5 e 8)
+  // Relâmpagos espalhados no meio (posições 2, 6, 10 e 14)
   const out = [...scenarios];
-  [2, 5, 8].forEach((pos, i) => quick[i] && out.splice(Math.min(pos, out.length), 0, quick[i]));
+  [2, 6, 10, 14].forEach((pos, i) => quick[i] && out.splice(Math.min(pos, out.length), 0, quick[i]));
+  out.push({ ...HAT_QUESTION, options: shuffle(HAT_QUESTION.options, rand) });
   return out;
 }
 
+const principal = (o: Option): House | undefined => {
+  const entries = Object.entries(o.houses ?? {}) as [House, number][];
+  const max = Math.max(0, ...entries.map(([, v]) => v));
+  const top = entries.filter(([, v]) => v === max);
+  return top.length === 1 ? top[0][0] : undefined;
+};
+
+/**
+ * Soma os pontos. Empate, em ordem:
+ * 1. a casa escolhida na pergunta do Chapéu (é o que a pessoa quer);
+ * 2. a casa que foi a principal em mais respostas;
+ * 3. a casa mais forte nas últimas respostas.
+ */
 export function computeHouse(chosen: Option[]): { house: House; scores: Record<House, number> } {
   const scores: Record<House, number> = { grifinoria: 0, sonserina: 0, corvinal: 0, lufalufa: 0 };
+  const firsts: Record<House, number> = { grifinoria: 0, sonserina: 0, corvinal: 0, lufalufa: 0 };
   chosen.forEach((opt) => {
     for (const [h, v] of Object.entries(opt.houses ?? {})) scores[h as House] += v ?? 0;
+    const p = principal(opt);
+    if (p) firsts[p] += 1;
   });
-  // Empate: vale a casa mais forte nas últimas respostas (como quem decide no fim)
-  const recent = (h: House) => chosen.slice(-3).reduce((s, o) => s + (o.houses?.[h] ?? 0), 0);
-  const house = [...HOUSE_ORDER].sort((a, b) => scores[b] - scores[a] || recent(b) - recent(a))[0];
+  // as respostas voltam do rascunho como cópias: compara pelo texto
+  const hatPick = chosen.find((o) => HAT_QUESTION.options.some((h) => h.label === o.label));
+  const hat = hatPick ? principal(hatPick) : undefined;
+  const recent = (h: House) => chosen.slice(-4).reduce((s, o) => s + (o.houses?.[h] ?? 0), 0);
+  const house = [...HOUSE_ORDER].sort(
+    (a, b) => scores[b] - scores[a] || Number(b === hat) - Number(a === hat) || firsts[b] - firsts[a] || recent(b) - recent(a)
+  )[0];
   return { house, scores };
+}
+
+/** Confere a regra do banco: devolve os ids das perguntas desequilibradas (deve ser vazio). */
+export function equilibrioSelecao(): string[] {
+  const ruins: string[] = [];
+  for (const q of SORTING_POOL) {
+    const prim = q.options.map((o) => Object.entries(o.houses ?? {}).find(([, v]) => v === 2)?.[0]);
+    const sec = q.options.map((o) => Object.entries(o.houses ?? {}).find(([, v]) => v === 1)?.[0]);
+    if (new Set(prim).size !== 4 || new Set(sec).size !== 4 || q.options.length !== 4) ruins.push(q.id);
+  }
+  for (const q of QUICKFIRE_POOL) {
+    const casas = q.options.flatMap((o) => Object.keys(o.houses ?? {}));
+    if (new Set(casas).size !== 4 || casas.length !== 4) ruins.push(q.id);
+  }
+  return ruins;
 }
 
 /* ───────────────────────── Varinha ───────────────────────── */
@@ -421,6 +583,15 @@ export const CORES: Affinity[] = [
 ];
 
 export const FLEXIBILITIES = ["Inflexível", "Bastante firme", "Levemente flexível", "Flexível", "Muito maleável"];
+
+/** Flexibilidades para o formulário do resultado oficial, da mais rígida à mais maleável (inclui as do teste). */
+export const FLEXIBILIDADES_FORM = [
+  "Inflexível", "Inquebrável", "Rígida", "Sólida", "Dura", "Bastante firme", "Levemente flexível", "Levemente maleável",
+  "Razoavelmente flexível", "Flexível", "Bastante flexível", "Surpreendentemente flexível", "Muito maleável", "Quebradiça",
+];
+
+/** Comprimentos do formulário: de 9 a 15 polegadas, de meia em meia. */
+export const COMPRIMENTOS = Array.from({ length: 13 }, (_, i) => formatInches(9 + i / 2));
 
 export interface Wand {
   wood?: string;

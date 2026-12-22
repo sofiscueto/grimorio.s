@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Loader2, X } from "lucide-react";
 import type { Person } from "@/types";
-import { CORES, FLEXIBILITIES, HOUSES, HOUSE_ORDER, houseText, PETS, WOODS, type HogwartsResult, type House } from "@/lib/hogwarts";
+import { COMPRIMENTOS, CORES, FLEXIBILIDADES_FORM, HOUSES, HOUSE_ORDER, houseText, PETS, WOODS, type HogwartsResult, type House } from "@/lib/hogwarts";
 import { PATRONO_FORMAS } from "@/lib/patronos";
 import HouseCrest from "./HouseCrest";
 
@@ -90,15 +90,14 @@ export default function HogwartsOfficialForm({ person, initial, onCancel, onSave
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Madeira da varinha" value={wood} onChange={setWood} list="hw-woods" placeholder="Ex.: Carvalho" />
         <Field label="Núcleo" value={core} onChange={setCore} list="hw-cores" placeholder="Ex.: Pelo de unicórnio" />
-        <Field label="Comprimento" value={length} onChange={setLength} placeholder="Ex.: 11 polegadas" />
-        <Field label="Flexibilidade" value={flex} onChange={setFlex} list="hw-flex" placeholder="Ex.: Levemente flexível" />
+        <Escolha label="Comprimento" value={length} onChange={setLength} options={COMPRIMENTOS} />
+        <Escolha label="Flexibilidade" value={flex} onChange={setFlex} options={FLEXIBILIDADES_FORM} />
         <Field label="Patrono" value={patronus} onChange={setPatronus} list="hw-patronus" placeholder="Ex.: Lontra" />
         <Field label="Mascote" value={pet} onChange={setPet} list="hw-pets" placeholder="Ex.: Gato" />
       </div>
 
       <datalist id="hw-woods">{WOODS.map((w) => <option key={w.name} value={w.name} />)}</datalist>
       <datalist id="hw-cores">{CORES.map((c) => <option key={c.name} value={c.name} />)}</datalist>
-      <datalist id="hw-flex">{FLEXIBILITIES.map((f) => <option key={f} value={f} />)}</datalist>
       <datalist id="hw-patronus">{PATRONO_FORMAS.filter((p) => p.oficial).map((p) => <option key={p.name} value={p.name} label={p.en} />)}</datalist>
       <datalist id="hw-pets">{PETS.map((p) => <option key={p.name} value={p.name} />)}</datalist>
 
@@ -118,6 +117,38 @@ export default function HogwartsOfficialForm({ person, initial, onCancel, onSave
         </button>
       </div>
     </form>
+  );
+}
+
+/** Número de polegadas de um texto como "11 ¾ polegadas" (NaN se não for um comprimento). */
+function polegadas(text: string): number {
+  const m = text.match(/^(\d+)\s*([¼½¾])?/);
+  return m ? Number(m[1]) + ({ "¼": 0.25, "½": 0.5, "¾": 0.75 }[m[2] ?? ""] ?? 0) : NaN;
+}
+
+/** Põe o valor salvo antes na lista: comprimentos no lugar certo da ordem, o resto no começo. */
+function comValorAntigo(options: string[], value: string): string[] {
+  const n = polegadas(value);
+  if (Number.isNaN(n)) return [value, ...options];
+  const i = options.findIndex((o) => polegadas(o) > n);
+  return i < 0 ? [...options, value] : [...options.slice(0, i), value, ...options.slice(i)];
+}
+
+/** Lista de escolha; um valor antigo que não está na lista continua aparecendo como opção. */
+function Escolha({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: string[] }) {
+  const todas = value && !options.includes(value) ? comValorAntigo(options, value) : options;
+  return (
+    <label className="grid gap-1.5">
+      <span className="text-[0.8125rem] text-mute">{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className={`${field} cursor-pointer`}>
+        <option value="">Não sei</option>
+        {todas.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 

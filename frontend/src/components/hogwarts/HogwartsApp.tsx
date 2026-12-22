@@ -10,7 +10,7 @@ import { ArrowRight, ScrollText, Sparkles } from "lucide-react";
 import type { Person, QuizResult } from "@/types";
 import * as api from "@/lib/api";
 import { rememberPerson } from "@/lib/constants";
-import { HOUSES, SORTING_SIZE, type HogwartsResult, type House, type Wand } from "@/lib/hogwarts";
+import { HOUSES, SORTING_TOTAL, type HogwartsResult, type House, type Wand } from "@/lib/hogwarts";
 import { apagarRascunhos, rascunhoSelecao, rascunhoVarinha } from "@/lib/rascunhos";
 import PeoplePicker from "../PeoplePicker";
 import EmptyCaderno from "../EmptyCaderno";
@@ -61,6 +61,27 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId, 
     if (!merged.source) merged.source = "teste";
     const saved = await api.saveQuizResult(personId, "hogwarts", merged);
     setResults((all) => ({ ...all, [personId]: saved.result }));
+  }
+
+  /**
+   * Resultado do nosso teste. Se a casa guardada veio do site oficial, ela vale mais:
+   * só troca se a pessoa confirmar. Senão guarda só a pontuação do teste.
+   */
+  async function saveSorting(personId: number, house: House, scores: Record<House, number>) {
+    const base = results[personId];
+    if (base?.source === "oficial" && base.house !== house) {
+      const trocar = await confirm({
+        title: `O site oficial colocou ${current?.name ?? "você"} na ${HOUSES[base.house].name}`,
+        description: `O nosso teste deu ${HOUSES[house].name}, mas o resultado oficial vale mais. Quer mesmo trocar a casa do perfil?`,
+        confirmLabel: `Trocar para ${HOUSES[house].name}`,
+        cancelLabel: `Manter ${HOUSES[base.house].name}`,
+      });
+      if (!trocar) {
+        await save(personId, { scores });
+        return;
+      }
+    }
+    await save(personId, { house, scores, source: "teste" });
   }
 
   async function savePet(pet: string) {
@@ -167,7 +188,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId, 
             <AnimatePresence mode="wait">
               {mode === "selecao" ? (
                 <Panel key="selecao">
-                  <SortingCeremony person={current} onClose={close} onSave={(house, scores) => save(current.id, { house, scores, source: "teste" })} />
+                  <SortingCeremony person={current} onClose={close} onSave={(house, scores) => saveSorting(current.id, house, scores)} />
                 </Panel>
               ) : mode === "varinha" ? (
                 <Panel key="varinha">
@@ -222,9 +243,17 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId, 
                       Para onde <strong className="font-semibold">{current.name}</strong> vai?
                     </h2>
                     <p className="mt-2 text-mute">
-                      {SORTING_SIZE.scenarios + SORTING_SIZE.quickfire} perguntas sorteadas de um banco maior, diferentes a cada vez. Se sair no meio, continua de
-                      onde parou.
+                      {SORTING_TOTAL} perguntas sorteadas de um banco maior, diferentes a cada vez. Se sair no meio, continua de onde parou.
                     </p>
+                    <div className="mt-5 rounded-2xl bg-gold/10 p-4 text-left ring-1 ring-gold/40">
+                      <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+                        <ScrollText className="h-4 w-4 flex-none text-gold" />
+                        Já fez o teste oficial do Wizarding World?
+                      </p>
+                      <p className="mt-1 text-sm text-mute">
+                        Então use o resultado de lá: ele vale mais que o nosso. Toque em <strong className="text-ink">Já sei os meus</strong> e guarde a casa, a varinha e o patrono oficiais.
+                      </p>
+                    </div>
                     <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
                       <button
                         type="button"
@@ -237,10 +266,10 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId, 
                       <button
                         type="button"
                         onClick={() => setMode("oficial")}
-                        className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink ring-1 ring-gold/50 hover:bg-gold/10 cursor-pointer"
+                        className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink ring-2 ring-gold hover:bg-gold/10 cursor-pointer"
                       >
                         <ScrollText className="h-4 w-4" />
-                        Já sei os meus
+                        Já sei os meus (oficial)
                       </button>
                     </div>
                   </div>

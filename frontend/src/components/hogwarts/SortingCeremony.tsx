@@ -98,6 +98,9 @@ function Reveal({ person, house: key, onClose, save }: { person: Person; house: 
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-3 text-[#cdb995]">
               {person.name}, seu lugar é na {house.name}. Agora você pode visitar o artesão de varinhas e conjurar seu patrono.
             </motion.p>
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="mt-2 max-w-md text-sm text-[#cdb995]/75">
+              Já fez o teste oficial do Wizarding World? O resultado de lá vale mais: guarde em &quot;Guardar o resultado oficial&quot; no perfil.
+            </motion.p>
             <div className="mt-5">
               <SaveStatus {...saving} />
             </div>

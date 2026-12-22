@@ -21,7 +21,7 @@ import {
   woodHint,
   type HogwartsResult,
 } from "@/lib/hogwarts";
-import { patronoForma } from "@/lib/patronos";
+import { nomePatrono, patronoForma } from "@/lib/patronos";
 import HouseCrest from "./HouseCrest";
 import WandArt from "./WandArt";
 
@@ -80,6 +80,14 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
         <p className="house-text mt-1 text-sm font-semibold uppercase tracking-[0.2em]" style={houseText(result.house)}>
           {house.name}
         </p>
+        {result.source === "oficial" ? (
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold text-gold ring-1 ring-gold/40">
+            <ScrollText className="h-3.5 w-3.5" />
+            Resultado do site oficial
+          </p>
+        ) : (
+          <p className="mt-2 text-xs text-mute">Pelo teste do Grimório. O resultado do site oficial vale mais.</p>
+        )}
         <motion.div initial={{ scale: 0.85, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 140, damping: 12 }}>
           <HouseCrest house={result.house} className="mt-6 h-56 w-48 drop-shadow-[0_18px_30px_rgb(0_0_0/0.45)]" />
         </motion.div>
@@ -99,7 +107,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
             className="inline-flex h-10 items-center justify-center gap-2 rounded-full ring-1 ring-ink/25 text-sm font-semibold text-ink hover:ring-gold/70 cursor-pointer"
           >
             <ScrollText className="h-4 w-4" />
-            Editar à mão
+            {result.source === "oficial" ? "Editar o oficial" : "Guardar o resultado oficial"}
           </button>
           <button
             type="button"
@@ -130,7 +138,7 @@ export default function HogwartsProfile({ person, result, onSorting, onWand, onP
           <Card label="Patrono" medallion={<PatronusMedallion name={result.patronus} />}>
             {result.patronus ? (
               <>
-                <Title href={patronoForma(result.patronus) ? `/hogwarts/patronos/${slug(patronoForma(result.patronus)!.name)}` : undefined}>{result.patronus}</Title>
+                <Title href={patronoForma(result.patronus) ? `/hogwarts/patronos/${slug(patronoForma(result.patronus)!.name)}` : undefined}>{nomePatrono(result.patronus)}</Title>
                 {patronusHint(result.patronus) && <p className="mt-3 text-sm text-mute first-letter:uppercase">{patronusHint(result.patronus)}</p>}
                 {patronoDe(result.patronus) && <p className="mt-1 text-xs text-mute/80">Mesmo patrono de {patronoDe(result.patronus)}</p>}
                 {!somenteLeitura && <CardLink onClick={onPatronus}>Conjurar de novo</CardLink>}

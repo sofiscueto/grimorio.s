@@ -3,10 +3,11 @@
  * oficial: aparece no teste do Wizarding World. "de": personagem dos livros que tem esse patrono.
  * Várias formas dividem a mesma imagem (patrono é prateado, a cor do pelo não aparece).
  */
-export interface PatronoForma { name: string; image: string; oficial: boolean; en?: string; de?: string }
+/** apelidos: nomes antigos desta forma no Grimório; quem já salvou com eles continua achando a forma. */
+export interface PatronoForma { name: string; image: string; oficial: boolean; en?: string; de?: string; apelidos?: string[] }
 
 export const PATRONO_FORMAS: PatronoForma[] = [
-  { name: "Abraxano", image: "abraxano", oficial: true, en: "Abraxan Winged Horse" },
+  { name: "Cavalo alado abraxano", image: "abraxano", oficial: true, en: "Abraxan Winged Horse", apelidos: ["Abraxano"] },
   { name: "Abutre", image: "abutre", oficial: true, en: "Vulture" },
   { name: "Albatroz", image: "albatroz", oficial: true, en: "Albatross" },
   { name: "Andorinha", image: "andorinha", oficial: true, en: "Swallow" },
@@ -69,7 +70,7 @@ export const PATRONO_FORMAS: PatronoForma[] = [
   { name: "Garanhão tordilho", image: "garanhao", oficial: true, en: "Dapple Grey Stallion" },
   { name: "Garça", image: "garca", oficial: true, en: "Heron" },
   { name: "Gato azul-russo", image: "gato-azul-russo", oficial: true, en: "Russian Blue Cat" },
-  { name: "Gato cálico", image: "gato", oficial: true, en: "Calico Cat" },
+  { name: "Gato tricolor", image: "gato", oficial: true, en: "Calico Cat", apelidos: ["Gato cálico"] },
   { name: "Gato escaminha", image: "gato", oficial: true, en: "Tortoiseshell Cat" },
   { name: "Gato laranja", image: "gato", oficial: true, en: "Ginger Cat" },
   { name: "Gato malhado", image: "gato", oficial: false, de: "Minerva McGonagall" },
@@ -85,7 +86,7 @@ export const PATRONO_FORMAS: PatronoForma[] = [
   { name: "Gavião-da-europa", image: "gaviao", oficial: true, en: "Sparrowhawk" },
   { name: "Golfinho", image: "golfinho", oficial: true, en: "Dolphin" },
   { name: "Gralha-preta", image: "gralha", oficial: true, en: "Crow" },
-  { name: "Graniano", image: "graniano", oficial: true, en: "Granian Winged Horse" },
+  { name: "Cavalo alado graniano", image: "graniano", oficial: true, en: "Granian Winged Horse", apelidos: ["Graniano"] },
   { name: "Guepardo", image: "guepardo", oficial: true, en: "Cheetah" },
   { name: "Hiena", image: "hiena", oficial: true, en: "Hyena" },
   { name: "Hipogrifo", image: "hipogrifo", oficial: true, en: "Hippogriff" },
@@ -170,12 +171,17 @@ export const PATRONO_FORMAS: PatronoForma[] = [
   { name: "Órix", image: "orix", oficial: true, en: "Oryx" },
 ];
 
-/** A forma com esse nome (sem diferenciar maiúsculas; aceita o nome em inglês do site oficial). */
+const baixa = (t: string) => t.trim().toLocaleLowerCase("pt-BR");
+
+/** A forma com esse nome (sem diferenciar maiúsculas; aceita o nome em inglês do site oficial e os apelidos antigos). */
 export function patronoForma(name?: string): PatronoForma | undefined {
-  const n = name?.trim().toLocaleLowerCase("pt-BR");
+  const n = name ? baixa(name) : "";
   if (!n) return undefined;
-  return PATRONO_FORMAS.find((f) => f.name.toLocaleLowerCase("pt-BR") === n || f.en?.toLowerCase() === n);
+  return PATRONO_FORMAS.find((f) => baixa(f.name) === n || f.en?.toLowerCase() === n || f.apelidos?.some((a) => baixa(a) === n));
 }
+
+/** Nome atual da forma (um nome antigo salvo no perfil aparece com o nome novo). */
+export const nomePatrono = (name?: string) => (name ? (patronoForma(name)?.name ?? name) : name);
 
 /** Todas as imagens diferentes que as formas usam (a lista para gerar). */
 export const PATRONO_IMAGENS = [...new Set(PATRONO_FORMAS.map((f) => f.image))].sort();
