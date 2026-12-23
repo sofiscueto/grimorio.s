@@ -55,6 +55,8 @@ export interface Filme {
    * uma lista = só esses. Opcional: filme sem recorte de todos mostra só os medalhões.
    */
   recortes?: boolean | string[];
+  /** Recorte muito largo (um grupo, por exemplo): alarga a caixa dele para não ficar miúdo. Sem isto, 1. */
+  escalas?: Record<string, number>;
 }
 
 export const AVISO_PIXAR = "Não tem relação com a Disney nem com a Pixar. Os personagens pertencem aos seus donos.";
@@ -185,6 +187,7 @@ export function montarFilme(f: Filme): { def: TesteDef; guia: Record<string, Gui
     color: x.cor,
     imagem: imagens.has(x.key) ? `/images/testes/${f.id}/${x.key}.webp` : undefined,
     personagem: imagens.has(x.key) && (f.recortes === true || (Array.isArray(f.recortes) && f.recortes.includes(x.key))) ?`/images/testes/${f.id}/personagens/${x.key}.webp` : undefined,
+    personagemEscala: f.escalas?.[x.key],
     description: x.description,
   }));
   const perfis = Object.fromEntries(f.personagens.map((x) => [x.key, x.perfil])) as Record<string, Perfil>;

@@ -473,6 +473,7 @@ export const VIVA: Filme = {
   cor: "#e0482d",
   descricao: "Miguel, Héctor, Mamá Imelda, Ernesto de la Cruz, Dante e mais: descubra quem você seria na Terra dos Mortos.",
   imagens: ["miguel", "hector", "imelda", "ernesto", "dante", "abuelita", "mama-coco"],
+  recortes: true,
   personagens: [
     p("miguel", "Miguel", "#e0482d", "A música está no sangue", [2, 1, 2, -1, 1, 0],
       "Você tem um sonho que ninguém em casa entende e vai atrás dele custe o que custar. No caminho, descobre que família também é paixão.",

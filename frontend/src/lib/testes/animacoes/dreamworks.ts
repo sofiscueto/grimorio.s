@@ -409,6 +409,8 @@ export const GATO: Filme = {
   cor: "#d0a030",
   descricao: "Gato de Botas, Kitty Pata Mansa, Perrito, o Lobo, Cachinhos Dourados e mais: descubra quem você seria.",
   imagens: ["gato-botas", "kitty", "perrito", "lobo", "cachinhos", "humpty", "jack-horner", "tres-ursos"],
+  recortes: true,
+  escalas: { "tres-ursos": 1.25 },
   personagens: [
     p("gato-botas", "Gato de Botas", "#d0a030", "O herói lendário", [2, 1, 1, -1, 1, 2],
       "Você é corajos{a}, charmos{a} e adora ser lenda. Aprende que a vida vale mais do que a fama.",
