@@ -7,7 +7,7 @@ import type { Categoria, TesteDef } from "./comum";
 import { calcularEq, montarEq, perguntaEq } from "./equilibrado";
 
 /** Medalhões em public/images/testes/wandinha/<key>.webp. Ao salvar um novo, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["agnes", "ajax", "bianca", "enid", "eugene", "feioso", "gomez", "maozinha", "morticia", "thornhill", "tio-chico", "tropeco", "tyler", "wandinha", "weems", "xavier"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/wandinha/${key}.webp` : undefined);
 const c = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({ key, name, sub, emoji: "", color, description, imagem: imagem(key) });
 
@@ -113,7 +113,7 @@ export const WANDINHA: TesteDef = {
   pergunta: "Quem você seria em Wandinha?",
   descricao: "Wandinha, Enid, Xavier, Bianca, Mortícia, Mãozinha e mais: descubra quem de Nevermore e da Família Addams tem o seu jeito.",
   emoji: "",
-  cor: "#5a5a7a",
+  cor: "#a59ccc",
   formato: "categorias",
   grupo: "universo",
   usaGenero: true,

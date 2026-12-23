@@ -60,7 +60,7 @@ const GRUPOS: { titulo: string; itens: ItemMundo[] }[] = [
       { titulo: "Star Wars", href: "/testes/starwars", sub: "Quem você seria em Star Wars?", cor: "#e0c040" },
       { titulo: "Game of Thrones", href: "/testes/got", sub: "Quem você seria em Game of Thrones?", cor: "#b08a3e" },
       { titulo: "Ursinhos Carinhosos", href: "/testes/ursinhos", sub: "Qual Ursinho Carinhoso você seria?", cor: "#e86f9b" },
-      { titulo: "Wandinha", href: "/testes/wandinha", sub: "Quem você seria em Wandinha?", cor: "#5a5a7a" },
+      { titulo: "Wandinha", href: "/testes/wandinha", sub: "Quem você seria em Wandinha?", cor: "#a59ccc" },
       { titulo: "Cyberpunk", href: "/testes/cyberpunk", sub: "Quem você seria em Cyberpunk?", cor: "#e0d030" },
     ],
   },

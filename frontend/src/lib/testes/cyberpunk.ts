@@ -7,7 +7,7 @@ import type { Categoria, TesteDef } from "./comum";
 import { calcularEq, montarEq, perguntaEq } from "./equilibrado";
 
 /** Medalhões em public/images/testes/cyberpunk/<key>.webp. Ao salvar um novo, acrescente aqui. */
-const IMAGENS = new Set<string>([]);
+const IMAGENS = new Set<string>(["adam-smasher", "alt", "d", "david", "dorio", "falco", "jackie", "johnny", "judy", "kerry", "kiwi", "lucy", "maine", "panam", "pilar", "rebecca", "river", "rogue", "roman", "takemura", "talia", "v", "weak"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/cyberpunk/${key}.webp` : undefined);
 const c = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({ key, name, sub, emoji: "", color, description, imagem: imagem(key) });
 
