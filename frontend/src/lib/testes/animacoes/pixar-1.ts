@@ -9,6 +9,7 @@ export const TOY_STORY: Filme = {
   cor: "#e0a526",
   descricao: "Woody, Buzz, Jessie e a turma do quarto do Andy: descubra qual brinquedo você seria.",
   imagens: ["woody", "buzz", "jessie", "garfinho", "lotso", "rex", "cabeca-batata", "betty", "porquinho", "slinky", "bala-no-alvo", "aliens", "sra-cabeca-batata", "sargento", "ken", "mineiro", "gabby-gabby", "duke-caboom", "sid", "barbie", "andy", "bonnie"],
+  recortes: true,
   personagens: [
     p("woody", "Woody", "#c98a3b", "O xerife que cuida de todo mundo", [0, 1, 1, 1, 1, 2],
       "Você é o centro do grupo: organiza, protege e se preocupa com cada um. Às vezes o ciúme aparece, mas no fim você sempre faz o certo pelos amigos.",

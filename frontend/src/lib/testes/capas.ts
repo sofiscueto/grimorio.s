@@ -7,7 +7,7 @@ import { ESTUDIOS, FILMES_DREAMWORKS, FILMES_PIXAR } from "./animacoes/lista";
  * Capa de cada teste (public/images/testes): aparece no cartão do catálogo e no topo da página do teste.
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
-/** Filmes em que ainda falta o medalhão de algum personagem: ficam em "Em breve". Ao completar um, tire daqui (os filmes não têm recorte, só medalhão). */
+/** Filmes em que ainda falta o medalhão de algum personagem: ficam em "Em breve". Ao completar um, tire daqui (o recorte é opcional: ver `recortes` em animacoes/base.ts). */
 const FILMES_SEM_MEDALHOES = new Set<TesteId>([]);
 
 /**
