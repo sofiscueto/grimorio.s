@@ -52,7 +52,7 @@ export interface Filme {
   imagens: string[];
   /**
    * Recorte do personagem, em public/images/testes/<id>/personagens/<key>.webp: `true` = todos os de `imagens` têm;
-   * uma lista = só esses (quando os medalhões chegaram antes dos recortes).
+   * uma lista = só esses. Opcional: filme sem recorte de todos mostra só os medalhões.
    */
   recortes?: boolean | string[];
 }

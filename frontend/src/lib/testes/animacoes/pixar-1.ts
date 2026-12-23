@@ -130,6 +130,7 @@ export const NEMO: Filme = {
   cor: "#e8743b",
   descricao: "Nemo, Dory, Marlin e os amigos do oceano: descubra quem você seria no fundo do mar.",
   imagens: ["nemo", "dory", "marlin", "crush", "guelra", "hank", "bruce", "nigel", "squirt", "destiny", "bailey", "sr-raia", "darla"],
+  recortes: true,
   personagens: [
     p("nemo", "Nemo", "#e8743b", "Pequeno, mas corajoso", [2, 0, 1, 0, 1, 0],
       "Você quer provar que é capaz e não aceita que te subestimem. Tem coragem de sobra e um coração que faz amigo em qualquer lugar.",
@@ -206,7 +207,7 @@ export const MONSTROS: Filme = {
   cor: "#5ab0e0",
   descricao: "Sulley, Mike, Boo e a turma de Monstrópolis: descubra qual monstro você seria.",
   imagens: ["sulley", "mike", "boo", "randall", "roz", "celia", "waternoose", "abominavel", "fungus"],
-  recortes: ["sulley", "mike", "boo", "randall", "roz"],
+  recortes: true,
   personagens: [
     p("sulley", "Sulley", "#5ab0e0", "Grande, assustador e um amor", [0, 1, 2, 0, 2, 1],
       "Você impressiona por fora e é um doce por dentro. Protege quem é menor, tem um coração gigante e é capaz de mudar tudo quando percebe que algo está errado.",
@@ -263,6 +264,7 @@ export const INCRIVEIS: Filme = {
   cor: "#d0302b",
   descricao: "Sr. Incrível, Mulher-Elástica, Violeta, Flecha, Edna e mais: descubra quem você seria na família de super-heróis.",
   imagens: ["sr-incrivel", "elastica", "violeta", "flecha", "zeze", "gelado", "edna", "sindrome", "mirage", "evelyn"],
+  recortes: true,
   personagens: [
     p("sr-incrivel", "Sr. Incrível", "#d0302b", "O herói que sente falta da ação", [2, 1, 1, -1, 1, 2],
       "Você é forte, corajos{a} e adora estar no meio da ação. Às vezes esquece que não precisa resolver tudo sozinh{a}, mas a família é o que mais importa.",
@@ -324,6 +326,7 @@ export const RATATOUILLE: Filme = {
   cor: "#5a8a3a",
   descricao: "Remy, Linguini, Colette, Anton Ego, Emile e mais: descubra quem você seria na cozinha mais famosa de Paris.",
   imagens: ["remy", "linguini", "colette", "ego", "emile", "skinner", "django", "gusteau"],
+  recortes: true,
   personagens: [
     p("remy", "Remy", "#7a8aa0", "Qualquer um pode cozinhar", [1, -1, 1, 1, 1, 1],
       "Você tem um talento especial e um sonho que ninguém entende. Persegue o que ama mesmo quando todos dizem que não dá.",
@@ -375,6 +378,7 @@ export const UP: Filme = {
   cor: "#f0a020",
   descricao: "Carl, Ellie, Russell, Dug, Kevin e mais: descubra quem você seria nessa aventura de balões.",
   imagens: ["carl", "ellie", "russell", "dug", "kevin", "muntz", "alpha"],
+  recortes: true,
   personagens: [
     p("carl", "Carl", "#8a8a6a", "O ranzinza que voltou a sonhar", [-1, -2, 1, 1, 1, 0],
       "Você é fechad{a} e às vezes ranzinza, mas carrega um amor enorme e uma promessa que não esqueceu. Quando se abre, vira um herói.",
@@ -421,7 +425,7 @@ export const WALLE: Filme = {
   cor: "#c98a3b",
   descricao: "WALL-E, EVA, M-O, o Capitão, John, Mary e mais: descubra quem você seria, na Terra ou a bordo da Axiom.",
   imagens: ["walle", "eva", "mo", "capitao", "john", "mary", "auto"],
-  recortes: ["walle", "eva", "mo", "capitao", "john", "mary"],
+  recortes: true,
   personagens: [
     p("walle", "WALL-E", "#c98a3b", "O romântico que coleciona tesouros", [1, -1, 2, -1, 2, -1],
       "Você é curios{a}, sensível e acha beleza nas coisas mais simples. Guarda pequenos tesouros e ama com o coração inteiro.",
@@ -468,7 +472,6 @@ export const VIVA: Filme = {
   cor: "#e0482d",
   descricao: "Miguel, Héctor, Mamá Imelda, Ernesto de la Cruz, Dante e mais: descubra quem você seria na Terra dos Mortos.",
   imagens: ["miguel", "hector", "imelda", "ernesto", "dante", "abuelita", "mama-coco"],
-  recortes: ["miguel", "hector", "imelda", "ernesto", "dante"],
   personagens: [
     p("miguel", "Miguel", "#e0482d", "A música está no sangue", [2, 1, 2, -1, 1, 0],
       "Você tem um sonho que ninguém em casa entende e vai atrás dele custe o que custar. No caminho, descobre que família também é paixão.",

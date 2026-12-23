@@ -409,7 +409,6 @@ export const GATO: Filme = {
   cor: "#d0a030",
   descricao: "Gato de Botas, Kitty Pata Mansa, Perrito, o Lobo, Cachinhos Dourados e mais: descubra quem você seria.",
   imagens: ["gato-botas", "kitty", "perrito", "lobo", "cachinhos", "humpty", "jack-horner", "tres-ursos"],
-  recortes: ["gato-botas", "kitty", "perrito", "lobo", "cachinhos"],
   personagens: [
     p("gato-botas", "Gato de Botas", "#d0a030", "O herói lendário", [2, 1, 1, -1, 1, 2],
       "Você é corajos{a}, charmos{a} e adora ser lenda. Aprende que a vida vale mais do que a fama.",
@@ -460,7 +459,7 @@ export const TROLLS: Filme = {
   filme: "Trolls",
   cor: "#e85aa8",
   descricao: "Poppy, Tronco, Guy Diamante, Bridget e mais: descubra qual troll você seria.",
-  imagens: ["poppy", "tronco", "guy-diamante", "bridget", "rei-gristle", "chef", "biggie", "cooper", "barb"],
+  imagens: ["poppy", "tronco", "guy-diamante", "bridget", "rei-gristle", "chef", "biggie", "cooper", "barb", "creek"],
   personagens: [
     p("poppy", "Poppy", "#e85aa8", "Abraço, canto e festa", [2, 2, 2, -1, 2, 2],
       "Você é otimista, alegre e acredita que tudo se resolve com carinho e música. Lidera com o coração e nunca desiste de ninguém.",
@@ -558,7 +557,6 @@ export const ROBO: Filme = {
   cor: "#5a8a6a",
   descricao: "Roz, Bico-Brilhante, Fink e mais: descubra quem você seria nessa ilha selvagem.",
   imagens: ["roz", "bico-brilhante", "fink", "pinktail", "longneck", "vontra"],
-  recortes: ["roz", "bico-brilhante", "fink"],
   personagens: [
     p("roz", "Roz", "#5a8a6a", "Programada para ajudar", [0, -1, 1, 2, 2, 1],
       "Você é dedicad{a}, prátic{a} e aprende a amar além de qualquer programação. Cuida dos outros como ninguém.",

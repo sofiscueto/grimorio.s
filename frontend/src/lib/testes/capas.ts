@@ -7,8 +7,8 @@ import { ESTUDIOS, FILMES_DREAMWORKS, FILMES_PIXAR } from "./animacoes/lista";
  * Capa de cada teste (public/images/testes): aparece no cartão do catálogo e no topo da página do teste.
  * Teste sem capa usa a cor dele. Faltando uma das versões, a outra é recortada no lugar (pelo meio).
  */
-/** Filmes com todos os medalhões e recortes: saem do "Em breve". Ao completar um, acrescente aqui. */
-const FILMES_PRONTOS = new Set<TesteId>(["pixar-inseto"]);
+/** Filmes em que ainda falta o medalhão de algum personagem: ficam em "Em breve". Ao completar um, tire daqui (os filmes não têm recorte, só medalhão). */
+const FILMES_SEM_MEDALHOES = new Set<TesteId>([]);
 
 /**
  * Testes ainda não prontos (sem imagens nos resultados, sem capa ou com nomes a revisar): aparecem
@@ -17,8 +17,8 @@ const FILMES_PRONTOS = new Set<TesteId>(["pixar-inseto"]);
 export const INDISPONIVEIS = new Set<TesteId>([
   // onda 4: falta a foto da maior parte dos personagens (a capa é o fundo de Hogwarts)
   "hp-personagem",
-  // onda 4: os filmes em que ainda falta o medalhão ou o recorte de algum personagem
-  ...[...FILMES_PIXAR, ...FILMES_DREAMWORKS].filter((f) => !FILMES_PRONTOS.has(f)),
+  // onda 4: os filmes em que ainda falta o medalhão de algum personagem
+  ...FILMES_SEM_MEDALHOES,
 ]);
 
 /** Cálculos do grupo Místico (/mistico/<id>) ainda não prontos, mesma regra dos testes acima. */
