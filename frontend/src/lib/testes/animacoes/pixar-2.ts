@@ -351,6 +351,7 @@ export const SOUL: Filme = {
   cor: "#5a6fd6",
   descricao: "Joe Gardner, 22, Dorothea e mais: descubra quem você seria nessa jornada sobre o sentido da vida.",
   imagens: ["joe", "vinte-e-dois", "dorothea", "terry", "moonwind", "libba"],
+  recortes: true,
   personagens: [
     p("joe", "Joe Gardner", "#3a4a8a", "A vida é jazz", [0, -1, 2, -1, 1, 0],
       "Você é apaixonad{a} pelo que faz e sonha com o grande momento. Está aprendendo que a vida também acontece nos pequenos detalhes.",
@@ -392,6 +393,7 @@ export const RED: Filme = {
   cor: "#d0302b",
   descricao: "Mei, Ming, Miriam, Priya, Abby e mais: descubra quem você seria nessa turma de Toronto.",
   imagens: ["mei", "ming", "miriam", "priya", "abby", "tyler", "jin", "vovo-wu"],
+  recortes: true,
   personagens: [
     p("mei", "Mei", "#d0302b", "Uma panda vermelha e muita personalidade", [1, 2, 2, 1, 1, 1],
       "Você é intens{a}, dedicad{a} e cheia de opinião. Está aprendendo a ser você mesm{a} sem deixar de amar quem te criou.",

@@ -95,6 +95,7 @@ export const DRAGAO: Filme = {
   cor: "#3a4a6a",
   descricao: "Soluço, Astrid, Banguela e todos os vikings e dragões de Berk: descubra quem você seria.",
   imagens: ["soluco", "astrid", "perna-de-peixe", "melequento", "cabecadura", "stoico", "bocao", "valka", "banguela", "furia-da-luz", "tempestade", "batatao", "dente-de-anzol", "arroto-vomito", "pula-nuvem", "quebra-cranio", "drago", "grimmel", "eret"],
+  recortes: true,
   personagens: [
     p("soluco", "Soluço", "#6a5a3a", "Pensar antes de lutar", [1, -1, 1, 0, 2, 1],
       "Você é diferente dos outros e encontra soluções onde ninguém procura. Prefere entender a destruir, e muda o mundo por isso.",
@@ -523,6 +524,7 @@ export const MEGAMENTE: Filme = {
   cor: "#3a5ad0",
   descricao: "Megamente, Roxanne, Metro Man, Criado e mais: descubra quem você seria em Metro City.",
   imagens: ["megamente", "roxanne", "metro-man", "criado", "titan"],
+  recortes: true,
   personagens: [
     p("megamente", "Megamente", "#3a5ad0", "O vilão que virou herói", [2, 1, 1, 1, -1, 2],
       "Você é genial, dramátic{a} e adora um grande plano. Descobre que pode escolher ser quem quiser.",
