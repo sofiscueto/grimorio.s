@@ -6,10 +6,11 @@
 import type { Categoria, TesteDef } from "./comum";
 import { calcularEq, montarEq, perguntaEq } from "./equilibrado";
 
-/** Medalhões em public/images/testes/wandinha/<key>.webp. Ao salvar um novo, acrescente aqui. */
+/** Medalhões em public/images/testes/wandinha/<key>.webp e recortes (sem fundo) em .../personagens/<key>.webp. Ao salvar um novo, com as duas imagens, acrescente aqui. */
 const IMAGENS = new Set<string>(["agnes", "ajax", "bianca", "enid", "eugene", "feioso", "gomez", "maozinha", "morticia", "thornhill", "tio-chico", "tropeco", "tyler", "wandinha", "weems", "xavier"]);
 const imagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/wandinha/${key}.webp` : undefined);
-const c = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({ key, name, sub, emoji: "", color, description, imagem: imagem(key) });
+const personagem = (key: string) => (IMAGENS.has(key) ? `/images/testes/wandinha/personagens/${key}.webp` : undefined);
+const c = (key: string, name: string, sub: string, color: string, description: string): Categoria => ({ key, name, sub, emoji: "", color, description, imagem: imagem(key), personagem: personagem(key) });
 
 export const WANDINHA_CATEGORIAS: Categoria[] = [
   c("wandinha", "Wandinha", "Sombria, sincera e brilhante", "#2b2b33", "Você é independente, sarcástic{a} e não liga para aprovação. Fala o que pensa, investiga tudo e prefere o próprio caminho."),
