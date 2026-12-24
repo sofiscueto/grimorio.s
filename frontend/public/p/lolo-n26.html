@@ -216,12 +216,19 @@ function tone(f, t, d, type = 'triangle', v = .1, f2) {
   a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(v, t + .012); a.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(a).connect(master); o.start(t); o.stop(t + d + .02);
 }
 const blip = (f, d = .09, type = 'square', v = .035, f2) => AC && tone(f, AC.currentTime, d, type, v, f2);
+
+// Celular: sobe o volume, realça o que o alto-falante pequeno consegue tocar e acorda o som a cada toque
+let saida;
+const ligaSaida = ganho => { const c = AC.createBiquadFilter(), m = AC.createBiquadFilter(), g = AC.createGain(), w = AC.createWaveShaper(), l = AC.createDynamicsCompressor(), v = new Float32Array(2049); c.type = 'lowshelf'; c.frequency.value = 170; c.gain.value = -5; m.type = 'highshelf'; m.frequency.value = 380; m.gain.value = 5; g.gain.value = ganho; for (let i = 0; i < 2049; i++) v[i] = Math.tanh((i / 1024 - 1) * 1.6) / 1.05; w.curve = v; l.threshold.value = -16; l.ratio.value = 5; l.attack.value = .004; l.release.value = .2; saida = AC.createGain(); saida.gain.value = .8; master.connect(c).connect(m).connect(g).connect(l).connect(w).connect(saida).connect(AC.destination); acorda(); };
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); let mudoIOS;
+function acorda() { if (!AC || document.hidden) return; if (AC.state !== 'running') AC.resume().catch(() => {}); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} if (IOS) { if (!mudoIOS) { const n = 8000, d = new DataView(new ArrayBuffer(44 + n)), s = (o, t) => [...t].forEach((x, i) => d.setUint8(o + i, x.charCodeAt(0))); s(0, 'RIFF'); d.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); s(36, 'data'); d.setUint32(40, n, true); for (let i = 0; i < n; i++) d.setUint8(44 + i, 128); mudoIOS = new Audio(URL.createObjectURL(new Blob([d.buffer], { type: 'audio/wav' }))); mudoIOS.loop = true; mudoIOS.setAttribute('playsinline', ''); } if (mudoIOS.paused) mudoIOS.play().catch(() => {}); } }
+for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, acorda, true);
 let SONG;
 function startAudio(song) {
   SONG = song; if (AC) return; try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
-  master = AC.createGain(); master.gain.value = musicOn ? .9 : 0; master.connect(AC.destination);
+  master = AC.createGain(); master.gain.value = musicOn ? .9 : 0; ligaSaida(4.5);
   let t = AC.currentTime + .1; const loop = () => { if (t < AC.currentTime) t = AC.currentTime + .05; while (t < AC.currentTime + .6) t = SONG(t); musicTimer = setTimeout(loop, 150); }; loop();
-  document.addEventListener('visibilitychange', () => document.hidden ? AC.suspend() : AC.resume());
+  document.addEventListener('visibilitychange', () => document.hidden ? (AC.suspend(), mudoIOS && mudoIOS.pause()) : acorda());
 }
 $('snd').onclick = () => { musicOn = !musicOn; if (master) master.gain.value = musicOn ? .9 : 0; $('snd').textContent = musicOn ? 'Som: sim' : 'Som: não'; };
 </script>
