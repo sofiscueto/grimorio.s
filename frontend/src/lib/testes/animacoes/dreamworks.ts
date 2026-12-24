@@ -559,6 +559,7 @@ export const ROBO: Filme = {
   cor: "#5a8a6a",
   descricao: "Roz, Bico-Brilhante, Fink e mais: descubra quem você seria nessa ilha selvagem.",
   imagens: ["roz", "bico-brilhante", "fink", "pinktail", "longneck", "vontra"],
+  recortes: true,
   personagens: [
     p("roz", "Roz", "#5a8a6a", "Programada para ajudar", [0, -1, 1, 2, 2, 1],
       "Você é dedicad{a}, prátic{a} e aprende a amar além de qualquer programação. Cuida dos outros como ninguém.",
