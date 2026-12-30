@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/*/image/upload/**", search: "" }],
     localPatterns: [
       { pathname: "/images/**", search: "" },
-      { pathname: "/images/**", search: "?v=4" },
+      { pathname: "/images/**", search: "?v=10" },
     ],
   },
 };
