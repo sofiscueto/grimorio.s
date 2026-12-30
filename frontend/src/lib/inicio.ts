@@ -15,6 +15,8 @@ export interface Figura {
   recorte: boolean;
   /** Desenho sem fundo (brasão, varinha): aparece solto, sem a moldura redonda. */
   solto?: boolean;
+  /** Só a luz, sem fundo (patrono): brilha e flutua. */
+  luz?: boolean;
 }
 
 export interface Universo {
@@ -58,13 +60,16 @@ const PATRONOS = ["cervo", "lontra", "cavalo", "cisne", "fenix", "lobo", "lebre"
 
 const figura = (nome: string, src: string | null, solto = false): Figura[] => (src ? [{ nome, src, recorte: false, solto }] : []);
 
+/** O patrono sem o fundo azul: a versão de cada imagem em /images/patronos/luz. */
+const patrono = (nome: string): Figura[] => figura(nome, patronusImage(nome)?.replace("/patronos/", "/patronos/luz/") ?? null, true).map((f) => ({ ...f, luz: true }));
+
 /** Os mundos não são um teste só: mostram o que se descobre lá dentro. */
 function doMundo(key: string): Universo["abas"] {
   if (key === "meio") return [{ nome: "Deuses", figuras: GODS.flatMap((g) => figura(g.name, godImage(g.key))) }];
   if (key !== "hogwarts") return undefined;
   return [
     { nome: "Casas", figuras: HOUSE_ORDER.flatMap((h) => figura(HOUSES[h].name, `/images/brasao-${h}.webp`, true)) },
-    { nome: "Patronos", figuras: PATRONOS.flatMap((p) => figura(PATRONO_FORMAS.find((f) => f.image === p)?.name ?? p, patronusImage(PATRONO_FORMAS.find((f) => f.image === p)?.name))) },
+    { nome: "Patronos", figuras: PATRONOS.flatMap((p) => patrono(PATRONO_FORMAS.find((f) => f.image === p)?.name ?? p)) },
     { nome: "Varinhas", figuras: WOODS.flatMap((w) => (wandImage(w.name)?.endsWith("/varinha.webp") ? [] : figura(w.name, wandImage(w.name), true))) },
     { nome: "Mascotes", figuras: PETS.flatMap((p) => figura(p.name, petImage(p.name))) },
   ].filter((a) => a.figuras.length);

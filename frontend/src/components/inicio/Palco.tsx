@@ -191,8 +191,10 @@ function Fileira({ u, figuras, quem, passar }: { u: Universo; figuras: Figura[];
             ) : f.solto ? (
               <span className="relative block h-full">
                 <span aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${d === 0 ? "opacity-100" : "opacity-0"}`} style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${u.cor} 55%, transparent), transparent)` }} />
-                <span className="absolute inset-x-0 inset-y-[12%]">
-                  <Image src={f.src} alt={d === 0 ? f.nome : ""} fill sizes="400px" quality={85} className="object-contain drop-shadow-[0_25px_30px_rgb(0_0_0/0.55)]" />
+                {/* no tema claro, a luz precisa de um pouco de noite atrás para aparecer */}
+                {f.luz && <span aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(10_20_52/0.92),rgb(10_20_52/0.7)_55%,transparent)] dark:hidden" />}
+                <span className={`absolute inset-x-0 ${f.luz ? "inset-y-[4%] patrono-vivo" : "inset-y-[12%]"}`}>
+                  <Image src={f.src} alt={d === 0 ? f.nome : ""} fill sizes="400px" quality={85} className={`object-contain ${f.luz ? "drop-shadow-[0_0_18px_rgb(130_190_255/0.55)]" : "drop-shadow-[0_25px_30px_rgb(0_0_0/0.55)]"}`} />
                 </span>
               </span>
             ) : (
