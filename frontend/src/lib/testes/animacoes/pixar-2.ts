@@ -298,6 +298,7 @@ export const ELEMENTOS: Filme = {
   estudio: "pixar",
   filme: "Elementos",
   cor: "#e8743b",
+  recortes: true,
   descricao: "Faísca, Gota, Bernie, Clod e mais: descubra qual elemento você seria em Cidade Elemento.",
   imagens: ["faisca", "gota", "bernie", "clod", "cinder", "brook", "gale", "fern"],
   personagens: [

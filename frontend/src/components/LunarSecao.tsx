@@ -1,5 +1,7 @@
-import Image from "next/image";
 import { Sparkles } from "lucide-react";
+import { Letras } from "@/components/Ornament";
+import Reveal from "@/components/Reveal";
+import LunarMark from "@/components/LunarMark";
 import { LUNA_DISPONIVEL, LUNA_NOME } from "@/lib/luna";
 
 const IDEIAS = ["Me explica esse resultado", "A gente combina?", "Por que eu caí nessa casa?", "Quais os pontos fortes e fracos?", "Resume para eu mandar"];
@@ -13,20 +15,17 @@ export default function LunarSecao() {
 
   return (
     <section aria-labelledby="lunar-titulo" className="relative px-5 py-16 text-ink md:px-8 md:py-20">
-      <div className="mx-auto max-w-3xl text-center">
-        {/* fundo liso da ilustração some com a máscara radial */}
-        <div aria-hidden className="relative mx-auto -mb-2 h-32 w-32 [mask-image:radial-gradient(circle,black_45%,transparent_70%)] sm:h-36 sm:w-36">
-          <Image src="/images/ilustracoes/bola-de-cristal.webp" alt="" fill sizes="144px" className="object-cover" />
-        </div>
+      <Reveal className="mx-auto max-w-3xl text-center">
+        <LunarMark className="mx-auto mb-4 h-32 w-32 sm:h-36 sm:w-36" />
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-violet">Pergunte à {LUNA_NOME} · em breve</p>
         <h2 id="lunar-titulo" className="mt-3 font-serif text-4xl font-medium sm:text-5xl">
-          O que a {LUNA_NOME} <span className="text-gradient">diria?</span>
+          <Letras texto={`O que a ${LUNA_NOME}`} /> <span className="text-gradient">diria?</span>
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-mute">
           Pergunte sobre você e seus amigos: signos, casas, resultados dos testes, o que combina e o que não combina.
         </p>
         <p className="mt-6 text-sm font-semibold text-mute">A {LUNA_NOME} ainda está aprendendo. Logo ela responde por aqui.</p>
-      </div>
+      </Reveal>
 
       <div
         inert

@@ -33,7 +33,7 @@ export default async function TestesPage() {
   };
 
   return (
-    <main className="sky relative flex-grow overflow-hidden text-ink">
+    <main className="sky relative flex-grow overflow-clip text-ink">
       <section className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8 md:pt-32">
         <SectionTitle
           title="Todos os testes"

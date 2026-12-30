@@ -128,7 +128,7 @@ export default function MapasApp({ initialPeople, initialReadings, initialCurren
 
   return (
     <>
-      <main className="sky relative flex-grow overflow-hidden">
+      <main className="sky relative flex-grow overflow-clip">
         <Starfield />
         <div className="relative">
           <PersonHero

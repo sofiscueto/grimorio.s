@@ -11,6 +11,33 @@ export default function Ornament({ className = "", width = 120 }: { className?: 
   );
 }
 
+/** Cada letra numa caixa, para surgirem uma a uma com a rolagem quando estão dentro de um <Reveal> (.letra em globals.css). */
+export function Letras({ texto }: { texto: string }) {
+  const palavras = texto.split(" ");
+  return (
+    <>
+      <span className="sr-only">{texto}</span>
+      <span aria-hidden>
+        {palavras.map((p, i) => {
+          const antes = palavras.slice(0, i).join(" ").length;
+          return (
+            <span key={i}>
+              {i > 0 && " "}
+              <span className="inline-block whitespace-nowrap">
+                {Array.from(p).map((l, k) => (
+                  <span key={k} className="letra inline-block" style={{ "--i": antes + k } as React.CSSProperties}>
+                    {l}
+                  </span>
+                ))}
+              </span>
+            </span>
+          );
+        })}
+      </span>
+    </>
+  );
+}
+
 /** Título de seção no estilo editorial: ✦ com linhas dos lados + título + subtítulo. */
 export function SectionTitle({
   title,
@@ -27,7 +54,7 @@ export function SectionTitle({
     <div className="mb-10 text-center">
       <div className="flex items-center justify-center gap-3 sm:gap-4">
         <span className={`h-px w-8 flex-none sm:w-16 md:w-28 bg-linear-to-r from-transparent to-current opacity-60 ${accentClass}`} />
-        <h2 className={`${titleClass} min-w-0 text-ink`}>{title}</h2>
+        <h2 className={`${titleClass} min-w-0 text-ink`}>{typeof title === "string" ? <Letras texto={title} /> : title}</h2>
         <span className={`h-px w-8 flex-none sm:w-16 md:w-28 bg-linear-to-l from-transparent to-current opacity-60 ${accentClass}`} />
       </div>
       {subtitle && <p className="mx-auto mt-3 max-w-xl text-mute">{subtitle}</p>}

@@ -10,7 +10,7 @@ function seeded(seed: number) {
 }
 
 const rand = seeded(20261202);
-const STARS = Array.from({ length: 90 }, () => ({
+export const STARS = Array.from({ length: 90 }, () => ({
   top: rand() * 100,
   left: rand() * 100,
   size: rand() < 0.85 ? 1.5 : 2.5,
@@ -19,7 +19,7 @@ const STARS = Array.from({ length: 90 }, () => ({
 }));
 
 // pontinhos que brilham mais forte, com um halo
-const BRILHOS = Array.from({ length: 14 }, () => ({
+export const BRILHOS = Array.from({ length: 14 }, () => ({
   top: rand() * 100,
   left: rand() * 100,
   delay: -rand() * 5,
@@ -27,7 +27,7 @@ const BRILHOS = Array.from({ length: 14 }, () => ({
 }));
 
 // estrelinhas de quatro pontas que se mexem
-const CINTILAS = Array.from({ length: 16 }, () => ({
+export const CINTILAS = Array.from({ length: 16 }, () => ({
   top: rand() * 100,
   left: rand() * 100,
   size: 8 + Math.round(rand() * 8),
@@ -57,6 +57,7 @@ export default function Starfield() {
       {STARS.map((s, i) => (
         <span
           key={i}
+          data-estrela
           className="absolute rounded-full bg-violet/40 dark:bg-white animate-twinkle motion-reduce:animate-none"
           style={{
             top: `${s.top}%`,
@@ -71,6 +72,7 @@ export default function Starfield() {
       {BRILHOS.map((b, i) => (
         <span
           key={`b${i}`}
+          data-estrela
           className="absolute h-[3px] w-[3px] rounded-full bg-violet-soft shadow-[0_0_6px_2px_var(--violet-soft)] dark:bg-white dark:shadow-[0_0_8px_2px_rgb(255_255_255/0.6)] animate-twinkle motion-reduce:animate-none"
           style={{
             top: `${b.top}%`,
@@ -83,6 +85,7 @@ export default function Starfield() {
       {CINTILAS.map((c, i) => (
         <span
           key={`c${i}`}
+          data-estrela
           className="absolute animate-drift motion-reduce:animate-none"
           style={{
             top: `${c.top}%`,

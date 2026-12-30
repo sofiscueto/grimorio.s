@@ -121,7 +121,7 @@ export default function AmigosApp({ user, initialPeople, initialAmizades }: { us
   }
 
   return (
-    <main className="sky relative flex-grow overflow-hidden text-ink">
+    <main className="sky relative flex-grow overflow-clip text-ink">
       <Starfield />
       <div className="relative mx-auto max-w-4xl px-5 pb-20 pt-28 md:px-8 md:pt-32">
         <Reveal className="text-center">

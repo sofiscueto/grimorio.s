@@ -47,7 +47,7 @@ export default function MisticoApp({ id, people, initialCurrentId, children }: P
   }
 
   return (
-    <main className="sky relative flex-grow overflow-hidden text-ink" style={{ "--tc": def.cor } as React.CSSProperties}>
+    <main className="sky relative flex-grow overflow-clip text-ink" style={{ "--tc": def.cor } as React.CSSProperties}>
       <section className="relative overflow-hidden">
         <FundoCapa capa={def.capa} />
         <div className="dark relative mx-auto flex max-w-5xl flex-col items-center px-5 pb-56 pt-28 text-center md:px-8 md:pt-32">

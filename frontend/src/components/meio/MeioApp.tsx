@@ -97,7 +97,7 @@ export default function MeioApp({ people, initialResults, initialCurrentId }: Pr
   }
 
   return (
-    <main className="world-meio meio-sky relative flex-grow overflow-hidden text-ink">
+    <main className="world-meio meio-sky relative flex-grow overflow-clip text-ink">
       {/* Topo: o acampamento à noite */}
       <section className="relative overflow-hidden">
         <div className="dark absolute inset-0 bg-[#050b16]">

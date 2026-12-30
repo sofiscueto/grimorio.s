@@ -116,7 +116,7 @@ export default function TesteApp({ testeId, people, initialResults, initialCurre
   }
 
   return (
-    <main className="sky relative flex-grow overflow-hidden text-ink" style={{ "--tc": def.cor } as React.CSSProperties}>
+    <main className="sky relative flex-grow overflow-clip text-ink" style={{ "--tc": def.cor } as React.CSSProperties}>
       {/* Topo: título do teste e as pessoas */}
       <section className="relative overflow-hidden">
         <TesteFundo def={def} />

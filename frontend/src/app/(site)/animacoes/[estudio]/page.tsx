@@ -30,7 +30,7 @@ export default async function EstudioPage({ params }: Props) {
   const filmes = [...FILMES[estudio]].sort((a, b) => Number(INDISPONIVEIS.has(a)) - Number(INDISPONIVEIS.has(b)));
 
   return (
-    <main className="sky relative flex-grow overflow-hidden text-ink">
+    <main className="sky relative flex-grow overflow-clip text-ink">
       <section className="relative overflow-hidden">
         <FundoCapa capa={e.capa} />
         <div className="dark relative mx-auto max-w-6xl px-5 pb-64 pt-28 text-center md:px-8 md:pt-32">

@@ -9,7 +9,7 @@ import Starfield from "@/components/Starfield";
  */
 export default function TesteEmBreve({ titulo, voltar }: { titulo: string; voltar?: { href: string; texto: string } }) {
   return (
-    <main className="sky relative flex min-h-svh flex-grow flex-col items-center justify-center overflow-hidden px-6 pt-16 text-center">
+    <main className="sky relative flex min-h-svh flex-grow flex-col items-center justify-center overflow-clip px-6 pt-16 text-center">
       <Starfield />
       <div className="relative flex flex-col items-center">
         <GrimoireMark className="h-24 w-24" animated />

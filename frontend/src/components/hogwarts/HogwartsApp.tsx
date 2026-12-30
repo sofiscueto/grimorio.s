@@ -120,7 +120,7 @@ export default function HogwartsApp({ people, initialResults, initialCurrentId, 
   const close = () => setMode("ver");
 
   return (
-    <main className="world-hogwarts hogwarts-sky relative flex-grow overflow-hidden text-ink">
+    <main className="world-hogwarts hogwarts-sky relative flex-grow overflow-clip text-ink">
       {/* Topo: sempre à noite, com o castelo */}
       <section className="relative overflow-hidden">
         <div className="dark absolute inset-0 bg-[#070a1c]">

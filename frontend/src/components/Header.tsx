@@ -81,22 +81,27 @@ export default function Header({ user }: { user: User | null }) {
   // O cabeçalho segue o tema (claro ou escuro) em todas as páginas. Fora da home ele já começa com fundo,
   // para o texto não sumir em cima do que estiver atrás.
   const solid = scrolled || open || !!painel || pathname !== "/";
+  // Descendo a página, a barra encolhe e vira uma pílula solta do topo
+  const pilula = scrolled;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-ink transition-colors duration-500 ${
-        solid ? "bg-bg/85 dark:bg-[#070815]/85 backdrop-blur-xl border-b border-ink/10" : "border-b border-ink/[0.06]"
-      }`}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 text-ink transition-[padding] duration-500 ${pilula ? "px-2 pt-2 sm:px-3 sm:pt-3" : ""}`}
       style={{ "--accent": accent } as React.CSSProperties}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 md:px-8">
-        <Link href="/" className="group flex min-w-0 items-center gap-2 text-ink">
+      <div
+        className={`pointer-events-auto relative mx-auto transition-[max-width,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          pilula ? "max-w-[66rem] rounded-[2rem] border border-ink/12 shadow-[0_20px_50px_-25px_rgb(0_0_0/0.7)]" : "max-w-full rounded-none"
+        } ${solid ? "bg-bg/95 dark:bg-[#0d0a1c]/85 backdrop-blur-xl" : ""}`}
+      >
+      <div className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 ${pilula ? "" : "md:px-8"}`}>
+        <Link href="/" className="group flex min-w-0 items-center gap-2.5 text-ink">
           <span className="flex items-center transition-transform duration-500 group-hover:-translate-y-0.5">
-            <GrimoireMark className="h-9 w-9 sm:h-10 sm:w-10" animated glow={8} />
+            <GrimoireMark className="h-9 w-9" animated />
           </span>
           {/* só o símbolo em celular minúsculo (menos de 300px) e no tablet (768 a 1023px), onde o menu inteiro
               aparece e não sobra espaço para o nome sem passar por baixo dos botões */}
-          <Wordmark className="text-[1.375rem] max-[299px]:hidden sm:text-[1.5rem] md:max-lg:hidden" />
+          <Wordmark data-logo-nome className="text-[0.8125rem] max-[359px]:hidden sm:text-base md:max-lg:hidden" />
         </Link>
 
         <div ref={navRef} className="hidden md:block" onMouseLeave={sair}>
@@ -145,9 +150,12 @@ export default function Header({ user }: { user: User | null }) {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={() => entrar(painel)}
-                className="absolute left-1/2 top-[calc(100%+1px)] max-h-[calc(100svh-5rem)] w-[min(96vw,1120px)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-b-3xl border border-t-0 border-ink/10 bg-surface dark:bg-[#0a0b1c] p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.25)] dark:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl"
+                className={`absolute left-1/2 top-full w-[min(96vw,1120px)] -translate-x-1/2 ${pilula ? "pt-2" : "pt-px"}`}
               >
-                {painel === "mundos" ? <PainelMundos atual={active?.href} /> : <PainelGuia />}
+                <div className={`max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain border border-ink/10 ${pilula ? "rounded-3xl" : "rounded-b-3xl border-t-0"} bg-surface dark:bg-[#0a0b1c] p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.25)] dark:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur-2xl`}
+              >
+                  {painel === "mundos" ? <PainelMundos atual={active?.href} /> : <PainelGuia />}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -190,7 +198,7 @@ export default function Header({ user }: { user: User | null }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-ink/10"
+            className={`md:hidden max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-ink/10 ${pilula ? "rounded-b-[2rem]" : ""}`}
           >
             <div className="px-5 py-4">
               <div className="mb-5">
@@ -235,6 +243,7 @@ export default function Header({ user }: { user: User | null }) {
           </motion.nav>
         )}
       </AnimatePresence>
+      </div>
     </header>
   );
 }

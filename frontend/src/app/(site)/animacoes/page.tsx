@@ -13,7 +13,7 @@ const QUANTOS: Record<Estudio, number> = { pixar: FILMES_PIXAR.length + 1, dream
 /** Escolha do estúdio: Pixar ou DreamWorks. Cada um leva à lista dos seus filmes. */
 export default function AnimacoesPage() {
   return (
-    <main className="sky relative flex-grow overflow-hidden text-ink">
+    <main className="sky relative flex-grow overflow-clip text-ink">
       <section className="relative overflow-hidden">
         <FundoCapa capa={CAPA_ANIMACOES} />
         {/* a tela do cinema é clara: escurece mais um pouco para o texto */}

@@ -28,6 +28,15 @@
   --mark-ouro-a: #d9a441;
   --mark-ouro-b: #c18a2c;
   --mark-luz: #7c4ddf;
+  /* a Lunar (LunarMark) */
+  --lunar-disco-a: #ffffff;
+  --lunar-disco-b: #e4d9ff;
+  --lunar-disco-c: #b79bff;
+  --lunar-anel-a: #a98cf8;
+  --lunar-anel-b: #8b62f0;
+  --lunar-anel-c: #5a2fd0;
+  --lunar-estrela: #6d3fe0;
+  --lunar-rosto: #4a1fb8;
 }
 
 .dark {
@@ -53,6 +62,14 @@
   --mark-ouro-a: #fde68a;
   --mark-ouro-b: #f5d08a;
   --mark-luz: #f4ecff;
+  --lunar-disco-a: #0b0618;
+  --lunar-disco-b: #2b1660;
+  --lunar-disco-c: #8a5cff;
+  --lunar-anel-a: #ffffff;
+  --lunar-anel-b: #d9c6ff;
+  --lunar-anel-c: #7c4dff;
+  --lunar-estrela: #ffffff;
+  --lunar-rosto: #e9dfff;
 }
 
 @theme inline {
@@ -248,23 +265,96 @@ body {
   animation: grimoire-star 4.5s ease-in-out infinite;
 }
 
-/* Reveal: blocos que surgem ao entrar na tela e somem ao sair (descendo ou subindo) */
-.reveal {
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+/*
+ * Reveal: os blocos surgem ao entrar na tela e somem ao sair, descendo ou subindo.
+ * Onde o navegador sabe ligar a animação à rolagem (animation-timeline), cada bloco acompanha o dedo ou a rodinha,
+ * nos dois sentidos; nos outros, o Reveal.tsx marca data-estado e a transição faz o caminho.
+ */
+.reveal:is(:focus-within, :hover) {
+  position: relative;
+  z-index: 1;
 }
-.reveal[data-estado="abaixo"] {
-  opacity: 0;
-  transform: translateY(36px) scale(0.98);
+@supports not (animation-timeline: view()) {
+  .reveal,
+  .reveal .letra {
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal {
+    transition-delay: calc(var(--coluna, 0) * 90ms);
+  }
+  .reveal .letra {
+    transition-delay: calc(var(--i, 0) * 22ms);
+  }
+  .reveal[data-estado="abaixo"] {
+    opacity: 0;
+    transform: translateY(36px) scale(0.98);
+  }
+  .reveal[data-estado="acima"] {
+    opacity: 0;
+    transform: translateY(-36px) scale(0.98);
+  }
+  .reveal[data-estado="abaixo"] .letra {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
 }
-.reveal[data-estado="acima"] {
-  opacity: 0;
-  transform: translateY(-36px) scale(0.98);
+@supports (animation-timeline: view()) {
+  .reveal {
+    view-timeline: --reveal block;
+    animation-name: reveal-entra, reveal-sai;
+    animation-duration: auto;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.4, 1), ease-in;
+    animation-fill-mode: backwards, forwards;
+    animation-timeline: view(), view();
+    /* em medidas fixas: vale igual para um cartão e para um bloco mais alto que a tela */
+    animation-range:
+      cover calc(var(--coluna, 0) * 2.5rem) cover calc(15rem + var(--coluna, 0) * 2.5rem),
+      cover calc(100% - 10rem) cover calc(100% - 2rem);
+  }
+  .reveal .letra {
+    animation-name: letra-entra;
+    animation-duration: auto;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+    animation-fill-mode: both;
+    animation-timeline: --reveal;
+    animation-range: cover calc(3rem + var(--i, 0) * 0.45rem) cover calc(11rem + var(--i, 0) * 0.45rem);
+  }
+  /* a imagem anda um pouco mais devagar que o cartão */
+  .reveal .imagem-funda {
+    animation-name: imagem-funda;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --reveal;
+  }
 }
-.reveal[data-estado="visivel"] {
-  opacity: 1;
-  transform: none;
+@keyframes reveal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(5rem) scale(0.94);
+  }
+}
+@keyframes reveal-sai {
+  to {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(0.95);
+  }
+}
+@keyframes letra-entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em) rotate(6deg);
+  }
+}
+@keyframes imagem-funda {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
 }
 
 /* Anel do logo dando voltas inteiras em torno da estrela (login) */
@@ -286,10 +376,13 @@ body {
   .grimoire-spin {
     animation: none;
   }
-  .reveal[data-estado] {
+  .reveal[data-estado],
+  .reveal[data-estado] .letra,
+  .reveal .imagem-funda {
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
   }
   .grimoire-star {
     animation: none;
@@ -508,3 +601,281 @@ body {
 .grade-resultados > * { width: calc((100% - (var(--xs) - 1) * 0.75rem) / var(--xs)); }
 @media (min-width: 640px) { .grade-resultados > * { width: calc((100% - (var(--sm) - 1) * 0.75rem) / var(--sm)); } }
 @media (min-width: 1024px) { .grade-resultados > * { width: calc((100% - (var(--lg) - 1) * 0.75rem) / var(--lg)); } }
+
+/* ───────────── Página inicial ───────────── */
+
+/*
+ * Fundo da abertura: grandes curvas com um fio de luz na borda e uma lua de vidro. As mesmas formas nos dois temas;
+ * só as cores mudam. --u é a medida de tudo: 1% da largura, com um mínimo para as curvas não sumirem no celular.
+ */
+.abertura {
+  --u: max(1vw, 0.55rem);
+  --ceu: #f4f0fd;
+  --forma: 139 111 236;
+  --fio: rgb(255 255 255 / 0.95);
+  --fio-2: rgb(139 100 240 / 0.6);
+  --nevoa: 0.3;
+  --cheio: 0.62;
+  --astro: #9067f2;
+}
+/* some embaixo, para não haver emenda com o resto da página */
+.abertura-fundo {
+  mask-image: linear-gradient(black 78%, transparent);
+  background:
+    radial-gradient(ellipse 46% 60% at 0% 38%, rgb(var(--forma) / calc(var(--nevoa) * 1.5)), transparent 100%),
+    radial-gradient(ellipse 60% 55% at 100% 8%, rgb(var(--forma) / var(--nevoa)), transparent 100%),
+    radial-gradient(ellipse 40% 45% at 100% 62%, rgb(var(--forma) / var(--nevoa)), transparent 100%),
+    var(--ceu);
+}
+.dark .abertura {
+  --ceu: #07040f;
+  --forma: 112 66 240;
+  --fio: rgb(214 196 255 / 0.9);
+  --fio-2: rgb(168 135 255 / 0.7);
+  --nevoa: 0.16;
+  --cheio: 0.5;
+  --astro: #e6dbff;
+}
+.curva {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+/* o fio de luz: uma borda fina que some nas pontas */
+.curva::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--fio);
+  mask-image: var(--fio-some, none);
+}
+.dark .curva::after {
+  filter: drop-shadow(0 0 6px rgb(150 110 255 / 0.9));
+}
+.curva-cima {
+  width: calc(var(--u) * 67);
+  left: calc(var(--u) * -33.5);
+  top: calc(var(--u) * -54);
+  background: radial-gradient(circle at 50% 50%, transparent 55%, rgb(var(--forma) / calc(var(--cheio) * 0.75)) 100%);
+}
+.curva-baixo {
+  width: calc(var(--u) * 142);
+  left: calc(var(--u) * -81);
+  bottom: calc(var(--u) * -130);
+  background: linear-gradient(rgb(var(--forma) / calc(var(--cheio) * 0.75)), transparent 11%);
+  --fio: var(--fio-2);
+}
+.curva-lado {
+  width: calc(var(--u) * 113);
+  right: calc(var(--u) * -81.5);
+  bottom: calc(var(--u) * -87.5);
+  background: radial-gradient(circle at 42% 2%, rgb(var(--forma) / var(--cheio)), transparent 24%);
+}
+.curva-frente {
+  width: calc(var(--u) * 104);
+  right: calc(var(--u) * -66.5);
+  bottom: calc(var(--u) * -87);
+  background: radial-gradient(circle at 36% 0%, rgb(var(--forma) / calc(var(--cheio) * 0.7)), transparent 26%), color-mix(in srgb, var(--ceu) 55%, transparent);
+}
+.dark .curva-frente {
+  background: radial-gradient(circle at 36% 0%, rgb(var(--forma) / 0.34), transparent 22%), rgb(7 4 15 / 0.7);
+}
+.lua {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 78% 72%, transparent 38%, rgb(var(--forma) / 0.5) 100%), color-mix(in srgb, var(--ceu) 50%, transparent);
+  box-shadow: inset 0 0 calc(var(--u) * 1.4) rgb(255 255 255 / 0.55);
+  mask-image: linear-gradient(black 45%, transparent 92%);
+}
+.dark .lua {
+  background: radial-gradient(circle at 74% 72%, #0a0518 48%, #2a1466 78%, #8d63f5 104%);
+  box-shadow:
+    inset 1px 2px 3px rgb(236 226 255 / 0.85),
+    inset calc(var(--u) * 0.5) calc(var(--u) * 0.6) calc(var(--u) * 1.8) rgb(168 130 255 / 0.55);
+}
+/* brilho em volta da lua, no escuro */
+.lua-luz {
+  background: radial-gradient(circle, rgb(130 80 255 / 0.42) 30%, transparent 68%);
+  opacity: 0;
+}
+.dark .lua-luz {
+  opacity: 1;
+}
+.astro {
+  fill: var(--astro);
+  animation: astro 5s ease-in-out infinite;
+}
+.dark .astro {
+  filter: drop-shadow(0 0 6px rgb(160 120 255 / 0.9));
+}
+@keyframes astro {
+  50% {
+    opacity: 0.45;
+    scale: 0.8;
+  }
+}
+
+.letra-surge {
+  animation: letra-surge 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes letra-surge {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(0.25em);
+  }
+}
+
+/* Vitrine: a cor da seção passa de um universo para o outro (com @property o navegador sabe animar a variável) */
+@property --vitrine-cor {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8b6ff0;
+}
+.vitrine {
+  transition: --vitrine-cor 1s ease;
+}
+.palavra-sobe {
+  animation: palavra-sobe 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes palavra-sobe {
+  from {
+    transform: translateY(110%);
+  }
+}
+.barra-enche {
+  animation: barra-enche 7s linear;
+}
+/* brilho que atravessa o medalhão da frente quando a roda gira */
+.brilho-passa {
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.38) 48%, rgb(255 255 255 / 0.1) 56%, transparent 70%);
+  animation: brilho-passa 1.3s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes brilho-passa {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+@keyframes barra-enche {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Borda do cartão que acende perto do mouse (BrilhoDoMouse guarda a posição em --mx e --my) */
+.brilho-do-mouse .cartao-brilho::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(22rem circle at var(--mx, -40rem) var(--my, -40rem), color-mix(in srgb, var(--brilho, #b79bff) 80%, white), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.brilho-do-mouse:hover .cartao-brilho::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro,
+  .letra-surge,
+  .palavra-sobe,
+  .barra-enche,
+  .brilho-passa {
+    animation: none;
+  }
+  .vitrine {
+    transition: none;
+  }
+}
+
+/* Página inicial (sumário): fundo liso com um leve tom da cor do teste escolhido */
+.tom-do-universo {
+  background: color-mix(in srgb, var(--vitrine-cor) 9%, var(--bg));
+}
+.dark .tom-do-universo {
+  background: color-mix(in srgb, var(--vitrine-cor) 13%, #07040c);
+}
+/* o nome do universo atrás do personagem, na cor dele */
+.nome-gigante {
+  color: color-mix(in srgb, var(--vitrine-cor) 45%, var(--ink));
+  opacity: 0.4;
+}
+.surge-suave {
+  animation: surge-suave 0.5s ease both;
+}
+@keyframes surge-suave {
+  from {
+    opacity: 0;
+  }
+}
+.nome-sobe {
+  animation: nome-sobe 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes nome-sobe {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.6em);
+  }
+}
+/* a silhueta deitada no chão, a partir dos pés */
+.sombra-longa {
+  animation-fill-mode: backwards;
+  transform-origin: bottom;
+  transform: skewX(-52deg) scaleY(0.26);
+  filter: brightness(0) blur(3px);
+  opacity: 0.16;
+}
+.dark .sombra-longa {
+  opacity: 0.45;
+}
+
+/* capas dos universos passando no pé do topo da página inicial */
+.capas-passando {
+  animation: capas-passando 240s linear infinite;
+}
+@keyframes capas-passando {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capas-passando {
+    animation: none;
+  }
+}
+
+/* na página inicial, o nome do menu só aparece quando o nome grande da capa chega nele (components/inicio/Capa) */
+@media (prefers-reduced-motion: no-preference) {
+  body:has([data-capa]) header [data-logo-nome] {
+    opacity: 0;
+  }
+}
+
+/* quando o céu de água está ligado, ele desenha as estrelas no lugar destas */
+[data-agua] [data-estrela] {
+  display: none;
+}
+
+/* o nome da capa: onde a onda do mouse passa (--forca, de 0 a 1), a letra ganha um tom do roxo ao rosa */
+.letra-nome {
+  --tom: hsl(var(--matiz) 70% 48%);
+  display: inline-block;
+  transform-origin: bottom;
+  color: color-mix(in srgb, var(--tom) calc(var(--forca, 0) * 100%), var(--ink));
+}
+.dark .letra-nome {
+  --tom: hsl(var(--matiz) 95% 78%);
+}

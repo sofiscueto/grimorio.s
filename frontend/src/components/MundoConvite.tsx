@@ -12,7 +12,7 @@ import type { ReactNode } from "react";
 /** `children`: conteúdo extra do mundo, mostrado depois dos destaques (ex.: os 12 signos em Astros). */
 export default function MundoConvite({ mundo, children }: { mundo: Mundo; children?: ReactNode }) {
   return (
-    <main className="relative flex-grow overflow-hidden bg-bg text-ink">
+    <main className="relative flex-grow overflow-clip bg-bg text-ink">
       <section className="relative overflow-hidden">
         <div className="dark absolute inset-0 bg-[#060812]">
           <HeroBackground desktop={mundo.bg.desktop} mobile={mundo.bg.mobile} desktopPosition={mundo.bg.desktopPosition} />

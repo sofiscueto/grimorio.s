@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import LunarMark from "@/components/LunarMark";
 import { LUNA_DISPONIVEL, LUNA_NOME } from "@/lib/luna";
 
 /**
@@ -30,9 +30,9 @@ export default function LunarBotao() {
         onMouseEnter={() => setAviso(true)}
         onFocus={() => setAviso(true)}
         onBlur={() => setAviso(false)}
-        className="flex h-16 w-16 cursor-not-allowed items-center justify-center opacity-75 drop-shadow-[0_6px_18px_rgb(150_100_255/0.45)] transition-opacity hover:opacity-100"
+        className="flex h-16 w-16 cursor-not-allowed items-center justify-center opacity-85 transition-opacity hover:opacity-100"
       >
-        <Image src="/images/lunar.webp" alt="" width={64} height={64} className="h-16 w-16" />
+        <LunarMark />
       </button>
     </div>
   );

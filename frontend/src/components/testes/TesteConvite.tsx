@@ -19,7 +19,7 @@ export default function TesteConvite({ def }: { def: TesteDef }) {
   const perguntas = def.montar().length;
 
   return (
-    <main className="sky relative flex-grow overflow-hidden text-ink">
+    <main className="sky relative flex-grow overflow-clip text-ink">
       <section className="relative overflow-hidden">
         <TesteFundo def={def} />
         {/* com capa: texto claro sobre a imagem e mais espaço embaixo, onde a imagem some no fundo da página */}
