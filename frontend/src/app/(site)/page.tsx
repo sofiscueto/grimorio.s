@@ -57,7 +57,8 @@ export default async function Home() {
         <Palco universos={lista} inicio={sortearInicio(lista)} />
       </Surge>
 
-      <Surge>
+      {/* sobe por cima do pé do palco, onde o tom do universo se desfaz (--esvai em Palco) */}
+      <Surge semCantos className="z-10 -mt-[16rem] md:-mt-[20rem]">
         <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
           <Catalogo semUniversos />
         </div>

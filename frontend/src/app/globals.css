@@ -801,11 +801,22 @@ body {
 }
 
 /* Página inicial (sumário): fundo liso com um leve tom da cor do teste escolhido */
+/* No pé, o tom se desfaz devagar (--esvai de altura) por baixo do que vem depois, sem linha de divisão; a curva tem
+   vários pontos para o degradê não marcar faixas. */
 .tom-do-universo {
-  background: color-mix(in srgb, var(--vitrine-cor) 9%, var(--bg));
+  --tom: color-mix(in srgb, var(--vitrine-cor) 9%, var(--bg));
+  background: linear-gradient(
+    to bottom,
+    var(--tom) calc(100% - var(--esvai, 0px)),
+    color-mix(in srgb, var(--tom) 86%, transparent) calc(100% - var(--esvai, 0px) * 0.78),
+    color-mix(in srgb, var(--tom) 58%, transparent) calc(100% - var(--esvai, 0px) * 0.55),
+    color-mix(in srgb, var(--tom) 28%, transparent) calc(100% - var(--esvai, 0px) * 0.32),
+    color-mix(in srgb, var(--tom) 8%, transparent) calc(100% - var(--esvai, 0px) * 0.12),
+    transparent
+  );
 }
 .dark .tom-do-universo {
-  background: color-mix(in srgb, var(--vitrine-cor) 13%, #07040c);
+  --tom: color-mix(in srgb, var(--vitrine-cor) 13%, #07040c);
 }
 /* o nome do universo atrás do personagem, na cor dele */
 .nome-gigante {
@@ -885,6 +896,13 @@ body {
   .patrono-vivo {
     animation: patrono-vivo 4.5s ease-in-out infinite;
   }
+}
+/* a luz do patrono: no escuro, brilho azul claro; no claro, um azul mais fundo com o brilho em volta */
+.patrono-luz {
+  filter: brightness(0.74) saturate(1.05) hue-rotate(32deg) drop-shadow(0 0 5px rgb(70 115 230 / 0.5)) drop-shadow(0 0 20px rgb(100 150 255 / 0.4));
+}
+.dark .patrono-luz {
+  filter: drop-shadow(0 0 18px rgb(130 190 255 / 0.55));
 }
 @keyframes patrono-vivo {
   50% {

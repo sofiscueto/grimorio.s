@@ -6,9 +6,9 @@ import { useRef, type ReactNode } from "react";
 /**
  * A passagem entre os blocos da página inicial: conforme a rolagem traz o bloco, ele sobe, cresce até o tamanho certo
  * e clareia; os cantos de cima começam redondos e se abrem. Voltando, faz o caminho contrário. Com "reduzir
- * movimento", o bloco fica parado.
+ * movimento", o bloco fica parado. `semCantos`: para um bloco sem fundo próprio, que sobe por cima do anterior.
  */
-export default function Surge({ children }: { children: ReactNode }) {
+export default function Surge({ children, className = "", semCantos }: { children: ReactNode; className?: string; semCantos?: boolean }) {
   const parado = useReducedMotion();
   const alvo = useRef<HTMLDivElement>(null);
   // o lugar é medido por fora, num elemento que não se mexe
@@ -20,10 +20,10 @@ export default function Surge({ children }: { children: ReactNode }) {
   const raio = useTransform(t, [0, 1], [48, 0]);
 
   return (
-    <div ref={alvo} className="relative">
+    <div ref={alvo} className={`relative ${className}`}>
       <motion.div
-        className="origin-top overflow-clip"
-        style={parado ? undefined : { y, scale, opacity, borderTopLeftRadius: raio, borderTopRightRadius: raio }}
+        className={`origin-top ${semCantos ? "" : "overflow-clip"}`}
+        style={parado ? undefined : semCantos ? { y, scale, opacity } : { y, scale, opacity, borderTopLeftRadius: raio, borderTopRightRadius: raio }}
       >
         {children}
       </motion.div>

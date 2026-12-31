@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Figura, Universo } from "@/lib/inicio";
 
@@ -51,13 +51,27 @@ export default function Palco({ universos, inicio }: { universos: Universo[]; in
     if (Math.abs(dx) > DESLIZE && Math.abs(dx) > Math.abs(dy) * 1.5) passar(quem + (dx < 0 ? 1 : -1));
   };
 
+  // saindo pela rolagem, o palco fica para trás: anda mais devagar que a página, encolhe um pouco, desfoca e apaga,
+  // enquanto os outros testes sobem por cima do tom que se desfaz. Voltando, ele se refaz no mesmo ritmo.
+  const parado = useReducedMotion();
+  const secao = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: secao, offset: ["end end", "end 0.15"] });
+  const sai = useSpring(scrollYProgress, { stiffness: 220, damping: 38, restDelta: 0.0005 });
+  const ficaY = useTransform(sai, [0, 1], [0, 160]);
+  const ficaEscala = useTransform(sai, [0, 1], [1, 0.94]);
+  const ficaLuz = useTransform(sai, [0, 0.35, 1], [1, 1, 0]);
+  // o desfoque só começa quando as fatias já estão saindo da tela, para elas continuarem fáceis de usar
+  const ficaFoco = useTransform(sai, (v) => (v > 0.3 ? `blur(${Math.min(10, (v - 0.3) * 14)}px)` : "none"));
+
   return (
     <section
+      ref={secao}
       id="catalogo"
       aria-label="Universos"
-      className="vitrine tom-do-universo relative scroll-mt-20 overflow-hidden pb-4 pt-20 md:pt-24"
+      className="vitrine tom-do-universo relative scroll-mt-20 overflow-x-clip pb-[calc(1rem+var(--esvai))] pt-20 [--esvai:16rem] md:pt-24 md:[--esvai:20rem]"
       style={{ "--vitrine-cor": u.cor } as CSSProperties}
     >
+      <motion.div className="origin-top" style={parado ? undefined : { y: ficaY, scale: ficaEscala, opacity: ficaLuz, filter: ficaFoco }}>
       <div
         className="relative h-[25rem] sm:h-[30rem] lg:h-[clamp(26rem,calc(100svh-24rem),42rem)]"
         onTouchStart={(e) => (toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
@@ -144,6 +158,7 @@ export default function Palco({ universos, inicio }: { universos: Universo[]; in
           <ChevronRight className="h-5 w-5" />
         </Seta>
       </div>
+      </motion.div>
     </section>
   );
 }
@@ -190,11 +205,10 @@ function Fileira({ u, figuras, quem, passar }: { u: Universo; figuras: Figura[];
               </>
             ) : f.solto ? (
               <span className="relative block h-full">
-                <span aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${d === 0 ? "opacity-100" : "opacity-0"}`} style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${u.cor} 55%, transparent), transparent)` }} />
-                {/* no tema claro, a luz precisa de um pouco de noite atrás para aparecer */}
-                {f.luz && <span aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(10_20_52/0.92),rgb(10_20_52/0.7)_55%,transparent)] dark:hidden" />}
+                <span aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${d === 0 ? "opacity-100" : "opacity-0"}`} style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${f.luz ? "#7fa8ff" : u.cor} ${f.luz ? 30 : 55}%, transparent), transparent)` }} />
                 <span className={`absolute inset-x-0 ${f.luz ? "inset-y-[4%] patrono-vivo" : "inset-y-[12%]"}`}>
-                  <Image src={f.src} alt={d === 0 ? f.nome : ""} fill sizes="400px" quality={85} className={`object-contain ${f.luz ? "drop-shadow-[0_0_18px_rgb(130_190_255/0.55)]" : "drop-shadow-[0_25px_30px_rgb(0_0_0/0.55)]"}`} />
+                  {/* no tema claro, a luz vira um azul mais fundo para aparecer no fundo claro, sem mancha escura atrás */}
+                  <Image src={f.src} alt={d === 0 ? f.nome : ""} fill sizes="400px" quality={85} className={`object-contain ${f.luz ? "patrono-luz" : "drop-shadow-[0_25px_30px_rgb(0_0_0/0.55)]"}`} />
                 </span>
               </span>
             ) : (
