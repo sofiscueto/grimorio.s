@@ -910,3 +910,62 @@ body {
     filter: brightness(1.18);
   }
 }
+
+/* Página de um resultado (components/testes/FichaResultado): textos na cor do resultado, que leem bem nos dois temas */
+.cor-do-tom {
+  color: color-mix(in srgb, var(--vitrine-cor) 72%, var(--ink));
+}
+.cor-do-fundo {
+  color: color-mix(in srgb, var(--vitrine-cor) 70%, var(--ink));
+  background: color-mix(in srgb, var(--vitrine-cor) 20%, transparent);
+}
+/* ao abrir: o nome gigante se fecha, o personagem sobe do chão e os lados chegam depois */
+.ficha-nome {
+  animation: ficha-nome 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ficha-nome {
+  from {
+    opacity: 0;
+    letter-spacing: 0.12em;
+    filter: blur(10px);
+  }
+}
+.ficha-surge {
+  animation: ficha-surge 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+@keyframes ficha-surge {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+    filter: blur(8px);
+  }
+}
+.ficha-lado {
+  animation: ficha-lado 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+@keyframes ficha-lado {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ficha-nome,
+  .ficha-surge,
+  .ficha-lado {
+    animation: none;
+  }
+}
+
+
+/* os 4 da página não encontrada (app/not-found), na mesma cor do anel da Lunar que fica no meio deles */
+.quatro-lunar {
+  background-image: linear-gradient(160deg, var(--lunar-anel-a), var(--lunar-anel-b) 45%, var(--lunar-anel-c));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .quatro-lunar {
+  background-image: linear-gradient(160deg, var(--lunar-anel-b), var(--lunar-anel-c));
+  opacity: 0.85;
+}

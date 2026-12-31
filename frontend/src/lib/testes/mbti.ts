@@ -8,6 +8,7 @@
  */
 
 import { amostrarPorChave, ESCALA, type Categoria, type Opcao, type Pergunta, type TesteDef } from "./comum";
+import { VERSAO_RECORTES } from "@/components/testes/Simbolo";
 
 export const MBTI_EIXOS: [string, string][] = [
   ["E", "I"],
@@ -31,7 +32,8 @@ export const MBTI_POLOS: Categoria[] = [
 const NT = "#8e6cf0", NF = "#2fa36b", SJ = "#2f8fd8", SP = "#e0a526";
 
 /**
- * Tipos que já têm ilustração em public/images/testes/mbti/<tipo>.webp (ex.: "intj"). Ao salvar uma nova, acrescente aqui.
+ * Tipos que já têm ilustração em public/images/testes/mbti/<tipo>.webp (ex.: "intj"; 1280px, ampliadas em 2026-12-31). Ao salvar uma nova, acrescente aqui.
+ * O ?v= no endereço faz o navegador buscar a versão nova em vez da cópia antiga guardada.
  * As atuais são recortes da arte do 16Personalities, só para uso privado entre amigos: se o site ficar público, trocar por desenhos próprios.
  */
 const MBTI_IMAGENS = new Set<string>([
@@ -41,7 +43,7 @@ const MBTI_IMAGENS = new Set<string>([
 
 const tipo = (key: string, name: string, emoji: string, color: string, description: string): Categoria => {
   const img = key.toLowerCase();
-  return { key, name: key, sub: name, emoji, color, description, imagem: MBTI_IMAGENS.has(img) ? `/images/testes/mbti/${img}.webp` : undefined };
+  return { key, name: key, sub: name, emoji, color, description, imagem: MBTI_IMAGENS.has(img) ? `/images/testes/mbti/${img}.webp${VERSAO_RECORTES}` : undefined };
 };
 
 export const MBTI_TIPOS: Categoria[] = [

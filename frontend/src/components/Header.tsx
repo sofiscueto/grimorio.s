@@ -227,7 +227,10 @@ export default function Header({ user }: { user: User | null }) {
               ))}
               <Rotulo>Guia</Rotulo>
               <ul className="grid grid-cols-2 gap-x-3 pb-2">
-                {GUIA_NAV.flatMap((sec) => sec.links).map((l) => (
+                {/* no celular, os testes já estão nos Mundos logo acima: aqui só as partes do guia que não são um teste */}
+                {GUIA_NAV.flatMap((sec) => sec.links)
+                  .filter((l) => !l.href.startsWith("/guia#"))
+                  .map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className="block truncate py-1.5 text-sm text-ink/70">
                       {l.texto}
@@ -365,23 +368,43 @@ function PainelMundos({ atual }: { atual?: string }) {
   );
 }
 
-/** Painel "Guia": o que cada resultado quer dizer, em três seções simples. */
+/**
+ * Painel "Guia": o mesmo desenho do painel Mundos. Universos, o grupo maior, em cima em colunas; embaixo, os outros
+ * grupos lado a lado. Se a tela for baixa, rola por dentro.
+ */
 function PainelGuia() {
+  const [universos, ...outros] = GUIA_NAV;
+  const maiorGrupo = Math.max(0, ...outros.map((g) => g.links.length));
   return (
     <div>
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-        {GUIA_NAV.map((sec) => (
-          <div key={sec.titulo}>
-            <Rotulo>{sec.titulo}</Rotulo>
-            <ul>
-              {sec.links.map((l) => (
-                <ItemPainel key={l.href} href={l.href}>
-                  {l.texto}
-                </ItemPainel>
-              ))}
-            </ul>
-          </div>
-        ))}
+      {universos && (
+        <>
+          <Rotulo>{universos.titulo}</Rotulo>
+          <ul className="columns-3 gap-x-6 lg:columns-5">
+            {universos.links.map((l) => (
+              <ItemPainel key={l.href} href={l.href}>
+                {l.texto}
+              </ItemPainel>
+            ))}
+          </ul>
+        </>
+      )}
+      <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-5 md:grid-cols-3 lg:grid-cols-5">
+        {outros.map((g) => {
+          const largo = g.links.length === maiorGrupo;
+          return (
+            <div key={g.titulo} className={largo ? "col-span-2 md:col-span-3 lg:col-span-2" : ""}>
+              <Rotulo>{g.titulo}</Rotulo>
+              <ul className={largo ? "columns-2 gap-x-6 md:columns-3 lg:columns-2" : ""}>
+                {g.links.map((l) => (
+                  <ItemPainel key={l.href} href={l.href}>
+                    {l.texto}
+                  </ItemPainel>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
       <div className="mt-5 flex justify-end border-t border-ink/10 pt-4 text-sm">
         <Link href="/guia" className="inline-flex items-center gap-1.5 font-semibold text-ink/80 hover:text-ink">

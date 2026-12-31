@@ -1,7 +1,7 @@
 /**
  * O que aparece no menu de cima: todos os mundos (os três principais e cada teste) e as seções do guia.
  * Arquivo leve de propósito (o cabeçalho roda no navegador): não importa os testes inteiros.
- * Ao criar um teste novo, acrescente-o em MUNDOS_NAV e, se tiver página de resultados, em GUIA_NAV.
+ * Ao criar um teste novo, acrescente-o em MUNDOS_NAV: o GUIA_NAV sai dele (sem página de resultados, ponha em SEM_GUIA).
  * A capa dos testes vem de CAPAS (lib/testes/capas.ts); aqui só vai imagem do que não é teste.
  */
 
@@ -159,35 +159,39 @@ export interface SecaoGuia {
   links: { texto: string; href: string }[];
 }
 
-/** Guia no menu: o que cada resultado quer dizer, em seções por tipo (nenhum universo tem seção própria). */
-export const GUIA_NAV: SecaoGuia[] = [
-  {
-    titulo: "Universos",
-    cor: "#b79bff",
-    links: [
-      { texto: "Casas de Hogwarts", href: "/hogwarts/casas" },
-      { texto: "Deuses do Olimpo", href: "/meio-sangue/deuses" },
-      { texto: "Distritos de Panem", href: "/guia#vorazes" },
-      { texto: "Facções de Divergente", href: "/guia#divergente" },
-      { texto: "Patronos", href: "/hogwarts/patronos" },
-      { texto: "Varinhas", href: "/hogwarts/varinhas" },
-    ],
-  },
-  {
-    titulo: "Personalidade",
-    cor: "#b79bff",
-    links: [
-      { texto: "Os 12 signos", href: "/astros/signos" },
-      { texto: "Posições do mapa", href: "/astros/posicoes" },
-      { texto: "Os 16 tipos do MBTI", href: "/guia#mbti" },
-    ],
-  },
-  {
-    titulo: "Místico",
-    cor: "#b79bff",
-    links: [{ texto: "Os 22 Arcanos do Tarot", href: "/guia#tarot" }],
-  },
-];
+/** Testes sem página de resultados (a pessoa escolhe direto o time): não entram no guia. */
+const SEM_GUIA = new Set(["/testes/futebol", "/testes/basquete"]);
+
+/** Os mundos cujo guia tem mais de uma parte: cada parte vira um link. */
+const PARTES: Record<string, { texto: string; href: string }[]> = {
+  "/hogwarts": [
+    { texto: "Casas de Hogwarts", href: "/hogwarts/casas" },
+    { texto: "Patronos", href: "/hogwarts/patronos" },
+    { texto: "Varinhas", href: "/hogwarts/varinhas" },
+  ],
+  "/meio-sangue": [{ texto: "Deuses do Olimpo", href: "/meio-sangue/deuses" }],
+  "/astros": [
+    { texto: "Os 12 signos", href: "/astros/signos" },
+    { texto: "Posições do mapa", href: "/astros/posicoes" },
+  ],
+};
+
+/**
+ * Guia no menu: tudo o que a página do guia explica, nos mesmos grupos do menu Mundos e na mesma ordem. Cada teste
+ * leva ao seu lugar na página do guia; Hogwarts, Meio-Sangue e Astros, às suas partes. Animações e os místicos de
+ * data (arcano, numerologia…) não têm guia próprio e ficam de fora. Gerado de MUNDOS_NAV: teste novo entra sozinho.
+ */
+export const GUIA_NAV: SecaoGuia[] = MUNDOS_NAV.map((g) => ({
+  titulo: g.titulo,
+  cor: "#b79bff",
+  links: g.itens.flatMap((m) => {
+    if (PARTES[m.href]) return PARTES[m.href];
+    if (!m.href.startsWith("/testes/") || SEM_GUIA.has(m.href)) return [];
+    return [{ texto: m.titulo, href: `/guia#${m.href.slice("/testes/".length)}` }];
+  }),
+}))
+  .map((sec) => ({ ...sec, links: sec.links.sort((a, b) => a.texto.localeCompare(b.texto, "pt-BR")) }))
+  .filter((sec) => sec.links.length > 0);
 
 /** O mundo da página atual (o de caminho mais longo que combina), para a cor do cabeçalho. */
 export function mundoAtual(pathname: string): ItemMundo | undefined {

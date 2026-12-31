@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} · ${SITE_TAGLINE}`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   robots: { index: false, follow: false },
-  // a imagem vem de app/opengraph-image.jpg
+  // a imagem vem de app/opengraph-image.tsx (desenhada por código, como a capa da página inicial)
   openGraph: { siteName: SITE_NAME, locale: "pt_BR", type: "website", title: `${SITE_NAME} · ${SITE_TAGLINE}`, description: SITE_DESCRIPTION },
 };
 

@@ -11,7 +11,7 @@ export const SOBRA_PERSONAGEM = 0.2;
  * Versão dos recortes, somada ao endereço: ao trocar arquivos de recorte, aumente aqui e em images.localPatterns (next.config.ts),
  * senão o navegador continua mostrando a cópia antiga que guardou.
  */
-export const VERSAO_RECORTES = "?v=10";
+export const VERSAO_RECORTES = "?v=12";
 
 /** px em rem: em telas grandes a fonte da raiz cresce (globals.css) e os medalhões crescem junto com o resto. */
 const rem = (n: number) => `${n / 16}rem`;

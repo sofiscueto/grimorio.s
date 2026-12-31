@@ -1,23 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent, type TouchEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Figura, Universo } from "@/lib/inicio";
+import { emLinhas, tamanhoGigante } from "@/lib/linhas";
 
 /** Quanto o dedo precisa andar (px) para trocar de universo. */
 const DESLIZE = 50;
-
-/** Títulos compridos vão em duas linhas, o mais parecidas possível. */
-function emLinhas(titulo: string): string[] {
-  const palavras = titulo.split(" ");
-  if (titulo.length <= 10 || palavras.length < 2) return [titulo];
-  const cortes = palavras.slice(1).map((_, i) => [palavras.slice(0, i + 1).join(" "), palavras.slice(i + 1).join(" ")]);
-  const maior = (l: string[]) => Math.max(...l.map((t) => t.length));
-  return cortes.sort((a, b) => maior(a) - maior(b))[0];
-}
 
 /**
  * O palco é o catálogo: o nome do universo gigante atrás, os personagens numa fileira em profundidade (o escolhido na
@@ -33,7 +25,6 @@ export default function Palco({ universos, inicio }: { universos: Universo[]; in
   const figura = figuras[quem] ?? figuras[0];
   const n = figuras.length;
   const linhas = emLinhas(u.titulo);
-  const letras = Math.max(5, ...linhas.map((l) => l.length));
 
   const escolher = (i: number) => {
     setAtual((i + universos.length) % universos.length);
@@ -79,7 +70,7 @@ export default function Palco({ universos, inicio }: { universos: Universo[]; in
       >
         {/* o nome, gigante, atrás dos personagens */}
         <div className="absolute inset-x-5 top-0 mx-auto max-w-7xl text-center [container-type:inline-size]">
-          <h2 key={u.id} className="nome-gigante surge-suave font-serif font-semibold uppercase leading-[0.86]" style={{ fontSize: `min(13rem, ${Math.floor(140 / letras)}cqw)` }}>
+          <h2 key={u.id} className="nome-gigante surge-suave font-serif font-semibold uppercase leading-[0.86]" style={{ fontSize: tamanhoGigante(linhas) }}>
             {linhas.map((l) => (
               <span key={l} className="block whitespace-nowrap">
                 {l}
@@ -170,6 +161,12 @@ export default function Palco({ universos, inicio }: { universos: Universo[]; in
 function Fileira({ u, figuras, quem, passar }: { u: Universo; figuras: Figura[]; quem: number; passar: (i: number) => void }) {
   const parado = useReducedMotion();
   const n = figuras.length;
+  // recorte mais largo que alto (carros, dragões): ocupa menos, senão fica gigante perto das pessoas
+  const [largos, setLargos] = useState<Record<string, true>>({});
+  const mede = (src: string) => (e: SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    if (img.naturalWidth > img.naturalHeight * 1.1) setLargos((l) => (l[src] ? l : { ...l, [src]: true }));
+  };
 
   return (
     <div className="surge-suave absolute inset-x-0 bottom-0 top-[14%] [perspective:1200px]">
@@ -195,14 +192,14 @@ function Fileira({ u, figuras, quem, passar }: { u: Universo; figuras: Figura[];
             style={{ zIndex: 10 - longe }}
           >
             {f.recorte ? (
-              <>
+              <span className={`absolute ${largos[f.src] ? "inset-x-[14%] bottom-[3%] top-[34%]" : "inset-0"}`}>
                 {d === 0 && (
                   <span aria-hidden className="sombra-longa surge-suave absolute inset-0">
                     <Image src={f.src} alt="" fill sizes="(min-width: 1024px) 560px, 80vw" className="object-contain object-bottom" />
                   </span>
                 )}
-                <Image src={f.src} alt={d === 0 ? f.nome : ""} fill sizes="(min-width: 1024px) 560px, 80vw" quality={85} className="object-contain object-bottom" />
-              </>
+                <Image src={f.src} alt={d === 0 ? f.nome : ""} fill sizes="(min-width: 1024px) 560px, 80vw" quality={85} className="object-contain object-bottom" onLoad={mede(f.src)} />
+              </span>
             ) : f.solto ? (
               <span className="relative block h-full">
                 <span aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${d === 0 ? "opacity-100" : "opacity-0"}`} style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${f.luz ? "#7fa8ff" : u.cor} ${f.luz ? 30 : 55}%, transparent), transparent)` }} />

@@ -1,14 +1,12 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Simbolo, { SOBRA_PERSONAGEM, temPersonagem } from "@/components/testes/Simbolo";
+import FichaResultado from "@/components/testes/FichaResultado";
 import TesteEmBreve from "@/components/testes/TesteEmBreve";
-import GuiaPagina, { Bloco, Lado, Lista, EntreAmigos } from "@/components/guia/GuiaPagina";
 import { GUIA_TESTES } from "@/lib/guia/testes";
 import { amigosDoGuia } from "@/lib/guia/amigos";
 import { genderizeAmbos } from "@/lib/semideuses";
 import { DENTRO_DE_MUNDO, INDISPONIVEIS, TESTES, hrefTeste, polosDoResultado, resultadosDe, type TesteId, type TesteResult } from "@/lib/testes";
 
-/** Um resultado possível de um teste: o que ele quer dizer, fortes, desafios, dia a dia e quem dos seus amigos tirou. */
+/** Um resultado possível de um teste: o que ele quer dizer, fortes, desafios, dia a dia e quem dos seus amigos tirou (ver FichaResultado). */
 export default async function PaginaResultado({ id, resultado }: { id: TesteId; resultado: string }) {
   if (INDISPONIVEIS.has(id)) return <TesteEmBreve titulo={TESTES[id].titulo} voltar={DENTRO_DE_MUNDO[id]?.mundo} />;
   const def = TESTES[id];
@@ -16,11 +14,7 @@ export default async function PaginaResultado({ id, resultado }: { id: TesteId; 
   const c = lista.find((r) => r.key === resultado);
   const guia = GUIA_TESTES[id][resultado];
   if (!c || !guia) notFound();
-  const i = lista.indexOf(c);
-  const anterior = lista[(i - 1 + lista.length) % lista.length];
-  const proximo = lista[(i + 1) % lista.length];
   const n = genderizeAmbos;
-  const href = hrefTeste(id, resultado);
 
   const amigos = await amigosDoGuia<TesteResult>(id);
   const nomes = new Map(amigos?.people.map((p) => [p.id, p.name]));
@@ -37,65 +31,27 @@ export default async function PaginaResultado({ id, resultado }: { id: TesteId; 
       : [];
 
   return (
-    <GuiaPagina
-      voltar={{ href: hrefTeste(id), texto: def.titulo }}
-      eyebrow={`${def.titulo} · Resultados`}
-      titulo={c.name}
-      subtitulo={c.sub ? n(c.sub) : undefined}
-      imagem={c.imagem}
-      visual={
-        temPersonagem(c, 176) ? (
-          <span className="flex-none" style={{ paddingTop: Math.round(176 * SOBRA_PERSONAGEM) }}>
-            <Simbolo c={c} px={176} className="shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]" />
-          </span>
-        ) : undefined
+    <FichaResultado
+      teste={{ titulo: def.titulo, href: hrefTeste(id), hrefDe: (key) => hrefTeste(id, key) }}
+      c={c}
+      lista={lista}
+      sub={c.sub ? n(c.sub) : undefined}
+      descricao={n(c.description)}
+      fortes={guia.fortes.map(n)}
+      desafios={guia.desafios.map(n)}
+      diaADia={n(guia.diaADia)}
+      historia={guia.historia ? n(guia.historia) : undefined}
+      eixos={
+        def.eixos
+          ? {
+              titulo: def.eixos.length === 4 ? "As quatro letras" : "Os eixos",
+              itens: polosDoResultado(def, c.key).map((polo) => `${polo.sigla ?? polo.key}: ${polo.name}. ${n(polo.description)}`),
+            }
+          : undefined
       }
-      cor={c.color}
-      etiquetas={[def.pergunta]}
-      anterior={{ href: hrefTeste(id, anterior.key), texto: anterior.name }}
-      proximo={{ href: hrefTeste(id, proximo.key), texto: proximo.name }}
-    >
-      <Bloco titulo="O que esse resultado quer dizer" cor={c.color}>
-        <p>{n(c.description)}</p>
-      </Bloco>
-      <Lado>
-        <Bloco titulo="Pontos fortes" cor={c.color}>
-          <Lista itens={guia.fortes.map(n)} cor={c.color} />
-        </Bloco>
-        <Bloco titulo="Desafios" cor={c.color}>
-          <Lista itens={guia.desafios.map(n)} cor={c.color} />
-        </Bloco>
-      </Lado>
-      {guia.historia ? (
-        <Lado>
-          <Bloco titulo="No dia a dia" cor={c.color}>
-            <p>{n(guia.diaADia)}</p>
-          </Bloco>
-          <Bloco titulo="Na história" cor={c.color}>
-            <p>{n(guia.historia)}</p>
-          </Bloco>
-        </Lado>
-      ) : (
-        <Bloco titulo="No dia a dia" cor={c.color}>
-          <p>{n(guia.diaADia)}</p>
-        </Bloco>
-      )}
-      {def.eixos && (
-        <Bloco titulo={def.eixos.length === 4 ? "As quatro letras" : "Os eixos"} cor={c.color}>
-          <Lista
-            itens={polosDoResultado(def, c.key).map((polo) => `${polo.sigla ?? polo.key}: ${polo.name}. ${n(polo.description)}`)}
-            cor={c.color}
-          />
-        </Bloco>
-      )}
-      <EntreAmigos titulo="Entre você e seus amigos" pessoas={tiraram} vazio="Ninguém entre você e seus amigos tirou esse resultado ainda." voltarPara={href} cor={c.color} />
-      {perto.length > 0 && <EntreAmigos titulo="Ficaram perto" pessoas={perto} vazio="" voltarPara={href} cor={c.color} />}
-      <p className="text-center text-sm text-mute">
-        <Link href={hrefTeste(id)} className="underline decoration-dotted underline-offset-4 hover:text-ink">
-          Fazer o teste {def.titulo}
-        </Link>
-      </p>
-    </GuiaPagina>
+      tiraram={tiraram}
+      perto={perto}
+    />
   );
 }
 
