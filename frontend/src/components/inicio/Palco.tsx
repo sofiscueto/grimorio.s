@@ -192,7 +192,10 @@ function Fileira({ u, figuras, quem, passar }: { u: Universo; figuras: Figura[];
             style={{ zIndex: 10 - longe }}
           >
             {f.recorte ? (
-              <span className={`absolute ${largos[f.src] ? "inset-x-[14%] bottom-[3%] top-[34%]" : "inset-0"}`}>
+              <span
+                className={`absolute ${f.escala ? "inset-y-0" : largos[f.src] ? "inset-x-[14%] bottom-[3%] top-[34%]" : "inset-0"}`}
+                style={f.escala ? { width: `${f.escala * 100}%`, left: `${((1 - f.escala) / 2) * 100}%` } : undefined}
+              >
                 {d === 0 && (
                   <span aria-hidden className="sombra-longa surge-suave absolute inset-0">
                     <Image src={f.src} alt="" fill sizes="(min-width: 1024px) 560px, 80vw" className="object-contain object-bottom" />

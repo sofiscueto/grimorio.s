@@ -53,6 +53,8 @@ export const WINX_CATEGORIAS: Categoria[] = [
     key: MUS,
     imagem: imagem(MUS),
     personagem: personagem(MUS),
+    // deitada, com as pernas esticadas: no mesmo espaço fica menor que as outras
+    personagemEscala: 1.3,
     name: "Musa",
     sub: "A fada da Música",
     emoji: "",

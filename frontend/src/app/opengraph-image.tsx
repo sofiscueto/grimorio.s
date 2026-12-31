@@ -13,7 +13,8 @@ import { MUNDOS_NAV } from "@/lib/navegacao";
 
 export const alt = `${SITE_NAME}: ${SITE_TAGLINE}`;
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// em jpeg: o png passava de 300 KB, e o WhatsApp não mostra imagem maior que isso
+export const contentType = "image/jpeg";
 
 // cores do tema escuro (globals.css)
 const BG = "#0b0614";
@@ -75,7 +76,7 @@ export default async function Image() {
     Promise.all(seisCapas().map(capa)),
   ]);
 
-  return new ImageResponse(
+  const png = new ImageResponse(
     (
       <div
         style={{
@@ -135,4 +136,7 @@ export default async function Image() {
       ],
     }
   );
+  const { default: sharp } = await import("sharp");
+  const jpeg = await sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": contentType } });
 }

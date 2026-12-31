@@ -17,6 +17,8 @@ export interface Figura {
   solto?: boolean;
   /** Só a luz, sem fundo (patrono): brilha e flutua. */
   luz?: boolean;
+  /** Aumenta o recorte de quem está deitado ou de lado (o personagemEscala do resultado). */
+  escala?: number;
 }
 
 export interface Universo {
@@ -52,7 +54,12 @@ function figurasDe(def: TesteDef): Figura[] {
   return todos
     .filter((c) => c.imagem)
     .sort((a, b) => Number(b.key === NA_FRENTE[def.id]) - Number(a.key === NA_FRENTE[def.id]))
-    .map((c) => ({ nome: c.name, recorte, src: recorte ? `/images/testes/${def.id}/personagens/${c.key}.webp${VERSAO_RECORTES}` : c.imagem! }));
+    .map((c) => ({
+      nome: c.name,
+      recorte,
+      src: recorte ? `/images/testes/${def.id}/personagens/${c.key}.webp${VERSAO_RECORTES}` : c.imagem!,
+      ...(recorte && c.personagemEscala ? { escala: c.personagemEscala } : {}),
+    }));
 }
 
 /** Os patronos mais conhecidos, para a vitrine de Hogwarts. */

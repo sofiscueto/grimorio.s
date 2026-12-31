@@ -165,12 +165,16 @@ export default function FichaResultado(p: FichaProps) {
 function Retrato({ c }: { c: Categoria }) {
   if (c.personagem && !c.imagemDepois) {
     const src = c.personagem + VERSAO_RECORTES;
+    // quem está deitado ou de lado ganha mais largura, para não ficar menor que os outros
+    const escala = c.personagemEscala ?? 1;
     return (
       <div className="relative mx-auto h-[min(58svh,34rem)] w-full max-w-[32rem]">
-        <span aria-hidden className="sombra-longa absolute inset-0">
-          <Image src={src} alt="" fill sizes="(min-width: 1024px) 512px, 90vw" className="object-contain object-bottom" />
+        <span className="absolute inset-y-0" style={{ width: `${escala * 100}%`, left: `${((1 - escala) / 2) * 100}%` }}>
+          <span aria-hidden className="sombra-longa absolute inset-0">
+            <Image src={src} alt="" fill sizes="(min-width: 1024px) 680px, 90vw" className="object-contain object-bottom" />
+          </span>
+          <Image src={src} alt={c.name} fill priority sizes="(min-width: 1024px) 680px, 90vw" quality={90} className="object-contain object-bottom" />
         </span>
-        <Image src={src} alt={c.name} fill priority sizes="(min-width: 1024px) 512px, 90vw" quality={90} className="object-contain object-bottom" />
       </div>
     );
   }
